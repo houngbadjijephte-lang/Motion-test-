@@ -1,28 +1,37 @@
-# Revue : maquette Fitness Park « À ton heure »
+# Revue : Fitness Park « À ton heure » (production, médias en attente)
 
-Rendu : `out/fitness-park-maquette-30s.mp4` (1080x1920, 30 i/s, 30 s, muet).
+Rendu : `out/fitness-park-30s.mp4` (1080x1920, 30 i/s, 30,0 s, piste son = bruitages seuls).
+Images de contrôle : `out/frames/frame-{1,8,16,25,29}s.png` et la planche `out/frames/planche-1-8-16-25-29s.jpg`.
 
-## Choix créatifs
+## Médias manquants
 
-- Concept et script repris de `../script-fitness-park.md`, sans autre piste de scénario.
-- L'horloge à palettes mécaniques porte le film ; la nuit est un fond jaune qui baisse (#3A3307), pas un fond sombre ajouté.
-- Les « photos » sont des illustrations provisoires étiquetées ; logo, QR, prix et horaires sont des emplacements marqués « XX » ou en pointillés. Un bandeau « Maquette » reste affiché pendant tout le film.
-- Mise en page alignée à gauche sur x = 120 px, dans la zone sûre Reels/TikTok/Shorts.
+`assets/fitness-park/` n'existe pas : aucun des six fichiers n'a été fourni.
 
-## Mesuré et regardé
+- `cardio.jpg`, `musculation.jpg`, `cours-collectif.jpg`, `club-soir.jpg` et `logo.svg` sont remplacés par des aplats portant le nom du fichier.
+- `musique.mp3` : pas de musique. Les bascules et le pop sont des bruitages Pixabay fournis avec le skill media-use (`assets/sfx/`).
 
-- `check` : 0 erreur. Images regardées à 0 ; 5,9-6,3 ; 8 ; 10,1-10,3 ; 14,1-14,3 ; 17,9-19,5 ; 21 ; 22,7-23,9 ; 26,9-29,75 s.
-- Corrigé pendant la revue : JSON des variables cassé par une apostrophe ; légende de 22:30 sous la zone sûre Reels ; étiquette du panneau musculation cachée par le rack ; photo musculation visible avant la bascule de 6 s.
-- Rien n'a été écouté : le film n'a pas de son.
+Pour brancher les vrais fichiers : dans `compositions/hours.html`, remplacer chaque `.hp-plate` par un `<img src="assets/fitness-park/….jpg">` plein cadre (object-fit: cover) ; dans `compositions/close.html`, remplacer `#close-logo` par le logo. Ajouter la musique en `<audio>` dans `index.html`, puis vérifier avec `hyperframes beats` que la grille de 125 bpm tombe sur ses temps forts (et la décaler sinon).
+
+## Choix pris à ta place
+
+- Charte laissée en `{…}` dans la demande : principale #FFD100, secondaire #FFFFFF, titres Archivo Black. Variables `primary` et `secondary` dans `index.html`, police dans `--title-font`.
+- Champs du script non remplis : affichés entre crochets ([XX h], [jours], [Offre], [Conditions de l'offre], [site du club], [Mentions légales]), modifiables en variables dans `compositions/close.html`.
+- « 12:30 · Séance express. » : l'heure est portée par l'horloge, la légende garde le reste, pour ne pas afficher l'heure deux fois. Idem pour 19:00 et 22:30.
+- La colonne « Visuel » cite une adresse du club, absente de la colonne « Texte à l'écran » : non affichée.
+- Le bandeau « Maquette » de la version précédente est retiré, puisque la demande fixe les textes exacts.
+
+## Mesuré
+
+- `check` : 0 erreur. Clacs des bascules mesurés dans le rendu à 5,76 / 9,61 / 13,45 s (temps forts de la grille), défilement 17,29-18,51 s, pop à 23,33 s. Pic -4 dBTP, sans saturation. Intensité -25 LUFS : normal pour des bruitages seuls, à remesurer une fois la musique ajoutée (cible -16 à -14 LUFS).
+- Conditions visibles 3,4 s, mentions légales 3,2 s. Tailles : 48 px minimum, 34-36 px pour conditions et mentions, chiffres 170 px puis 102 px.
+- Le son a été mesuré, pas écouté.
 
 ## Avertissements gardés
 
-- `film_silent` : aucune source de musique ici (pas de compte HeyGen). À ajouter avec la musique de la marque ou un morceau libre de droits.
-- `first_frame_empty` : fausse alerte. L'horloge est affichée dès la frame 0, mais ses demi-palettes sont exclues de l'audit de mise en page (`data-layout-ignore`) parce qu'elles se chevauchent par construction.
-- `timeline_track_too_dense` : la scène `hours` a 8 éléments minutés ; laissé tel quel pour garder les quatre heures dans un même fichier.
+- `first_frame_empty` : fausse alerte. 06:00 est affiché dès la frame 0, mais les demi-palettes sont exclues de l'audit de mise en page parce qu'elles se chevauchent par construction.
+- `timeline_track_too_dense` : la scène `hours` a 9 éléments minutés ; gardée en un fichier pour lire les quatre heures d'un coup d'œil.
 
 ## Plus faible
 
-- La moitié basse de l'écran reste vide : c'est la zone couverte par l'interface des réseaux, mais la vignette paraît haute.
-- Environ 0,2 s presque vide vers 26,9 s, entre la sortie de l'étiquette prix et l'arrivée du logo.
-- Les illustrations sont des bouche-trous : la vraie version demande les photos du club.
+- Pendant les fondus de 0,25 s, les noms des deux aplats se superposent ; disparaît avec de vraies photos.
+- Le tiers bas reste noir sur les écrans offre et fin (zone couverte par l'interface des réseaux).

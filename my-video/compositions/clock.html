@@ -8,68 +8,74 @@
       position: absolute;
       left: 120px;
       top: 300px;
-      width: 700px;
-      height: 220px;
+      width: 746px;
+      height: 500px;
     }
     #clock-b {
       position: absolute;
-      inset: 0;
+      left: 0;
+      top: 260px;
+      width: 746px;
+      height: 240px;
       display: flex;
       gap: 14px;
       align-items: center;
+      transform-origin: 0 0;
     }
     .cl-cell {
       position: relative;
-      width: 150px;
-      height: 220px;
+      width: 160px;
+      height: 240px;
       perspective: 900px;
       border-radius: 16px;
-      box-shadow: 0 12px 24px rgba(20, 20, 20, 0.28);
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.14),
+        0 12px 24px rgba(0, 0, 0, 0.5);
     }
     .cl-cell::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
-      top: 109px;
+      top: 119px;
       height: 3px;
-      background: #0c0c0d;
+      background: #000;
       z-index: 1000;
     }
     .cl-half {
       position: absolute;
       left: 0;
-      width: 150px;
-      height: 110px;
+      width: 160px;
+      height: 120px;
       overflow: hidden;
       backface-visibility: hidden;
     }
     .cl-top {
       top: 0;
       border-radius: 16px 16px 0 0;
-      background: linear-gradient(#2c2c30, #232326);
+      background: linear-gradient(#26262a, #1e1e21);
       transform-origin: 50% 100%;
     }
     .cl-bot {
-      top: 110px;
+      top: 120px;
       border-radius: 0 0 16px 16px;
-      background: linear-gradient(#202023, #19191b);
+      background: linear-gradient(#1c1c1f, #161618);
       transform-origin: 50% 0%;
     }
     .cl-g {
       position: absolute;
       left: 0;
       top: 0;
-      width: 150px;
-      height: 220px;
-      line-height: 220px;
+      width: 160px;
+      height: 240px;
+      line-height: 240px;
       text-align: center;
-      font-family: "League Gothic", sans-serif;
-      font-size: 200px;
-      color: #f3efe4;
+      font-family: var(--title-font);
+      font-size: 170px;
+      color: var(--primary);
     }
     .cl-bot .cl-g {
-      top: -110px;
+      top: -120px;
     }
     .cl-shade {
       position: absolute;
@@ -79,24 +85,24 @@
     }
     .cl-colon {
       position: relative;
-      width: 44px;
-      height: 220px;
+      width: 50px;
+      height: 240px;
     }
     .cl-colon i {
       position: absolute;
-      left: 10px;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: #141414;
+      left: 11px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary);
     }
   </style>
   <div id="root" data-composition-id="clock" data-width="1080" data-height="1920">
-    <div id="clock-board" class="clip" data-start="0" data-duration="23" data-track-index="0">
+    <div id="clock-board" class="clip" data-start="0" data-duration="23.4" data-track-index="0">
       <div id="clock-b">
         <div class="cl-cell" id="clock-h1"></div>
         <div class="cl-cell" id="clock-h2"></div>
-        <div class="cl-colon"><i style="top: 66px"></i><i style="top: 130px"></i></div>
+        <div class="cl-colon"><i style="top: 72px"></i><i style="top: 140px"></i></div>
         <div class="cl-cell" id="clock-m1"></div>
         <div class="cl-cell" id="clock-m2"></div>
       </div>
@@ -106,15 +112,16 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       const TIMES = ["06:00", "12:30", "19:00", "22:30"];
-      const FLIPS = [6, 10, 14];
-      // Fixed digit runs so the spin back to 06:00 renders the same every time.
+      // Beats at 125 bpm: each change lands (top fall 0.13 s + bottom 0.2 s) on 5.76, 9.6 and 13.44 s.
+      // At 19:00 the first digit stays on 1, so that change starts one cell (0.06 s) earlier.
+      const FLIPS = [5.76 - 0.33, 9.6 - 0.33 - 0.06, 13.44 - 0.33];
       const SPIN = {
         h1: [1, 2, 0, 1, 2, 1, 0],
         h2: [7, 4, 9, 1, 5, 3, 6],
         m1: [5, 1, 4, 2, 5, 1, 0],
         m2: [8, 3, 6, 1, 9, 4, 0],
       };
-      const SPIN_START = 18;
+      const SPIN_START = 17.28 - 0.14;
       const SPIN_STEP = 0.19;
       const CELLS = [
         { name: "h1", pos: 0 },
@@ -164,23 +171,20 @@
           tl.fromTo(a.top.lastChild, { opacity: 0 }, { opacity: 0.5, duration: d1, ease: "none" }, t);
           tl.set(a.top, { opacity: 0 }, t + d1);
           tl.set(b.bot, { opacity: 1 }, t + d1);
-          tl.fromTo(
-            b.bot,
-            { rotationX: 90 },
-            { rotationX: 0, duration: d2, ease: fast ? "power2.out" : "back.out(1.6)" },
-            t + d1,
-          );
+          tl.fromTo(b.bot, { rotationX: 90 }, { rotationX: 0, duration: d2, ease: "power3.out" }, t + d1);
           tl.fromTo(b.bot.lastChild, { opacity: 0.5 }, { opacity: 0, duration: d2, ease: "power1.out" }, t + d1);
           tl.set(a.bot, { opacity: 0 }, t + d1 + d2);
         }
       });
 
+      // Big 06:00 first, then it settles at the top, smaller, for the rest of the film.
       tl.fromTo(
         "#clock-b",
-        { y: 0, opacity: 1, filter: "blur(0px)" },
-        { y: -360, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" },
-        22.55,
+        { y: 0, scale: 1 },
+        { y: -260, scale: 0.6, duration: 0.6, ease: "expo.out" },
+        1.92,
       );
+      tl.to("#clock-b", { y: -620, opacity: 0, duration: 0.3, ease: "power2.in", immediateRender: false }, 23.04);
 
       window.__timelines["clock"] = tl;
     })();

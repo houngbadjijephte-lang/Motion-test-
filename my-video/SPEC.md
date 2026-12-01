@@ -1,34 +1,39 @@
-# Fitness Park : « À ton heure » (maquette)
+# Fitness Park : « À ton heure » (version de production, médias en attente)
 
-GOAL:    le spectateur comprend que le club s'adapte à ses horaires et retient l'offre et l'endroit où s'inscrire.
-OUTPUT:  HyperFrames, 1080 x 1920, 30 fps. Maquette de démarchage : photos, logo, prix et horaires provisoires.
-TIME:    30 s x 30 fps = 900 frames. Pas de musique (aucune source disponible) : rendu muet.
+GOAL:    le spectateur comprend que le club s'adapte à ses horaires, retient l'offre et où s'inscrire.
+OUTPUT:  HyperFrames, 1080 x 1920, 30 fps, rendu my-video/out/fitness-park-30s.mp4.
+TIME:    30 s x 30 fps = 900 frames. Grille 125 bpm : 14,4 frames par temps, mesure = 4 temps (1,92 s).
+         Temps forts utilisés : 1,92 (photo) ; 5,76 / 9,6 / 13,44 (changements d'heure, la palette retombe sur le temps) ;
+         17,28 (défilement) ; 23,04 (offre) ; 26,88 (fin). musique.mp3 absent : film sans musique,
+         grille gardée pour caler le morceau quand il arrive (vérifier avec `hyperframes beats`).
 
-LOOK:    fond jaune #FFD100 plein, sans texture ; encre #141414 pour tout texte lu sur le jaune.
-         Nuit (14-18 s) : le fond baisse comme une lumière, #FFD100 -> #3A3307 ; le texte passe en jaune.
-         Médium : tableau d'affichage à palettes mécaniques. Palette 150 x 220 px, rayon 16 px,
-         haut #2C2C30 -> #232326, bas #202023 -> #19191B, charnière 3 px #0C0C0D, ombre 0 12 px 24 px à 28 %.
-         Chiffres League Gothic 200 px, #F3EFE4. Légendes League Gothic 104 px capitales, interligne 0,95.
-         Petits textes Inter 600, 28-34 px.
-         Photos provisoires : panneaux 660 x 460 px, rayon 28 px, ombre 0 14 px 30 px à 22 %, illustration à plat.
-OBJECTS: horloge à palettes (4 palettes + deux-points) ; tapis de course avec console ; rack et barre chargée ;
-         step et trois kettlebells ; rack d'haltères sous des suspensions ; étiquette prix noire percée d'un trou ;
-         emplacement de logo en pointillés ; emplacement de QR code.
-MOTION:  bascule de palette : moitié haute qui tombe 0,13 s power2.in, moitié basse 0,2 s back.out(1.6),
-         palettes décalées de 0,06 s. Défilement rapide : 0,06 + 0,08 s, un pas toutes les 0,19 s.
-         Arrivées expo.out ou power4.out ; sorties power2.in / power3.in, 40-50 % plus courtes.
-         Échange de photo : sortie flou 0 -> 10 px + opacité en 0,16 s, entrée flou 10 -> 0 en 0,2 s.
-         Étiquette prix : chute y -1150 -> 0, rotation -14 -> -4°, 0,8 s back.out(1.4).
-SHOTS:   0-6 s    06:00 déjà affiché à la frame 0 ; à 1 s le panneau cardio monte (clip-path) ; 1,6 s « Avant le boulot. »
-         6-10 s   bascule 12:30 ; panneau musculation en échange flou ; « Séance express. »
-         10-14 s  bascule 19:00 ; panneau cours collectif ; « Cours collectif. »
-         14-18 s  bascule 22:30 + baisse de lumière du fond ; panneau club le soir ; « Le club rien que pour toi. »
-         18-23 s  fond qui remonte au jaune ; les palettes défilent et retombent sur 06:00 ; « Ouvert de XX h à XX h. »
-         23-27 s  l'horloge part vers le haut ; l'étiquette prix tombe ; conditions en dessous.
-         27-30 s  emplacement logo, « À ton heure. » (tenu 2,5 s), site, QR, mentions légales.
-         Mise en page alignée à gauche sur x = 120 px, dans la zone sûre Reels/TikTok (y 288-1248, x 120-780 sous y 840).
-BANNED:  fond vide sombre avec éléments flottants ; lueurs, néons, particules ; dégradés violet/bleu, cartes en verre ;
-         tout centré ; tout en fondu-montée ; titres qui bougent pendant la lecture ; logo dans un coin ;
-         étiquettes en petites capitales monospace ; méta-textes séparés par des points médians.
-QA:      0 s (vignette : horloge lisible), 3 s, 7 s, 12 s, 16 s, 20 s, 25 s, 29 s ; chaque bascule à mi-course (6,1 s, 14,1 s) ;
-         lisibilité à 360 px de large.
+LOOK:    fond noir #000. Couleur principale var(--primary) = #FFD100 (provisoire), secondaire var(--secondary) = #FFFFFF.
+         Titres : var(--title-font) = Archivo Black (provisoire), très grasse. Textes courts : Inter 600-700.
+         Tout texte en blanc ou en couleur principale. Minimum 48 px ; conditions et mentions 32-36 px.
+         Horloge à palettes : grande 160 x 240 px par palette (chiffres 170 px), puis réduite à 60 % (chiffres 102 px).
+         Palette #1E1E21 -> #18181A, liseré 2 px blanc à 14 %, charnière 3 px #000, chiffres et deux-points en couleur principale.
+         Photos plein cadre ; voile noir en bas (0 -> 70 %) pour lire les légendes.
+         Fichiers manquants : aplat de couleur plein cadre avec le nom du fichier en blanc.
+OBJECTS: horloge à palettes ; quatre photos du club (cardio, musculation, cours collectif, club le soir) ;
+         étiquette prix au contour couleur principale percée d'un trou ; logo ; emplacement de QR code.
+MOTION:  aucun rebond sauf l'étiquette prix. Arrivées expo.out / power3.out ; sorties power2.in, 40-50 % plus courtes.
+         Bascule : moitié haute 0,13 s power2.in, moitié basse 0,2 s power3.out, palettes décalées de 0,06 s.
+         Défilement : 0,06 + 0,08 s par pas, un pas toutes les 0,19 s, retour à 06:00.
+         Photos : zoom 100 -> 108 % linéaire sur toute leur durée ; fondu enchaîné 0,25 s sur le temps fort.
+         Étiquette prix : chute y -1200 -> 0, rotation -12 -> -4°, 0,8 s back.out(1.4) (léger rebond).
+         Flou d'entrée des textes limité à 4 px.
+SOUND:   clic sec (click.mp3 / click-soft.mp3, Pixabay) à chaque palette qui retombe, pic une frame après l'image ;
+         clics doux pendant le défilement ; pop (pop.mp3) quand l'étiquette touche.
+SHOTS:   0-1,92 s    06:00 en grand, déjà affiché à la frame 0, sur noir.
+         1,92-5,76   l'horloge monte et rétrécit en haut ; photo cardio en fondu ; « Avant le boulot. »
+         5,76-9,6    12:30 ; photo musculation ; « Séance express. »
+         9,6-13,44   19:00 ; photo cours collectif ; « Cours collectif. »
+         13,44-17,28 22:30 ; photo club le soir ; « Le club rien que pour toi. »
+         17,28-23    la photo s'efface au noir ; les palettes défilent jusqu'à 06:00 ; « Ouvert de [XX h] à [XX h], [jours] ».
+         23-26,7     l'horloge sort par le haut ; l'étiquette « [Offre] » tombe ; « [Conditions de l'offre] » dessous.
+         26,7-30     logo ; « Trouve ton club sur [site du club] » ; emplacement QR ; « [Mentions légales] ».
+         Texte important entre y 288 et 1248 px, x 120 à 888 px (780 px sous y 840).
+BANNED:  petits éléments flottant au milieu du noir (l'horloge remplit 69 % de la largeur, les photos le cadre) ;
+         lueurs, néons, particules ; dégradés violet/bleu ; rebonds hors étiquette ; flou de mouvement marqué ;
+         logo dans un coin ; bandeau ou texte non prévu par le script.
+QA:      1, 8, 16, 25, 29 s (demandées) ; 0 s (vignette) ; 5,8 / 9,65 / 13,5 s (bascules) ; 18,6 s (fin du défilement).

@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="fr">
+<html
+  lang="fr"
+  data-composition-variables='[
+    {"id":"primary","type":"color","label":"Couleur principale","default":"#FFD100"},
+    {"id":"secondary","type":"color","label":"Couleur secondaire","default":"#FFFFFF"}
+  ]'
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      :root {
+        --primary: #ffd100;
+        --secondary: #ffffff;
+        --title-font: "Archivo Black", sans-serif;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -16,7 +27,7 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: #ffd100;
+        background: #000;
       }
     </style>
   </head>
@@ -34,7 +45,7 @@
         data-composition-id="hours"
         data-composition-src="compositions/hours.html"
         data-start="0"
-        data-duration="18"
+        data-duration="17.52"
         data-track-index="0"
         data-track-kind="graphics"
         data-width="1080"
@@ -45,9 +56,9 @@
         id="close"
         data-composition-id="close"
         data-composition-src="compositions/close.html"
-        data-start="18"
-        data-duration="12"
-        data-track-index="0"
+        data-start="17.28"
+        data-duration="12.72"
+        data-track-index="1"
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
@@ -58,25 +69,31 @@
         data-composition-id="clock"
         data-composition-src="compositions/clock.html"
         data-start="0"
-        data-duration="23"
-        data-track-index="1"
+        data-duration="23.4"
+        data-track-index="2"
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
         style="z-index: 3"
       ></div>
-      <div
-        id="tag"
-        data-composition-id="tag"
-        data-composition-src="compositions/tag.html"
-        data-start="0"
-        data-duration="30"
-        data-track-index="2"
-        data-track-kind="graphics"
-        data-width="1080"
-        data-height="1920"
-        style="z-index: 4"
-      ></div>
+
+      <!-- Flap clacks: each peak lands one frame after its flap settles on the beat. -->
+      <audio id="sfx-f1a" class="clip" src="assets/sfx/click.mp3" data-start="5.72" data-duration="0.37" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-f1b" class="clip" src="assets/sfx/click-soft.mp3" data-start="5.78" data-duration="0.37" data-track-index="4" data-volume="0.8"></audio>
+      <audio id="sfx-f1c" class="clip" src="assets/sfx/click.mp3" data-start="5.84" data-duration="0.37" data-track-index="5" data-volume="0.9"></audio>
+      <audio id="sfx-f2a" class="clip" src="assets/sfx/click-soft.mp3" data-start="9.56" data-duration="0.37" data-track-index="3" data-volume="0.8"></audio>
+      <audio id="sfx-f2b" class="clip" src="assets/sfx/click.mp3" data-start="9.62" data-duration="0.37" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="sfx-f3a" class="clip" src="assets/sfx/click.mp3" data-start="13.40" data-duration="0.37" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-f3b" class="clip" src="assets/sfx/click-soft.mp3" data-start="13.46" data-duration="0.37" data-track-index="4" data-volume="0.8"></audio>
+      <audio id="sfx-f3c" class="clip" src="assets/sfx/click.mp3" data-start="13.52" data-duration="0.37" data-track-index="5" data-volume="0.9"></audio>
+      <audio id="sfx-s1" class="clip" src="assets/sfx/click-soft.mp3" data-start="17.24" data-duration="0.37" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-s2" class="clip" src="assets/sfx/click.mp3" data-start="17.43" data-duration="0.37" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-s3" class="clip" src="assets/sfx/click-soft.mp3" data-start="17.62" data-duration="0.37" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-s4" class="clip" src="assets/sfx/click.mp3" data-start="17.81" data-duration="0.37" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-s5" class="clip" src="assets/sfx/click-soft.mp3" data-start="18.00" data-duration="0.37" data-track-index="3" data-volume="0.6"></audio>
+      <audio id="sfx-s6" class="clip" src="assets/sfx/click.mp3" data-start="18.19" data-duration="0.37" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-s7" class="clip" src="assets/sfx/click.mp3" data-start="18.38" data-duration="0.37" data-track-index="3" data-volume="0.9"></audio>
+      <audio id="sfx-pop" class="clip" src="assets/sfx/pop.mp3" data-start="23.31" data-duration="0.72" data-track-index="3" data-volume="0.9"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
