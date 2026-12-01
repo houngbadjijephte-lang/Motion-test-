@@ -1,37 +1,33 @@
-# Revue : Fitness Park « À ton heure » (production, médias en attente)
+# Revue : Fitness Park « À ton heure » en motion design 3D
 
-Rendu : `out/fitness-park-30s.mp4` (1080x1920, 30 i/s, 30,0 s, piste son = bruitages seuls).
-Images de contrôle : `out/frames/frame-{1,8,16,25,29}s.png` et la planche `out/frames/planche-1-8-16-25-29s.jpg`.
+Rendu : `out/fitness-park-3d-20s.mp4` (1080x1920, 30 i/s, 20,0 s). Planche : `out/frames-3d/planche.jpg`.
+Plan validé en séance grill-me (Q1-Q14) ; style Apple (ressorts amortis, verre, Inter serrée) d'après les trois références.
 
-## Médias manquants
+## Choix créatifs
 
-`assets/fitness-park/` n'existe pas : aucun des six fichiers n'a été fourni.
-
-- `cardio.jpg`, `musculation.jpg`, `cours-collectif.jpg`, `club-soir.jpg` et `logo.svg` sont remplacés par des aplats portant le nom du fichier.
-- `musique.mp3` : pas de musique. Les bascules et le pop sont des bruitages Pixabay fournis avec le skill media-use (`assets/sfx/`).
-
-Pour brancher les vrais fichiers : dans `compositions/hours.html`, remplacer chaque `.hp-plate` par un `<img src="assets/fitness-park/….jpg">` plein cadre (object-fit: cover) ; dans `compositions/close.html`, remplacer `#close-logo` par le logo. Ajouter la musique en `<audio>` dans `index.html`, puis vérifier avec `hyperframes beats` que la grille de 125 bpm tombe sur ses temps forts (et la décaler sinon).
-
-## Choix pris à ta place
-
-- Charte laissée en `{…}` dans la demande : principale #FFD100, secondaire #FFFFFF, titres Archivo Black. Variables `primary` et `secondary` dans `index.html`, police dans `--title-font`.
-- Champs du script non remplis : affichés entre crochets ([XX h], [jours], [Offre], [Conditions de l'offre], [site du club], [Mentions légales]), modifiables en variables dans `compositions/close.html`.
-- « 12:30 · Séance express. » : l'heure est portée par l'horloge, la légende garde le reste, pour ne pas afficher l'heure deux fois. Idem pour 19:00 et 22:30.
-- La colonne « Visuel » cite une adresse du club, absente de la colonne « Texte à l'écran » : non affichée.
-- Le bandeau « Maquette » de la version précédente est retiré, puisque la demande fixe les textes exacts.
+- Horloge à palettes en vraie 3D (Three.js r158 en local), sol sombre avec reflet, caméra en orbite lente.
+- Palette et logo repris du fichier fourni : dégradé #070B0F -> #004250, blanc, jaune #FDD700. Logo reconstruit en volume
+  depuis les sommets mesurés sur l'image (tuile, barre, deux chevrons), assemblé sur trois temps forts.
+- Musique HeyGen 24884c69 entrée à 3,90 s : le drop du morceau tombe à 11,595 s, au moment où l'étiquette offre touche.
+- Pas de photo de salle : les cartes en verre portent les légendes ; l'horloge et le logo suffisent à l'image.
 
 ## Mesuré
 
-- `check` : 0 erreur. Clacs des bascules mesurés dans le rendu à 5,76 / 9,61 / 13,45 s (temps forts de la grille), défilement 17,29-18,51 s, pop à 23,33 s. Pic -4 dBTP, sans saturation. Intensité -25 LUFS : normal pour des bruitages seuls, à remesurer une fois la musique ajoutée (cible -16 à -14 LUFS).
-- Conditions visibles 3,4 s, mentions légales 3,2 s. Tailles : 48 px minimum, 34-36 px pour conditions et mentions, chiffres 170 px puis 102 px.
-- Le son a été mesuré, pas écouté.
+- `check` : 0 erreur. Clacs de la première bascule à 2,89 / 2,95 / 3,01 s (temps fort 2,885 s). Pic -1,1 dBTP, sans saturation,
+  -19,6 LUFS intégrés (un peu sous la cible -16 à -14 des réseaux). Le son a été mesuré, pas écouté.
+- Images regardées : 0 ; 1,5 ; 2,95 ; 4,5 ; 7,5 ; 10 ; 11,65 ; 14,4 ; 15,7 ; 16,5 ; 19,5 s, puis la planche du rendu.
 
 ## Avertissements gardés
 
-- `first_frame_empty` : fausse alerte. 06:00 est affiché dès la frame 0, mais les demi-palettes sont exclues de l'audit de mise en page parce qu'elles se chevauchent par construction.
-- `timeline_track_too_dense` : la scène `hours` a 9 éléments minutés ; gardée en un fichier pour lire les quatre heures d'un coup d'œil.
+- `console_warning` : Three.js r158 en script classique (déprécié, mais seul format chargeable sans module ici) ;
+  extension de compilation parallèle absente du rendu logiciel.
+- `outside_safe_zone` sur « [Offre] » : l'étiquette est à y 560-890 sur toutes les images regardées ; signalé au moment de
+  sa sortie vers le haut.
+- `composition_file_too_large` / `timeline_track_too_dense` : la scène 3D tient en un fichier pour garder l'état de l'horloge,
+  du logo et de leurs reflets ensemble.
 
 ## Plus faible
 
-- Pendant les fondus de 0,25 s, les noms des deux aplats se superposent ; disparaît avec de vraies photos.
-- Le tiers bas reste noir sur les écrans offre et fin (zone couverte par l'interface des réseaux).
+- Le reflet du logo passe sous « Trouve ton club sur… » : lisible, mais moins net qu'un fond uni.
+- Le mixage est un peu bas ; à normaliser une fois les vrais textes posés.
+- Champs encore vides : [Offre], [Conditions de l'offre], [site du club], [Mentions légales] (variables des scènes offer et end).

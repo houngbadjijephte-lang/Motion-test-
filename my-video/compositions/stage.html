@@ -1,0 +1,475 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #stage-c {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Makes the compiler ship Inter 900 so the canvas can draw the flap digits with it. */
+    #stage-fontprobe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      font: 900 10px "Inter", sans-serif;
+    }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1920" data-no-timeline>
+    <canvas id="stage-c" width="1080" height="1920" data-layout-ignore></canvas>
+    <span id="stage-fontprobe" data-layout-ignore>0123456789</span>
+  </div>
+  <script>
+    (function () {
+      const W = 1080;
+      const H = 1920;
+      const YELLOW = "#FDD700";
+
+      // Beat grid in video seconds (track 24884c69 entered at 3.90 s, 124.1 bpm).
+      const B = [
+        -0.015, 0.465, 0.955, 1.435, 1.925, 2.395, 2.885, 3.365, 3.855, 4.335, 4.825, 5.305, 5.785, 6.275,
+        6.755, 7.235, 7.725, 8.205, 8.695, 9.175, 9.655, 10.145, 10.625, 11.115, 11.595, 12.075, 12.565,
+        13.045, 13.525, 14.015, 14.495, 14.975, 15.465, 15.945, 16.435, 16.915, 17.395, 17.885, 18.365,
+        18.845, 19.335, 19.815,
+      ];
+
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const lerp = (a, b, x) => a + (b - a) * x;
+      const eIn = (x, p = 2) => Math.pow(x, p);
+      const eOut = (x, p = 3) => 1 - Math.pow(1 - x, p);
+      const eInOut = (x, p = 2) => (x < 0.5 ? Math.pow(2 * x, p) / 2 : 1 - Math.pow(2 - 2 * x, p) / 2);
+      // Critically damped spring (no overshoot), Apple-style "response" in seconds.
+      const spring = (t, response) => {
+        if (t <= 0) return 0;
+        const w = (2 * Math.PI) / response;
+        return 1 - (1 + w * t) * Math.exp(-w * t);
+      };
+      const rad = (d) => (d * Math.PI) / 180;
+
+      const canvas = document.getElementById("stage-c");
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.NoToneMapping;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+      // Shift the picture so objects sit at x = 450, y = 760 instead of the frame centre.
+      camera.setViewOffset(W, H, 90, 200, W, H);
+
+      const hemi = new THREE.HemisphereLight(0x8fd3df, 0x04080a, 0.9);
+      const key = new THREE.DirectionalLight(0xfff0dc, 2.0);
+      key.position.set(-5, 7, 9);
+      const rim = new THREE.DirectionalLight(0x58cfff, 1.4);
+      rim.position.set(6, 3, -7);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.45);
+      fill.position.set(0, 1, 12);
+      scene.add(hemi, key, rim, fill);
+
+      // The floor sits just under whichever object is on stage, so its reflection touches it.
+      const floorY = (t) => (t < 13 ? -1.05 : -1.72);
+      const world = new THREE.Group();
+      const mirror = new THREE.Group();
+      mirror.scale.y = -1;
+      scene.add(world, mirror);
+
+      // ---------- Floor: dark, glossy, fading radially into the background ----------
+      function radialAlpha() {
+        const c = document.createElement("canvas");
+        c.width = c.height = 256;
+        const g = c.getContext("2d");
+        const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+        grd.addColorStop(0, "#ffffff");
+        grd.addColorStop(0.45, "#bbbbbb");
+        grd.addColorStop(1, "#000000");
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      }
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(26, 26),
+        new THREE.MeshBasicMaterial({
+          color: 0x04090c,
+          transparent: true,
+          opacity: 0.84,
+          alphaMap: radialAlpha(),
+          depthWrite: false,
+        }),
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.renderOrder = 10;
+      scene.add(floor);
+
+      // ---------- Shared helpers ----------
+      function roundedRectShape(w, h, r) {
+        const s = new THREE.Shape();
+        const x = -w / 2;
+        const y = -h / 2;
+        s.moveTo(x + r, y);
+        s.lineTo(x + w - r, y);
+        s.quadraticCurveTo(x + w, y, x + w, y + r);
+        s.lineTo(x + w, y + h - r);
+        s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        s.lineTo(x + r, y + h);
+        s.quadraticCurveTo(x, y + h, x, y + h - r);
+        s.lineTo(x, y + r);
+        s.quadraticCurveTo(x, y, x + r, y);
+        return s;
+      }
+      function slab(w, h, r, depth, bevel) {
+        const g = new THREE.ExtrudeGeometry(roundedRectShape(w, h, r), {
+          depth,
+          bevelEnabled: true,
+          bevelThickness: bevel,
+          bevelSize: bevel,
+          bevelSegments: 3,
+          curveSegments: 10,
+        });
+        g.translate(0, 0, -depth / 2);
+        return g;
+      }
+
+      // ---------- Split-flap clock ----------
+      const CELL_W = 1.0;
+      const HALF_H = 0.72;
+      const GAP = 0.025;
+      const FLAP_D = 0.05;
+      const CELL_X = { h1: -1.905, h2: -0.805, m1: 0.805, m2: 1.905 };
+      const TIMES = ["06:00", "12:30", "19:00", "22:30"];
+      const POS = { h1: 0, h2: 1, m1: 3, m2: 4 };
+      const LANDS = [B[6], B[12], B[18]];
+      const D1 = 0.13;
+      const D2 = 0.2;
+
+      // Flip schedule: the first digit that changes lands exactly on the beat, the next ones 0.06 s apart.
+      const flips = { h1: [], h2: [], m1: [], m2: [] };
+      TIMES.slice(1).forEach((time, i) => {
+        const prev = TIMES[i];
+        let k = 0;
+        ["h1", "h2", "m1", "m2"].forEach((c) => {
+          if (prev[POS[c]] !== time[POS[c]]) {
+            const land = LANDS[i] + k * 0.06;
+            flips[c].push({ t0: land - D1 - D2, from: prev[POS[c]], to: time[POS[c]] });
+            k++;
+          }
+        });
+      });
+
+      const digitMats = {};
+      const edgeMat = new THREE.MeshStandardMaterial({ color: 0x0d1012, roughness: 0.6, side: THREE.DoubleSide });
+      function digitTexture(ch) {
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 744;
+        const g = c.getContext("2d");
+        const bg = g.createLinearGradient(0, 0, 0, 744);
+        bg.addColorStop(0, "#262a2f");
+        bg.addColorStop(0.5, "#1d2024");
+        bg.addColorStop(1, "#16181b");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 512, 744);
+        g.fillStyle = YELLOW;
+        g.font = '900 600px "Inter"';
+        g.textAlign = "center";
+        g.textBaseline = "alphabetic";
+        const m = g.measureText(ch);
+        const y = 372 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+        g.fillText(ch, 256, y);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        return tex;
+      }
+      function halfMaps(ch) {
+        if (digitMats[ch]) return digitMats[ch];
+        const base = digitTexture(ch);
+        const top = base.clone();
+        top.repeat.set(1, 0.5);
+        top.offset.set(0, 0.5);
+        top.needsUpdate = true;
+        const bot = base.clone();
+        bot.repeat.set(1, 0.5);
+        bot.offset.set(0, 0);
+        bot.needsUpdate = true;
+        const mk = (map) =>
+          new THREE.MeshStandardMaterial({ map, roughness: 0.42, metalness: 0.05, side: THREE.DoubleSide });
+        digitMats[ch] = { top: mk(top), bot: mk(bot), topMap: top, botMap: bot };
+        return digitMats[ch];
+      }
+
+      const topGeo = new THREE.BoxGeometry(CELL_W, HALF_H, FLAP_D);
+      topGeo.translate(0, HALF_H / 2 + GAP / 2, 0);
+      const botGeo = new THREE.BoxGeometry(CELL_W, HALF_H, FLAP_D);
+      botGeo.translate(0, -HALF_H / 2 - GAP / 2, 0);
+      const faces = (front) => [edgeMat, edgeMat, edgeMat, edgeMat, front, edgeMat];
+
+      const housingMat = new THREE.MeshStandardMaterial({
+        color: 0x1a2025,
+        roughness: 0.38,
+        metalness: 0.55,
+        side: THREE.DoubleSide,
+      });
+      const colonMat = new THREE.MeshStandardMaterial({
+        color: YELLOW,
+        emissive: YELLOW,
+        emissiveIntensity: 0.35,
+        roughness: 0.4,
+        side: THREE.DoubleSide,
+      });
+
+      function buildClock(parent) {
+        const clock = new THREE.Group();
+        const housing = new THREE.Mesh(slab(5.25, 1.9, 0.22, 0.5, 0.06), housingMat);
+        housing.position.z = -0.34;
+        clock.add(housing);
+        [0.26, -0.26].forEach((y) => {
+          const dot = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.08), colonMat);
+          dot.position.set(0, y, 0.02);
+          clock.add(dot);
+        });
+        const cells = {};
+        Object.keys(CELL_X).forEach((name) => {
+          const g = new THREE.Group();
+          g.position.x = CELL_X[name];
+          const own = () =>
+            new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.05, side: THREE.DoubleSide });
+          const fTopMat = own();
+          const fBotMat = own();
+          const sTop = new THREE.Mesh(topGeo, faces(edgeMat));
+          const sBot = new THREE.Mesh(botGeo, faces(edgeMat));
+          const fTop = new THREE.Mesh(topGeo, faces(fTopMat));
+          const fBot = new THREE.Mesh(botGeo, faces(fBotMat));
+          fTop.position.z = 0.03;
+          fBot.position.z = 0.03;
+          g.add(sTop, sBot, fTop, fBot);
+          clock.add(g);
+          cells[name] = { sTop, sBot, fTop, fBot, fTopMat, fBotMat };
+        });
+        parent.add(clock);
+        return { clock, cells };
+      }
+
+      function applyCell(cell, name, t) {
+        let cur = TIMES[0][POS[name]];
+        let active = null;
+        for (const f of flips[name]) {
+          if (t >= f.t0 + D1 + D2) cur = f.to;
+          else {
+            if (t >= f.t0) active = f;
+            break;
+          }
+        }
+        if (!active) {
+          cell.sTop.material[4] = halfMaps(cur).top;
+          cell.sBot.material[4] = halfMaps(cur).bot;
+          cell.fTop.visible = false;
+          cell.fBot.visible = false;
+          return;
+        }
+        const from = halfMaps(active.from);
+        const to = halfMaps(active.to);
+        cell.sTop.material[4] = to.top;
+        cell.sBot.material[4] = from.bot;
+        if (t < active.t0 + D1) {
+          const p = eIn(prog(t, active.t0, active.t0 + D1), 2);
+          cell.fTop.visible = true;
+          cell.fTopMat.map = from.topMap;
+          cell.fTopMat.color.setScalar(lerp(1, 0.45, p));
+          cell.fTopMat.needsUpdate = true;
+          cell.fTop.rotation.x = p * (Math.PI / 2);
+          cell.fBot.visible = false;
+        } else {
+          const p = eOut(prog(t, active.t0 + D1, active.t0 + D1 + D2), 3);
+          cell.fTop.visible = false;
+          cell.fBot.visible = true;
+          cell.fBotMat.map = to.botMap;
+          cell.fBotMat.color.setScalar(lerp(0.55, 1, p));
+          cell.fBotMat.needsUpdate = true;
+          cell.fBot.rotation.x = -(Math.PI / 2) * (1 - p);
+        }
+      }
+
+      // ---------- Logo, rebuilt from the supplied 1024 px artwork ----------
+      const S = 3.3 / 1024;
+      const P = (x, y) => new THREE.Vector2((x - 512) * S, -(y - 512) * S);
+      function polyShape(pts) {
+        const s = new THREE.Shape();
+        pts.forEach(([x, y], i) => (i ? s.lineTo(P(x, y).x, P(x, y).y) : s.moveTo(P(x, y).x, P(x, y).y)));
+        s.closePath();
+        return s;
+      }
+      const MARKS = [
+        { pts: [[240, 240], [367, 240], [367, 784], [240, 784]], color: 0xffffff, land: B[32] },
+        { pts: [[405, 240], [521, 240], [596, 512], [521, 784], [405, 784], [467, 512]], color: 0xffffff, land: B[33] },
+        { pts: [[563, 240], [692, 240], [836, 512], [692, 784], [563, 784], [707, 512]], color: 0xfdd700, land: B[34] },
+      ];
+      function tileTexture() {
+        const c = document.createElement("canvas");
+        c.width = c.height = 512;
+        const g = c.getContext("2d");
+        const grd = g.createLinearGradient(0, 0, 512, 512);
+        grd.addColorStop(0, "#070B0F");
+        grd.addColorStop(0.55, "#0B181F");
+        grd.addColorStop(0.82, "#0B2E36");
+        grd.addColorStop(1, "#004250");
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 512, 512);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+      const tileW = 1024 * S;
+      const tileTex = tileTexture();
+      tileTex.repeat.set(1 / tileW, 1 / tileW);
+      tileTex.offset.set(0.5, 0.5);
+
+      function buildLogo(parent) {
+        const logo = new THREE.Group();
+        // Unlit face keeps the artwork's exact gradient; the bevelled sides catch the light.
+        const tileFront = new THREE.MeshBasicMaterial({
+          map: tileTex,
+          transparent: true,
+          side: THREE.DoubleSide,
+        });
+        const tileSide = new THREE.MeshStandardMaterial({
+          color: 0x0a1418,
+          roughness: 0.4,
+          metalness: 0.4,
+          transparent: true,
+          side: THREE.DoubleSide,
+        });
+        const tile = new THREE.Mesh(slab(tileW, tileW, 230 * S, 0.18, 0.05), [tileFront, tileSide]);
+        logo.add(tile);
+        const marks = MARKS.map((m) => {
+          const geo = new THREE.ExtrudeGeometry(polyShape(m.pts), {
+            depth: 0.22,
+            bevelEnabled: true,
+            bevelThickness: 0.025,
+            bevelSize: 0.018,
+            bevelSegments: 2,
+          });
+          const mat = new THREE.MeshStandardMaterial({
+            color: m.color,
+            emissive: m.color,
+            emissiveIntensity: m.color === 0xfdd700 ? 0.5 : 0.28,
+            roughness: 0.32,
+            side: THREE.DoubleSide,
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          const holder = new THREE.Group();
+          holder.add(mesh);
+          holder.position.z = 0.12;
+          logo.add(holder);
+          return { holder, land: m.land };
+        });
+        parent.add(logo);
+        return { logo, tile, tileFront, tileSide, marks };
+      }
+
+      const clocks = [buildClock(world), buildClock(mirror)];
+      const logos = [buildLogo(world), buildLogo(mirror)];
+
+      // ---------- The frame at time t ----------
+      const EXIT = B[23];
+      const LOGO_IN = B[31] - 0.08;
+
+      function render(t) {
+        // Camera: slow orbit and dolly on the clock, a gentle push on the logo.
+        let yaw;
+        let dist;
+        if (t < LOGO_IN) {
+          const p = eInOut(prog(t, 0, EXIT), 2);
+          yaw = lerp(-16, 12, p);
+          dist = lerp(23, 25.5, p);
+        } else {
+          const p = eInOut(prog(t, LOGO_IN, 20), 2);
+          yaw = lerp(-7, 6, p);
+          dist = lerp(25, 23.5, p);
+        }
+        const pitch = rad(7);
+        camera.position.set(
+          dist * Math.sin(rad(yaw)) * Math.cos(pitch),
+          dist * Math.sin(pitch),
+          dist * Math.cos(rad(yaw)) * Math.cos(pitch),
+        );
+        camera.lookAt(0, 0, 0);
+
+        const fy = floorY(t);
+        floor.position.y = fy;
+        floor.material.opacity = t < 13 ? 0.84 : 0.92;
+        mirror.position.y = 2 * fy;
+
+        // Night falls at 22:30.
+        const night = eInOut(prog(t, B[18], B[18] + 0.5), 2);
+        const back = eInOut(prog(t, LOGO_IN - 0.3, LOGO_IN + 0.4), 2);
+        const dim = night * (1 - back);
+        key.intensity = lerp(2.0, 0.9, dim);
+        hemi.intensity = lerp(0.9, 0.45, dim);
+        rim.intensity = lerp(1.4, 2.0, dim);
+
+        // Clock: flips, then a fast exit upward before the drop.
+        const ex = eIn(prog(t, EXIT, EXIT + 0.45), 3);
+        clocks.forEach(({ clock, cells }) => {
+          clock.visible = t < EXIT + 0.45;
+          clock.position.y = ex * 11;
+          clock.rotation.x = -ex * 0.5;
+          Object.keys(cells).forEach((name) => applyCell(cells[name], name, t));
+        });
+
+        // Logo: tile settles in, then bar, white chevron and yellow chevron slide in on three beats.
+        logos.forEach(({ logo, tile, tileFront, tileSide, marks }) => {
+          logo.visible = t >= LOGO_IN;
+          const tileP = spring(t - LOGO_IN, 0.5);
+          const op = clamp((t - LOGO_IN) / 0.3);
+          tile.scale.setScalar(lerp(0.88, 1, tileP));
+          tileFront.opacity = op;
+          tileSide.opacity = op;
+          logo.rotation.y = rad(lerp(-6, 4, eInOut(prog(t, LOGO_IN, 20), 2)));
+          marks.forEach(({ holder, land }) => {
+            const start = land - 0.32;
+            const p = spring(t - start, 0.36);
+            holder.visible = t >= start;
+            holder.position.x = lerp(-6.5, 0, p);
+            holder.rotation.y = lerp(-0.7, 0, p);
+          });
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      let ready = false;
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      const build = (async () => {
+        await document.fonts.load('900 600px "Inter"');
+        "0123456789".split("").forEach((d) => halfMaps(d));
+        if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+        else renderer.compile(scene, camera);
+        render(0);
+        const gl = renderer.getContext();
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+        ready = true;
+      })();
+      window.__hf.buildReady["stage"] = build;
+
+      window.addEventListener("hf-seek", (e) => {
+        const time = e.detail.time;
+        if (ready) render(time);
+        else e.detail.waitUntil(build.then(() => render(time)));
+      });
+    })();
+  </script>
+</template>

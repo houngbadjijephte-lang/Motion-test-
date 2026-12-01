@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cd {
+      position: absolute;
+      left: 120px;
+      top: 1040px;
+      width: 660px;
+    }
+    .cd-w {
+      transform-origin: 30% 50%;
+    }
+    .cd-glass {
+      padding: 36px 44px 40px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 24px 48px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cd-t {
+      font: 900 64px/1.06 "Inter", sans-serif;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="cards"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"cap1","type":"string","label":"Texte 06:00","default":"Avant le boulot."},
+      {"id":"cap2","type":"string","label":"Texte 12:30","default":"Séance express."},
+      {"id":"cap3","type":"string","label":"Texte 19:00","default":"Cours collectif."},
+      {"id":"cap4","type":"string","label":"Texte 22:30","default":"Le club rien que pour toi."}
+    ]'
+  >
+    <div id="cd1" class="cd clip" data-start="0.955" data-duration="2.03" data-track-index="0">
+      <div class="cd-w" id="cd1-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap1">Avant le boulot.</div></div></div>
+    </div>
+    <div id="cd2" class="cd clip" data-start="2.885" data-duration="2.99" data-track-index="1">
+      <div class="cd-w" id="cd2-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap2">Séance express.</div></div></div>
+    </div>
+    <div id="cd3" class="cd clip" data-start="5.785" data-duration="3.0" data-track-index="0">
+      <div class="cd-w" id="cd3-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap3">Cours collectif.</div></div></div>
+    </div>
+    <div id="cd4" class="cd clip" data-start="8.695" data-duration="2.6" data-track-index="1">
+      <div class="cd-w" id="cd4-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap4">Le club rien que pour toi.</div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const cards = [
+        { id: 1, inAt: 0.955, outAt: 2.8 },
+        { id: 2, inAt: 2.885, outAt: 5.7 },
+        { id: 3, inAt: 5.785, outAt: 8.61 },
+        { id: 4, inAt: 8.695, outAt: 11.115 },
+      ];
+      cards.forEach((c) => {
+        const el = "#cd" + c.id + "-w";
+        // Materialize: blur radius and scale arrive together, no overshoot.
+        tl.fromTo(
+          el,
+          { opacity: 0, scale: 0.94, filter: "blur(10px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" },
+          c.inAt,
+        );
+        // A filter on the wrapper would cut the glass off from what is behind it.
+        tl.set(el, { filter: "none" }, c.inAt + 0.41);
+        tl.to(
+          el,
+          { opacity: 0, scale: 0.97, filter: "blur(8px)", duration: 0.16, ease: "power2.in", immediateRender: false },
+          c.outAt,
+        );
+      });
+      window.__timelines["cards"] = tl;
+    })();
+  </script>
+</template>
