@@ -42,45 +42,44 @@
       {"id":"cap4","type":"string","label":"Texte 22:30","default":"Le club rien que pour toi."}
     ]'
   >
-    <div id="cd1" class="cd clip" data-start="0.955" data-duration="2.03" data-track-index="0">
+    <div id="cd1" class="cd clip" data-start="0.955" data-duration="1.93" data-track-index="0">
       <div class="cd-w" id="cd1-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap1">Avant le boulot.</div></div></div>
     </div>
-    <div id="cd2" class="cd clip" data-start="2.885" data-duration="2.99" data-track-index="1">
+    <div id="cd2" class="cd clip" data-start="2.885" data-duration="2.9" data-track-index="1">
       <div class="cd-w" id="cd2-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap2">Séance express.</div></div></div>
     </div>
-    <div id="cd3" class="cd clip" data-start="5.785" data-duration="3.0" data-track-index="0">
+    <div id="cd3" class="cd clip" data-start="5.785" data-duration="2.91" data-track-index="0">
       <div class="cd-w" id="cd3-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap3">Cours collectif.</div></div></div>
     </div>
-    <div id="cd4" class="cd clip" data-start="8.695" data-duration="2.6" data-track-index="1">
+    <div id="cd4" class="cd clip" data-start="8.695" data-duration="2.9" data-track-index="1">
       <div class="cd-w" id="cd4-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap4">Le club rien que pour toi.</div></div></div>
     </div>
   </div>
   <script>
     (function () {
+      // Film current = RIGHT (the logo's chevrons). Cuts land on the flap that causes them.
       const tl = gsap.timeline({ paused: true });
-      const cards = [
-        { id: 1, inAt: 0.955, outAt: 2.8 },
-        { id: 2, inAt: 2.885, outAt: 5.7 },
-        { id: 3, inAt: 5.785, outAt: 8.61 },
-        { id: 4, inAt: 8.695, outAt: 11.115 },
-      ];
-      cards.forEach((c) => {
-        const el = "#cd" + c.id + "-w";
-        // Materialize: blur radius and scale arrive together, no overshoot.
-        tl.fromTo(
-          el,
-          { opacity: 0, scale: 0.94, filter: "blur(10px)" },
-          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" },
-          c.inAt,
-        );
-        // A filter on the wrapper would cut the glass off from what is behind it.
-        tl.set(el, { filter: "none" }, c.inAt + 0.41);
-        tl.to(
-          el,
-          { opacity: 0, scale: 0.97, filter: "blur(8px)", duration: 0.16, ease: "power2.in", immediateRender: false },
-          c.outAt,
-        );
+      const T = 230; // partial travel, ~12% of the frame
+      const cuts = [2.885, 5.785, 8.695];
+
+      // Card 1: waterfall-style arrival from below, binary opacity.
+      // Binary opacity comes from the clip appearing at 0.955 s.
+      tl.fromTo("#cd1-w", { opacity: 1, y: 60 }, { y: 0, duration: 0.2, ease: "power4.out" }, 0.955);
+
+      cuts.forEach((cut, i) => {
+        const out = "#cd" + (i + 1) + "-w";
+        const inn = "#cd" + (i + 2) + "-w";
+        // Exit: accelerates right, fade dies just before the cut.
+        tl.to(out, { x: T, duration: 0.3, ease: "power4.in" }, cut - 0.3);
+        tl.to(out, { opacity: 0, duration: 0.2, ease: "none" }, cut - 0.22);
+        // Entry: ignites mid-path at 0.35, keeps moving right and settles.
+        tl.fromTo(inn, { x: -T, opacity: 0.35 }, { x: 0, duration: 0.34, ease: "power4.out" }, cut);
+        tl.to(inn, { opacity: 1, duration: 0.15, ease: "none" }, cut);
       });
+
+      // Card 4 leaves UPWARD with the clock: the elevation chain toward the claim.
+      tl.to("#cd4-w", { y: -T, duration: 0.3, ease: "power4.in" }, 11.295);
+      tl.to("#cd4-w", { opacity: 0, duration: 0.2, ease: "none" }, 11.375);
       window.__timelines["cards"] = tl;
     })();
   </script>

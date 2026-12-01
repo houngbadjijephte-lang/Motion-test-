@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "06:00→12:30",
+      "cut": 2.885,
+      "technique": "cut-the-curve RIGHT (current), ignited by the flap landing",
+      "exit": { "selector": "#cd1-w", "axis": "x", "dir": 1 },
+      "entry": { "selector": "#cd2-w", "axis": "x", "dir": 1 }
+    },
+    {
+      "id": "12:30→19:00",
+      "cut": 5.785,
+      "technique": "cut-the-curve RIGHT (current), ignited by the flap landing",
+      "exit": { "selector": "#cd2-w", "axis": "x", "dir": 1 },
+      "entry": { "selector": "#cd3-w", "axis": "x", "dir": 1 }
+    },
+    {
+      "id": "19:00→22:30",
+      "cut": 8.695,
+      "technique": "cut-the-curve RIGHT (current), ignited by the flap landing",
+      "exit": { "selector": "#cd3-w", "axis": "x", "dir": 1 },
+      "entry": { "selector": "#cd4-w", "axis": "x", "dir": 1 }
+    },
+    {
+      "id": "22:30→claim (on the drop)",
+      "cut": 11.595,
+      "technique": "cut-the-curve UP (reserved: elevation, the conclusion); the 3D clock exits up with the card",
+      "exit": { "selector": "#cd4-w", "axis": "y", "dir": -1 },
+      "entry": { "selector": "#of-tag", "axis": "y", "dir": -1 }
+    }
+  ]
+}

@@ -14,6 +14,9 @@
       letter-spacing: -0.03em;
       color: #fff;
     }
+    #en-cta span {
+      display: inline-block;
+    }
   </style>
   <div
     id="root"
@@ -21,23 +24,28 @@
     data-width="1080"
     data-height="1920"
     data-composition-variables='[
-      {"id":"cta","type":"string","label":"Appel à l’action","default":"Trouve ton club."}
+
     ]'
   >
     <div id="en-ctac" class="clip" data-start="0" data-duration="3.085" data-track-index="0">
-      <div id="en-cta" data-var-text="cta">Trouve ton club.</div>
+      <div id="en-cta"><span id="en-w1">Trouve</span> <span id="en-w2">ton</span> <span id="en-w3">club.</span></div>
     </div>
   </div>
   <script>
     (function () {
-      // Scene starts on beat 35 (16.915 s).
+      // Scene starts on beat 35 (16.915 s), 0.48 s after the last chevron lands.
+      // Waterfall entry: binary opacity, heavy word travels furthest, gaps shrink.
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo(
-        "#en-cta",
-        { opacity: 0, filter: "blur(6px)" },
-        { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" },
-        0,
-      );
+      const words = [
+        { id: "#en-w1", y: 70, d: 0.19, at: 0 },
+        { id: "#en-w2", y: 45, d: 0.15, at: 0.16 },
+        { id: "#en-w3", y: 50, d: 0.14, at: 0.29 },
+      ];
+      words.forEach((w) => {
+        tl.fromTo(w.id, { opacity: 0, y: w.y }, { opacity: 0, y: w.y, duration: 0.001 }, 0);
+        tl.set(w.id, { opacity: 1 }, w.at);
+        tl.to(w.id, { y: 0, duration: w.d, ease: "power4.out" }, w.at);
+      });
       window.__timelines["end"] = tl;
     })();
   </script>

@@ -383,20 +383,23 @@
       const logos = [buildLogo(world), buildLogo(mirror)];
 
       // ---------- The frame at time t ----------
-      const EXIT = B[23];
-      const LOGO_IN = B[31] - 0.08;
+      const CUT_CLAIM = B[24]; // 11.595: clock leaves upward, the claim rises in
+      const EXIT = CUT_CLAIM - 0.3;
+      const ARRIVE = 10.6; // camera settles: 0.7 s of stillness before the climax
+      const LOGO_IN = B[30]; // 14.495: the claim leaves upward, the logo rises in
 
       function render(t) {
         // Camera: slow orbit and dolly on the clock, a gentle push on the logo.
         let yaw;
         let dist;
+        // Camera with intent: travel across the day, arrive, hold still before the climax.
         if (t < LOGO_IN) {
-          const p = eInOut(prog(t, 0, EXIT), 2);
-          yaw = lerp(-16, 12, p);
-          dist = lerp(23, 25.5, p);
+          const p = eInOut(prog(t, 0, ARRIVE), 2);
+          yaw = lerp(-16, 10, p);
+          dist = lerp(23, 25, p);
         } else {
-          const p = eInOut(prog(t, LOGO_IN, 20), 2);
-          yaw = lerp(-7, 6, p);
+          const p = eInOut(prog(t, LOGO_IN, 19), 2);
+          yaw = lerp(-7, 5, p);
           dist = lerp(25, 23.5, p);
         }
         const pitch = rad(7);
@@ -407,7 +410,9 @@
         );
         camera.lookAt(0, 0, 0);
 
-        const fy = floorY(t);
+        // Logo rises 1.6 units (~230 px) mid-flight into the cut, decelerating (power4.out).
+        const rise = t >= LOGO_IN ? -1.6 * Math.pow(1 - prog(t, LOGO_IN, LOGO_IN + 0.34), 4) : -1.6;
+        const fy = floorY(t) + (t >= LOGO_IN ? rise : 0);
         floor.position.y = fy;
         floor.material.opacity = t < 13 ? 0.84 : 0.92;
         mirror.position.y = 2 * fy;
@@ -420,24 +425,23 @@
         hemi.intensity = lerp(0.9, 0.45, dim);
         rim.intensity = lerp(1.4, 2.0, dim);
 
-        // Clock: flips, then a fast exit upward before the drop.
-        const ex = eIn(prog(t, EXIT, EXIT + 0.45), 3);
+        // Clock: flips, then accelerates upward (power4.in) and is cut mid-flight on the drop.
+        const ex = eIn(prog(t, EXIT, CUT_CLAIM), 4);
         clocks.forEach(({ clock, cells }) => {
-          clock.visible = t < EXIT + 0.45;
-          clock.position.y = ex * 11;
-          clock.rotation.x = -ex * 0.5;
+          clock.visible = t < CUT_CLAIM;
+          clock.position.y = ex * 1.6;
           Object.keys(cells).forEach((name) => applyCell(cells[name], name, t));
         });
 
         // Logo: tile settles in, then bar, white chevron and yellow chevron slide in on three beats.
         logos.forEach(({ logo, tile, tileFront, tileSide, marks }) => {
           logo.visible = t >= LOGO_IN;
-          const tileP = spring(t - LOGO_IN, 0.5);
-          const op = clamp((t - LOGO_IN) / 0.3);
-          tile.scale.setScalar(lerp(0.88, 1, tileP));
+          // Ignites at 0.35 opacity mid-path, no grow-from-small (the seam is on Y, not Z).
+          const op = lerp(0.35, 1, clamp((t - LOGO_IN) / 0.15));
+          logo.position.y = rise;
           tileFront.opacity = op;
           tileSide.opacity = op;
-          logo.rotation.y = rad(lerp(-6, 4, eInOut(prog(t, LOGO_IN, 20), 2)));
+          logo.rotation.y = rad(lerp(-6, 4, eInOut(prog(t, LOGO_IN, 19), 2)));
           marks.forEach(({ holder, land }) => {
             const start = land - 0.32;
             const p = spring(t - start, 0.36);
