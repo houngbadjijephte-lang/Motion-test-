@@ -1,0 +1,293 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #hours-ground {
+      position: absolute;
+      inset: 0;
+      background: #ffd100;
+    }
+    .hp {
+      position: absolute;
+      left: 120px;
+      top: 556px;
+      width: 660px;
+      height: 420px;
+    }
+    .hp-mask {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(20, 20, 20, 0.22);
+    }
+    .hp-img {
+      position: absolute;
+      inset: 0;
+    }
+    .hp-img svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hp-label {
+      position: absolute;
+      left: 28px;
+      bottom: 20px;
+      font: 600 28px/1 "Inter", sans-serif;
+      color: rgba(20, 20, 20, 0.72);
+    }
+    .hp-label.top {
+      top: 20px;
+      bottom: auto;
+    }
+    .hp-label.light {
+      color: rgba(255, 244, 226, 0.85);
+    }
+    .hc {
+      position: absolute;
+      left: 120px;
+      top: 1000px;
+      width: 660px;
+    }
+    .hc-t {
+      font-family: "League Gothic", sans-serif;
+      font-size: 104px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #141414;
+    }
+    #hours-c4 .hc-t {
+      color: #ffd100;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="hours"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"cap1","type":"string","label":"Légende 06:00","default":"Avant le boulot."},
+      {"id":"cap2","type":"string","label":"Légende 12:30","default":"Séance express."},
+      {"id":"cap3","type":"string","label":"Légende 19:00","default":"Cours collectif."},
+      {"id":"cap4","type":"string","label":"Légende 22:30","default":"Le club rien que pour toi."}
+    ]'
+  >
+    <div id="hours-ground"></div>
+
+    <div id="hours-p1" class="hp clip" data-start="1" data-duration="5.2" data-track-index="1">
+      <div class="hp-mask" id="hours-p1-m">
+        <div class="hp-img" id="hours-p1-i">
+          <svg viewBox="0 0 660 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hours-g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFB36B" />
+                <stop offset="1" stop-color="#F0603A" />
+              </linearGradient>
+            </defs>
+            <rect width="660" height="460" fill="url(#hours-g1)" />
+            <circle cx="150" cy="150" r="64" fill="#FFE3A3" />
+            <rect x="0" y="376" width="660" height="84" fill="#D94E30" />
+            <rect x="120" y="318" width="400" height="44" rx="22" fill="#141414" />
+            <rect x="150" y="360" width="26" height="18" fill="#141414" />
+            <rect x="466" y="360" width="26" height="18" fill="#141414" />
+            <path d="M470 324 L528 150" stroke="#141414" stroke-width="20" stroke-linecap="round" />
+            <path d="M520 178 L408 198" stroke="#141414" stroke-width="14" stroke-linecap="round" />
+            <g transform="rotate(-12 548 133)">
+              <rect x="488" y="104" width="120" height="58" rx="12" fill="#141414" />
+              <rect x="506" y="118" width="70" height="26" rx="5" fill="#FFD100" />
+            </g>
+          </svg>
+        </div>
+        <div class="hp-label">Photo provisoire : zone cardio</div>
+      </div>
+    </div>
+
+    <div id="hours-p2" class="hp clip" data-start="6" data-duration="4.2" data-track-index="2">
+      <div class="hp-mask" id="hours-p2-m">
+        <div class="hp-img" id="hours-p2-i">
+          <svg viewBox="0 0 660 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hours-g2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF" />
+                <stop offset="1" stop-color="#E8E3D8" />
+              </linearGradient>
+            </defs>
+            <rect width="660" height="460" fill="url(#hours-g2)" />
+            <rect x="0" y="404" width="660" height="56" fill="#CFC7B6" />
+            <rect x="160" y="78" width="22" height="330" rx="4" fill="#141414" />
+            <rect x="478" y="78" width="22" height="330" rx="4" fill="#141414" />
+            <rect x="130" y="396" width="82" height="14" rx="4" fill="#141414" />
+            <rect x="448" y="396" width="82" height="14" rx="4" fill="#141414" />
+            <rect x="176" y="226" width="22" height="10" fill="#141414" />
+            <rect x="462" y="226" width="22" height="10" fill="#141414" />
+            <rect x="48" y="212" width="564" height="12" rx="6" fill="#4A4A4E" />
+            <rect x="84" y="128" width="34" height="180" rx="8" fill="#141414" />
+            <rect x="118" y="158" width="22" height="120" rx="6" fill="#2E2E32" />
+            <rect x="542" y="128" width="34" height="180" rx="8" fill="#141414" />
+            <rect x="520" y="158" width="22" height="120" rx="6" fill="#2E2E32" />
+          </svg>
+        </div>
+        <div class="hp-label top">Photo provisoire : zone musculation</div>
+      </div>
+    </div>
+
+    <div id="hours-p3" class="hp clip" data-start="10" data-duration="4.2" data-track-index="1">
+      <div class="hp-mask" id="hours-p3-m">
+        <div class="hp-img" id="hours-p3-i">
+          <svg viewBox="0 0 660 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hours-g3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FF7A59" />
+                <stop offset="1" stop-color="#C93C3C" />
+              </linearGradient>
+            </defs>
+            <rect width="660" height="460" fill="url(#hours-g3)" />
+            <rect x="0" y="380" width="660" height="80" fill="#A8312F" />
+            <rect x="70" y="326" width="270" height="44" rx="12" fill="#141414" />
+            <rect x="92" y="368" width="34" height="14" rx="3" fill="#141414" />
+            <rect x="284" y="368" width="34" height="14" rx="3" fill="#141414" />
+            <circle cx="430" cy="334" r="46" fill="#141414" />
+            <path d="M402 300 Q402 246 430 246 Q458 246 458 300" stroke="#141414" stroke-width="14" fill="none" />
+            <circle cx="530" cy="344" r="36" fill="#141414" />
+            <path d="M508 318 Q508 274 530 274 Q552 274 552 318" stroke="#141414" stroke-width="12" fill="none" />
+            <circle cx="608" cy="352" r="28" fill="#141414" />
+            <path d="M591 332 Q591 298 608 298 Q625 298 625 332" stroke="#141414" stroke-width="10" fill="none" />
+          </svg>
+        </div>
+        <div class="hp-label light">Photo provisoire : cours collectif</div>
+      </div>
+    </div>
+
+    <div id="hours-p4" class="hp clip" data-start="14" data-duration="4" data-track-index="2">
+      <div class="hp-mask" id="hours-p4-m">
+        <div class="hp-img" id="hours-p4-i">
+          <svg viewBox="0 0 660 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hours-g4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2E2812" />
+                <stop offset="1" stop-color="#120F07" />
+              </linearGradient>
+              <symbol id="hours-db" viewBox="0 0 80 32" width="80" height="32">
+                <rect x="18" y="12" width="44" height="8" fill="#E9E2C8" />
+                <rect x="4" y="0" width="16" height="32" rx="3" fill="#E9E2C8" />
+                <rect x="60" y="0" width="16" height="32" rx="3" fill="#E9E2C8" />
+              </symbol>
+            </defs>
+            <rect width="660" height="460" fill="url(#hours-g4)" />
+            <rect x="0" y="388" width="660" height="72" fill="#1E1A0B" />
+            <polygon points="160,62 180,62 250,388 90,388" fill="#FFD100" opacity="0.08" />
+            <polygon points="320,62 340,62 410,388 250,388" fill="#FFD100" opacity="0.08" />
+            <polygon points="480,62 500,62 570,388 410,388" fill="#FFD100" opacity="0.08" />
+            <path d="M170 0 V48 M330 0 V48 M490 0 V48" stroke="#5A4E1C" stroke-width="4" />
+            <path d="M146 64 L194 64 L182 44 L158 44 Z M306 64 L354 64 L342 44 L318 44 Z M466 64 L514 64 L502 44 L478 44 Z" fill="#8A7524" />
+            <ellipse cx="170" cy="398" rx="96" ry="14" fill="#FFD100" opacity="0.22" />
+            <ellipse cx="330" cy="398" rx="96" ry="14" fill="#FFD100" opacity="0.22" />
+            <ellipse cx="490" cy="398" rx="96" ry="14" fill="#FFD100" opacity="0.22" />
+            <rect x="96" y="250" width="468" height="12" rx="4" fill="#B8AF92" />
+            <rect x="96" y="318" width="468" height="12" rx="4" fill="#B8AF92" />
+            <rect x="104" y="238" width="12" height="152" fill="#B8AF92" />
+            <rect x="544" y="238" width="12" height="152" fill="#B8AF92" />
+            <use href="#hours-db" x="118" y="218" />
+            <use href="#hours-db" x="208" y="218" />
+            <use href="#hours-db" x="298" y="218" />
+            <use href="#hours-db" x="388" y="218" />
+            <use href="#hours-db" x="470" y="218" />
+            <use href="#hours-db" x="118" y="286" />
+            <use href="#hours-db" x="208" y="286" />
+            <use href="#hours-db" x="298" y="286" />
+            <use href="#hours-db" x="388" y="286" />
+            <use href="#hours-db" x="470" y="286" />
+          </svg>
+        </div>
+        <div class="hp-label light">Photo provisoire : le club le soir</div>
+      </div>
+    </div>
+
+    <div id="hours-c1" class="hc clip" data-start="1.6" data-duration="4.35" data-track-index="3">
+      <div class="hc-t" id="hours-c1-t" data-var-text="cap1">Avant le boulot.</div>
+    </div>
+    <div id="hours-c2" class="hc clip" data-start="6.35" data-duration="3.6" data-track-index="3">
+      <div class="hc-t" id="hours-c2-t" data-var-text="cap2">Séance express.</div>
+    </div>
+    <div id="hours-c3" class="hc clip" data-start="10.35" data-duration="3.6" data-track-index="3">
+      <div class="hc-t" id="hours-c3-t" data-var-text="cap3">Cours collectif.</div>
+    </div>
+    <div id="hours-c4" class="hc clip" data-start="14.45" data-duration="3.5" data-track-index="3">
+      <div class="hc-t" id="hours-c4-t" data-var-text="cap4">Le club rien que pour toi.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#hours-p1-m",
+        { clipPath: "inset(100% 0% 0% 0% round 28px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 0.55, ease: "expo.out" },
+        1,
+      );
+
+      const panels = [
+        { id: 1, start: 1, end: 6.2 },
+        { id: 2, start: 6, end: 10.2 },
+        { id: 3, start: 10, end: 14.2 },
+        { id: 4, start: 14, end: 18 },
+      ];
+      panels.forEach((p) => {
+        tl.fromTo(
+          "#hours-p" + p.id + "-i",
+          { scale: 1 },
+          { scale: 1.06, duration: p.end - p.start, ease: "none" },
+          p.start,
+        );
+      });
+      [6, 10, 14].forEach((t, i) => {
+        const out = "#hours-p" + (i + 1) + "-m";
+        const inn = "#hours-p" + (i + 2) + "-m";
+        tl.fromTo(
+          out,
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in", immediateRender: false },
+          t + 0.02,
+        );
+        tl.fromTo(
+          inn,
+          { opacity: 0, filter: "blur(10px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" },
+          t + 0.12,
+        );
+      });
+
+      tl.fromTo(
+        "#hours-ground",
+        { backgroundColor: "#FFD100" },
+        { backgroundColor: "#3A3307", duration: 0.4, ease: "power2.inOut" },
+        14,
+      );
+
+      const captions = [
+        { id: 1, start: 1.6, end: 5.95 },
+        { id: 2, start: 6.35, end: 9.95 },
+        { id: 3, start: 10.35, end: 13.95 },
+        { id: 4, start: 14.45, end: 17.95 },
+      ];
+      captions.forEach((c) => {
+        const el = "#hours-c" + c.id + "-t";
+        tl.fromTo(
+          el,
+          { opacity: 0, filter: "blur(8px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+          c.start,
+        );
+        tl.to(el, { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, c.end - 0.17);
+      });
+
+      window.__timelines["hours"] = tl;
+    })();
+  </script>
+</template>

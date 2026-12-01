@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #clock-board {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 700px;
+      height: 220px;
+    }
+    #clock-b {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .cl-cell {
+      position: relative;
+      width: 150px;
+      height: 220px;
+      perspective: 900px;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(20, 20, 20, 0.28);
+    }
+    .cl-cell::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 109px;
+      height: 3px;
+      background: #0c0c0d;
+      z-index: 1000;
+    }
+    .cl-half {
+      position: absolute;
+      left: 0;
+      width: 150px;
+      height: 110px;
+      overflow: hidden;
+      backface-visibility: hidden;
+    }
+    .cl-top {
+      top: 0;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(#2c2c30, #232326);
+      transform-origin: 50% 100%;
+    }
+    .cl-bot {
+      top: 110px;
+      border-radius: 0 0 16px 16px;
+      background: linear-gradient(#202023, #19191b);
+      transform-origin: 50% 0%;
+    }
+    .cl-g {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 150px;
+      height: 220px;
+      line-height: 220px;
+      text-align: center;
+      font-family: "League Gothic", sans-serif;
+      font-size: 200px;
+      color: #f3efe4;
+    }
+    .cl-bot .cl-g {
+      top: -110px;
+    }
+    .cl-shade {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+    }
+    .cl-colon {
+      position: relative;
+      width: 44px;
+      height: 220px;
+    }
+    .cl-colon i {
+      position: absolute;
+      left: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #141414;
+    }
+  </style>
+  <div id="root" data-composition-id="clock" data-width="1080" data-height="1920">
+    <div id="clock-board" class="clip" data-start="0" data-duration="23" data-track-index="0">
+      <div id="clock-b">
+        <div class="cl-cell" id="clock-h1"></div>
+        <div class="cl-cell" id="clock-h2"></div>
+        <div class="cl-colon"><i style="top: 66px"></i><i style="top: 130px"></i></div>
+        <div class="cl-cell" id="clock-m1"></div>
+        <div class="cl-cell" id="clock-m2"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const TIMES = ["06:00", "12:30", "19:00", "22:30"];
+      const FLIPS = [6, 10, 14];
+      // Fixed digit runs so the spin back to 06:00 renders the same every time.
+      const SPIN = {
+        h1: [1, 2, 0, 1, 2, 1, 0],
+        h2: [7, 4, 9, 1, 5, 3, 6],
+        m1: [5, 1, 4, 2, 5, 1, 0],
+        m2: [8, 3, 6, 1, 9, 4, 0],
+      };
+      const SPIN_START = 18;
+      const SPIN_STEP = 0.19;
+      const CELLS = [
+        { name: "h1", pos: 0 },
+        { name: "h2", pos: 1 },
+        { name: "m1", pos: 3 },
+        { name: "m2", pos: 4 },
+      ];
+
+      CELLS.forEach(({ name, pos }, ci) => {
+        const events = [{ t: 0, ch: TIMES[0][pos], fast: false }];
+        TIMES.slice(1).forEach((time, i) =>
+          events.push({ t: FLIPS[i] + ci * 0.06, ch: time[pos], fast: false }),
+        );
+        SPIN[name].forEach((d, i) =>
+          events.push({ t: SPIN_START + i * SPIN_STEP + ci * 0.04, ch: String(d), fast: true }),
+        );
+        const states = [events[0]];
+        for (const e of events.slice(1)) {
+          if (e.ch !== states[states.length - 1].ch) states.push(e);
+        }
+
+        const cell = document.getElementById("clock-" + name);
+        const halves = states.map((s, k) => {
+          const make = (cls, z) => {
+            const h = document.createElement("div");
+            h.className = "cl-half " + cls;
+            h.style.zIndex = z;
+            h.setAttribute("data-layout-ignore", "");
+            h.innerHTML = '<span class="cl-g">' + s.ch + '</span><span class="cl-shade"></span>';
+            cell.appendChild(h);
+            return h;
+          };
+          return { top: make("cl-top", 500 - k), bot: make("cl-bot", k + 1) };
+        });
+
+        halves.forEach((h, k) => tl.set([h.top, h.bot], { opacity: k === 0 ? 1 : 0 }, 0));
+
+        for (let k = 1; k < states.length; k++) {
+          const t = states[k].t;
+          const fast = states[k].fast;
+          const d1 = fast ? 0.06 : 0.13;
+          const d2 = fast ? 0.08 : 0.2;
+          const a = halves[k - 1];
+          const b = halves[k];
+          tl.set(b.top, { opacity: 1 }, t);
+          tl.fromTo(a.top, { rotationX: 0 }, { rotationX: -90, duration: d1, ease: "power2.in" }, t);
+          tl.fromTo(a.top.lastChild, { opacity: 0 }, { opacity: 0.5, duration: d1, ease: "none" }, t);
+          tl.set(a.top, { opacity: 0 }, t + d1);
+          tl.set(b.bot, { opacity: 1 }, t + d1);
+          tl.fromTo(
+            b.bot,
+            { rotationX: 90 },
+            { rotationX: 0, duration: d2, ease: fast ? "power2.out" : "back.out(1.6)" },
+            t + d1,
+          );
+          tl.fromTo(b.bot.lastChild, { opacity: 0.5 }, { opacity: 0, duration: d2, ease: "power1.out" }, t + d1);
+          tl.set(a.bot, { opacity: 0 }, t + d1 + d2);
+        }
+      });
+
+      tl.fromTo(
+        "#clock-b",
+        { y: 0, opacity: 1, filter: "blur(0px)" },
+        { y: -360, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" },
+        22.55,
+      );
+
+      window.__timelines["clock"] = tl;
+    })();
+  </script>
+</template>
