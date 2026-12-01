@@ -10,18 +10,9 @@
       top: 1072px;
       width: 660px;
       text-align: center;
-      font: 900 60px/1.08 "Inter", sans-serif;
+      font: 900 72px/1.08 "Inter", sans-serif;
       letter-spacing: -0.03em;
       color: #fff;
-    }
-    #en-legal {
-      position: absolute;
-      left: 120px;
-      top: 1226px;
-      width: 660px;
-      text-align: center;
-      font: 400 30px/1.3 "Inter", sans-serif;
-      color: rgba(255, 255, 255, 0.75);
     }
   </style>
   <div
@@ -30,15 +21,11 @@
     data-width="1080"
     data-height="1920"
     data-composition-variables='[
-      {"id":"site","type":"string","label":"Site","default":"[site du club]"},
-      {"id":"legal","type":"string","label":"Mentions légales","default":"[Mentions légales]"}
+      {"id":"cta","type":"string","label":"Appel à l’action","default":"Trouve ton club."}
     ]'
   >
     <div id="en-ctac" class="clip" data-start="0" data-duration="3.085" data-track-index="0">
-      <div id="en-cta">Trouve ton club sur <span data-var-text="site">[site du club]</span></div>
-    </div>
-    <div id="en-legalc" class="clip" data-start="0" data-duration="3.085" data-track-index="1">
-      <div id="en-legal" data-var-text="legal">[Mentions légales]</div>
+      <div id="en-cta" data-var-text="cta">Trouve ton club.</div>
     </div>
   </div>
   <script>
@@ -51,7 +38,6 @@
         { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" },
         0,
       );
-      tl.fromTo("#en-legal", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.05);
       window.__timelines["end"] = tl;
     })();
   </script>

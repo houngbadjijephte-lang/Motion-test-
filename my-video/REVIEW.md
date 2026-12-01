@@ -21,13 +21,20 @@ Plan validé en séance grill-me (Q1-Q14) ; style Apple (ressorts amortis, verre
 
 - `console_warning` : Three.js r158 en script classique (déprécié, mais seul format chargeable sans module ici) ;
   extension de compilation parallèle absente du rendu logiciel.
-- `outside_safe_zone` sur « [Offre] » : l'étiquette est à y 560-890 sur toutes les images regardées ; signalé au moment de
-  sa sortie vers le haut.
+- `outside_safe_zone` sur l'étiquette à 14,444 s : fausse alerte, l'étiquette est à y ≈ 560 sur l'image de cet instant.
 - `composition_file_too_large` / `timeline_track_too_dense` : la scène 3D tient en un fichier pour garder l'état de l'horloge,
   du logo et de leurs reflets ensemble.
 
 ## Plus faible
 
-- Le reflet du logo passe sous « Trouve ton club sur… » : lisible, mais moins net qu'un fond uni.
+- Le reflet du logo passe sous « Trouve ton club. » : lisible, mais moins net qu'un fond uni.
 - Le mixage est un peu bas ; à normaliser une fois les vrais textes posés.
-- Champs encore vides : [Offre], [Conditions de l'offre], [site du club], [Mentions légales] (variables des scènes offer et end).
+
+## Données Fitness Park utilisées (fichier « Données Marketing Commerciales »)
+
+- Retenu : « plus de 250 clubs » (page Fitness Park Group – Advertising, consultée en 2026), sur l'étiquette qui tombe au drop.
+- Écarté : 360 €/an (étude de cas TikTok, janvier 2022 : prix historique, pas une offre actuelle) ; group.fitnesspark.com
+  (site corporate pour annonceurs, pas un site d'adhésion) ; signature de campagne 2025 (création d'une autre agence) ;
+  KPI de campagnes (vues, ventes, ROI), inutiles à l'écran.
+- Conséquence : sans offre, plus de conditions ni de mentions légales ; la fin dit « Trouve ton club. » et compte sur
+  le bouton d'action de la pub. Vérifier le nombre de clubs avec la marque avant diffusion.
