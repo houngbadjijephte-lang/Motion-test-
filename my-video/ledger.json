@@ -27,7 +27,7 @@
       "cut": 11.595,
       "technique": "cut-the-curve UP (reserved: elevation, the conclusion); the 3D clock exits up with the card",
       "exit": { "selector": "#cd4-w", "axis": "y", "dir": -1 },
-      "entry": { "selector": "#of-tag", "axis": "y", "dir": -1 }
+      "entry": { "selector": "#cd5-w", "axis": "y", "dir": -1 }
     }
   ]
 }

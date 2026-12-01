@@ -11,7 +11,7 @@
       width: 1080px;
       height: 1920px;
     }
-    /* Makes the compiler ship Inter 900 so the canvas can draw the flap digits with it. */
+    /* Makes the compiler ship Inter 900 so the canvas can draw the flap glyphs with it. */
     #stage-fontprobe {
       position: absolute;
       left: 0;
@@ -22,13 +22,14 @@
   </style>
   <div id="root" data-composition-id="stage" data-width="1080" data-height="1920" data-no-timeline>
     <canvas id="stage-c" width="1080" height="1920" data-layout-ignore></canvas>
-    <span id="stage-fontprobe" data-layout-ignore>0123456789</span>
+    <span id="stage-fontprobe" data-layout-ignore>0123456789+</span>
   </div>
   <script>
     (function () {
       const W = 1080;
       const H = 1920;
       const YELLOW = "#FDD700";
+      const YELLOW_HEX = 0xfdd700;
 
       // Beat grid in video seconds (track 24884c69 entered at 3.90 s, 124.1 bpm).
       const B = [
@@ -37,6 +38,9 @@
         13.045, 13.525, 14.015, 14.495, 14.975, 15.465, 15.945, 16.435, 16.915, 17.395, 17.885, 18.365,
         18.845, 19.335, 19.815,
       ];
+      const DROP = B[24];
+      const LOGO_IN = B[30];
+      const CLOCK_OUT = LOGO_IN - 0.3;
 
       const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
       const prog = (t, a, b) => clamp((t - a) / (b - a));
@@ -44,21 +48,16 @@
       const eIn = (x, p = 2) => Math.pow(x, p);
       const eOut = (x, p = 3) => 1 - Math.pow(1 - x, p);
       const eInOut = (x, p = 2) => (x < 0.5 ? Math.pow(2 * x, p) / 2 : 1 - Math.pow(2 - 2 * x, p) / 2);
-      // Critically damped spring (no overshoot), Apple-style "response" in seconds.
       const spring = (t, response) => {
         if (t <= 0) return 0;
         const w = (2 * Math.PI) / response;
         return 1 - (1 + w * t) * Math.exp(-w * t);
       };
+      const pulse = (t, at, decay) => (t >= at ? Math.exp(-(t - at) / decay) : 0);
       const rad = (d) => (d * Math.PI) / 180;
 
       const canvas = document.getElementById("stage-c");
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: true,
-        preserveDrawingBuffer: true,
-      });
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(1);
       renderer.setSize(W, H, false);
       renderer.setClearColor(0x000000, 0);
@@ -67,53 +66,112 @@
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
-      // Shift the picture so objects sit at x = 450, y = 760 instead of the frame centre.
+      // Objects sit at x = 450, y = 760 on screen (inside the Reels/TikTok safe band).
       camera.setViewOffset(W, H, 90, 200, W, H);
 
-      const hemi = new THREE.HemisphereLight(0x8fd3df, 0x04080a, 0.9);
-      const key = new THREE.DirectionalLight(0xfff0dc, 2.0);
+      // ---------- Lights ----------
+      const hemi = new THREE.HemisphereLight(0x8fd3df, 0x04080a, 0.7);
+      const key = new THREE.DirectionalLight(0xfff0dc, 1.6);
       key.position.set(-5, 7, 9);
-      const rim = new THREE.DirectionalLight(0x58cfff, 1.4);
+      const rim = new THREE.DirectionalLight(0x58cfff, 1.3);
       rim.position.set(6, 3, -7);
-      const fill = new THREE.DirectionalLight(0xffffff, 0.45);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.35);
       fill.position.set(0, 1, 12);
       scene.add(hemi, key, rim, fill);
 
-      // The floor sits just under whichever object is on stage, so its reflection touches it.
-      const floorY = (t) => (t < 13 ? -1.05 : -1.72);
+      // Yellow floor bar behind the clock: three practical lights wash the slatted wall.
+      const barLights = [-3, 0, 3].map((x) => {
+        const l = new THREE.PointLight(YELLOW_HEX, 0, 9, 2);
+        l.position.set(x, -0.7, -3.1);
+        scene.add(l);
+        return l;
+      });
+      // Night spot from above.
+      const spot = new THREE.SpotLight(0xffe9a8, 0, 30, rad(16), 0.6, 1.5);
+      spot.position.set(0, 9, 4);
+      spot.target.position.set(0, 0, 0);
+      scene.add(spot, spot.target);
+      // Logo sweep light, travelling left to right (the film's current).
+      const sweep = new THREE.PointLight(YELLOW_HEX, 0, 10, 2);
+      scene.add(sweep);
+
+      const floorY = (t) => (t < LOGO_IN - 0.2 ? -1.05 : -1.72);
       const world = new THREE.Group();
       const mirror = new THREE.Group();
       mirror.scale.y = -1;
       scene.add(world, mirror);
 
-      // ---------- Floor: dark, glossy, fading radially into the background ----------
-      function radialAlpha() {
+      function radialTexture(stops) {
         const c = document.createElement("canvas");
         c.width = c.height = 256;
         const g = c.getContext("2d");
         const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-        grd.addColorStop(0, "#ffffff");
-        grd.addColorStop(0.45, "#bbbbbb");
-        grd.addColorStop(1, "#000000");
+        stops.forEach(([o, col]) => grd.addColorStop(o, col));
         g.fillStyle = grd;
         g.fillRect(0, 0, 256, 256);
-        return new THREE.CanvasTexture(c);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
       }
+
+      // ---------- Room: slatted wall, glossy floor, the light bar ----------
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x0a1a20, roughness: 0.55, metalness: 0.1 });
+      const wall = new THREE.Group();
+      const slatGeo = new THREE.BoxGeometry(0.2, 16, 0.16);
+      for (let i = -24; i <= 24; i++) {
+        const slat = new THREE.Mesh(slatGeo, wallMat);
+        slat.position.set(i * 0.34, 6.5, -4);
+        wall.add(slat);
+      }
+      const backing = new THREE.Mesh(new THREE.PlaneGeometry(20, 16), new THREE.MeshStandardMaterial({ color: 0x03080a, roughness: 0.9 }));
+      backing.position.set(0, 6.5, -4.12);
+      wall.add(backing);
+      scene.add(wall);
+
+      const barMat = new THREE.MeshBasicMaterial({ color: YELLOW_HEX });
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.07, 0.07), barMat);
+      bar.position.set(0, -1.0, -3.2);
+      scene.add(bar);
+      // Light spill on the wall above the bar (additive glow, sized like the wash it fakes).
+      const spill = new THREE.Mesh(
+        new THREE.PlaneGeometry(11, 5),
+        new THREE.MeshBasicMaterial({
+          map: radialTexture([[0, "rgba(253,215,0,0.9)"], [0.35, "rgba(253,190,0,0.35)"], [1, "rgba(253,190,0,0)"]]),
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }),
+      );
+      spill.position.set(0, 0.6, -3.85);
+      scene.add(spill);
+
       const floor = new THREE.Mesh(
-        new THREE.PlaneGeometry(26, 26),
+        new THREE.PlaneGeometry(30, 30),
         new THREE.MeshBasicMaterial({
           color: 0x04090c,
           transparent: true,
           opacity: 0.84,
-          alphaMap: radialAlpha(),
+          alphaMap: radialTexture([[0, "#ffffff"], [0.5, "#cccccc"], [1, "#000000"]]),
           depthWrite: false,
         }),
       );
       floor.rotation.x = -Math.PI / 2;
       floor.renderOrder = 10;
       scene.add(floor);
+      // Contact shadow under whichever object stands on the floor.
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(7, 2.2),
+        new THREE.MeshBasicMaterial({
+          map: radialTexture([[0, "rgba(0,0,0,0.85)"], [0.6, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]),
+          transparent: true,
+          depthWrite: false,
+        }),
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.renderOrder = 11;
+      scene.add(shadow);
 
-      // ---------- Shared helpers ----------
+      // ---------- Shared geometry helpers ----------
       function roundedRectShape(w, h, r) {
         const s = new THREE.Shape();
         const x = -w / 2;
@@ -142,30 +200,48 @@
         return g;
       }
 
-      // ---------- Split-flap clock ----------
+      // ---------- Split-flap board: 06:00 -> 12:30 -> 19:00 -> 22:30 -> +250 ----------
       const CELL_W = 1.0;
       const HALF_H = 0.72;
       const GAP = 0.025;
       const FLAP_D = 0.05;
       const CELL_X = { h1: -1.905, h2: -0.805, m1: 0.805, m2: 1.905 };
-      const TIMES = ["06:00", "12:30", "19:00", "22:30"];
-      const POS = { h1: 0, h2: 1, m1: 3, m2: 4 };
-      const LANDS = [B[6], B[12], B[18]];
+      const NAMES = ["h1", "h2", "m1", "m2"];
       const D1 = 0.13;
       const D2 = 0.2;
+      const F1 = 0.06;
+      const F2 = 0.08;
 
-      // Flip schedule: the first digit that changes lands exactly on the beat, the next ones 0.06 s apart.
+      // [land time of the first changed cell, the four glyphs]
+      const STATES = [
+        [B[1], ["0", "6", "0", "0"]],
+        [B[6], ["1", "2", "3", "0"]],
+        [B[12], ["1", "9", "0", "0"]],
+        [B[18], ["2", "2", "3", "0"]],
+      ];
+      // The claim: a fast spin that lands "+250" on the drop, all cells within 0.09 s.
+      const SPIN = { h1: ["7", "4", "1"], h2: ["8", "5", "1"], m1: ["2", "9", "6"], m2: ["4", "7", "3"] };
+      const CLAIM = ["+", "2", "5", "0"];
+
       const flips = { h1: [], h2: [], m1: [], m2: [] };
-      TIMES.slice(1).forEach((time, i) => {
-        const prev = TIMES[i];
+      let prev = [" ", " ", " ", " "];
+      STATES.forEach(([land, glyphs]) => {
         let k = 0;
-        ["h1", "h2", "m1", "m2"].forEach((c) => {
-          if (prev[POS[c]] !== time[POS[c]]) {
-            const land = LANDS[i] + k * 0.06;
-            flips[c].push({ t0: land - D1 - D2, from: prev[POS[c]], to: time[POS[c]] });
+        NAMES.forEach((c, i) => {
+          if (prev[i] !== glyphs[i]) {
+            flips[c].push({ t0: land + k * 0.05 - D1 - D2, from: prev[i], to: glyphs[i], d1: D1, d2: D2 });
             k++;
           }
         });
+        prev = glyphs;
+      });
+      NAMES.forEach((c, i) => {
+        let from = prev[i];
+        SPIN[c].forEach((g, j) => {
+          flips[c].push({ t0: B[23] + 0.04 * i + j * 0.11, from, to: g, d1: F1, d2: F2 });
+          from = g;
+        });
+        flips[c].push({ t0: DROP + i * 0.03 - D1 - D2, from, to: CLAIM[i], d1: D1, d2: D2 });
       });
 
       const digitMats = {};
@@ -181,13 +257,13 @@
         bg.addColorStop(1, "#16181b");
         g.fillStyle = bg;
         g.fillRect(0, 0, 512, 744);
-        g.fillStyle = YELLOW;
-        g.font = '900 600px "Inter"';
-        g.textAlign = "center";
-        g.textBaseline = "alphabetic";
-        const m = g.measureText(ch);
-        const y = 372 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-        g.fillText(ch, 256, y);
+        if (ch.trim()) {
+          g.fillStyle = YELLOW;
+          g.font = '900 600px "Inter"';
+          g.textAlign = "center";
+          const m = g.measureText(ch);
+          g.fillText(ch, 256, 372 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+        }
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
@@ -204,8 +280,17 @@
         bot.repeat.set(1, 0.5);
         bot.offset.set(0, 0);
         bot.needsUpdate = true;
+        // A little emissive keeps the yellow glyphs vivid in the dark room.
         const mk = (map) =>
-          new THREE.MeshStandardMaterial({ map, roughness: 0.42, metalness: 0.05, side: THREE.DoubleSide });
+          new THREE.MeshStandardMaterial({
+            map,
+            emissiveMap: map,
+            emissive: 0xffffff,
+            emissiveIntensity: 0.35,
+            roughness: 0.4,
+            metalness: 0.05,
+            side: THREE.DoubleSide,
+          });
         digitMats[ch] = { top: mk(top), bot: mk(bot), topMap: top, botMap: bot };
         return digitMats[ch];
       }
@@ -215,18 +300,13 @@
       const botGeo = new THREE.BoxGeometry(CELL_W, HALF_H, FLAP_D);
       botGeo.translate(0, -HALF_H / 2 - GAP / 2, 0);
       const faces = (front) => [edgeMat, edgeMat, edgeMat, edgeMat, front, edgeMat];
-
-      const housingMat = new THREE.MeshStandardMaterial({
-        color: 0x1a2025,
-        roughness: 0.38,
-        metalness: 0.55,
-        side: THREE.DoubleSide,
-      });
+      const housingMat = new THREE.MeshStandardMaterial({ color: 0x1a2025, roughness: 0.36, metalness: 0.6, side: THREE.DoubleSide });
       const colonMat = new THREE.MeshStandardMaterial({
-        color: YELLOW,
-        emissive: YELLOW,
-        emissiveIntensity: 0.35,
+        color: YELLOW_HEX,
+        emissive: YELLOW_HEX,
+        emissiveIntensity: 0.45,
         roughness: 0.4,
+        transparent: true,
         side: THREE.DoubleSide,
       });
 
@@ -235,17 +315,24 @@
         const housing = new THREE.Mesh(slab(5.25, 1.9, 0.22, 0.5, 0.06), housingMat);
         housing.position.z = -0.34;
         clock.add(housing);
-        [0.26, -0.26].forEach((y) => {
+        const dots = [0.26, -0.26].map((y) => {
           const dot = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 0.08), colonMat);
           dot.position.set(0, y, 0.02);
           clock.add(dot);
+          return dot;
         });
         const cells = {};
-        Object.keys(CELL_X).forEach((name) => {
+        NAMES.forEach((name) => {
           const g = new THREE.Group();
           g.position.x = CELL_X[name];
           const own = () =>
-            new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.05, side: THREE.DoubleSide });
+            new THREE.MeshStandardMaterial({
+              emissive: 0xffffff,
+              emissiveIntensity: 0.35,
+              roughness: 0.4,
+              metalness: 0.05,
+              side: THREE.DoubleSide,
+            });
           const fTopMat = own();
           const fBotMat = own();
           const sTop = new THREE.Mesh(topGeo, faces(edgeMat));
@@ -256,17 +343,17 @@
           fBot.position.z = 0.03;
           g.add(sTop, sBot, fTop, fBot);
           clock.add(g);
-          cells[name] = { sTop, sBot, fTop, fBot, fTopMat, fBotMat };
+          cells[name] = { g, sTop, sBot, fTop, fBot, fTopMat, fBotMat };
         });
         parent.add(clock);
-        return { clock, cells };
+        return { clock, cells, dots };
       }
 
       function applyCell(cell, name, t) {
-        let cur = TIMES[0][POS[name]];
+        let cur = " ";
         let active = null;
         for (const f of flips[name]) {
-          if (t >= f.t0 + D1 + D2) cur = f.to;
+          if (t >= f.t0 + f.d1 + f.d2) cur = f.to;
           else {
             if (t >= f.t0) active = f;
             break;
@@ -283,23 +370,33 @@
         const to = halfMaps(active.to);
         cell.sTop.material[4] = to.top;
         cell.sBot.material[4] = from.bot;
-        if (t < active.t0 + D1) {
-          const p = eIn(prog(t, active.t0, active.t0 + D1), 2);
+        if (t < active.t0 + active.d1) {
+          const p = eIn(prog(t, active.t0, active.t0 + active.d1), 2);
           cell.fTop.visible = true;
-          cell.fTopMat.map = from.topMap;
+          cell.fTopMat.map = cell.fTopMat.emissiveMap = from.topMap;
           cell.fTopMat.color.setScalar(lerp(1, 0.45, p));
           cell.fTopMat.needsUpdate = true;
           cell.fTop.rotation.x = p * (Math.PI / 2);
           cell.fBot.visible = false;
         } else {
-          const p = eOut(prog(t, active.t0 + D1, active.t0 + D1 + D2), 3);
+          const p = eOut(prog(t, active.t0 + active.d1, active.t0 + active.d1 + active.d2), 3);
           cell.fTop.visible = false;
           cell.fBot.visible = true;
-          cell.fBotMat.map = to.botMap;
+          cell.fBotMat.map = cell.fBotMat.emissiveMap = to.botMap;
           cell.fBotMat.color.setScalar(lerp(0.55, 1, p));
           cell.fBotMat.needsUpdate = true;
           cell.fBot.rotation.x = -(Math.PI / 2) * (1 - p);
         }
+      }
+      // Relief: a cell pushes forward while it flips on an hour change, then settles (no overshoot).
+      function cellPop(name, t) {
+        let z = 0;
+        for (const f of flips[name]) {
+          if (f.d1 !== D1) continue;
+          const dt = t - f.t0;
+          if (dt > 0 && dt < 0.9) z = Math.max(z, Math.sin(Math.min(1, dt / 0.33) * Math.PI) * 0.22 * (1 - spring(dt - 0.33, 0.4)));
+        }
+        return z;
       }
 
       // ---------- Logo, rebuilt from the supplied 1024 px artwork ----------
@@ -314,7 +411,7 @@
       const MARKS = [
         { pts: [[240, 240], [367, 240], [367, 784], [240, 784]], color: 0xffffff, land: B[32] },
         { pts: [[405, 240], [521, 240], [596, 512], [521, 784], [405, 784], [467, 512]], color: 0xffffff, land: B[33] },
-        { pts: [[563, 240], [692, 240], [836, 512], [692, 784], [563, 784], [707, 512]], color: 0xfdd700, land: B[34] },
+        { pts: [[563, 240], [692, 240], [836, 512], [692, 784], [563, 784], [707, 512]], color: YELLOW_HEX, land: B[34] },
       ];
       function tileTexture() {
         const c = document.createElement("canvas");
@@ -335,112 +432,148 @@
       const tileTex = tileTexture();
       tileTex.repeat.set(1 / tileW, 1 / tileW);
       tileTex.offset.set(0.5, 0.5);
-
-      function buildLogo(parent) {
-        const logo = new THREE.Group();
-        // Unlit face keeps the artwork's exact gradient; the bevelled sides catch the light.
-        const tileFront = new THREE.MeshBasicMaterial({
-          map: tileTex,
-          transparent: true,
-          side: THREE.DoubleSide,
-        });
-        const tileSide = new THREE.MeshStandardMaterial({
-          color: 0x0a1418,
-          roughness: 0.4,
-          metalness: 0.4,
-          transparent: true,
-          side: THREE.DoubleSide,
-        });
-        const tile = new THREE.Mesh(slab(tileW, tileW, 230 * S, 0.18, 0.05), [tileFront, tileSide]);
-        logo.add(tile);
-        const marks = MARKS.map((m) => {
-          const geo = new THREE.ExtrudeGeometry(polyShape(m.pts), {
-            depth: 0.22,
-            bevelEnabled: true,
-            bevelThickness: 0.025,
-            bevelSize: 0.018,
-            bevelSegments: 2,
-          });
-          const mat = new THREE.MeshStandardMaterial({
+      const tileFront = new THREE.MeshBasicMaterial({ map: tileTex, transparent: true, side: THREE.DoubleSide });
+      const tileSide = new THREE.MeshStandardMaterial({
+        color: 0x0a1418,
+        roughness: 0.3,
+        metalness: 0.6,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+      const markMats = MARKS.map(
+        (m) =>
+          new THREE.MeshStandardMaterial({
             color: m.color,
             emissive: m.color,
-            emissiveIntensity: m.color === 0xfdd700 ? 0.5 : 0.28,
-            roughness: 0.32,
+            emissiveIntensity: m.color === YELLOW_HEX ? 0.5 : 0.28,
+            roughness: 0.28,
+            metalness: 0.1,
             side: THREE.DoubleSide,
-          });
-          const mesh = new THREE.Mesh(geo, mat);
+          }),
+      );
+      const markGeos = MARKS.map(
+        (m) =>
+          new THREE.ExtrudeGeometry(polyShape(m.pts), {
+            depth: 0.22,
+            bevelEnabled: true,
+            bevelThickness: 0.03,
+            bevelSize: 0.022,
+            bevelSegments: 3,
+          }),
+      );
+      function buildLogo(parent) {
+        const logo = new THREE.Group();
+        logo.add(new THREE.Mesh(slab(tileW, tileW, 230 * S, 0.18, 0.05), [tileFront, tileSide]));
+        const marks = MARKS.map((m, i) => {
           const holder = new THREE.Group();
-          holder.add(mesh);
+          holder.add(new THREE.Mesh(markGeos[i], markMats[i]));
           holder.position.z = 0.12;
           logo.add(holder);
           return { holder, land: m.land };
         });
         parent.add(logo);
-        return { logo, tile, tileFront, tileSide, marks };
+        return { logo, marks };
       }
 
       const clocks = [buildClock(world), buildClock(mirror)];
       const logos = [buildLogo(world), buildLogo(mirror)];
 
-      // ---------- The frame at time t ----------
-      const CUT_CLAIM = B[24]; // 11.595: clock leaves upward, the claim rises in
-      const EXIT = CUT_CLAIM - 0.3;
-      const ARRIVE = 10.6; // camera settles: 0.7 s of stillness before the climax
-      const LOGO_IN = B[30]; // 14.495: the claim leaves upward, the logo rises in
+      // ---------- Camera: a key per beat that matters, smoothed between them ----------
+      // [time, yaw°, distance, pitch°]; yaw decreasing slides the set to the RIGHT (the film's current).
+      const CAM = [
+        [0, 18, 19.5, 4],
+        [0.9, 16, 23, 7],
+        [2.6, 12, 23.4, 7],
+        [3.2, -10, 23, 7], // 12:30 whip
+        [5.5, -14, 23.2, 7],
+        [6.1, -6, 20.6, 6], // 19:00 push in
+        [8.5, -2, 20.4, 6],
+        [10.6, 6, 19.6, 9], // 22:30 slow immersive push, then stillness
+        [11.3, 6, 19.6, 9],
+        [11.7, 2, 21, 8], // drop: punch on +250
+        [14.2, -4, 21.8, 7],
+        [14.5, 10, 24, 6], // logo chapter
+        [19.0, -4, 22.5, 7],
+      ];
+      function camAt(t) {
+        let i = 0;
+        while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
+        const [t0, y0, d0, p0] = CAM[i];
+        const [t1, y1, d1, p1] = CAM[i + 1];
+        const x = t >= t1 ? 1 : t1 - t0 < 0.8 ? eInOut(prog(t, t0, t1), 4) : eInOut(prog(t, t0, t1), 2);
+        return [lerp(y0, y1, x), lerp(d0, d1, x), lerp(p0, p1, x)];
+      }
+
+      // ---------- Light levels from time ----------
+      function barLevel(t) {
+        let v = lerp(0.2, 1, eOut(prog(t, 0.25, B[1] + 0.05), 4)); // a faint glow at frame 0, full as 06:00 lands
+        [B[6], B[12]].forEach((b) => (v += 0.7 * pulse(t, b, 0.25)));
+        for (let k = 12; k <= 17; k++) v += 0.45 * pulse(t, B[k], 0.16); // 19:00: a pulse on every beat
+        v *= 1 - 0.75 * eInOut(prog(t, B[18], B[18] + 0.6), 2); // night
+        v += 0.9 * prog(t, B[23], DROP); // builds through the spin
+        v += 1.6 * pulse(t, DROP, 0.35); // flash on the claim
+        if (t >= DROP) v = Math.max(v, 1.0);
+        v *= 1 - eIn(prog(t, CLOCK_OUT, LOGO_IN), 2); // lights out for the logo
+        return v;
+      }
 
       function render(t) {
-        // Camera: slow orbit and dolly on the clock, a gentle push on the logo.
-        let yaw;
-        let dist;
-        // Camera with intent: travel across the day, arrive, hold still before the climax.
-        if (t < LOGO_IN) {
-          const p = eInOut(prog(t, 0, ARRIVE), 2);
-          yaw = lerp(-16, 10, p);
-          dist = lerp(23, 25, p);
-        } else {
-          const p = eInOut(prog(t, LOGO_IN, 19), 2);
-          yaw = lerp(-7, 5, p);
-          dist = lerp(25, 23.5, p);
-        }
-        const pitch = rad(7);
+        const [yaw, dist, pitch] = camAt(t);
         camera.position.set(
-          dist * Math.sin(rad(yaw)) * Math.cos(pitch),
-          dist * Math.sin(pitch),
-          dist * Math.cos(rad(yaw)) * Math.cos(pitch),
+          dist * Math.sin(rad(yaw)) * Math.cos(rad(pitch)),
+          dist * Math.sin(rad(pitch)),
+          dist * Math.cos(rad(yaw)) * Math.cos(rad(pitch)),
         );
         camera.lookAt(0, 0, 0);
 
-        // Logo rises 1.6 units (~230 px) mid-flight into the cut, decelerating (power4.out).
-        const rise = t >= LOGO_IN ? -1.6 * Math.pow(1 - prog(t, LOGO_IN, LOGO_IN + 0.34), 4) : -1.6;
-        const fy = floorY(t) + (t >= LOGO_IN ? rise : 0);
+        const bl = barLevel(t);
+        barLights.forEach((l) => (l.intensity = 38 * bl));
+        barMat.color.setRGB(lerp(0.12, 1, clamp(bl)), lerp(0.1, 0.84, clamp(bl)), 0);
+        spill.material.opacity = 0.42 * clamp(bl, 0, 1.6);
+        const night = eInOut(prog(t, B[18], B[18] + 0.6), 2) * (1 - prog(t, DROP, DROP + 0.4));
+        spot.intensity = 90 * night;
+        const ambient = (1 - 0.55 * night) * (t >= LOGO_IN - 0.3 ? lerp(1, 0.6, prog(t, LOGO_IN - 0.3, LOGO_IN)) : 1);
+        key.intensity = 1.6 * ambient;
+        hemi.intensity = 0.7 * ambient;
+        rim.intensity = lerp(1.3, 1.9, night);
+        wall.visible = bar.visible = spill.visible = t < LOGO_IN;
+
+        // Logo light sweep, left to right.
+        const sw = eInOut(prog(t, B[31], B[35]), 2);
+        sweep.position.set(lerp(-4.5, 4.5, sw), 1.4, 2.6);
+        sweep.intensity = t >= LOGO_IN ? 11 * Math.sin(Math.PI * sw) + 4 * sw : 0;
+
+        // Floor, reflection and contact shadow follow whatever stands on it.
+        const rise = t >= LOGO_IN ? -1.6 * Math.pow(1 - prog(t, LOGO_IN, LOGO_IN + 0.34), 4) : 0;
+        const fy = floorY(t) + rise;
         floor.position.y = fy;
-        floor.material.opacity = t < 13 ? 0.84 : 0.92;
+        floor.material.opacity = t < LOGO_IN ? 0.84 : 0.92;
         mirror.position.y = 2 * fy;
+        shadow.position.y = fy + 0.004;
+        shadow.scale.set(t < LOGO_IN ? 1 : 0.68, 1, 1);
 
-        // Night falls at 22:30.
-        const night = eInOut(prog(t, B[18], B[18] + 0.5), 2);
-        const back = eInOut(prog(t, LOGO_IN - 0.3, LOGO_IN + 0.4), 2);
-        const dim = night * (1 - back);
-        key.intensity = lerp(2.0, 0.9, dim);
-        hemi.intensity = lerp(0.9, 0.45, dim);
-        rim.intensity = lerp(1.4, 2.0, dim);
-
-        // Clock: flips, then accelerates upward (power4.in) and is cut mid-flight on the drop.
-        const ex = eIn(prog(t, EXIT, CUT_CLAIM), 4);
-        clocks.forEach(({ clock, cells }) => {
-          clock.visible = t < CUT_CLAIM;
+        // Clock: intro, hour flips with relief, spin to +250, then up and out.
+        const ex = eIn(prog(t, CLOCK_OUT, LOGO_IN), 4);
+        const colonOp = 1 - eOut(prog(t, B[23], B[23] + 0.25), 2);
+        // The colon leaves and the four flaps close ranks so "+250" reads as one number.
+        const close = 0.255 * eInOut(prog(t, B[23], B[23] + 0.4), 3);
+        const shift = { h1: close, h2: close, m1: -close, m2: -close };
+        colonMat.opacity = colonOp;
+        clocks.forEach(({ clock, cells, dots }) => {
+          clock.visible = t < LOGO_IN;
           clock.position.y = ex * 1.6;
-          Object.keys(cells).forEach((name) => applyCell(cells[name], name, t));
+          dots.forEach((d) => (d.visible = colonOp > 0.01));
+          NAMES.forEach((name) => {
+            applyCell(cells[name], name, t);
+            cells[name].g.position.z = cellPop(name, t);
+            cells[name].g.position.x = CELL_X[name] + shift[name];
+          });
         });
 
-        // Logo: tile settles in, then bar, white chevron and yellow chevron slide in on three beats.
-        logos.forEach(({ logo, tile, tileFront, tileSide, marks }) => {
+        // Logo rises into the cut, marks slide in on three beats.
+        logos.forEach(({ logo, marks }) => {
           logo.visible = t >= LOGO_IN;
-          // Ignites at 0.35 opacity mid-path, no grow-from-small (the seam is on Y, not Z).
-          const op = lerp(0.35, 1, clamp((t - LOGO_IN) / 0.15));
           logo.position.y = rise;
-          tileFront.opacity = op;
-          tileSide.opacity = op;
           logo.rotation.y = rad(lerp(-6, 4, eInOut(prog(t, LOGO_IN, 19), 2)));
           marks.forEach(({ holder, land }) => {
             const start = land - 0.32;
@@ -450,6 +583,9 @@
             holder.rotation.y = lerp(-0.7, 0, p);
           });
         });
+        const op = lerp(0.35, 1, clamp((t - LOGO_IN) / 0.15));
+        tileFront.opacity = op;
+        tileSide.opacity = op;
 
         renderer.render(scene, camera);
       }
@@ -459,7 +595,7 @@
       window.__hf.buildReady = window.__hf.buildReady || {};
       const build = (async () => {
         await document.fonts.load('900 600px "Inter"');
-        "0123456789".split("").forEach((d) => halfMaps(d));
+        " 0123456789+".split("").forEach((d) => halfMaps(d));
         if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
         else renderer.compile(scene, camera);
         render(0);

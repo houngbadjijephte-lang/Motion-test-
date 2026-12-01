@@ -55,3 +55,18 @@ Plan validé en séance grill-me (Q1-Q14) ; style Apple (ressorts amortis, verre
 - ledger.json décrit les quatre raccords DOM. Le vérificateur seam-gate.mjs n'a pas pu les mesurer ici
   (il ne trouve pas les éléments des sous-compositions dans l'aperçu local) : raccords vérifiés à l'image,
   à cut -0,1 / +0,03 / +0,15 s. Le raccord vers le logo est en 3D, vérifié à l'image aussi.
+
+## Refonte « direction artistique » (brief inspiré de la réf. 4)
+
+- Décor 3D : mur à lattes bleu pétrole, barre lumineuse jaune au sol (3 lumières ponctuelles + halo additif),
+  sol miroir, ombre de contact. Aucun élément ni couleur de la référence (pas de vert, pas de logo tiers).
+- 06:00 : palettes vierges -> 06:00 sur le temps 1, la barre s'allume, recul caméra rapide.
+- 12:30 : mouvement de caméra rapide vers la droite ; les palettes avancent en relief pendant la bascule.
+- 19:00 : avancée caméra, la lumière pulse sur chaque temps (B12-B17).
+- 22:30 : la pièce baisse, spot zénithal, texte révélé mot à mot ; caméra lente puis immobile 0,7 s.
+- Plus de 250 clubs : les palettes défilent et se resserrent sur « +250 » au drop (flash, clac, impact sourd,
+  montée sonore coupée à son pic) ; carte « Plus de 250 clubs. » montée par le bas. Remplace l'étiquette jaune.
+- Logo : monte dans le noir, balayage de lumière jaune de gauche à droite pendant que les pièces s'assemblent.
+- Son : -15,2 LUFS intégrés (dans la cible réseaux), pic -1,1 dBTP ; mesuré, pas écouté.
+- Textes inchangés : « Avant le boulot. », « Séance express. », « Cours collectif. », « Le club rien que pour toi. »,
+  « Plus de 250 clubs. », « Trouve ton club. ».

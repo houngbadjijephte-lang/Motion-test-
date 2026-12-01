@@ -24,6 +24,9 @@
         0 24px 48px rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
+    .cd-t span {
+      display: inline-block;
+    }
     .cd-t {
       font: 900 64px/1.06 "Inter", sans-serif;
       letter-spacing: -0.03em;
@@ -38,8 +41,7 @@
     data-composition-variables='[
       {"id":"cap1","type":"string","label":"Texte 06:00","default":"Avant le boulot."},
       {"id":"cap2","type":"string","label":"Texte 12:30","default":"Séance express."},
-      {"id":"cap3","type":"string","label":"Texte 19:00","default":"Cours collectif."},
-      {"id":"cap4","type":"string","label":"Texte 22:30","default":"Le club rien que pour toi."}
+      {"id":"cap3","type":"string","label":"Texte 19:00","default":"Cours collectif."}
     ]'
   >
     <div id="cd1" class="cd clip" data-start="0.955" data-duration="1.93" data-track-index="0">
@@ -51,8 +53,11 @@
     <div id="cd3" class="cd clip" data-start="5.785" data-duration="2.91" data-track-index="0">
       <div class="cd-w" id="cd3-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap3">Cours collectif.</div></div></div>
     </div>
+    <div id="cd5" class="cd clip" data-start="11.595" data-duration="2.9" data-track-index="0">
+      <div class="cd-w" id="cd5-w"><div class="cd-glass"><div class="cd-t">Plus de 250 clubs.</div></div></div>
+    </div>
     <div id="cd4" class="cd clip" data-start="8.695" data-duration="2.9" data-track-index="1">
-      <div class="cd-w" id="cd4-w"><div class="cd-glass"><div class="cd-t" data-var-text="cap4">Le club rien que pour toi.</div></div></div>
+      <div class="cd-w" id="cd4-w"><div class="cd-glass"><div class="cd-t"><span id="cd4-a">Le</span> <span id="cd4-b">club</span> <span id="cd4-c">rien</span> <span id="cd4-d">que</span> <span id="cd4-e">pour</span> <span id="cd4-f">toi.</span></div></div></div>
     </div>
   </div>
   <script>
@@ -77,9 +82,23 @@
         tl.to(inn, { opacity: 1, duration: 0.15, ease: "none" }, cut);
       });
 
-      // Card 4 leaves UPWARD with the clock: the elevation chain toward the claim.
+      // 22:30, immersive: the words arrive one by one, gaps shrinking (staged reveal).
+      ["a", "b", "c", "d", "e", "f"].forEach((w, i) => {
+        const el = "#cd4-" + w;
+        const at = 8.9 + [0, 0.17, 0.32, 0.45, 0.56, 0.66][i];
+        tl.fromTo(el, { opacity: 0, y: 34 }, { opacity: 0, y: 34, duration: 0.001 }, 0);
+        tl.set(el, { opacity: 1 }, at);
+        tl.to(el, { y: 0, duration: 0.16, ease: "power4.out" }, at);
+      });
+
+      // Card 4 leaves UPWARD with the room lights: the elevation chain toward the claim.
       tl.to("#cd4-w", { y: -T, duration: 0.3, ease: "power4.in" }, 11.295);
       tl.to("#cd4-w", { opacity: 0, duration: 0.2, ease: "none" }, 11.375);
+      // The claim card rises from below on the drop, then leaves upward into the logo.
+      tl.fromTo("#cd5-w", { y: T, opacity: 0.35 }, { y: 0, duration: 0.34, ease: "power4.out" }, 11.595);
+      tl.to("#cd5-w", { opacity: 1, duration: 0.15, ease: "none" }, 11.595);
+      tl.to("#cd5-w", { y: -T, duration: 0.3, ease: "power4.in" }, 14.195);
+      tl.to("#cd5-w", { opacity: 0, duration: 0.2, ease: "none" }, 14.275);
       window.__timelines["cards"] = tl;
     })();
   </script>
