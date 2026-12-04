@@ -16,8 +16,8 @@ def arg(name, default=None):
     return ARGS[ARGS.index(name) + 1] if name in ARGS else default
 
 
-FPS = 30
-END = 180  # 6 s
+FPS = 25
+END = 50  # 2 s
 S = 3.3 / 1024  # logo artwork pixels -> metres (tile is 3.3 m)
 CENTER_Z = 1.72  # logo centre height above the floor
 YELLOW = "#FDD700"
@@ -211,9 +211,9 @@ bevel(tile, 0.04, 4)
 white = principled("White", "#FFFFFF", rough=0.3, emit="#FFFFFF", emit_strength=0.04)
 yellow = principled("Yellow", YELLOW, rough=0.3, emit=YELLOW, emit_strength=0.45)
 MARKS = [
-    ("Bar", [(240, 240), (367, 240), (367, 784), (240, 784)], white, 15),
-    ("ChevronW", [(405, 240), (521, 240), (596, 512), (521, 784), (405, 784), (467, 512)], white, 23),
-    ("ChevronY", [(563, 240), (692, 240), (836, 512), (692, 784), (563, 784), (707, 512)], yellow, 31),
+    ("Bar", [(240, 240), (367, 240), (367, 784), (240, 784)], white, 8),
+    ("ChevronW", [(405, 240), (521, 240), (596, 512), (521, 784), (405, 784), (467, 512)], white, 12),
+    ("ChevronY", [(563, 240), (692, 240), (836, 512), (692, 784), (563, 784), (707, 512)], yellow, 16),
 ]
 for name, pts, mat, land in MARKS:
     holder = bpy.data.objects.new(name + "Holder", None)
@@ -223,7 +223,7 @@ for name, pts, mat, land in MARKS:
     ob.location = (0, -0.14, 0)
     bevel(ob, 0.025, 3)
     # Slide in from the left on the beat, decelerating, no overshoot.
-    start = land - 12
+    start = land - 7
     key(holder, "location", 1, (-7.0, 0, 0), "CONSTANT")
     key(holder, "location", start, (-7.0, 0, 0), "EXPO", "EASE_OUT")
     key(holder, "location", land, (0, 0, 0), "BEZIER")
@@ -232,10 +232,10 @@ for name, pts, mat, land in MARKS:
     key(holder, "scale", 1, (0, 0, 0), "CONSTANT")
     key(holder, "scale", start, (1, 1, 1), "CONSTANT")
 
-# Tile rises from below the floor behind the marks (elevation), f30 -> f60.
+# Tile rises from below the floor behind the marks (elevation), f12 -> f26.
 key(tile_holder, "location", 1, (0, 0, -3.6), "CONSTANT")
-key(tile_holder, "location", 30, (0, 0, -3.6), "EXPO", "EASE_OUT")
-key(tile_holder, "location", 62, (0, 0, 0), "BEZIER")
+key(tile_holder, "location", 12, (0, 0, -3.6), "EXPO", "EASE_OUT")
+key(tile_holder, "location", 26, (0, 0, 0), "BEZIER")
 
 # ---------------------------------------------------------------- lights
 def area(name, energy, color, size, loc, rot):
@@ -259,7 +259,7 @@ sweep_data.color = srgb(YELLOW)[:3]
 sweep_data.shadow_soft_size = 0.4
 sweep = bpy.data.objects.new("Sweep", sweep_data)
 scene.collection.objects.link(sweep)
-for f, x, w in ((70, -4.5, 0), (100, 0, 260), (130, 4.5, 0)):
+for f, x, w in ((24, -4.5, 0), (32, 0, 260), (40, 4.5, 0)):
     sweep.location = (x, -2.2, CENTER_Z + 0.6)
     sweep.keyframe_insert("location", frame=f)
     sweep_data.energy = w
@@ -289,7 +289,7 @@ def orbit(yaw_deg, dist, height):
 
 
 # Three-quarter low angle -> frontal arrival -> slow push, then hold.
-for f, yaw, dist, h in ((1, -38, 12.5, 0.9), (60, -14, 13.5, 1.6), (120, 0, 13.0, 1.9), (165, 3, 12.2, 1.95)):
+for f, yaw, dist, h in ((1, -38, 12.5, 0.9), (18, -14, 13.5, 1.6), (34, 0, 13.0, 1.9), (46, 3, 12.2, 1.95)):
     cam.location = orbit(yaw, dist, h)
     cam.keyframe_insert("location", frame=f)
 for fc in cam.animation_data.action.fcurves:
