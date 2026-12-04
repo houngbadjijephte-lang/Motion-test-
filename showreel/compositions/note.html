@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #note-text {
+      position: absolute;
+      left: 192px;
+      top: 96px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 190px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--ink, #121212);
+      white-space: nowrap;
+    }
+    #note-roll {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    #note-roll .grid {
+      position: absolute;
+      top: 515px;
+      height: 485px;
+      width: 1px;
+      background: #8e8a82;
+      opacity: 0.28;
+    }
+    #note-roll .grid.bar {
+      width: 2px;
+      opacity: 0.55;
+    }
+    #note-roll .nl {
+      position: absolute;
+      height: 17px;
+      border-radius: 6px;
+      background: var(--ink, #121212);
+    }
+    #note-roll .nl .lit {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: var(--signal, #ff4f12);
+      opacity: 0;
+    }
+    #note-roll .nb {
+      position: absolute;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--ink, #121212);
+    }
+    #note-roll .nk {
+      position: absolute;
+      top: 976px;
+      width: 12px;
+      height: 12px;
+      background: var(--ink, #121212);
+    }
+    #note-roll .ramp {
+      position: absolute;
+      top: 520px;
+      overflow: visible;
+    }
+    #note-playhead {
+      position: absolute;
+      left: 639px;
+      top: 500px;
+      width: 3px;
+      height: 505px;
+      background: var(--ink, #121212);
+    }
+    #note-dot {
+      position: absolute;
+      left: 618px;
+      top: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--signal, #ff4f12);
+    }
+  </style>
+  <div id="root" data-composition-id="note" data-width="1920" data-height="1080">
+    <div id="note-text">
+      <div id="note-t1">Chaque</div>
+      <div id="note-t2">note.</div>
+    </div>
+    <div id="note-roll" data-layout-allow-overflow data-layout-allow-overlap>
+      <i class="grid bar" style="left:-161.0px"></i>
+      <i class="grid" style="left:39.5px"></i>
+      <i class="grid" style="left:239.5px"></i>
+      <i class="grid" style="left:439.5px"></i>
+      <i class="grid bar" style="left:639.0px"></i>
+      <i class="grid" style="left:839.5px"></i>
+      <i class="grid" style="left:1039.5px"></i>
+      <i class="grid" style="left:1239.5px"></i>
+      <i class="grid bar" style="left:1439.0px"></i>
+      <i class="grid" style="left:1639.5px"></i>
+      <i class="grid" style="left:1839.5px"></i>
+      <i class="grid" style="left:2039.5px"></i>
+      <i class="grid bar" style="left:2239.0px"></i>
+      <i class="grid" style="left:2439.5px"></i>
+      <i class="grid" style="left:2639.5px"></i>
+      <i class="grid" style="left:2839.5px"></i>
+      <i class="grid bar" style="left:3039.0px"></i>
+      <i class="grid" style="left:3239.5px"></i>
+      <i class="grid" style="left:3439.5px"></i>
+      <i class="grid" style="left:3639.5px"></i>
+      <i class="grid bar" style="left:3839.0px"></i>
+      <div id="note-ld0" class="nl" style="left:640.0px;top:742px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld1" class="nl" style="left:740.0px;top:805px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld2" class="nl" style="left:840.0px;top:742px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld3" class="nl" style="left:940.0px;top:637px;width:194.0px"><i class="lit"></i></div>
+      <div id="note-ld4" class="nl" style="left:1140.0px;top:700px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld5" class="nl" style="left:1240.0px;top:742px;width:194.0px"><i class="lit"></i></div>
+      <div id="note-ld6" class="nl" style="left:1440.0px;top:784px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld7" class="nl" style="left:1540.0px;top:700px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld8" class="nl" style="left:1640.0px;top:595px;width:194.0px"><i class="lit"></i></div>
+      <div id="note-ld9" class="nl" style="left:1840.0px;top:637px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld10" class="nl" style="left:1940.0px;top:700px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld11" class="nl" style="left:2040.0px;top:784px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-ld12" class="nl" style="left:2140.0px;top:742px;width:94.0px"><i class="lit"></i></div>
+      <div id="note-b8" class="nb" style="left:-160.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b9" class="nb" style="left:-60.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b10" class="nb" style="left:40.0px;top:890.5px;width:96.0px"></div>
+      <div id="note-b11" class="nb" style="left:140.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b12" class="nb" style="left:240.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b13" class="nb" style="left:340.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b14" class="nb" style="left:440.0px;top:890.5px;width:96.0px"></div>
+      <div id="note-b15" class="nb" style="left:540.0px;top:944.5px;width:96.0px"></div>
+      <div id="note-b16" class="nb" style="left:640.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b17" class="nb" style="left:740.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b18" class="nb" style="left:840.0px;top:859.0px;width:96.0px"></div>
+      <div id="note-b19" class="nb" style="left:940.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b20" class="nb" style="left:1040.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b21" class="nb" style="left:1140.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b22" class="nb" style="left:1240.0px;top:859.0px;width:96.0px"></div>
+      <div id="note-b23" class="nb" style="left:1340.0px;top:913.0px;width:96.0px"></div>
+      <div id="note-b24" class="nb" style="left:1440.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b25" class="nb" style="left:1540.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b26" class="nb" style="left:1640.0px;top:850.0px;width:96.0px"></div>
+      <div id="note-b27" class="nb" style="left:1740.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b28" class="nb" style="left:1840.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b29" class="nb" style="left:1940.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b30" class="nb" style="left:2040.0px;top:850.0px;width:96.0px"></div>
+      <div id="note-b31" class="nb" style="left:2140.0px;top:904.0px;width:96.0px"></div>
+      <div id="note-b32" class="nb" style="left:2240.0px;top:922.0px;width:696.0px"></div>
+      <div id="note-k6" class="nk" style="left:34.0px"></div>
+      <div id="note-k7" class="nk" style="left:234.0px"></div>
+      <div id="note-k8" class="nk" style="left:434.0px"></div>
+      <div id="note-k9" class="nk" style="left:634.0px"></div>
+      <div id="note-k10" class="nk" style="left:834.0px"></div>
+      <div id="note-k11" class="nk" style="left:1034.0px"></div>
+      <div id="note-k12" class="nk" style="left:1234.0px"></div>
+      <div id="note-k13" class="nk" style="left:1434.0px"></div>
+      <div id="note-k14" class="nk" style="left:1634.0px"></div>
+      <div id="note-k15" class="nk" style="left:1834.0px"></div>
+      <div id="note-k16" class="nk" style="left:2034.0px"></div>
+      <div id="note-k17" class="nk" style="left:2234.0px"></div>
+      <div id="note-b-imp" class="nb" style="left:3040.0px;top:944.5px;width:960.0px"></div>
+      <div id="note-imp0" class="nl" style="left:3040.0px;top:700px;width:800.0px"><i class="lit"></i></div>
+      <div id="note-imp1" class="nl" style="left:3040.0px;top:637px;width:800.0px"><i class="lit"></i></div>
+      <div id="note-imp2" class="nl" style="left:3040.0px;top:532px;width:800.0px"><i class="lit"></i></div>
+      <svg id="note-ramp" class="ramp" style="left:2240.0px" width="700.0" height="300" viewBox="0 0 700.0 300"><polyline points="0,283 700.0,15" fill="none" stroke="#8e8a82" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+    </div>
+    <div id="note-playhead"></div>
+    <div id="note-dot" data-layout-allow-overlap></div>
+  </div>
+  <script>
+    // D — « Chaque note. » The real melody of the score, generated from music/score.json by build_roll.py.
+    const tl = gsap.timeline({ paused: true });
+    const T0 = 6.0;
+    const NOTES = [{"id": "note-ld0", "kind": "lead", "t": 6.0, "d": 0.25, "y": 750.5}, {"id": "note-ld1", "kind": "lead", "t": 6.25, "d": 0.25, "y": 813.5}, {"id": "note-ld2", "kind": "lead", "t": 6.5, "d": 0.25, "y": 750.5}, {"id": "note-ld3", "kind": "lead", "t": 6.75, "d": 0.5, "y": 645.5}, {"id": "note-ld4", "kind": "lead", "t": 7.25, "d": 0.25, "y": 708.5}, {"id": "note-ld5", "kind": "lead", "t": 7.5, "d": 0.5, "y": 750.5}, {"id": "note-ld6", "kind": "lead", "t": 8.0, "d": 0.25, "y": 792.5}, {"id": "note-ld7", "kind": "lead", "t": 8.25, "d": 0.25, "y": 708.5}, {"id": "note-ld8", "kind": "lead", "t": 8.5, "d": 0.5, "y": 603.5}, {"id": "note-ld9", "kind": "lead", "t": 9.0, "d": 0.25, "y": 645.5}, {"id": "note-ld10", "kind": "lead", "t": 9.25, "d": 0.25, "y": 708.5}, {"id": "note-ld11", "kind": "lead", "t": 9.5, "d": 0.25, "y": 792.5}, {"id": "note-ld12", "kind": "lead", "t": 9.75, "d": 0.25, "y": 750.5}, {"id": "note-b8", "kind": "bass", "t": 4.0, "d": 0.25}, {"id": "note-b9", "kind": "bass", "t": 4.25, "d": 0.25}, {"id": "note-b10", "kind": "bass", "t": 4.5, "d": 0.25}, {"id": "note-b11", "kind": "bass", "t": 4.75, "d": 0.25}, {"id": "note-b12", "kind": "bass", "t": 5.0, "d": 0.25}, {"id": "note-b13", "kind": "bass", "t": 5.25, "d": 0.25}, {"id": "note-b14", "kind": "bass", "t": 5.5, "d": 0.25}, {"id": "note-b15", "kind": "bass", "t": 5.75, "d": 0.25}, {"id": "note-b16", "kind": "bass", "t": 6.0, "d": 0.25}, {"id": "note-b17", "kind": "bass", "t": 6.25, "d": 0.25}, {"id": "note-b18", "kind": "bass", "t": 6.5, "d": 0.25}, {"id": "note-b19", "kind": "bass", "t": 6.75, "d": 0.25}, {"id": "note-b20", "kind": "bass", "t": 7.0, "d": 0.25}, {"id": "note-b21", "kind": "bass", "t": 7.25, "d": 0.25}, {"id": "note-b22", "kind": "bass", "t": 7.5, "d": 0.25}, {"id": "note-b23", "kind": "bass", "t": 7.75, "d": 0.25}, {"id": "note-b24", "kind": "bass", "t": 8.0, "d": 0.25}, {"id": "note-b25", "kind": "bass", "t": 8.25, "d": 0.25}, {"id": "note-b26", "kind": "bass", "t": 8.5, "d": 0.25}, {"id": "note-b27", "kind": "bass", "t": 8.75, "d": 0.25}, {"id": "note-b28", "kind": "bass", "t": 9.0, "d": 0.25}, {"id": "note-b29", "kind": "bass", "t": 9.25, "d": 0.25}, {"id": "note-b30", "kind": "bass", "t": 9.5, "d": 0.25}, {"id": "note-b31", "kind": "bass", "t": 9.75, "d": 0.25}, {"id": "note-b32", "kind": "bass", "t": 10.0, "d": 1.75}, {"id": "note-k6", "kind": "kick", "t": 4.5, "d": 0.1}, {"id": "note-k7", "kind": "kick", "t": 5.0, "d": 0.1}, {"id": "note-k8", "kind": "kick", "t": 5.5, "d": 0.1}, {"id": "note-k9", "kind": "kick", "t": 6.0, "d": 0.1}, {"id": "note-k10", "kind": "kick", "t": 6.5, "d": 0.1}, {"id": "note-k11", "kind": "kick", "t": 7.0, "d": 0.1}, {"id": "note-k12", "kind": "kick", "t": 7.5, "d": 0.1}, {"id": "note-k13", "kind": "kick", "t": 8.0, "d": 0.1}, {"id": "note-k14", "kind": "kick", "t": 8.5, "d": 0.1}, {"id": "note-k15", "kind": "kick", "t": 9.0, "d": 0.1}, {"id": "note-k16", "kind": "kick", "t": 9.5, "d": 0.1}, {"id": "note-k17", "kind": "kick", "t": 10.0, "d": 0.1}];
+    tl.fromTo("#note-roll", { x: 0 }, { x: -1600, duration: 4, ease: "none" }, 0);
+    const lead = NOTES.filter((n) => n.kind === "lead");
+    gsap.set("#note-dot", { y: lead[0].y - 22, transformOrigin: "50% 50%" });
+    tl.set("#note-dot", { y: lead[0].y - 22 }, 0);
+    NOTES.forEach((n) => {
+      const on = n.t - T0;
+      const off = n.t + n.d - T0;
+      const el = "#" + n.id;
+      if (n.kind === "lead") {
+        tl.set(el + " .lit", { opacity: 0 }, 0);
+        tl.set(el, { opacity: 1 }, 0);
+        tl.set(el + " .lit", { opacity: 1 }, on);
+        tl.set(el + " .lit", { opacity: 0 }, off);
+        tl.set(el, { opacity: 0.28 }, off);
+      } else {
+        tl.set(el, { opacity: on < 0 ? 0.28 : 1 }, 0);
+        if (on >= 0) tl.set(el, { opacity: 0.28 }, on);
+      }
+    });
+    // The dot strikes each lead note: it lands on the note's lane as the note starts.
+    lead.forEach((n, i) => {
+      const on = n.t - T0;
+      if (i > 0) tl.to("#note-dot", { y: n.y - 22, duration: 0.09, ease: "power3.out" }, Math.max(0, on - 0.07));
+      tl.fromTo("#note-dot", { scale: 1.22 }, { scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, on);
+    });
+    window.__timelines["note"] = tl;
+  </script>
+</template>

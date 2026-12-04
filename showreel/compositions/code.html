@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #code-line {
+      position: absolute;
+      left: 192px;
+      top: 490px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 80px;
+      line-height: 100px;
+      color: var(--paper, #efebe4);
+      white-space: pre;
+    }
+    #code-line .ch {
+      opacity: 0;
+    }
+    #code-line .p,
+    #code-prompt {
+      color: #6b6862;
+    }
+    #code-line .k {
+      color: #a9a59d;
+    }
+    #code-caret {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 48px;
+      height: 92px;
+      background: var(--signal, #ff4f12);
+      border-radius: 3px;
+    }
+  </style>
+  <div id="root" data-composition-id="code" data-width="1920" data-height="1080">
+    <div id="code-line" data-layout-allow-overflow><span id="code-prompt">›&#160;</span><span id="code-c0" class="ch f">c</span><span id="code-c1" class="ch f">o</span><span id="code-c2" class="ch f">m</span><span id="code-c3" class="ch f">p</span><span id="code-c4" class="ch f">o</span><span id="code-c5" class="ch f">s</span><span id="code-c6" class="ch f">e</span><span id="code-c7" class="ch p">(</span><span id="code-c8" class="ch p">{</span><span id="code-c9" class="ch s">&#160;</span><span id="code-c10" class="ch k">f</span><span id="code-c11" class="ch k">p</span><span id="code-c12" class="ch k">s</span><span id="code-c13" class="ch p">:</span><span id="code-c14" class="ch s">&#160;</span><span id="code-c15" class="ch n">3</span><span id="code-c16" class="ch n">0</span><span id="code-c17" class="ch p">,</span><span id="code-c18" class="ch s">&#160;</span><span id="code-c19" class="ch k">b</span><span id="code-c20" class="ch k">p</span><span id="code-c21" class="ch k">m</span><span id="code-c22" class="ch p">:</span><span id="code-c23" class="ch s">&#160;</span><span id="code-c24" class="ch n">1</span><span id="code-c25" class="ch n">2</span><span id="code-c26" class="ch n">0</span><span id="code-c27" class="ch s">&#160;</span><span id="code-c28" class="ch p">}</span><span id="code-c29" class="ch p">)</span><span id="code-caret"></span></div>
+  </div>
+  <script>
+    // A — the film writes itself: one character per frame, then ENTER turns the caret into the dot.
+    const tl = gsap.timeline({ paused: true });
+    const CH = 48; // JetBrains Mono advance = 0.6 em at 80 px
+    const chars = gsap.utils.toArray("#code-line .ch");
+    tl.set("#code-caret", { x: 2 * CH, y: 0, scaleX: 1, scaleY: 1, borderRadius: "3px" }, 0);
+    chars.forEach((el, i) => {
+      const t = (3 + i) / 30;
+      tl.set(el, { opacity: 1 }, t);
+      tl.set("#code-caret", { x: (3 + i) * CH }, t);
+    });
+    // ENTER on beat 3 (1.5 s): the code has run — the text dims, the caret snaps into the round dot.
+    tl.to(chars, { color: "#6b6862", duration: 0.2, ease: "power2.out" }, 1.5);
+    tl.to(
+      "#code-caret",
+      { borderRadius: "50%", scaleX: 44 / 48, scaleY: 44 / 92, y: 10, duration: 0.24, ease: "back.out(1.7)" },
+      1.5,
+    );
+    window.__timelines["code"] = tl;
+  </script>
+</template>

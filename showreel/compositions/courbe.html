@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #courbe-text {
+      position: absolute;
+      right: 192px;
+      text-align: right;
+      top: 130px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 190px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--paper, #efebe4);
+      white-space: nowrap;
+    }
+    #courbe-text .slot {
+      display: inline-block;
+      position: relative;
+      width: 0.26em;
+      height: 0.26em;
+      margin-left: 0.03em;
+    }
+    #courbe-svg {
+      position: absolute;
+      left: 24px;
+      top: 27px;
+      width: 1px;
+      height: 1px;
+      overflow: visible;
+    }
+    #courbe-dot {
+      position: absolute;
+      left: 2px;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--signal, #ff4f12);
+    }
+  </style>
+  <div id="root" data-composition-id="courbe" data-width="1920" data-height="1080">
+    <div id="courbe-text">
+      <div id="courbe-l1">Chaque</div>
+      <div id="courbe-l2">courbe<span id="courbe-slot" class="slot" data-layout-allow-overflow data-layout-allow-overlap
+          ><svg id="courbe-svg" viewBox="0 0 1 1" data-layout-ignore>
+            <!-- origin = the dot's centre at rest (the full stop). An ease-in: flat start, vertical arrival. -->
+            <path id="courbe-guide" d="M -1440 470 C -560 470 -10 330 0 0" fill="none" stroke="#6b6862" stroke-width="2" stroke-dasharray="4 12" />
+            <line x1="-1440" y1="470" x2="-560" y2="470" stroke="#6b6862" stroke-width="2" />
+            <line x1="0" y1="0" x2="-10" y2="330" stroke="#6b6862" stroke-width="2" />
+            <rect x="-567" y="463" width="14" height="14" fill="#121212" stroke="#a9a59d" stroke-width="2" />
+            <rect x="-17" y="323" width="14" height="14" fill="#121212" stroke="#a9a59d" stroke-width="2" />
+            <circle cx="-1440" cy="470" r="7" fill="#a9a59d" />
+            <path id="courbe-path" d="M -1440 470 C -560 470 -10 330 0 0" fill="none" stroke="#efebe4" stroke-width="7" stroke-linecap="round" />
+          </svg
+          ><span id="courbe-dot"></span
+        ></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    // C — « Chaque courbe. » A curve editor: the stroke draws itself and the dot rides its tip,
+    // accelerating along the very ease it draws (power3.in), then strikes the full stop at 5.0 s.
+    const tl = gsap.timeline({ paused: true });
+    const path = document.getElementById("courbe-path");
+    const L = path.getTotalLength() || 1700;
+    gsap.set(path, { attr: { "stroke-dasharray": `${L} ${L + 40}`, "stroke-dashoffset": L } });
+    gsap.set("#courbe-dot", { x: -1440, y: 470, transformOrigin: "50% 50%" });
+    // Per-frame keys (seek-safe): progress along the arc follows power3.in from 0.25 s to 1.0 s.
+    const ease = gsap.parseEase("power3.in");
+    for (let f = 0; f <= 30; f++) {
+      const t = f / 30;
+      const p = ease(gsap.utils.clamp(0, 1, (t - 0.25) / 0.75));
+      const pt = path.getPointAtLength(p * L);
+      tl.set("#courbe-dot", { x: pt.x, y: pt.y }, t);
+      tl.set(path, { attr: { "stroke-dashoffset": L * (1 - p) } }, t);
+    }
+    // Impact: compressed along the (vertical) direction of travel, then springs back.
+    tl.set("#courbe-dot", { scaleX: 1.38, scaleY: 0.66 }, 1.0);
+    tl.to("#courbe-dot", { scaleX: 1, scaleY: 1, duration: 0.32, ease: "back.out(1.6)" }, 1.0 + 1 / 30);
+    tl.set({}, {}, 2.0);
+    window.__timelines["courbe"] = tl;
+  </script>
+</template>

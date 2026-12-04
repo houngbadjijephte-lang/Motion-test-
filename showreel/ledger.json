@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "code→image",
+      "cut": 2.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#code", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#image", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "image→courbe",
+      "cut": 4.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#image", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#courbe", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "courbe→note",
+      "cut": 6.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#courbe", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#note", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "note→final",
+      "cut": 10.0,
+      "technique": "cut-the-curve UP (elevation: the conclusion rises)",
+      "exit": { "selector": "#note", "axis": "y", "dir": -1 },
+      "entry": { "selector": "#final", "axis": "y", "dir": -1 }
+    }
+  ]
+}

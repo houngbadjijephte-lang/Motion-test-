@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #final-text {
+      position: absolute;
+      left: 192px;
+      top: 300px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 160px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--paper, #efebe4);
+      white-space: nowrap;
+    }
+    #final-words {
+      display: inline-block;
+    }
+    #final-inner {
+      opacity: 0;
+    }
+    #final-words .accent {
+      color: var(--signal, #ff4f12);
+    }
+    #final-slot {
+      display: inline-block;
+      position: relative;
+      width: 0.28em;
+      height: 0.28em;
+      margin-left: 0.03em;
+    }
+    #final-dot {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--signal, #ff4f12);
+    }
+    #final-sign {
+      position: absolute;
+      left: 196px;
+      top: 664px;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      font-size: 40px;
+      letter-spacing: 0.01em;
+      color: #a9a59d;
+      white-space: nowrap;
+    }
+    #final-sign span {
+      display: inline-block;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1920" data-height="1080">
+    <div id="final-text">
+      <div id="final-l1">Tout est</div>
+      <div id="final-l2"
+        ><span id="final-words"><span id="final-inner">écrit en <span class="accent">code</span></span></span
+        ><span id="final-slot" data-layout-allow-overflow data-layout-allow-overlap><span id="final-dot"></span></span
+      ></div>
+    </div>
+    <div id="final-sign"><span id="final-s0">Réalisé</span> <span id="final-s1">par</span> <span id="final-s2">Claude</span></div>
+  </div>
+  <script>
+    // E — « Tout est / écrit en code. » The dot rises with the riser, hangs at the apex (the comma),
+    // falls in silence and, at 12.0 s, its impact ignites line 2, which retracts onto it (inverse zoom).
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#final-dot", { transformOrigin: "50% 100%" });
+    gsap.set("#final-words", { transformOrigin: "100% 82%" });
+    gsap.set("#final-inner", { opacity: 0 });
+    gsap.set("#final-words", { scale: 1.25, filter: "blur(10px)" });
+    // rise 0 -> 1.3 s (a thrown ball decelerates), hang 1.3 -> 1.75 s, fall 1.75 -> 2.0 s
+    tl.fromTo("#final-dot", { y: 430 }, { y: -420, duration: 1.3, ease: "power2.out" }, 0);
+    tl.to("#final-dot", { y: 0, duration: 0.25, ease: "power3.in" }, 1.75);
+    // impact at 2.0 s (12.0 s on the film): squash, and the line arrives oversized and retracts
+    tl.set("#final-dot", { scaleX: 1.45, scaleY: 0.6 }, 2.0);
+    tl.to("#final-dot", { scaleX: 1, scaleY: 1, duration: 0.34, ease: "back.out(1.6)" }, 2.0 + 1 / 30);
+    tl.fromTo("#final-words", { scale: 1.25, filter: "blur(10px)" }, { scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 2.0);
+    tl.fromTo("#final-inner", { opacity: 0.15 }, { opacity: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 2.0);
+    // signature, word by word (blur 6 -> 0, 0.13 s, 0.067 s apart) on beat 25.5 (12.75 s)
+    ["#final-s0", "#final-s1", "#final-s2"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", immediateRender: false }, 2.75 + i * 0.067);
+    });
+    tl.set({}, {}, 5.0);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

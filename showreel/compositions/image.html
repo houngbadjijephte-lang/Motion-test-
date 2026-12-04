@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #image-text {
+      position: absolute;
+      left: 192px;
+      top: 250px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 190px;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: var(--ink, #121212);
+      white-space: nowrap;
+    }
+    #image-text .slot {
+      display: inline-block;
+      position: relative;
+      width: 0.26em;
+      height: 0.26em;
+      margin-left: 0.03em;
+    }
+    #image-ball,
+    #image-text .ghost {
+      position: absolute;
+      left: 2px;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+    #image-ball {
+      background: var(--signal, #ff4f12);
+      z-index: 2;
+    }
+    #image-text .ghost {
+      border: 3px solid var(--ink, #121212);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="image" data-width="1920" data-height="1080">
+    <div id="image-text">
+      <div id="image-l1">Chaque</div>
+      <div id="image-l2">image<span id="image-slot" class="slot" data-layout-allow-overflow data-layout-allow-overlap
+          ><span id="image-g0" class="ghost"></span><span id="image-g1" class="ghost"></span
+          ><span id="image-g2" class="ghost"></span><span id="image-g3" class="ghost"></span
+          ><span id="image-g4" class="ghost"></span><span id="image-g5" class="ghost"></span
+          ><span id="image-g6" class="ghost"></span><span id="image-g7" class="ghost"></span
+          ><span id="image-g8" class="ghost"></span><span id="image-g9" class="ghost"></span
+          ><span id="image-g10" class="ghost"></span><span id="image-g11" class="ghost"></span
+          ><span id="image-g12" class="ghost"></span><span id="image-g13" class="ghost"></span
+          ><span id="image-ball"></span
+        ></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    // B — « Chaque image. » The dot falls in from the right, bounces on the baseline (2.5 s, a kick) and
+    // lands as the full stop (3.0 s, a kick). Every 2nd frame of its flight stays drawn: a chronophotograph.
+    const tl = gsap.timeline({ paused: true });
+    const FPS = 30;
+
+    // Real parabolas, in px relative to the full-stop position (x right, y down).
+    function ball(t) {
+      if (t < 0.5) {
+        const u = t / 0.5; // falling from the apex: gravity is quadratic
+        return { x: 820 - 440 * u, y: -520 * (1 - u * u) };
+      }
+      if (t < 1.0) {
+        const u = (t - 0.5) / 0.5; // one smaller hop into the slot
+        return { x: 380 * (1 - u), y: -120 * 4 * u * (1 - u) };
+      }
+      return { x: 0, y: 0 };
+    }
+    // Squash and stretch by frame (origin: bottom of the ball).
+    const SQUASH = {
+      13: [0.9, 1.12], 14: [0.88, 1.16], 15: [1.3, 0.7], 16: [1.08, 0.92],
+      28: [0.9, 1.12], 29: [0.88, 1.15], 30: [1.4, 0.62], 31: [1.16, 0.84], 32: [0.95, 1.05], 33: [1, 1],
+    };
+    gsap.set("#image-ball", { transformOrigin: "50% 100%" });
+    for (let f = 0; f <= 33; f++) {
+      const p = ball(f / FPS);
+      const [sx, sy] = SQUASH[f] || [1, 1];
+      tl.set("#image-ball", { x: p.x, y: p.y, scaleX: sx, scaleY: sy }, f / FPS);
+    }
+    // Ghosts: the frames already shown stay on the page (each one appears a frame after the ball leaves it).
+    for (let g = 0; g < 14; g++) {
+      const f = g * 2;
+      const p = ball(f / FPS);
+      gsap.set(`#image-g${g}`, { x: p.x, y: p.y });
+      tl.set(`#image-g${g}`, { opacity: 0 }, 0);
+      tl.set(`#image-g${g}`, { opacity: 0.42 }, (f + 1) / FPS);
+    }
+    tl.set({}, {}, 2.0);
+    window.__timelines["image"] = tl;
+  </script>
+</template>
