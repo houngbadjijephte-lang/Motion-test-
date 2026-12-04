@@ -42,6 +42,9 @@ Même film que `../pere-noel` (même plan 3D, même voix, même musique, mêmes 
   - 33 → 36,5 s (ville, repli) ;
   - 37,3 / 38,6 / 40,25 s (carte de fin).
 - **Le 16:9 n'a pas bougé.** Deux images (9,5 et 39,5 s) reprises après la modification de `stage.html` donnent 40 à 43 dB de PSNR face au MP4 livré, soit l'écart de compression seul.
+- **Rendu final** : 40,5 s, 1 215 images, 1080 x 1920, H.264 + AAC 48 kHz, 39,7 Mo, 18 min 41 s de calcul (WebGL logiciel).
+  - Image : sept images extraites du MP4 (0 / 5,5 / 9,8 / 15,9 / 22,5 / 29,8 / 39,5 s), conformes aux snapshots.
+  - Son : −14,1 LUFS intégrés, crête −1,1 dBFS, plage de loudness 8,9 LU, comme le 16:9.
 - **Son** : même mixage que le 16:9, pas réécouté.
 
 ## Plan le plus faible, et ce que je changerais avec plus de temps
