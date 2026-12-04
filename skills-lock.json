@@ -1,9 +1,44 @@
 {
   "skills": {
+    "canopy-part-title": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "f8c088be7c5e887fd26716c6717e67ae0b64429e421afbd090fc5abcf0e12978",
+      "skillPath": "registry/blocks/canopy-part-title/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "code-slice-hero": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "4955f06994e31d3025d0556a87f1f0d8cb73ec1661ee2411c6085e1c509f7e7c",
+      "skillPath": "registry/blocks/code-slice-hero/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "cuboid-carousel": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "e4ecc66c71d1a6d1bd8556ccda0d9b842bab1853918ba7d0ecedf0979ed6fc5f",
+      "skillPath": "registry/blocks/cuboid-carousel/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "figma": {
       "commit": "9d60d97f81adcd3c0333123bf3654750ae6c8923",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
       "skillPath": "skills/figma/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "frost-sequence-camera-orbit": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "20f8e733a86f322258977c1a5d5a589cb8fa64634d067a1c69288fdd4ad9d7ea",
+      "skillPath": "registry/blocks/frost-sequence-camera-orbit/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "glass-shard-title": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "b1ef5350d47279bd8c39d8c3f605f51f0995c629dd11522f0411137dc2e0bb34",
+      "skillPath": "registry/blocks/glass-shard-title/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
@@ -35,6 +70,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "orbit-card": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "e3ddd11b3a761d3bbf9f04d51053f459478f51bd555460231a078a51ef5a0255",
+      "skillPath": "registry/blocks/orbit-card/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "remotion-to-hyperframes": {
       "commit": "9d60d97f81adcd3c0333123bf3654750ae6c8923",
       "computedHash": "9fe6e78f8a3730a6365cf27127e393b75de28b70f1958595fe423f2b5fd2866e",
@@ -60,6 +102,13 @@
       "commit": "9d60d97f81adcd3c0333123bf3654750ae6c8923",
       "computedHash": "2bfbe82c8a15f38ad5f9ce83d06f22e22aaedf3036100c6735aef25ea8e39663",
       "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "wireframe-portal-title": {
+      "commit": "f78cea8ed93844ee915fe077cbf29fe55180a019",
+      "computedHash": "1313173abab2e8a081257a39348f96b041613d6ab1a2679a12da4e051ddd43f9",
+      "skillPath": "registry/blocks/wireframe-portal-title/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     }
