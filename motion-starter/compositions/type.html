@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #1f3cff;
+    }
+    .beat {
+      position: absolute;
+      left: 120px;
+      top: 620px;
+      width: 760px;
+    }
+    .beat-t {
+      font: 900 132px/0.98 "Inter", sans-serif;
+      letter-spacing: -0.045em;
+      color: #fff;
+    }
+    .beat-t span {
+      display: inline-block;
+    }
+    .accent {
+      color: #ffd23f;
+    }
+  </style>
+  <div id="root" data-composition-id="type" data-width="1080" data-height="1920">
+    <div id="b1" class="beat clip" data-start="0" data-duration="2.2" data-track-index="0">
+      <div id="b1-w" class="beat-t"><span id="b1-a">Le</span><br /><span id="b1-b">mouvement</span></div>
+    </div>
+    <div id="b2" class="beat clip" data-start="2.2" data-duration="2.0" data-track-index="1">
+      <div id="b2-w" class="beat-t">raconte<br />l’histoire.</div>
+    </div>
+    <div id="b3" class="beat clip" data-start="4.2" data-duration="2.2" data-track-index="0">
+      <div id="b3-w"><div id="b3-t" class="beat-t">À toi<br /><span class="accent">de jouer.</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // 1. Waterfall entry: words whip in from below, the heavy word travels further.
+      tl.fromTo("#b1-a", { opacity: 1, y: 60 }, { y: 0, duration: 0.16, ease: "power4.out" }, 0);
+      tl.fromTo("#b1-b", { opacity: 0, y: 80 }, { opacity: 0, y: 80, duration: 0.001 }, 0);
+      tl.set("#b1-b", { opacity: 1 }, 0.14);
+      tl.to("#b1-b", { y: 0, duration: 0.2, ease: "power4.out" }, 0.14);
+
+      // 2. Cut the curve, leftward: mirrored power4 eases, partial travel, cut mid-motion.
+      tl.to("#b1-w", { x: -230, duration: 0.3, ease: "power4.in" }, 1.9);
+      tl.to("#b1-w", { opacity: 0, duration: 0.2, ease: "none" }, 1.98);
+      tl.fromTo("#b2-w", { x: 230, opacity: 0.35 }, { x: 0, duration: 0.34, ease: "power4.out" }, 2.2);
+      tl.to("#b2-w", { opacity: 1, duration: 0.15, ease: "none" }, 2.2);
+
+      // 3. Zoom-through: everything grows, hard swap at peak blur, one text at a time.
+      tl.to("#b2-w", { scale: 1.2, filter: "blur(10px)", duration: 0.2, ease: "power3.in", transformOrigin: "0% 50%" }, 4.0);
+      tl.to("#b2-w", { opacity: 0.15, duration: 0.2, ease: "none" }, 4.0);
+      tl.fromTo(
+        "#b3-w",
+        { scale: 0.75, filter: "blur(10px)", transformOrigin: "0% 50%" },
+        { scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" },
+        4.2,
+      );
+      tl.fromTo("#b3-t", { opacity: 0.15 }, { opacity: 1, duration: 0.5, ease: "expo.out" }, 4.2);
+
+      window.__timelines["type"] = tl;
+    })();
+  </script>
+</template>
