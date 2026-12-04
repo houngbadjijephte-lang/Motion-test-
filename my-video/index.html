@@ -47,7 +47,7 @@
         data-composition-id="stage"
         data-composition-src="compositions/stage.html"
         data-start="0"
-        data-duration="20"
+        data-duration="14.495"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1080"
@@ -76,8 +76,36 @@
         data-track-kind="graphics"
         data-width="1080"
         data-height="1920"
-        style="z-index: 3"
+        style="z-index: 5"
       ></div>
+
+      <!-- Logo chapter rendered in Blender (blender-fp/scene.py), 2 s at 25 fps, then its last frame held. -->
+      <video
+        id="logo-clip"
+        class="clip"
+        src="assets/fitness-park/blender-logo.mp4"
+        muted
+        playsinline
+        data-start="14.495"
+        data-duration="2.0"
+        data-track-index="8"
+        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 4"
+      ></video>
+      <div
+        id="logo-endc"
+        class="clip"
+        data-start="16.495"
+        data-duration="3.505"
+        data-track-index="8"
+        style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; z-index: 4"
+      >
+        <img
+          id="logo-end"
+          src="assets/fitness-park/blender-logo-end.png"
+          alt=""
+          style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover"
+        />
+      </div>
 
       <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="20" data-track-index="3" data-volume="0.7"></audio>
 
@@ -106,6 +134,10 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
+      // The Blender chapter ignites mid-path on beat 30, as the claim leaves upward.
+      tl.fromTo("#logo-clip", { opacity: 0.35 }, { opacity: 1, duration: 0.15, ease: "none" }, 14.495);
+      // Held last frame: a slow push continues the clip's camera arrival (it starts at the clip's own scale).
+      tl.fromTo("#logo-end", { scale: 1 }, { scale: 1.035, duration: 3.505, ease: "none", transformOrigin: "50% 50%" }, 16.495);
       window.__timelines["main"] = tl;
     </script>
   </body>

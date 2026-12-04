@@ -70,3 +70,11 @@ Plan validé en séance grill-me (Q1-Q14) ; style Apple (ressorts amortis, verre
 - Son : -15,2 LUFS intégrés (dans la cible réseaux), pic -1,1 dBTP ; mesuré, pas écouté.
 - Textes inchangés : « Avant le boulot. », « Séance express. », « Cours collectif. », « Le club rien que pour toi. »,
   « Plus de 250 clubs. », « Trouve ton club. ».
+
+## Chapitre logo rendu dans Blender
+
+- 14,495-16,495 s : clip Blender (blender-fp/scene.py, 50 images à 25 i/s, Eevee via Mesa), muet, allumé à 0,35 d'opacité
+  sur le temps 30 ; 16,495-20 s : sa dernière image tenue avec une avancée lente (échelle 1 -> 1,035), sans raccord visible.
+- Remplace le logo Three.js (la scène web s'arrête pile à 14,495 s). « Trouve ton club. » passe au-dessus du logo (y 380),
+  le cadrage Blender plaçant le logo plus bas.
+- Son inchangé : -15,2 LUFS, pic -1,1 dBTP (mesuré, pas écouté).
