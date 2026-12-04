@@ -40,9 +40,22 @@
   </div>
   <script>
     (function () {
-      const W = 1920;
-      const H = 1080;
+      // one world for the 16:9 film and its 9:16 cut: the frame size comes from this scene's
+      // host in the root composition (pere-noel: 1920x1080, pere-noel-tiktok: 1080x1920).
+      // pere-noel-tiktok/compositions/stage.html is a byte-identical copy of this file.
+      const canvas = document.getElementById("stage-c");
+      const HOST = canvas.closest('[data-composition-id="stage"]');
+      const W = Number(HOST && HOST.getAttribute("data-width")) || 1920;
+      const H = Number(HOST && HOST.getAttribute("data-height")) || 1080;
       const ASP = W / H;
+      const VERT = H > W;
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      // the scene's inner box was sized from the template (16:9): follow the frame instead
+      if (canvas.parentElement && canvas.parentElement !== HOST) {
+        canvas.parentElement.style.width = W + "px";
+        canvas.parentElement.style.height = H + "px";
+      }
 
       // ---------- math ----------
       const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -138,7 +151,6 @@
       };
 
       // ---------- renderer ----------
-      const canvas = document.getElementById("stage-c");
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(1);
       renderer.setSize(W, H, false);
@@ -1536,13 +1548,14 @@
       });
       // end card: centre the gift at screen x ≈ 690, y ≈ 560
       // end card: the gift's visual centre lands at screen (640, 560), the wordmark sits to its right
-      const LOGO_VH = 4.8;
-      const LOGO_PX = { x: 560, y: 560 };
+      // 9:16: the gift sits above the wordmark, left of centre, clear of TikTok's action rail
+      const LOGO_VH = VERT ? 7.6 : 4.8;
+      const LOGO_PX = VERT ? { x: 450, y: 590 } : { x: 560, y: 560 };
       shot(35.25, (t) => {
         const k = eInOut(prog(t, 35.25, 36.95), 3);
         const g = HERO_END;
-        const ox = ((960 - LOGO_PX.x) / 1080) * LOGO_VH,
-          oy = ((LOGO_PX.y - 540) / 1080) * LOGO_VH;
+        const ox = ((W / 2 - LOGO_PX.x) / H) * LOGO_VH,
+          oy = ((LOGO_PX.y - H / 2) / H) * LOGO_VH;
         // T = P + R*ox + U*oy, with R = (0.707, 0, -0.707) and U = (-0.408, 0.816, -0.408)
         const tx = g.x + 0.7071 * ox - 0.4082 * oy,
           ty = 0.62 + 0.8165 * oy,
@@ -1576,6 +1589,52 @@
           return [lerp(prev[0], cur[0], k), lerp(prev[1], cur[1], k), lerp(prev[2], cur[2], k), Math.exp(lerp(Math.log(prev[3]), Math.log(cur[3]), k)), lerp(prev[4], cur[4], k)];
         }
         return cur;
+      }
+
+      // 9:16 cut: each 16:9 shot is widened (m) and its centre placed at (px, py) on the
+      // 1080×1920 frame, inside the band TikTok leaves clear. Keys are eased into each other
+      // while the camera itself moves, so the reframing never reads as a move of its own.
+      const VKEYS = [
+        // t, m, px, py
+        [0, 1.5, 520, 580], // the gift sits high: the captions stay under it
+        [3.3, 1.5, 520, 580],
+        [4.6, 1.85, 560, 1220], // the pull-back drops the hall low: the stat reads over the snow
+        [8.1, 1.85, 560, 1220],
+        [9.25, 2.5, 510, 800], // wide enough for the whole sign
+        [10.75, 2.5, 510, 800],
+        [12.85, 1.55, 520, 820],
+        [16.45, 1.5, 520, 820],
+        [16.8, 1.5, 520, 640], // the sleigh clears the caption (changed inside the whip)
+        [17.35, 1.5, 520, 640],
+        [18.4, 1.7, 520, 820],
+        [30.25, 1.7, 520, 820],
+        [31.5, 1.7, 520, 740], // the gift under the tree clears the caption
+        [32.4, 1.7, 520, 740],
+        [34.9, 1.7, 520, 820],
+        [40.5, 1.7, 520, 820],
+      ];
+      function vReframe(t) {
+        let i = 0;
+        while (i + 1 < VKEYS.length && t >= VKEYS[i + 1][0]) i++;
+        const a = VKEYS[i],
+          b = VKEYS[Math.min(i + 1, VKEYS.length - 1)];
+        const k = b === a ? 0 : eInOut((t - a[0]) / (b[0] - a[0]), 2);
+        return [Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), k)), lerp(a[2], b[2], k), lerp(a[3], b[3], k)];
+      }
+      function frameAt(t) {
+        const f = camAt(t);
+        if (!VERT) return f;
+        const [m0, px, py] = vReframe(t);
+        // the end card frames itself (LOGO_*), so the reframing hands over during that move
+        const w = 1 - eInOut(prog(t, 35.25, 36.95), 3);
+        const vh = f[3] * Math.exp(Math.log(m0) * w);
+        const ox = ((W / 2 - px) / H) * vh * w,
+          oy = ((py - H / 2) / H) * vh * w;
+        const a = Math.PI / 4 + rad(f[4]),
+          sE = Math.sin(EL),
+          cE = Math.cos(EL);
+        // T = P + R*ox + U*oy, R = (cos a, 0, -sin a), U = (-sinEL sin a, cosEL, -sinEL cos a)
+        return [f[0] + Math.cos(a) * ox - sE * Math.sin(a) * oy, f[1] + cE * oy, f[2] - Math.sin(a) * ox - sE * Math.cos(a) * oy, vh, f[4]];
       }
 
       // ---------- hero pose over the whole film ----------
@@ -1694,7 +1753,7 @@
       const SINK = (s) => -1.3 * (1 - s);
       function render(t) {
         // camera first (light and shadow follow it)
-        const [cx, cy, cz, vh, yaw] = camAt(t);
+        const [cx, cy, cz, vh, yaw] = frameAt(t);
         setCam(cx, cy, cz, vh, yaw);
         _t1.set(cx, cy, cz);
         const L = applyLights(t, _t1);

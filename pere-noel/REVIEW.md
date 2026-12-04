@@ -70,7 +70,7 @@ Pistes non retenues (voir `STORYLINES.md`) : B « Zoom infini » et C « La tour
 
 ## Fichiers
 
-- `compositions/stage.html` : le monde 3D, la caméra et la lumière (soir → nuit → aube).
+- `compositions/stage.html` : le monde 3D, la caméra et la lumière (soir → nuit → aube). Il sert aussi à la version TikTok (`../pere-noel-tiktok`, copie identique) : il lit la taille de l'image sur son hôte et recadre chaque plan en 9:16 (`VKEYS`).
 - `compositions/titles.html` : le chiffre et la carte de fin. Textes modifiables en variables : `stat-unit`, `stat-night`, `tagline`.
 - `index.html` : les deux scènes, 12 répliques de voix off, 2 clips de musique et 18 bruitages.
 - `assets/vo/alt/` : prises complètes des voix Algieba et Achird (voix masculines).

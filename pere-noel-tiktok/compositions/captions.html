@@ -1,0 +1,110 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Outfit";
+      font-weight: 800;
+      src: url("assets/fonts/Outfit-800.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Outfit", sans-serif;
+      pointer-events: none;
+    }
+    /* burned-in captions for muted viewing: bottom of TikTok's clear band (bottom edge y 1240),
+       x 120-780 where the action rail widens; a group that wraps grows upward */
+    .cg {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      bottom: 680px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap {
+      margin: 0;
+      font-weight: 800;
+      font-size: 58px;
+      line-height: 82px;
+      letter-spacing: -0.005em;
+      text-wrap: balance;
+    }
+    .cap span {
+      display: inline;
+      padding: 6px 22px 8px;
+      border-radius: 16px;
+      background: var(--paper, #f7f2ea);
+      color: var(--ink, #13233a);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      box-shadow: 0 6px 18px rgba(19, 35, 58, 0.22);
+    }
+    .cap.big {
+      font-size: 84px;
+      line-height: 108px;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-01" class="clip cg" data-start="0.44" data-duration="1.31"><p class="cap"><span id="cap-01-t">Ce soir,</span></p></div>
+    <div id="cap-02" class="clip cg" data-start="1.75" data-duration="1.69"><p class="cap"><span id="cap-02-t">Inès attend un cadeau.</span></p></div>
+    <div id="cap-03" class="clip cg" data-start="3.94" data-duration="1.27"><p class="cap"><span id="cap-03-t">Comme deux milliards</span></p></div>
+    <div id="cap-04" class="clip cg" data-start="5.21" data-duration="0.76"><p class="cap"><span id="cap-04-t">d'enfants.</span></p></div>
+    <div id="cap-05" class="clip cg" data-start="6.04" data-duration="1.01"><p class="cap"><span id="cap-05-t">Et il n'y a</span></p></div>
+    <div id="cap-06" class="clip cg" data-start="7.05" data-duration="0.97"><p class="cap"><span id="cap-06-t">qu'une seule nuit.</span></p></div>
+    <div id="cap-07" class="clip cg" data-start="8.02" data-duration="1.01"><p class="cap"><span id="cap-07-t">Alors,</span></p></div>
+    <div id="cap-08" class="clip cg" data-start="9.03" data-duration="0.85"><p class="cap"><span id="cap-08-t">chez Père Noël</span></p></div>
+    <div id="cap-09" class="clip cg" data-start="9.88" data-duration="0.89"><p class="cap"><span id="cap-09-t">et Compagnie,</span></p></div>
+    <div id="cap-10" class="clip cg" data-start="11.27" data-duration="1.16"><p class="cap"><span id="cap-10-t">rien n'est laissé</span></p></div>
+    <div id="cap-11" class="clip cg" data-start="12.43" data-duration="0.8"><p class="cap"><span id="cap-11-t">au hasard.</span></p></div>
+    <div id="cap-12" class="clip cg" data-start="13.34" data-duration="1.47"><p class="cap"><span id="cap-12-t">Chaque cadeau est</span></p></div>
+    <div id="cap-13" class="clip cg" data-start="14.81" data-duration="0.94"><p class="cap big"><span id="cap-13-t">emballé,</span></p></div>
+    <div id="cap-14" class="clip cg" data-start="15.75" data-duration="0.97"><p class="cap big"><span id="cap-14-t">trié,</span></p></div>
+    <div id="cap-15" class="clip cg" data-start="16.72" data-duration="0.76"><p class="cap big"><span id="cap-15-t">chargé,</span></p></div>
+    <div id="cap-16" class="clip cg" data-start="17.94" data-duration="1.68"><p class="cap"><span id="cap-16-t">puis le traîneau</span></p></div>
+    <div id="cap-17" class="clip cg" data-start="19.62" data-duration="0.74"><p class="cap big"><span id="cap-17-t">décolle.</span></p></div>
+    <div id="cap-18" class="clip cg" data-start="20.84" data-duration="1.16"><p class="cap"><span id="cap-18-t">Toit après toit…</span></p></div>
+    <div id="cap-19" class="clip cg" data-start="22.65" data-duration="1.84"><p class="cap"><span id="cap-19-t">cheminée après cheminée…</span></p></div>
+    <div id="cap-20" class="clip cg" data-start="29.47" data-duration="0.96"><p class="cap"><span id="cap-20-t">jusqu'au pied</span></p></div>
+    <div id="cap-21" class="clip cg" data-start="30.43" data-duration="1.04"><p class="cap"><span id="cap-21-t">du bon sapin.</span></p></div>
+    <div id="cap-22" class="clip cg" data-start="32.64" data-duration="1.12"><p class="cap"><span id="cap-22-t">Derrière la magie,</span></p></div>
+    <div id="cap-23" class="clip cg" data-start="34.21" data-duration="1.46"><p class="cap"><span id="cap-23-t">il y a un système.</span></p></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // [text id, start, end, fades out because a gap follows]
+      const G = [
+        ["cap-01-t", 0.44, 1.75, 0],
+        ["cap-02-t", 1.75, 3.44, 1],
+        ["cap-03-t", 3.94, 5.21, 0],
+        ["cap-04-t", 5.21, 5.97, 1],
+        ["cap-05-t", 6.04, 7.05, 0],
+        ["cap-06-t", 7.05, 8.02, 0],
+        ["cap-07-t", 8.02, 9.03, 0],
+        ["cap-08-t", 9.03, 9.88, 0],
+        ["cap-09-t", 9.88, 10.77, 1],
+        ["cap-10-t", 11.27, 12.43, 0],
+        ["cap-11-t", 12.43, 13.23, 1],
+        ["cap-12-t", 13.34, 14.81, 0],
+        ["cap-13-t", 14.81, 15.75, 0],
+        ["cap-14-t", 15.75, 16.72, 0],
+        ["cap-15-t", 16.72, 17.48, 1],
+        ["cap-16-t", 17.94, 19.62, 0],
+        ["cap-17-t", 19.62, 20.36, 1],
+        ["cap-18-t", 20.84, 22.0, 1],
+        ["cap-19-t", 22.65, 24.49, 1],
+        ["cap-20-t", 29.47, 30.43, 0],
+        ["cap-21-t", 30.43, 31.47, 1],
+        ["cap-22-t", 32.64, 33.76, 1],
+        ["cap-23-t", 34.21, 35.67, 1],
+      ];
+      G.forEach(([id, a, b, out]) => {
+        // each group pops up from just under its line; one followed by a gap fades away
+        tl.fromTo("#" + id, { y: 18, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.16, ease: "power3.out" }, a);
+        if (out) tl.to("#" + id, { opacity: 0, duration: 0.12, ease: "power2.in" }, b - 0.12);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
