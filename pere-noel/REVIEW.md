@@ -43,6 +43,9 @@ Pistes non retenues (voir `STORYLINES.md`) : B « Zoom infini » et C « La tour
   - le repli 34,6 → 37,4 s ;
   - la carte de fin (38,6 / 39,5 / 40,25 s) ;
   - la planche téléphone à 360 px.
+- **Rendu final** : 40,5 s, 1 215 images, H.264 + AAC 48 kHz, 44,8 Mo, 18 min de calcul (WebGL logiciel).
+  - Image : cinq images extraites du MP4 (0,45 / 9,5 / 22,5 / 31,5 / 39,5 s), conformes aux snapshots.
+  - Son du mixage : −14,1 LUFS intégrés, crête vraie −1,1 dBFS, plage de loudness 8,9 LU.
 - **Son : mesuré, pas écouté.**
   - Voix : −17,4 LUFS, jouée à 0,85.
   - Musique : automatisée à 0,34 sous la voix, 0,8 sur la respiration et le tutti.
