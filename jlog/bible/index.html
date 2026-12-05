@@ -269,8 +269,9 @@ td.bg{white-space:nowrap}
   document.getElementById("prev").addEventListener("click", () => { setPlay(false); t = Math.max(0, Math.round(t * FPS - 1) / FPS); show(); });
   document.getElementById("next").addEventListener("click", () => { setPlay(false); t = Math.min(END, Math.round(t * FPS + 1) / FPS); show(); });
   const start = () => {
-    try { logo = window.JLOGLogo(svg, { id: "bl" }); document.getElementById("wait").remove(); }
-    catch (e) { document.getElementById("wait").textContent = "Le logo n'a pas pu se charger."; return; }
+    const wait = document.getElementById("wait");
+    try { svg.innerHTML = ""; logo = window.JLOGLogo(svg, { id: "bl" }); if (wait) wait.remove(); }
+    catch (e) { if (wait) wait.textContent = "Le logo n'a pas pu se charger."; return; }
     if (!playing) { t = 3.6; setPlay(false); }
     show(); requestAnimationFrame(tick);
   };
