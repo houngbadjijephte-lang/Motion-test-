@@ -1,7 +1,7 @@
 /* JLOG emblem animation, after the logo reference: a dot rises, runs as a stroke, the wings' outline is drawn
    and erased, the wings fill from their tips, the globe turns into place, J and R slam in with blue and plum
    echoes, a chrome light sweeps, the emblem shrinks to its lockup.
-   JLOGLogo(svg) builds the nodes inside an <svg viewBox="0 0 1920 1080"> and returns { render(t), T }.
+   JLOGLogo(svg, { id, times }) builds the nodes inside an <svg viewBox="0 0 1920 1080"> and returns { render(t), T }.
    render(t) is a pure function of time in seconds (seek anywhere, in any order). Needs d3-geo, topojson-client
    and window.JLOG_LAND (world-atlas land-50m). The wing silhouette is traced from the brand's emblem PNG. */
 (function () {
@@ -37,6 +37,9 @@
   window.JLOGLogo = function (svg, opt) {
     opt = opt || {};
     var id = opt.id || "jl";
+    // the late events can be re-timed to a cut (the film tightens them to land before its first downbeat)
+    var TM = opt.times || {};
+    var T_SLAM = TM.slam || [2.36, 2.4], T_SWEEP = TM.sweep || [2.86, 3.16], T_LOCK = TM.lock || [3.02, 3.3], T_LABEL = TM.label || [3.28, 3.56];
     var defs = el("defs", {}, svg);
     var g;
     g = el("radialGradient", { id: id + "-spot", cx: "50%", cy: "50%", r: "62%" }, defs); stops(g, [[0, "#26282c"], [0.55, "#0d0e10"], [1, "#000"]]);
@@ -130,7 +133,7 @@
       } else dot.setAttribute("r", 18);
 
       // emblem placement: full size, then the lockup (x0.42) from 3.02
-      var lock = p3io(seg(t, 3.02, 3.3));
+      var lock = p3io(seg(t, T_LOCK[0], T_LOCK[1]));
       var k = S * lerp(1, 0.42, lock);
       em.setAttribute("transform", "translate(960 " + lerp(540, 520, lock) + ") scale(" + k + ") translate(" + (-152.5) + " " + (-40.5) + ")");
 
@@ -166,15 +169,15 @@
         L.e1.setAttribute("transform", "translate(" + x(t - 0.035) + " 0)"); L.e1.setAttribute("opacity", vis * (1 - seg(t, t0 + 0.2, t0 + 0.34)));
         L.e2.setAttribute("transform", "translate(" + x(t - 0.07) + " 0)"); L.e2.setAttribute("opacity", vis * (1 - seg(t, t0 + 0.22, t0 + 0.38)));
       }
-      slam(LJ, -1, 2.36); slam(LR, 1, 2.4);
+      slam(LJ, -1, T_SLAM[0]); slam(LR, 1, T_SLAM[1]);
 
       // 2.86 - 3.16 a chrome light sweeps left to right across the emblem
-      var sw = seg(t, 2.86, 3.16);
+      var sw = seg(t, T_SWEEP[0], T_SWEEP[1]);
       sweep.setAttribute("opacity", sw > 0 && sw < 1 ? 1 : 0);
       sweepG.setAttribute("gradientTransform", "translate(" + lerp(-110, 330, p2o(sw)) + " 0) skewX(-20)");
 
       // 3.28 - 3.56 the label rises under the lockup
-      var lb = p3o(seg(t, 3.28, 3.56));
+      var lb = p3o(seg(t, T_LABEL[0], T_LABEL[1]));
       label.setAttribute("opacity", lb); label.setAttribute("y", lerp(712, 690, lb));
     }
     return { render: render, T: 3.6 };

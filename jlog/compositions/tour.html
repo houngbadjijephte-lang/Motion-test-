@@ -1,0 +1,215 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #tour-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #tour-map { position: absolute; left: 0; top: 0; width: 4369px; height: 1734px; }
+    #tour-route { position: absolute; left: 0; top: 0; width: 4369px; height: 1734px; overflow: visible; }
+    #tour-route .pre { fill: none; stroke: #6d727a; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 12; opacity: 0.7; }
+    #tour-route .leg { fill: none; stroke: #1f50d0; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    .tour-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-shadow: 0 0 0 2px #8c9299; }
+    .tour-ring { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; opacity: 0;
+      box-shadow: 0 0 0 2px #f4f5f7, 0 0 30px rgba(244, 245, 247, 0.45); }
+    .tour-ring::after { content: ""; position: absolute; left: 19px; top: 19px; width: 22px; height: 22px; border-radius: 50%; background: #f4f5f7; }
+    #tour-vig { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0, rgba(0, 0, 0, 0) 240px),
+      radial-gradient(70% 80% at 60% 42%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.88) 100%); }
+    #tour-bag { left: 452px; top: 470px; height: 510px; }
+    #tour-head { left: 120px; top: 84px; font-size: 62px; }
+    #tour-sub { left: 124px; top: 166px; font-size: 28px; }
+    #tour-pills { position: absolute; left: 1250px; top: 186px; width: 0; height: 0; }
+    #tour-pills .pill { left: 0; top: 0; opacity: 0; font-size: 30px; }
+    #tour-ticket { left: 1250px; top: 958px; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="tour" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="tour-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="tour-mbf" stdDeviation="0 0" /></filter>
+      <filter id="tour-cb" x="-0.1" y="-0.1" width="1.2" height="1.2" color-interpolation-filters="sRGB"><feGaussianBlur id="tour-cbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="tour-lens">
+      <div class="spot"></div>
+      <div id="tour-cam">
+        <div class="world" id="tour-world">
+          <!-- tools/map.cjs: the land as a chrome dot matrix, Mercator, the same projection as the storyboard -->
+          <img id="tour-map" src="assets/tour/map.png" alt="World map in dots" />
+          <svg id="tour-route" viewBox="0 0 4369 1734" aria-hidden="true">
+            <path class="pre" d="M1462.8,702.8 Q1488.1,678.4 1523.2,675.8" />
+            <path class="pre" d="M1523.2,675.8 Q1533.2,709.1 1518.6,744.1" />
+            <path class="pre" d="M1518.6,744.1 Q1507.2,750.6 1487.1,768.4" />
+            <path class="pre" d="M1487.1,768.4 Q1460.9,788.0 1410.6,835.1" />
+            <path class="pre" d="M1410.6,835.1 Q1449.7,875.2 1454.3,931.0" />
+            <path class="pre" d="M1454.3,931.0 Q1828.4,623.1 2312.9,624.3" />
+            <path class="pre" d="M2312.9,624.3 Q2411.2,880.5 2323.6,1140.5" />
+            <path class="pre" d="M2323.6,1140.5 Q2318.9,1139.5 2313.6,1142.0" />
+            <path class="pre" d="M2313.6,1142.0 Q2282.1,1135.3 2246.8,1152.6" />
+            <path class="pre" d="M2246.8,1152.6 Q2266.2,1144.2 2286.5,1150.1" />
+            <path class="pre" d="M2286.5,1150.1 Q2882.4,730.0 3609.3,786.2" />
+            <path class="leg" id="tour-l0" pathLength="1" d="M1462.8,702.8 Q1488.1,678.4 1523.2,675.8" />
+            <path class="leg" id="tour-l1" pathLength="1" d="M1523.2,675.8 Q1533.2,709.1 1518.6,744.1" />
+            <path class="leg" id="tour-l2" pathLength="1" d="M1518.6,744.1 Q1507.2,750.6 1487.1,768.4" />
+            <path class="leg" id="tour-l3" pathLength="1" d="M1487.1,768.4 Q1460.9,788.0 1410.6,835.1" />
+            <path class="leg" id="tour-l4" pathLength="1" d="M1410.6,835.1 Q1449.7,875.2 1454.3,931.0" />
+            <path class="leg" id="tour-l5" pathLength="1" d="M1454.3,931.0 Q1828.4,623.1 2312.9,624.3" />
+            <path class="leg" id="tour-l6" pathLength="1" d="M2312.9,624.3 Q2411.2,880.5 2323.6,1140.5" />
+            <path class="leg" id="tour-l7" pathLength="1" d="M2323.6,1140.5 Q2318.9,1139.5 2313.6,1142.0" />
+            <path class="leg" id="tour-l8" pathLength="1" d="M2313.6,1142.0 Q2282.1,1135.3 2246.8,1152.6" />
+            <path class="leg" id="tour-l9" pathLength="1" d="M2246.8,1152.6 Q2266.2,1144.2 2286.5,1150.1" />
+            <path class="leg" id="tour-l10" pathLength="1" d="M2286.5,1150.1 Q2882.4,730.0 3609.3,786.2" />
+          </svg>
+          <i class="tour-dot" id="tour-c0" style="left: 1462.8px; top: 702.8px"></i><span class="tour-ring" id="tour-r0" style="left: 1462.8px; top: 702.8px"></span>
+          <i class="tour-dot" id="tour-c1" style="left: 1523.2px; top: 675.8px"></i><span class="tour-ring" id="tour-r1" style="left: 1523.2px; top: 675.8px"></span>
+          <i class="tour-dot" id="tour-c2" style="left: 1518.6px; top: 744.1px"></i><span class="tour-ring" id="tour-r2" style="left: 1518.6px; top: 744.1px"></span>
+          <i class="tour-dot" id="tour-c3" style="left: 1487.1px; top: 768.4px"></i><span class="tour-ring" id="tour-r3" style="left: 1487.1px; top: 768.4px"></span>
+          <i class="tour-dot" id="tour-c4" style="left: 1410.6px; top: 835.1px"></i><span class="tour-ring" id="tour-r4" style="left: 1410.6px; top: 835.1px"></span>
+          <i class="tour-dot" id="tour-c5" style="left: 1454.3px; top: 931px"></i><span class="tour-ring" id="tour-r5" style="left: 1454.3px; top: 931px"></span>
+          <i class="tour-dot" id="tour-c6" style="left: 2312.9px; top: 624.3px"></i><span class="tour-ring" id="tour-r6" style="left: 2312.9px; top: 624.3px"></span>
+          <i class="tour-dot" id="tour-c7" style="left: 2323.6px; top: 1140.5px"></i><span class="tour-ring" id="tour-r7" style="left: 2323.6px; top: 1140.5px"></span>
+          <i class="tour-dot" id="tour-c8" style="left: 2313.6px; top: 1142px"></i><span class="tour-ring" id="tour-r8" style="left: 2313.6px; top: 1142px"></span>
+          <i class="tour-dot" id="tour-c9" style="left: 2246.8px; top: 1152.6px"></i><span class="tour-ring" id="tour-r9" style="left: 2246.8px; top: 1152.6px"></span>
+          <i class="tour-dot" id="tour-c10" style="left: 2286.5px; top: 1150.1px"></i><span class="tour-ring" id="tour-r10" style="left: 2286.5px; top: 1150.1px"></span>
+          <i class="tour-dot" id="tour-c11" style="left: 3609.3px; top: 786.2px"></i><span class="tour-ring" id="tour-r11" style="left: 3609.3px; top: 786.2px"></span>
+        </div>
+      </div>
+      <div id="tour-vig"></div>
+      <img class="bag" id="tour-bag" src="assets/bag/bag-skyline.png" alt="Engine Bag held up, flying the route" />
+      <div class="title" id="tour-head"><span class="w"><span id="tour-h1">Engine</span></span> <span class="w"><span id="tour-h2">Bag</span></span> <span class="w"><span id="tour-h3">World</span></span> <span class="w"><span id="tour-h4">Tour</span></span></div>
+      <div class="small mute" id="tour-sub"><span class="w"><span id="tour-s1">12 cities · 4 continents</span></span></div>
+      <div id="tour-pills">
+        <span class="pill dark" id="tour-p0">Toronto</span>
+        <span class="pill dark" id="tour-p1">Montréal</span>
+        <span class="pill dark" id="tour-p2">New York</span>
+        <span class="pill dark" id="tour-p3">Washington</span>
+        <span class="pill dark" id="tour-p4">Atlanta</span>
+        <span class="pill dark" id="tour-p5">Miami</span>
+        <span class="pill dark" id="tour-p6">Paris</span>
+        <span class="pill dark" id="tour-p7">Lagos</span>
+        <span class="pill dark" id="tour-p8">Cotonou</span>
+        <span class="pill dark" id="tour-p9">Abidjan</span>
+        <span class="pill dark" id="tour-p10">Accra</span>
+        <span class="pill dark" id="tour-p11">Seoul</span>
+      </div>
+      <span class="pill fill" id="tour-ticket">Your ticket →</span>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 7. WORLD TOUR (18.99 - 25.85 s, bars 8-10). Whip in: the world in chrome dots. One city per beat in the poster's
+      // order: its dot lights, the blue line joins it to the last one, its name pops in the pill, the ticket glows.
+      // The camera rides the route; two long blurred hops (the Atlantic, then Asia). The bag takes off from the bottom
+      // and banks on every hop. Then everything whips left into the dark.
+      const ID = "tour", D = 6.8572, B = 60 / 105;
+      const SEAM_IN = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
+      const SEAM_OUT = { type: "whip", dir: -1, dist: 1170, dur: 0.2858 };
+      const CAM = [[0, 960, 540, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      // the twelve cities in map pixels (assets/tour/map.json); one per beat from the cut
+      const C = [[1462.8, 702.8], [1523.2, 675.8], [1518.6, 744.1], [1487.1, 768.4], [1410.6, 835.1], [1454.3, 931],
+        [2312.9, 624.3], [2323.6, 1140.5], [2313.6, 1142], [2246.8, 1152.6], [2286.5, 1150.1], [3609.3, 786.2]];
+      const TI = C.map((_, i) => i * B);
+      const HOP = C.map((_, i) => (i === 6 || i === 11 ? 0.4 : 0.3)); // the hop that arrives on city i
+      const ROWS = [[0, ...C[0]]];
+      for (let i = 1; i < C.length; i++) ROWS.push([TI[i] - HOP[i], ...C[i - 1]], [TI[i], ...C[i], "io3"]);
+      const posAt = (t) => path(ROWS, t, 2);
+      const zoomAt = (t) => Math.exp(Math.log(1.07) * cl(t / D));
+      // the active city sits at (1250, 330) on screen
+      function tourCam(t) { const p = posAt(t), z = zoomAt(t); return [p[0] - 290 / z, p[1] + 210 / z, z]; }
+      function vel(t) { const a = posAt(t - 1 / 60), b = posAt(t + 1 / 60), z = zoomAt(t); return [(b[0] - a[0]) * 30 * z, (b[1] - a[1]) * 30 * z]; }
+
+      const legs = C.slice(1).map((_, i) => $("l" + i));
+      const dots = C.map((_, i) => $("c" + i)), rings = C.map((_, i) => $("r" + i)), pills = C.map((_, i) => $("p" + i));
+      const cam = $("cam"), cbf = $("cbf"), bag = $("bag"), ticket = $("ticket");
+      const active = (t) => Math.max(0, Math.min(C.length - 1, Math.floor((t + 1e-6) / B)));
+
+      const tl = gsap.timeline({ paused: true });
+      ["#tour-h1", "#tour-h2", "#tour-h3", "#tour-h4"].forEach((el, k) => {
+        gsap.set(el, { yPercent: 110 });
+        tl.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, 0.1 + 0.05 * k);
+      });
+      gsap.set("#tour-s1", { yPercent: 110 });
+      tl.fromTo("#tour-s1", { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, B);
+
+      function scene(t) {
+        const c = tourCam(t);
+        placeWorld(c);
+        const [vx, vy] = vel(t);
+        const sx = Math.min(30, Math.abs(vx) / 120), sy = Math.min(30, Math.abs(vy) / 120);
+        if (sx > 0.4 || sy > 0.4) { cbf.setAttribute("stdDeviation", `${sx.toFixed(1)} ${sy.toFixed(1)}`); cam.style.filter = "url(#tour-cb)"; }
+        else cam.style.filter = "none";
+        const a = active(t);
+        // the route: the leg into city i+1 draws in blue during the hop, then turns white when the next one starts
+        legs.forEach((el, i) => {
+          const end = TI[i + 1], start = end - HOP[i + 1];
+          el.style.strokeDashoffset = (1 - EZ.io3(seg(t, start, end))).toFixed(4);
+          const old = i + 2 < C.length && t >= TI[i + 2] - HOP[i + 2];
+          el.style.stroke = old ? "#dcdfe3" : "#1f50d0";
+          el.style.strokeWidth = old ? "2.5" : "4";
+        });
+        // the cities: upcoming rings, the active one lit, the passed ones white
+        C.forEach((_, i) => {
+          dots[i].style.background = i < a ? "#dcdfe3" : "transparent";
+          dots[i].style.boxShadow = i < a ? "none" : "0 0 0 2px #8c9299";
+          const on = t >= TI[i] && (i === C.length - 1 || t < TI[i + 1] + 0.15);
+          const pop = EZ.o3(seg(t, TI[i], TI[i] + 0.2)), off = i < C.length - 1 ? seg(t, TI[i + 1], TI[i + 1] + 0.15) : 0;
+          rings[i].style.opacity = on ? (1 - off).toFixed(3) : "0";
+          rings[i].style.transform = `scale(${(0.4 + 0.6 * pop).toFixed(3)})`;
+          pills[i].style.opacity = i === a ? "1" : "0";
+          pills[i].style.transform = `translate(-50%,0) scale(${(0.82 + 0.18 * EZ.o3(seg(t, TI[i], TI[i] + 0.22))).toFixed(3)})`;
+        });
+        const g = 1 - EZ.o2(seg(t, TI[a], TI[a] + 0.45));
+        ticket.style.boxShadow = `0 0 ${(12 + 40 * g).toFixed(1)}px rgba(244,245,247,${(0.15 + 0.5 * g).toFixed(3)})`;
+        ticket.style.transform = `translate(-50%,0) scale(${(1 + 0.04 * g).toFixed(3)})`;
+        // the bag takes off from the bottom, nose up, then banks into every hop
+        const lift = EZ.o3(seg(t, 0, B));
+        const bx = Math.max(-1, Math.min(1, vx / 2500)), by = Math.max(-1, Math.min(1, vy / 2500));
+        const rot = -14 + 10 * lift - 7 * bx + 4 * by;
+        bag.style.transform = `translate(${(26 * bx).toFixed(1)}px,${(620 * (1 - lift) - 18 * Math.hypot(bx, by)).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+      }
+      function render(t) { scene(t); lensAt(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

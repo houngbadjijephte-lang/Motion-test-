@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #choose-spot { opacity: 0; }
+    .choose-line { position: absolute; left: 0; top: 470px; width: 1920px; text-align: center; font-size: 104px; padding-left: 0.14em; }
+    .choose-line span { display: inline-block; opacity: 0; }
+    #choose-lp { color: #86147a; filter: blur(10px); }
+    #choose-lb { color: #1f50d0; filter: blur(6px); }
+    #choose-bagw { position: absolute; left: 570px; top: 292px; width: 786.93px; height: 730px; }
+    #choose-bag { left: 0; top: 0; width: 786.93px; height: 730px; }
+    /* the blade disc of the real photo, as a rotating copy under a soft round mask that stops inside the lip */
+    #choose-spin { position: absolute; left: 0; top: 0; width: 786.93px; height: 730px;
+      -webkit-mask-image: radial-gradient(290px 280px at 366px 372px, #000 72%, rgba(0, 0, 0, 0) 100%);
+      mask-image: radial-gradient(290px 280px at 366px 372px, #000 72%, rgba(0, 0, 0, 0) 100%); }
+    #choose-spin img { position: absolute; left: 0; top: 0; width: 786.93px; height: 730px; transform-origin: 364.4px 370.1px; }
+  </style>
+  <div id="root" data-composition-id="choose" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="choose-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="choose-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="choose-lens">
+      <div class="spot" id="choose-spot"></div>
+      <div class="world" id="choose-world">
+        <div id="choose-bagw">
+          <img class="bag" id="choose-bag" src="assets/bag/bag-face.png" alt="Engine Bag, the turbine face" />
+          <div id="choose-spin" aria-hidden="true">
+            <img src="assets/bag/bag-face.png" alt="" /><img src="assets/bag/bag-face.png" alt="" /><img src="assets/bag/bag-face.png" alt="" /><img src="assets/bag/bag-face.png" alt="" /><img src="assets/bag/bag-face.png" alt="" />
+          </div>
+        </div>
+        <div id="choose-words">
+          <div class="title choose-line" id="choose-lp" aria-hidden="true"><span>Choose</span> <span>your</span> <span>city</span></div>
+          <div class="title choose-line" id="choose-lb" aria-hidden="true"><span>Choose</span> <span>your</span> <span>city</span></div>
+          <div class="title choose-line" id="choose-lw"><span>Choose</span> <span>your</span> <span>city</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 8. CHOOSE YOUR CITY (25.85 - 28.13 s, bar 11). Whip in on black: CHOOSE, YOUR, CITY slam one per half-beat with
+      // their echoes. The real turbine comes back from the right and lands on 26.99 s with the light; the words make room.
+      // Its blades spin up, and the camera plunges into the cone, faster and faster, until blades fill the frame: the cut
+      // to the poster's own turbine, at the same place and size.
+      const ID = "choose", D = 2.2857, B = 60 / 105;
+      const SEAM_IN = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
+      const SEAM_OUT = null;
+      const HUB = [570 + 364.4, 292 + 370.1];
+      const CAM = [[0, 960, 540, 0], [2 * B, 960, 540, 0], [D, HUB[0], HUB[1], Math.log(2.3), "i3"]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      const layers = ["lw", "lb", "lp"].map((s) => [...$(s).querySelectorAll("span")]);
+      const LAG = [0, 0.04, 0.08], BASE = [1, 0.55, 0.4];
+      const words = $("words"), bagw = $("bagw"), spot = $("spot");
+      const spins = [...$("spin").querySelectorAll("img")];
+            // blade speed: 60 deg/s as it lands, 1100 deg/s at the cut
+      const omega = (t) => 60 + 1040 * seg(t, B, D) ** 2;
+      const theta = (t) => (t < B ? 60 * (t - B) : 60 * (t - B) + (1040 * (D - B) * seg(t, B, D) ** 3) / 3);
+
+      const tl = gsap.timeline({ paused: true });
+      function scene(t) {
+        // the three words, one per half-beat: each lands from 1.45x with a blue then plum echo
+        layers.forEach((spans, L) => spans.forEach((el, k) => {
+          const t0 = k * B / 2 + LAG[L];
+          const s = 1.45 - 0.45 * EZ.i3(seg(t, t0, t0 + 0.1));
+          const o = t < t0 ? 0 : L === 0 ? 1 : BASE[L] * (1 - seg(t, t0 + 0.1, t0 + 0.3));
+          el.style.opacity = o.toFixed(3);
+          el.style.transform = `scale(${s.toFixed(4)})`;
+        }));
+        words.style.transform = `translateY(${(-354 * EZ.io3(seg(t, 0.62, 1.1))).toFixed(1)}px)`;
+        spot.style.opacity = EZ.o2(seg(t, B, 2 * B)).toFixed(3);
+        bagw.style.transform = `translateX(${(1400 * (1 - EZ.o3(seg(t, B, 2 * B)))).toFixed(1)}px)`;
+        // the blades: five copies spread over one frame of rotation, averaged
+        const th = theta(t), d = omega(t) / 30 / spins.length;
+        spins.forEach((el, j) => {
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `rotate(${(th - j * d).toFixed(3)}deg)`;
+        });
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t, 14 * seg(t, D - 0.45, D) ** 2); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

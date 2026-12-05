@@ -1,0 +1,263 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #gallery-wm { position: absolute; left: 0; top: 448px; width: 1920px; text-align: center; font-size: 200px; padding-left: 0.14em;
+      font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; color: #1d1f23; line-height: 1; }
+    .gallery-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #gallery-box { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .gallery-it { position: absolute; }
+    .gallery-v { position: absolute; left: 480px; top: 180px; width: 960px; height: 720px; }
+    .gallery-v video { position: absolute; left: 0; top: 0; width: 960px; height: 720px; object-fit: cover; }
+    .gallery-arrow { position: absolute; top: 494px; width: 92px; height: 92px; border-radius: 50%; background: #f4f5f7; display: grid; place-items: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
+    #gallery-dots i { position: absolute; top: 950px; height: 12px; border-radius: 6px; }
+    #gallery-side { left: 340px; top: 220px; height: 640px; }
+    .gallery-slam { left: 890px; top: 272px; font-size: 112px; }
+    #gallery-sb { color: #1f50d0; filter: blur(5px); opacity: 0; }
+    #gallery-sp { color: #86147a; filter: blur(8px); opacity: 0; }
+    #gallery-by { left: 896px; top: 404px; font-size: 28px; }
+    #gallery-sent { position: absolute; left: 894px; top: 480px; font-size: 42px; line-height: 1.35; font-weight: 400; white-space: nowrap; }
+    #gallery-btns { position: absolute; left: 894px; top: 680px; display: flex; gap: 22px; }
+    #gallery-btns .pill { position: relative; font-size: 28px; letter-spacing: 0.16em; padding: 0 34px; }
+    #gallery-under { left: 0; top: 944px; width: 1920px; text-align: center; font-size: 28px; letter-spacing: 0.5em; padding-left: 0.5em; }
+    #gallery-flash { background: #f4f5f7; }
+  </style>
+  <div id="root" data-composition-id="gallery" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="gallery-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="gallery-mbf" stdDeviation="0 0" /></filter>
+      <filter id="gallery-cb" x="-0.1" y="0" width="1.2" height="1" color-interpolation-filters="sRGB"><feGaussianBlur id="gallery-cbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="gallery-lens">
+      <div class="spot"></div>
+      <div class="world" id="gallery-world">
+        <div id="gallery-wm" aria-hidden="true">Engine Bag</div>
+        <!-- the rounded frame (shots 4 and 5) that widens into the black card (shot 6) -->
+        <svg class="gallery-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gallery-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0e10" /><stop offset="0.6" stop-color="#050506" /><stop offset="1" stop-color="#0a0b0c" /></linearGradient>
+          </defs>
+          <rect id="gallery-fill" x="480" y="180" width="960" height="720" rx="64" fill="url(#gallery-card)" opacity="0" />
+        </svg>
+        <div id="gallery-box">
+          <img class="bag gallery-it" id="gallery-i0" src="assets/bag/bag-close.png" style="left: 580px; top: 252.35px; width: 760px" alt="Engine Bag, close-up on the turbine" />
+          <img class="bag gallery-it" id="gallery-i1" src="assets/bag/bag-lift.png" style="left: 613.05px; top: 240px; height: 600px" alt="Engine Bag, the leather lifted" />
+          <img class="bag gallery-it" id="gallery-i2" src="assets/bag/bag-star.png" style="left: 665.55px; top: 240px; height: 600px" alt="Engine Bag on the star" />
+          <img class="bag gallery-it" id="gallery-i3" src="assets/bag/bag-face.png" style="left: 636.6px; top: 240px; height: 600px" alt="Engine Bag, the turbine face" />
+          <img class="bag gallery-it" id="gallery-i4" src="assets/bag/bag-skyline.png" style="left: 580px; top: 246.2px; width: 760px" alt="Engine Bag held up against the skyline" />
+          <img class="bag gallery-it" id="gallery-i5" src="assets/bag/bag-side.png" style="left: 745.85px; top: 240px; height: 600px" alt="Engine Bag from the side" />
+          <img class="bag gallery-it" id="gallery-i6" src="assets/bag/bag-carry.png" style="left: 721.45px; top: 240px; height: 600px" alt="Engine Bag carried" />
+          <img class="bag gallery-it" id="gallery-i7" src="assets/bag/bag-day.png" style="left: 659.25px; top: 240px; height: 600px" alt="Engine Bag from the front" />
+          <!-- the night in Washington: one clip per beat -->
+          <div class="gallery-v" id="gallery-i8"><video id="gallery-n0" class="clip" src="assets/footage/night-turbine.mp4" data-start="4.5714" data-duration="0.5715" data-media-start="0.2" data-track-index="3" muted playsinline></video></div>
+          <div class="gallery-v" id="gallery-i9"><video id="gallery-n1" class="clip" src="assets/footage/night-spin.mp4" data-start="5.1429" data-duration="0.5714" data-media-start="0.6" data-track-index="3" muted playsinline></video></div>
+          <div class="gallery-v" id="gallery-i10"><video id="gallery-n2" class="clip" src="assets/footage/night-tag.mp4" data-start="5.7143" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+          <div class="gallery-v" id="gallery-i11"><video id="gallery-n3" class="clip" src="assets/footage/night-ground.mp4" data-start="6.2857" data-duration="0.5715" data-media-start="0.15" data-track-index="3" muted playsinline></video></div>
+          <!-- the card -->
+          <img class="bag abs" id="gallery-side" src="assets/bag/bag-side.png" alt="Engine Bag from the side" />
+          <div class="slam gallery-slam" id="gallery-sp" aria-hidden="true">ENGINE BAG</div>
+          <div class="slam gallery-slam" id="gallery-sb" aria-hidden="true">ENGINE BAG</div>
+          <div class="slam gallery-slam" id="gallery-slam">ENGINE BAG</div>
+          <div class="small mute" id="gallery-by">JLOG FLY</div>
+          <div id="gallery-sent">
+            <span class="w"><span id="gallery-s1">Presented at JLOG EXPO</span></span><br />
+            <span class="w"><span id="gallery-s2">with the new collection.</span></span>
+          </div>
+          <div id="gallery-btns">
+            <span class="pill out" id="gallery-choose">Choose your city</span>
+            <span class="pill fill" id="gallery-ticket">Your ticket →</span>
+          </div>
+        </div>
+        <svg class="gallery-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gallery-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="0.35" stop-color="#8c9299" /><stop offset="0.55" stop-color="#f4f5f7" /><stop offset="1" stop-color="#6d727a" /></linearGradient>
+            <filter id="gallery-gl" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="14" /></filter>
+          </defs>
+          <rect id="gallery-glow" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="#f4f5f7" stroke-width="10" filter="url(#gallery-gl)" opacity="0" />
+          <rect id="gallery-edge" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="url(#gallery-chrome)" stroke-width="3" />
+          <rect id="gallery-neon" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="#f4f5f7" stroke-width="2.5" opacity="0" />
+        </svg>
+        <div class="gallery-arrow" id="gallery-al" style="left: 434px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg></div>
+        <div class="gallery-arrow" id="gallery-ar" style="left: 1394px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg></div>
+        <div id="gallery-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="small mute" id="gallery-under">JLOG FLY</div>
+      </div>
+      <div class="flash" id="gallery-flash"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 4 + 5 + 6. THE VIEWS, THE NIGHT, THE CARD (9.85 - 18.99 s, bars 4-7), one scene so the frame persists.
+      // The close-up lands in a rounded frame whose chrome edge draws itself. On every beat the › arrow presses and the next
+      // real view slides in from the right (8 photos, then the 4 night clips from Washington). Then the frame widens into a
+      // black card with a lit edge: the side view, ENGINE BAG, the sentence, two buttons; CHOOSE YOUR CITY presses on the
+      // beat with a two-frame white flash, and the whole card whips left into the world tour.
+      const ID = "gallery", D = 9.1428, B = 60 / 105;
+      const SEAM_IN = { type: "zout", dur: 0.3 };
+      const SEAM_OUT = { type: "whip", dir: -1, dist: 1170, dur: 0.2858 };
+      const CAM = [[0, 960, 540, 0], [15.5 * B, 960, 540, Math.log(1.08), "lin"]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      const N = 12, T_MORPH = 11.5 * B, T_CARD = 12 * B;
+      const items = Array.from({ length: N }, (_, k) => $("i" + k));
+      const box = $("box"), cbf = $("cbf");
+      const rects = ["fill", "glow", "edge", "neon"].map((s) => $(s));
+      const edge = $("edge"), al = $("al"), ar = $("ar"), dots = [...document.querySelectorAll("#gallery-dots i")];
+      const side = $("side"), slam = $("slam"), sb = $("sb"), sp = $("sp");
+
+      const tl = gsap.timeline({ paused: true });
+      // the card: the maker under the title, the sentence on the half-beat, the two buttons, the press
+      gsap.set("#gallery-by", { y: 16, opacity: 0 });
+      tl.fromTo("#gallery-by", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 12.5 * B + 0.12);
+      [["#gallery-s1", 13 * B], ["#gallery-s2", 13.5 * B]].forEach(([el, at]) => {
+        gsap.set(el, { yPercent: 110 });
+        tl.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, at);
+      });
+      [["#gallery-choose", 14 * B], ["#gallery-ticket", 14.5 * B]].forEach(([el, at]) => {
+        gsap.set(el, { scale: 0.7, opacity: 0 });
+        tl.fromTo(el, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, at);
+      });
+      tl.to("#gallery-choose", { scale: 0.9, duration: 0.08, ease: "power2.in" }, 15 * B - 0.08);
+      tl.to("#gallery-choose", { scale: 1, duration: 0.22, ease: "power2.out" }, 15 * B);
+      tl.set("#gallery-choose", { backgroundColor: "#f4f5f7", color: "#000" }, 15 * B);
+      tl.set("#gallery-flash", { opacity: 0.85 }, 15 * B);
+      tl.set("#gallery-flash", { opacity: 0 }, 15 * B + 2 / 30);
+      gsap.set("#gallery-under", { opacity: 0 });
+      tl.fromTo("#gallery-under", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 12.5 * B);
+
+      // the frame: from the 4:3 window to the card
+      const lerp = (a, b, v) => a + (b - a) * v;
+      function frameAt(t) {
+        const m = EZ.io3(seg(t, T_MORPH, T_CARD));
+        return { x: lerp(480, 190, m), y: 180, w: lerp(960, 1540, m), h: 720, r: lerp(64, 52, m), m };
+      }
+      // one item per beat (980 px clears the frame): the outgoing one leaves left in the last 0.13 s, the next one enters from the right in 0.22 s
+      function itemX(k, t) {
+        const a = k * B, b = (k + 1) * B;
+        if (t < a || t > b + 0.001) return null;
+        if (k > 0 && t < a + 0.22) return 980 * (1 - EZ.o4(seg(t, a, a + 0.22)));
+        if (t > b - 0.13) return -980 * EZ.i3(seg(t, b - 0.13, b));
+        return 0;
+      }
+      function contentBlur(t) {
+        const k = Math.round(t / B);
+        if (k < 1 || k > N) return 0;
+        const tk = k * B;
+        if (t < tk) return 22 * seg(t, tk - 0.13, tk) ** 3;
+        return k < N ? 22 * (1 - seg(t, tk, tk + 0.22)) ** 3 : 0;
+      }
+      function press(t) {
+        const k = Math.round((t + 0.13) / B);
+        if (k < 1 || k >= N) return 1;
+        const tk = k * B;
+        if (t < tk - 0.13 || t > tk + 0.2) return 1;
+        return t < tk ? 1 - 0.14 * EZ.o2(seg(t, tk - 0.13, tk)) : 0.86 + 0.14 * EZ.o2(seg(t, tk, tk + 0.2));
+      }
+      const dotOf = (k) => (k < 8 ? k : k - 8);
+      function placeDots(t, fade) {
+        const k = Math.max(0, Math.min(N - 1, Math.floor(t / B)));
+        const u = k === 0 ? 1 : EZ.o3(seg(t, k * B, k * B + 0.18));
+        const cur = dotOf(k), prev = k > 0 ? dotOf(k - 1) : -1;
+        const four = EZ.o3(seg(t, 8 * B, 8 * B + 0.2));
+        const P = dots.map((_, i) => (i < 4 ? 1 : 1 - four));
+        const A = dots.map((_, i) => (i === cur ? u : 0) + (i === prev && prev !== cur ? 1 - u : 0));
+        const W = dots.map((_, i) => (12 + 24 * A[i]) * P[i]);
+        const total = W.reduce((s, w) => s + w, 0) + 16 * P.slice(1).reduce((s, p) => s + p, 0);
+        let x = 960 - total / 2;
+        dots.forEach((d, i) => {
+          d.style.left = x.toFixed(2) + "px";
+          d.style.width = W[i].toFixed(2) + "px";
+          const c = [58, 61, 67].map((v, j) => Math.round(v + ([244, 245, 247][j] - v) * A[i]));
+          d.style.background = `rgb(${c.join(",")})`;
+          d.style.opacity = (P[i] * fade).toFixed(3);
+          x += W[i] + (i < dots.length - 1 ? 16 * P[i + 1] : 0);
+        });
+      }
+      function scene(t) {
+        const f = frameAt(t);
+        for (const r of rects) { r.setAttribute("x", f.x.toFixed(2)); r.setAttribute("width", f.w.toFixed(2)); r.setAttribute("rx", f.r.toFixed(2)); r.setAttribute("ry", f.r.toFixed(2)); }
+        // the chrome edge draws itself as the frame lands, then hands over to the lit card edge
+        const L = 2 * (f.w + f.h) - 8 * f.r + 2 * Math.PI * f.r, d = EZ.o3(seg(t, 0, 0.4));
+        edge.setAttribute("stroke-dasharray", d < 1 ? `${(L * d).toFixed(1)} ${L.toFixed(1)}` : "none");
+        edge.setAttribute("opacity", (1 - f.m).toFixed(3));
+        rects[0].setAttribute("opacity", f.m.toFixed(3));
+        rects[1].setAttribute("opacity", (0.45 * f.m).toFixed(3));
+        rects[3].setAttribute("opacity", (0.9 * f.m).toFixed(3));
+        $("wm").style.opacity = (1 - f.m).toFixed(3);
+        box.style.clipPath = `inset(${f.y}px ${(1920 - f.x - f.w).toFixed(2)}px ${(1080 - f.y - f.h).toFixed(2)}px ${f.x.toFixed(2)}px round ${f.r.toFixed(2)}px)`;
+        items.forEach((el, k) => {
+          const x = itemX(k, t);
+          el.style.opacity = x === null ? "0" : "1";
+          el.style.transform = `translateX(${(x || 0).toFixed(1)}px)`;
+        });
+        const bx = contentBlur(t);
+        if (bx > 0.4) { cbf.setAttribute("stdDeviation", `${bx.toFixed(1)} 0`); box.style.filter = "url(#gallery-cb)"; }
+        else box.style.filter = "none";
+        // the arrows ride the edges as the frame widens, and go
+        const fadeA = 1 - f.m;
+        al.style.transform = `translateX(${(f.x - 480).toFixed(1)}px)`;
+        ar.style.transform = `translateX(${(f.x + f.w - 1440).toFixed(1)}px) scale(${press(t).toFixed(3)})`;
+        al.style.opacity = ar.style.opacity = fadeA.toFixed(3);
+        placeDots(t, fadeA);
+        // the card: the side view lands, ENGINE BAG slams with its echoes
+        const sx = 220 * (1 - EZ.o4(seg(t, T_CARD, T_CARD + 0.3)));
+        side.style.opacity = t < T_CARD ? "0" : "1";
+        side.style.transform = `translateX(${sx.toFixed(1)}px)`;
+        const T_SLAM = 12.5 * B, slamX = (u) => 200 * (1 - EZ.o4(seg(u, T_SLAM, T_SLAM + 0.3)));
+        const on = t >= T_SLAM ? 1 : 0, fade = 1 - seg(t, T_SLAM + 0.3, T_SLAM + 0.5);
+        slam.style.opacity = on;
+        slam.style.transform = `translateX(${slamX(t).toFixed(1)}px)`;
+        sb.style.transform = `translateX(${(slamX(t - 0.05) + 8).toFixed(1)}px)`;
+        sp.style.transform = `translateX(${(slamX(t - 0.1) + 16).toFixed(1)}px)`;
+        sb.style.opacity = (0.55 * on * fade).toFixed(3);
+        sp.style.opacity = (0.4 * on * fade).toFixed(3);
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "seams": [
+    { "id": "logo→intro", "cut": 2.9876, "technique": "inverse zoom (pull back) on the drop: the emblem recedes, INTRODUCING arrives receding",
+      "exit": { "selector": "#logo-lens", "axis": "z", "dir": -1 }, "entry": { "selector": "#intro-lens", "axis": "z", "dir": -1 } },
+    { "id": "intro→title", "cut": 5.2734, "technique": "whip LEFT (the current)",
+      "exit": { "selector": "#intro-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#title-lens", "axis": "x", "dir": -1 } },
+    { "id": "title→gallery", "cut": 9.8448, "technique": "inverse zoom: the close-up shrinks into the rounded frame",
+      "exit": { "selector": "#title-lens", "axis": "z", "dir": -1 }, "entry": { "selector": "#gallery-lens", "axis": "z", "dir": -1 } },
+    { "id": "gallery→tour", "cut": 18.9876, "technique": "whip LEFT, launched by the CHOOSE YOUR CITY press",
+      "exit": { "selector": "#gallery-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#tour-lens", "axis": "x", "dir": -1 } },
+    { "id": "tour→choose", "cut": 25.8448, "technique": "whip LEFT into the dark",
+      "exit": { "selector": "#tour-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#choose-lens", "axis": "x", "dir": -1 } },
+    { "id": "choose→poster", "cut": 28.1305, "technique": "zoom-through match cut: the real turbine into the poster's turbine",
+      "exit": { "selector": "#choose-bag", "axis": "z", "dir": 1 }, "entry": { "selector": "#poster-img", "axis": "z", "dir": 1 } }
+  ]
+}

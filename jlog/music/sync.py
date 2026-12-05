@@ -19,6 +19,7 @@ On top of the song, the poster's sounds from the bible:
   (PARIS SOLD OUT) at 32.702 s and fades out by the end.
 
 Writes:  ../assets/music-montee.wav, ../assets/music-directe.wav  (48 kHz, 16-bit, -14 LUFS, true peak <= -1 dBTP)
+         ../assets/music-sans.wav  (the strikes and the stamp alone, at their level in the montee mix)
          score.json  (grid, shot times, cues)
 Run:     python3 sync.py
 """
@@ -196,23 +197,38 @@ score = {"bpm": BPM, "beat": BEAT, "bar": BAR, "drop": DROP, "duration": DUR, "o
          "downbeats": [round(bar(i), 4) for i in range(1, 15)], "shots": [[n, round(a, 4), round(b, 4)] for n, a, b in SHOTS],
          "cues": CUES, "cities": CITIES, "versions": {}}
 
+GAIN = {}
 for name, off in OFFSETS.items():
     i0 = int(round(off * SR))
     song = src[i0: i0 + N].copy()
     fi = int(0.03 * SR)
     song[:fi] *= np.linspace(0, 1, fi)[:, None]
     mix = song * g_duck[:, None] + fx
+    gain = 1.0
     for _ in range(3):
-        mix *= 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)
+        k = 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)
+        mix *= k
+        gain *= k
         mix = limit(mix, 10 ** (-1.6 / 20))
     tp = 20 * np.log10(true_peak(mix))
     if tp > -1.0:
         mix *= 10 ** ((-1.05 - tp) / 20)
+        gain *= 10 ** ((-1.05 - tp) / 20)
+    GAIN[name] = gain
     lufs, tp = meter.integrated_loudness(mix), 20 * np.log10(true_peak(mix))
     out = os.path.join(HERE, "..", "assets", f"music-{name}.wav")
     wavfile.write(out, SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
     score["versions"][name] = {"file": f"assets/music-{name}.wav", "excerptStart": off, "lufs": round(lufs, 1), "truePeak": round(tp, 2)}
     print(f"music-{name}.wav  {DUR:.3f}s  from excerpt {off:.3f}s  {lufs:.1f} LUFS  true peak {tp:.2f} dBTP")
+
+# the film without the song (for platforms that mute it): only the six strikes and the stamp, at the level they have
+# in the montee mix, so the picture's sounds stay identical when the app's own music is added on top
+fxo = limit(fx * GAIN["montee"], 10 ** (-1.6 / 20))
+out = os.path.join(HERE, "..", "assets", "music-sans.wav")
+wavfile.write(out, SR, (np.clip(fxo, -1, 1) * 32767).astype(np.int16))
+tp = 20 * np.log10(true_peak(fxo))
+score["versions"]["sans"] = {"file": "assets/music-sans.wav", "excerptStart": None, "truePeak": round(tp, 2)}
+print(f"music-sans.wav  {DUR:.3f}s  strikes and stamp only  true peak {tp:.2f} dBTP")
 
 with open(os.path.join(HERE, "score.json"), "w") as fh:
     json.dump(score, fh, ensure_ascii=False, indent=1)

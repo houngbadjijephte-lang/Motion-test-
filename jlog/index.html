@@ -3,59 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
+    <title>JLOG FLY, Engine Bag World Tour</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- the emblem animation and its globe (logo.js needs d3-geo, topojson and the land outlines) -->
+    <script src="assets/lib/d3-array.min.js"></script>
+    <script src="assets/lib/d3-geo.min.js"></script>
+    <script src="assets/lib/topojson-client.min.js"></script>
+    <script src="assets/lib/land-50m.js"></script>
+    <script src="assets/logo/logo.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--ground);
-      }
-      #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
+      /* JLOG film kit: the look fixed by the style bible, at film scale (1920 x 1080). Same kit as storyboard/film.css. */
+      @font-face { font-family: Montserrat; src: url("assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+      @font-face { font-family: Montserrat; src: url("assets/fonts/montserrat-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+      :root { --black: #000; --spot: #26282c; --white: #f4f5f7; --grey: #8c9299; --blue: #1f50d0; --plum: #86147a; --poster: #b0b0b0; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      body { color: #f4f5f7; font-family: Montserrat, sans-serif; font-weight: 400; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+
+      /* every scene: an opaque ground, a lens that carries the seams, a world that carries the camera */
+      .spot { position: absolute; inset: 0; background: radial-gradient(58% 72% at 50% 52%, #26282c 0%, #0d0e10 55%, #000 100%); }
+      .lens { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+      .world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .fx { position: absolute; width: 0; height: 0; }
+      .abs { position: absolute; }
+
+      /* type */
+      .title { position: absolute; font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.1; white-space: nowrap; }
+      .slam { position: absolute; font-weight: 800; font-style: italic; letter-spacing: -0.02em; line-height: 0.92; white-space: nowrap; }
+      .small { position: absolute; font-weight: 500; text-transform: uppercase; letter-spacing: 0.3em; white-space: nowrap; }
+      .mute { color: #8c9299; }
+      /* a word rises out of a mask on its baseline */
+      .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+      .w > span { display: inline-block; }
+
+      /* the bag: a real photo, cut out */
+      .bag { position: absolute; display: block; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); }
+
+      /* pills and buttons */
+      .pill { position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 76px; padding: 0 38px; border-radius: 999px;
+        font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; font-size: 26px; white-space: nowrap; }
+      .pill.out { box-shadow: inset 0 0 0 2px #f4f5f7; color: #f4f5f7; }
+      .pill.fill { background: #f4f5f7; color: #000; }
+      .pill.dark { background: rgba(13, 14, 16, 0.85); box-shadow: inset 0 0 0 2px #6d727a; color: #f4f5f7; }
+      .flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35" data-width="1920" data-height="1080">
+      <!-- Seven scenes, cut on the downbeats of "Lonely at the Top" (105 BPM): 2.988, 5.273, 9.845, 18.988, 25.845, 28.131 s.
+           Each scene carries its own seams on its lens. Shots 4, 5 and 6 of the storyboard share the gallery scene. -->
+      <div id="logo" class="clip" data-composition-id="logo" data-composition-src="compositions/logo.html" data-start="0" data-duration="2.9876" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="2.9876" data-duration="2.2858" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="title" class="clip" data-composition-id="title" data-composition-src="compositions/title.html" data-start="5.2734" data-duration="4.5714" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="gallery" class="clip" data-composition-id="gallery" data-composition-src="compositions/gallery.html" data-start="9.8448" data-duration="9.1428" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="tour" class="clip" data-composition-id="tour" data-composition-src="compositions/tour.html" data-start="18.9876" data-duration="6.8572" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="choose" class="clip" data-composition-id="choose" data-composition-src="compositions/choose.html" data-start="25.8448" data-duration="2.2857" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="poster" class="clip" data-composition-id="poster" data-composition-src="compositions/poster.html" data-start="28.1305" data-duration="6.8695" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <!-- The song: music/sync.py, the montee version (the excerpt from 0 s), with the six strikes and the stamp mixed in, -14 LUFS.
+           The directe and the song-free versions share this picture: their audio is muxed onto the same render. -->
+      <audio id="music" src="assets/music-montee.wav" data-start="0" data-duration="34.9876" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>

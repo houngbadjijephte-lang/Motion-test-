@@ -1,0 +1,117 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #title-bag { left: -330px; top: 70px; height: 980px; }
+    .title-slam { left: 1000px; top: 118px; font-size: 184px; }
+    #title-sb { color: #1f50d0; filter: blur(6px); opacity: 0; }
+    #title-sp { color: #86147a; filter: blur(10px); opacity: 0; }
+    #title-phrase { left: 1008px; top: 500px; font-size: 34px; line-height: 1.5; }
+    .title-th { position: absolute; top: 716px; width: 250px; height: 250px; border-radius: 26px; overflow: hidden; display: grid; place-items: center; opacity: 0;
+      background: radial-gradient(70% 70% at 50% 45%, #26282c, #0d0e10); box-shadow: 0 0 0 2px #3a3d43, 0 18px 40px rgba(0, 0, 0, 0.5); }
+    .title-th img { max-width: 86%; max-height: 86%; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="title-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="title-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="title-lens">
+      <div class="spot"></div>
+      <div class="world" id="title-world">
+        <img class="bag" id="title-bag" src="assets/bag/bag-close.png" alt="Engine Bag, the turbine in close-up" />
+      </div>
+      <div class="slam title-slam" id="title-sp" aria-hidden="true">ENGINE<br />BAG</div>
+      <div class="slam title-slam" id="title-sb" aria-hidden="true">ENGINE<br />BAG</div>
+      <div class="slam title-slam" id="title-slam">ENGINE<br />BAG</div>
+      <div class="title" id="title-phrase">
+        <span class="w"><span id="title-w1">We</span></span> <span class="w"><span id="title-w2">transformed</span></span><br />
+        <span class="w"><span id="title-w3">an</span></span> <span class="w"><span id="title-w4">airplane</span></span> <span class="w"><span id="title-w5">engine</span></span><br />
+        <span class="w"><span id="title-w6">into a</span></span> <span class="w"><span id="title-w7">duffel bag</span></span>
+      </div>
+      <div class="title-th" id="title-th1" style="left: 1008px"><img src="assets/bag/bag-skyline.png" alt="Engine Bag held up against the skyline" /></div>
+      <div class="title-th" id="title-th2" style="left: 1282px"><img src="assets/bag/bag-star.png" alt="Engine Bag on the star" /></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 3. ENGINE BAG (5.27 - 9.85 s, bars 2-3). Whip in from the right: the close-up lands cut by the left edge and
+      // ENGINE BAG slams with a blue then plum echo. The sentence writes itself one word group per beat; on the next bar
+      // two thumbnails slide in. A slow push on the turbine (x1 to x1.08), then the lens pulls back into the frame of shot 4.
+      const ID = "title", D = 4.5714, B = 60 / 105;
+      const SEAM_IN = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
+      const SEAM_OUT = { type: "zout", dur: 0.28 };
+      // the push keeps the turbine (430, 570) in place on screen
+      const CAM = [[0, 960, 540, 0], [D, 430 + 530 / 1.08, 570 - 30 / 1.08, Math.log(1.08), "lin"]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      const slam = $("slam"), sb = $("sb"), sp = $("sp");
+      const slamX = (t) => 300 * (1 - EZ.o4(seg(t, 0, 0.3)));
+
+      const tl = gsap.timeline({ paused: true });
+      // one word group per beat, rising out of its mask
+      for (let k = 1; k <= 7; k++) {
+        const el = "#title-w" + k;
+        gsap.set(el, { yPercent: 110 });
+        tl.fromTo(el, { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, k * B);
+      }
+      // the two thumbnails, on the next bar, from the right
+      [["#title-th1", 4 * B], ["#title-th2", 4 * B + 0.1428]].forEach(([el, at]) => {
+        gsap.set(el, { x: 140, opacity: 0 });
+        tl.fromTo(el, { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out", immediateRender: false }, at);
+      });
+
+      function scene(t) {
+        slam.style.transform = `translateX(${slamX(t).toFixed(1)}px)`;
+        sb.style.transform = `translateX(${(slamX(t - 0.05) + 10).toFixed(1)}px)`;
+        sp.style.transform = `translateX(${(slamX(t - 0.1) + 20).toFixed(1)}px)`;
+        const fade = 1 - seg(t, 0.3, 0.5);
+        sb.style.opacity = (0.55 * fade).toFixed(3);
+        sp.style.opacity = (0.4 * fade).toFixed(3);
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

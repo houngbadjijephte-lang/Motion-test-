@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>JLOG world tour map</title></head>
+<body style="margin:0;background:#000">
+<canvas id="map"></canvas>
+<script src="../assets/lib/d3-array.min.js"></script>
+<script src="../assets/lib/d3-geo.min.js"></script>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script src="../assets/lib/land-50m.js"></script>
+<script>
+// The tour's world: a Mercator dot matrix, 10.4 px per degree of longitude (scale 596), spanning lon -220..200 so the
+// camera can centre Toronto and Seoul with land on both sides. World pixel (0, 0) is lon -220, lat 75.
+const SCALE = 596, LON0 = -220, LON1 = 200, LAT0 = 75, LAT1 = -45, STEP = 13;
+const base = d3.geoMercator().scale(SCALE).translate([0, 0]);
+const ox = -base([LON0 + 360, 0])[0] + 2 * Math.PI * SCALE, oy = -base([0, LAT0])[1];
+const W = Math.ceil((LON1 - LON0) * Math.PI / 180 * SCALE), H = Math.ceil(base([0, LAT1])[1] + oy);
+const world = (lon, lat) => { const p = base([lon, lat]); return [p[0] + ox + (lon < -180 ? -2 * Math.PI * SCALE : 0), p[1] + oy]; };
+const cv = document.getElementById('map'); cv.width = W; cv.height = H;
+const off = document.createElement('canvas'); off.width = W; off.height = H;
+const g = off.getContext('2d'); g.fillStyle = '#fff';
+const land = topojson.feature(JLOG_LAND, JLOG_LAND.objects.land);
+for (const k of [-1, 0, 1]) {
+  const p = d3.geoMercator().scale(SCALE).translate([ox + k * 2 * Math.PI * SCALE, oy]);
+  g.beginPath(); d3.geoPath(p, g)(land); g.fill();
+}
+const px = g.getImageData(0, 0, W, H).data, c = cv.getContext('2d');
+c.fillStyle = 'rgba(140,146,153,0.55)';
+for (let y = STEP / 2; y < H; y += STEP) for (let x = STEP / 2; x < W; x += STEP) {
+  if (px[(Math.round(y) * W + Math.round(x)) * 4] < 128) continue;
+  c.beginPath(); c.arc(x, y, 2.6, 0, 2 * Math.PI); c.fill();
+}
+const CITIES = [
+  ['Toronto', -79.38, 43.65], ['Montréal', -73.57, 45.50], ['New York', -74.01, 40.71], ['Washington', -77.04, 38.91],
+  ['Atlanta', -84.39, 33.75], ['Miami', -80.19, 25.76], ['Paris', 2.35, 48.86], ['Lagos', 3.38, 6.52],
+  ['Cotonou', 2.42, 6.37], ['Abidjan', -4.01, 5.36], ['Accra', -0.19, 5.60], ['Seoul', 126.98, 37.57]];
+window.OUT = { width: W, height: H, step: STEP, cities: CITIES.map(([n, lon, lat]) => [n, ...world(lon, lat).map(v => Math.round(v * 10) / 10)]) };
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

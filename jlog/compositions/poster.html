@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #b0b0b0; }
+    #poster-ground { position: absolute; inset: 0; background: #b0b0b0; }
+    #poster-shake { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #poster-img { position: absolute; left: 528px; top: 0; width: 864px; height: 1080px; }
+    .poster-strike { position: absolute; height: 6px; background: #111; border-radius: 3px; transform-origin: 0 50%; }
+    #poster-glint { position: absolute; left: 752px; top: 396px; width: 264px; height: 260px; clip-path: ellipse(132px 130px at 50% 50%); }
+    #poster-band { position: absolute; left: 72px; top: -70px; width: 120px; height: 400px; opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0)); }
+    #poster-stamp { position: absolute; left: 1206px; top: 739px; height: 42px; padding: 0 14px; border-radius: 6px; background: #1f50d0; color: #fff;
+      font: 800 28px/42px Montserrat, sans-serif; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="poster" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="poster-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="poster-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="poster-lens">
+      <div id="poster-ground"></div>
+      <div class="world" id="poster-world">
+        <div id="poster-shake">
+          <!-- the poster as it is: the 3D render is never cut out -->
+          <img id="poster-img" src="assets/poster/engine-world-tour.jpg" alt="Engine Bag World Tour poster, with the twelve dates" />
+          <div id="poster-glint"><div id="poster-band"></div></div>
+          <!-- the six past dates, struck with a felt marker (poster pixels x 0.4) -->
+          <i class="poster-strike" id="poster-x0" style="left: 590.4px; top: 757px; width: 280.4px"></i>
+          <i class="poster-strike" id="poster-x1" style="left: 591.6px; top: 797px; width: 304.4px"></i>
+          <i class="poster-strike" id="poster-x2" style="left: 591.6px; top: 837px; width: 292px"></i>
+          <i class="poster-strike" id="poster-x3" style="left: 590.4px; top: 876.6px; width: 336px"></i>
+          <i class="poster-strike" id="poster-x4" style="left: 590px; top: 916.6px; width: 272.8px"></i>
+          <i class="poster-strike" id="poster-x5" style="left: 591.6px; top: 956.6px; width: 220.8px"></i>
+          <div id="poster-stamp">SOLD OUT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 9. THE POSTER (28.13 - 35 s, bars 12-14). The cut lands inside the poster's own turbine at the same place and
+      // size; the plunge settles in 0.3 s, then the camera pulls back in two beats to the whole poster on its grey.
+      // A chrome glint crosses the turbine once. The six past dates are struck one per half-beat with the felt-marker
+      // sounds, from Toronto to Miami; a silence; SOLD OUT lands on PARIS on 32.70 s. The poster holds to the end.
+      const ID = "poster", D = 6.8695, B = 60 / 105;
+      const SEAM_IN = null;
+      const SEAM_OUT = null;
+      const T_STAMP = 8 * B;
+      // the blade disc enters at the size the real one left (x7.3), and the plunge settles at x8.2
+      const CAM = [[0, 896, 520, Math.log(7.3)], [0.32, 896, 520, Math.log(8.2), "o4"], [B, 896, 520, Math.log(8.2)], [3 * B, 960, 540, 0, "io3"],
+        [T_STAMP + 0.3, 960, 540, 0], [D, 960, 540, Math.log(1.025), "lin"]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      const ROT = [-0.9, 0.6, -0.5, 0.6, -0.7, 0.5];
+      const shake = $("shake");
+
+      const tl = gsap.timeline({ paused: true });
+      // the glint, once, as the poster arrives whole
+      gsap.set("#poster-band", { x: -260, rotation: 18, opacity: 0 });
+      tl.set("#poster-band", { opacity: 1 }, 3 * B);
+      tl.fromTo("#poster-band", { x: -260 }, { x: 260, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 3 * B);
+      tl.set("#poster-band", { opacity: 0 }, 3 * B + 0.42);
+      // the strikes, left to right in 0.15 s, on the felt-marker sounds
+      ROT.forEach((r, k) => {
+        const el = "#poster-x" + k;
+        gsap.set(el, { rotation: r, scaleX: 0 });
+        tl.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 0.15, ease: "power1.inOut", immediateRender: false }, 4 * B + k * B / 2);
+      });
+      // the stamp falls and hits on the beat
+      gsap.set("#poster-stamp", { rotation: -5, scale: 1.6, opacity: 0 });
+      tl.set("#poster-stamp", { opacity: 1 }, T_STAMP - 0.08);
+      tl.fromTo("#poster-stamp", { scale: 1.6 }, { scale: 1, duration: 0.08, ease: "power3.in", immediateRender: false }, T_STAMP - 0.08);
+
+      function scene(t) {
+        const u = t - T_STAMP, k = u > 0 && u < 0.3 ? Math.exp(-u * 14) : 0;
+        shake.style.transform = `translate(${(5 * k * Math.sin(u * 2 * Math.PI * 22)).toFixed(2)}px,${(4 * k * Math.cos(u * 2 * Math.PI * 17)).toFixed(2)}px)`;
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t, 14 * (1 - EZ.o2(seg(t, 0, 0.25)))); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

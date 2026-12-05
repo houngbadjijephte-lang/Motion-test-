@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #intro-flash { background: #1f50d0; }
+    #intro-text { left: 0; top: 132px; width: 1920px; text-align: center; font-size: 60px; letter-spacing: 0.3em; }
+    #intro-word { display: inline-block; position: relative; padding-left: 0.3em; }
+    #intro-ul { position: absolute; left: 0.3em; right: 0.3em; bottom: -28px; height: 3px; border-radius: 2px; transform-origin: 0 50%;
+      background: linear-gradient(90deg, #8c9299, #ffffff 40%, #dcdfe3 60%, #8c9299); }
+    .intro-b { left: 664px; top: 396px; height: 590px; }
+    #intro-e1 { filter: url(#intro-tb) blur(6px); opacity: 0.5; }
+    #intro-e2 { filter: url(#intro-tp) blur(10px); opacity: 0.32; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="intro-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="intro-mbf" stdDeviation="0 0" /></filter>
+      <filter id="intro-tb" color-interpolation-filters="sRGB"><feFlood flood-color="#1f50d0" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      <filter id="intro-tp" color-interpolation-filters="sRGB"><feFlood flood-color="#86147a" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+    </svg>
+    <div class="lens" id="intro-lens">
+      <div class="spot"></div>
+      <div class="flash" id="intro-flash"></div>
+      <div class="world" id="intro-world">
+        <img class="bag intro-b" id="intro-e2" src="assets/bag/bag-day.png" alt="" />
+        <img class="bag intro-b" id="intro-e1" src="assets/bag/bag-day.png" alt="" />
+        <img class="bag intro-b" id="intro-bag" src="assets/bag/bag-day.png" alt="Engine Bag, the turbine seen from the front" />
+      </div>
+      <div class="title" id="intro-text"><span id="intro-word">Introducing<i id="intro-ul"></i></span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 2. INTRODUCING (2.99 - 5.27 s, bar 1). The bass drops: the word arrives shrinking, in the same pull as the emblem,
+      // and its line draws. On beat 2 the real turbine falls from the top with a blue then a plum echo and lands on beat 3
+      // with a two-frame royal blue flash; the camera pushes in, then everything whips left.
+      const ID = "intro", D = 2.2858, B = 60 / 105;
+      const SEAM_IN = { type: "zout", dur: 0.3 };
+      const SEAM_OUT = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
+      const CAM = [[0, 960, 540, 0], [2 * B, 960, 540, 0], [D, 960, 549.8, Math.log(1.07), "lin"]];
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // ---- end engine
+      const bag = $("bag"), e1 = $("e1"), e2 = $("e2");
+      const T0 = B, T1 = 2 * B; // falls on beat 2, lands on beat 3
+      const fallY = (t) => -1000 * (1 - EZ.i2(seg(t, T0, T1)));
+      const tilt = (t) => -18 + 11 * EZ.o2(seg(t, T0, T1));
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#intro-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 0.05);
+      gsap.set("#intro-ul", { scaleX: 0 });
+      tl.set("#intro-flash", { opacity: 1 }, T1);
+      tl.set("#intro-flash", { opacity: 0 }, T1 + 2 / 30);
+
+      function scene(t) {
+        const recoil = 14 * Math.sin(Math.PI * seg(t, T1, T1 + 0.2));
+        bag.style.transform = `translateY(${(fallY(t) + recoil).toFixed(1)}px) rotate(${tilt(t).toFixed(2)}deg)`;
+        e1.style.transform = `translateY(${fallY(t - 0.05).toFixed(1)}px) rotate(${tilt(t - 0.05).toFixed(2)}deg)`;
+        e2.style.transform = `translateY(${fallY(t - 0.1).toFixed(1)}px) rotate(${tilt(t - 0.1).toFixed(2)}deg)`;
+        const fade = 1 - seg(t, T1, T1 + 0.12);
+        e1.style.opacity = (0.5 * fade).toFixed(3);
+        e2.style.opacity = (0.32 * fade).toFixed(3);
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
