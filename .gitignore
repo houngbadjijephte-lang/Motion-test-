@@ -16,3 +16,6 @@ jlog/.hyperframes/
 jlog/renders/
 jlog/bible/bible-jlog.html
 jlog/assets/score-original.wav
+jlog/assets/song/
+jlog/assets/music-*.wav
+jlog/bible/music-*.mp3

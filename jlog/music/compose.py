@@ -23,7 +23,7 @@ Form (picture time, seconds):
 Every hit lands one video frame (1/30 s) after the picture event it belongs to.
 
 Writes:  ../assets/score-original.wav  (48 kHz, 16-bit stereo, -14 LUFS, true peak <= -1 dBTP)
-         score.json            (beat grid and cue times for the build)
+         score-original.json   (beat grid and cue times)
 Run:     python3 compose.py
 """
 
@@ -801,7 +801,7 @@ tp = 20 * np.log10(true_peak(mix))
 
 out = os.path.join(HERE, "..", "assets", "score-original.wav")
 wavfile.write(out, SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
-with open(os.path.join(HERE, "score.json"), "w") as fh:
+with open(os.path.join(HERE, "score-original.json"), "w") as fh:
     json.dump(score, fh, ensure_ascii=False, indent=1)
 
 mono = mix.mean(axis=1)

@@ -102,8 +102,25 @@ td.bg{white-space:nowrap}
 .beats h3{margin-bottom:10px}
 .end img{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;box-shadow:0 0 0 1px #2a2c31}
 .end figcaption b{display:block;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs,.words{grid-template-columns:minmax(0,1fr)}.bag,.advice{grid-template-columns:minmax(0,1fr)}.advice .alt{grid-column:auto}.night{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}table{font-size:13px}th,td{padding:8px 6px}}
+.mus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.mus div{background:#0d0e10;border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px #2a2c31}
+.mus p{font-size:15px;margin:0}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.player button[aria-pressed=true]{background:#f4f5f7;color:#000;border-color:#f4f5f7}
+#mplay{min-width:8.5em}
+.track{position:relative;margin-top:14px;border-radius:10px;overflow:hidden;background:#0a0b0c;box-shadow:0 0 0 1px #2a2c31;cursor:pointer;touch-action:none}
+.track:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sband{display:flex;height:34px;border-bottom:1px solid #24262a}
+.sband span{flex:1 1 0;min-width:0;padding:0 8px;font-size:12px;line-height:34px;color:#c9cdd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #24262a}
+.sband span:first-child{border-left:0}
+.sband span:nth-child(even){background:#111215}
+#wave{display:block;width:100%;height:120px}
+.sband b{font-weight:600;color:#f4f5f7}
+.sband em{font-style:normal}
+#ph{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.mus{grid-template-columns:minmax(0,1fr)}.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs,.words{grid-template-columns:minmax(0,1fr)}.bag,.advice{grid-template-columns:minmax(0,1fr)}.advice .alt{grid-column:auto}.night{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sband em{display:none}.sband span{padding:0;text-align:center}.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}table{font-size:13px}th,td{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){.frame{outline:0}}
 </style>
 </head>
@@ -112,11 +129,11 @@ td.bg{white-space:nowrap}
   <div class="head">
     <div>
       <h1>JLOG FLY, Engine Bag World Tour&nbsp;: la bible de style</h1>
-      <p class="lede">Un film de 30 secondes en 16:9, noir et chrome comme jlogfly.com, textes en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, seul à l'image, toujours en photo réelle détourée ; le film finit sur votre affiche du World Tour, montrée telle quelle. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
+      <p class="lede">Un film de 35 secondes en 16:9, monté sur « Lonely at the Top » d'Asake, noir et chrome comme jlogfly.com, textes en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, seul à l'image, toujours en photo réelle détourée ; le film finit sur votre affiche du World Tour, montrée telle quelle. La musique est calée plus bas, en deux versions ; le storyboard vient après votre accord.</p>
     </div>
     <div class="facts">
       <div><b>16:9</b><span>1920 × 1080, 30 images/s</span></div>
-      <div><b>30 s</b><span>9 plans sur 16 mesures à 128 BPM</span></div>
+      <div><b>35 s</b><span>9 plans sur 14 mesures du morceau, à 105 BPM</span></div>
       <div><b>8 plans / 9</b><span>montrent le sac : 7 en photo réelle, 1 sur l'affiche</span></div>
       <div><b>0 prix</b><span>ni date inventés ; les dates ne sont que sur l'affiche</span></div>
     </div>
@@ -134,16 +151,16 @@ td.bg{white-space:nowrap}
 
 <section class="band line"><div class="wrap advice">
   <div>
-    <h2>30 secondes, c'est ce que je conseille</h2>
-    <p>Vous hésitiez entre 30 et 40 secondes. Je garde 30, pour quatre raisons.</p>
+    <h2>35 secondes, à cause du morceau</h2>
+    <p>J'avais conseillé 30 s sur un tempo de 128 BPM. « Lonely at the Top » tourne à 105 BPM : chaque mesure dure 2,29 s au lieu de 1,875 s. Je garde le même nombre de mesures par plan, et le film passe à 35 s, dans votre fourchette de 30 à 40.</p>
   </div>
   <ul class="rules">
-    <li>À 128 BPM, 30 s font exactement 16 mesures : chaque plan dure une à trois mesures et chaque coupe tombe sur un temps fort.</li>
-    <li>Les 12 villes de votre affiche passent une par temps, en trois mesures : toute la tournée tient, sans en couper une.</li>
-    <li>L'affiche reste 5,6 s à l'écran : les dates passées se rayent, Paris passe SOLD OUT, puis près de 2 s immobile pour trouver sa ville et le lien.</li>
-    <li>Vos trois vidéos de référence vont vite. À 40 s, il faudrait remontrer les mêmes vues du sac ou ralentir, et il perdrait de sa force.</li>
+    <li>Les trois premières secondes du morceau n'ont pas de basse : le logo se construit dans cette respiration, et le refrain tombe sur la première coupe.</li>
+    <li>Ensuite, 14 mesures : chaque plan dure une à trois mesures, et chaque coupe tombe sur un premier temps.</li>
+    <li>Les 12 villes passent toujours une par temps, en trois mesures, et les huit vues du sac une par temps, en deux mesures.</li>
+    <li>L'affiche reste 6,9 s à l'écran : les dates passées se rayent, Paris passe SOLD OUT, puis 2,3 s immobile pour trouver sa ville et le lien.</li>
   </ul>
-  <p class="mute alt">Si vous préférez 40 s (21 mesures, 39,4 s), j'ajouterais cinq mesures : deux pour une séquence de nuit plus longue à Washington, une pour la phrase « We transformed an airplane engine into a duffel bag » seule à l'écran, une pour davantage de vues du sac, une de plus sur l'affiche.</p>
+  <p class="mute alt">Si vous tenez à 30 s (12 mesures, 30,4 s), je retire la nuit et je fais passer les vues du sac une par demi-temps. Je ne le conseille pas : à ce rythme, on n'a plus le temps de voir le cuir.</p>
 </div></section>
 
 <section class="band line"><div class="wrap">
@@ -216,8 +233,8 @@ td.bg{white-space:nowrap}
 </div></section>
 
 <section class="band line"><div class="wrap">
-  <h2>Le film en neuf plans, sur 16 mesures</h2>
-  <p class="mute">À 128 BPM, une mesure dure 1,875 s et un temps 0,47 s. Chaque plan commence sur une mesure ; la musique, à l'étape suivante, posera ses accents sur ces coupes.</p>
+  <h2>Le film en neuf plans, sur 14 mesures</h2>
+  <p class="mute">À 105 BPM, une mesure dure 2,29 s et un temps 0,57 s. Le logo occupe la respiration du début ; ensuite, chaque plan commence sur une mesure du morceau.</p>
   <div class="scroll"><table>
     <thead><tr><th>Plan</th><th>Temps</th><th>Ce qu'on voit</th><th>Pris à</th><th>Le sac</th></tr></thead>
     <tbody id="shots"></tbody>
@@ -225,21 +242,48 @@ td.bg{white-space:nowrap}
 </div></section>
 
 <section class="band line"><div class="wrap">
+  <h2>La musique : « Lonely at the Top », en deux versions</h2>
+  <p>Votre extrait commence par trois secondes sans basse, où l'on entend déjà « lonely at the top ». La basse et la grosse caisse tombent à 2,99 s, sur le premier temps du refrain. J'ai mesuré 105 BPM, et la grille tient sur tout l'extrait sans dériver. Les deux versions ont exactement le même montage : seul le départ du morceau change, d'une mesure.</p>
+  <div class="mus">
+    <div><h3>Version montée · film principal</h3><p>Le morceau part du début de l'extrait. Le logo se construit pendant la respiration, et le beat tombe à 2,99 s sur la première coupe, quand la vraie turbine entre dans l'image. C'est celle que je conseille pour le film.</p></div>
+    <div><h3>Version directe · TikTok et Reels</h3><p>Le morceau part une mesure plus loin : le beat tombe à 0,70 s, au moment où le point du logo se pose. Tout se joue dans la première seconde du fil.</p></div>
+  </div>
+  <div class="player">
+    <button type="button" data-v="montee" aria-pressed="true">Version montée</button>
+    <button type="button" data-v="directe" aria-pressed="false">Version directe</button>
+    <button type="button" id="mplay">Écouter</button>
+    <span class="tc" id="mtc">0,00 / 34,99 s</span>
+  </div>
+  <div class="track" id="track" tabindex="0" role="slider" aria-label="Position dans la musique" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0">
+    <div class="sband" id="sband"></div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div id="ph"></div>
+  </div>
+  <audio id="aud" preload="metadata"></audio>
+  <div class="legend"><span><i style="background:#1f50d0"></i>le beat tombe</span><span><i style="background:#86147a"></i>les six rayures</span><span><i style="background:#f4f5f7"></i>le tampon SOLD OUT</span><span>chiffres : les 14 mesures</span></div>
+  <ul class="rules" style="margin-top:18px;max-width:820px">
+    <li>Par-dessus le morceau, seulement les bruits de l'affiche : six crissements de feutre, le morceau baissé de moitié dessous ; un silence après Miami ; puis le tampon de PARIS SOLD OUT sur la dernière mesure, où le morceau revient avant de s'éteindre à 35 s.</li>
+    <li>L'extrait vient d'une vidéo TikTok, compressé à 128 kb/s. Si vous avez le fichier officiel (WAV ou MP3 de bonne qualité), je le recale à l'identique pour le rendu final.</li>
+    <li>Les droits : c'est un morceau commercial, dans une vidéo qui vend des billets. Sans accord du label, TikTok et Instagram peuvent couper le son. Je livrerai aussi une version sans musique, avec seulement les rayures et le tampon, et la seconde exacte où faire démarrer le son dans l'appli.</li>
+  </ul>
+</div></section>
+
+<section class="band line"><div class="wrap">
   <h2>La fin : votre affiche, telle quelle</h2>
   <p>Le rendu 3D du sac reste sur votre affiche : il n'est ni détouré ni redessiné. L'affiche elle-même n'est pas retouchée : les rayures et SOLD OUT sont posés par-dessus, comme au feutre sur une affiche collée. La transition passe par la turbine : le sac réel plonge dans la sienne, et l'on ressort par celle de l'affiche.</p>
   <div class="end">
-    <figure><img src="img/end-1.webp" alt="La turbine du sac réel remplit l'image sur fond noir" loading="lazy" width="960" height="540"><figcaption><b>Plan 8 · jusqu'à 24,38 s</b>La caméra plonge dans la turbine du sac réel.</figcaption></figure>
-    <figure><img src="img/end-2.webp" alt="La turbine de l'affiche remplit l'image" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 24,38 s, sur le temps fort</b>Coupe : la turbine de l'affiche, au même endroit et à la même taille. La caméra recule en trois temps.</figcaption></figure>
-    <figure><img src="img/end-3.webp" alt="L'affiche Engine Bag World Tour entière, centrée sur un fond du même gris" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 25,78 s</b>L'affiche entière, sur un fond de son propre gris (#B0B0B0), sans cadre. Un reflet chrome passe une fois sur sa turbine.</figcaption></figure>
-    <figure><img src="img/end-4.webp" alt="L'affiche avec Toronto, Montréal, New York, Washington, Atlanta et Miami rayés, et Paris marqué SOLD OUT en bleu" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 26,25 – 30 s</b>Les six dates passées sont rayées au feutre noir ; PARIS reçoit SOLD OUT en bleu roi, posé sur sa date. Lagos à Seoul restent ouvertes, et l'affiche reste jusqu'à la fin.</figcaption></figure>
+    <figure><img src="img/end-1.webp" alt="La turbine du sac réel remplit l'image sur fond noir" loading="lazy" width="960" height="540"><figcaption><b>Plan 8 · jusqu'à 28,13 s</b>La caméra plonge dans la turbine du sac réel.</figcaption></figure>
+    <figure><img src="img/end-2.webp" alt="La turbine de l'affiche remplit l'image" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 28,13 s, sur le premier temps</b>Coupe : la turbine de l'affiche, au même endroit et à la même taille. La caméra recule en trois temps.</figcaption></figure>
+    <figure><img src="img/end-3.webp" alt="L'affiche Engine Bag World Tour entière, centrée sur un fond du même gris" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 29,85 s</b>L'affiche entière, sur un fond de son propre gris (#B0B0B0), sans cadre. Un reflet chrome passe une fois sur sa turbine.</figcaption></figure>
+    <figure><img src="img/end-4.webp" alt="L'affiche avec Toronto, Montréal, New York, Washington, Atlanta et Miami rayés, et Paris marqué SOLD OUT en bleu" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 30,42 – 35 s</b>Les six dates passées sont rayées au feutre noir ; PARIS reçoit SOLD OUT en bleu roi, posé sur sa date. Lagos à Seoul restent ouvertes, et l'affiche reste jusqu'à la fin.</figcaption></figure>
   </div>
   <div class="beats">
     <h3>Chaque rayure a son bruit</h3>
     <ul class="rules">
-      <li>Une rayure par demi-temps, de haut en bas : Toronto 26,25 s · Montréal 26,48 · New York 26,72 · Washington 26,95 · Atlanta 27,19 · Miami 27,42. Chacune est un trait de feutre tiré de gauche à droite en 0,15 s, avec son crissement court, un peu plus aigu à chaque ville.</li>
-      <li>27,42 – 28,13 s : un silence ; la musique retient son souffle.</li>
-      <li>28,13 s, sur la dernière mesure : PARIS · SOLD OUT tombe d'un coup, avec le bruit sourd d'un tampon.</li>
-      <li>28,13 – 30 s : plus rien ne bouge ; on lit les villes encore ouvertes et GRAB YOUR CITY TICKET ON JLOGFLY.COM.</li>
+      <li>Une rayure par demi-temps, de haut en bas : Toronto 30,42 s · Montréal 30,70 · New York 30,99 · Washington 31,27 · Atlanta 31,56 · Miami 31,85. Chacune est un trait de feutre tiré de gauche à droite en 0,15 s, avec son crissement court, un peu plus aigu à chaque ville.</li>
+      <li>31,85 – 32,70 s : le morceau s'arrête net sur Miami ; un silence.</li>
+      <li>32,70 s, sur la dernière mesure : PARIS · SOLD OUT tombe d'un coup, avec le bruit sourd d'un tampon, et le morceau revient.</li>
+      <li>32,70 – 35 s : plus rien ne bouge, le morceau s'éteint ; on lit les villes encore ouvertes et GRAB YOUR CITY TICKET ON JLOGFLY.COM.</li>
     </ul>
   </div>
 </div></section>
@@ -252,6 +296,7 @@ td.bg{white-space:nowrap}
 <section class="band line"><div class="wrap">
   <h2>À confirmer avant le storyboard</h2>
   <div class="ask">
+    <div><h3>La musique</h3><p>Écoutez les deux versions plus haut. Je conseille la montée pour le film et la directe pour TikTok et Reels ; je peux livrer les deux, le montage est le même. Et si vous avez le fichier officiel du morceau, envoyez-le.</p></div>
     <div><h3>Le logo en vectoriel</h3><p>Si vous avez l'emblème J🌍R en SVG, AI ou PDF, je remplace mon tracé par le vôtre. Sinon le tracé ci-dessus sert.</p></div>
     <div><h3>Les photos</h3><p>Merci pour le shooting. J'en ai détouré trois : la turbine de face, le flanc de cuir levé à bout de bras et le sac porté à l'épaule (gardé en réserve). Les deux premiers remplacent deux vues en double. Vos deux vidéos montrent surtout les coulisses place Vendôme, le sac y est petit : je ne m'en sers pas. Si vous avez d'autres photos où le sac remplit l'image, je les prends.</p></div>
     <div><h3>Paris SOLD OUT</h3><p>Validé : PARIS · SOLD OUT reste tel quel sur l'affiche. Pour rappel, votre publication @jlogfly parlait de la classe étudiant ; STUDENT SOLD OUT reste possible d'un mot.</p></div>
@@ -306,20 +351,20 @@ td.bg{white-space:nowrap}
   }).join("");
 
   const SHOTS = [
-    ["1 · Logo", "0 – 3,75 s · m. 1-2", "L'emblème J🌍R se construit, comme ci-dessus, et se réduit avec JLOG FLY dessous.", "Vidéo 3", "—"],
-    ["2 · Introducing", "3,75 – 5,63 s · m. 3", "« Introducing » souligné, puis la turbine réelle tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
-    ["3 · Engine Bag", "5,63 – 9,38 s · m. 4-5", "Le gros plan en très grand à gauche, ENGINE BAG en italique gras ; puis votre phrase, un mot par temps : WE TRANSFORMED AN AIRPLANE ENGINE INTO A DUFFEL BAG. En vignettes : tenu en l'air, sur l'étoile.", "Vidéo 1 + TikTok", "Héros"],
-    ["4 · Les vues réelles", "9,38 – 13,13 s · m. 6-7", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; une vue par temps, en flou horizontal : gros plan, le cuir levé, sur l'étoile, la turbine, tenu en l'air, de côté, porté, de face.", "Vidéo 2", "Seul, détouré"],
-    ["5 · La nuit", "13,13 – 15 s · m. 8", "Le même cadre passe en vidéo : les quatre plans de nuit de Washington, un par temps (turbine, main, étiquette, sac posé).", "Vidéo 2 + TikTok", "Vidéo réelle"],
-    ["6 · La carte", "15 – 16,88 s · m. 9", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
-    ["7 · World Tour", "16,88 – 22,5 s · m. 10-12", "ENGINE BAG WORLD TOUR, 12 CITIES · 4 CONTINENTS ; les 12 villes de l'affiche, une par temps, de Toronto à Seoul, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
-    ["8 · Choose your city", "22,5 – 24,38 s · m. 13", "Flash noir « CHOOSE YOUR CITY » ; la turbine réelle revient au centre et la caméra plonge dedans.", "Vidéo 1", "Plongée"],
-    ["9 · L'affiche", "24,38 – 30 s · m. 14-16", "Coupe sur le temps fort par la turbine de l'affiche ; la caméra recule jusqu'à l'affiche entière, un reflet chrome passe sur sa turbine ; les six dates passées se rayent au feutre, chacune avec son bruit ; Paris passe SOLD OUT ; l'affiche reste.", "Votre affiche", "Rendu 3D, sur l'affiche"]
+    ["1 · Logo", "0 – 2,99 s · respiration", "L'emblème J🌍R se construit, comme ci-dessus, sur les temps de la respiration : le point se pose à 0,70 s, J et R claquent à 2,42 s ; il se réduit avec JLOG FLY dessous juste avant que la basse tombe.", "Vidéo 3", "—"],
+    ["2 · Introducing", "2,99 – 5,27 s · m. 1", "« Introducing » souligné, puis la turbine réelle tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
+    ["3 · Engine Bag", "5,27 – 9,85 s · m. 2-3", "Le gros plan en très grand à gauche, ENGINE BAG en italique gras ; puis votre phrase, mot à mot sur les temps : WE TRANSFORMED AN AIRPLANE ENGINE INTO A DUFFEL BAG. En vignettes : tenu en l'air, sur l'étoile.", "Vidéo 1 + TikTok", "Héros"],
+    ["4 · Les vues réelles", "9,85 – 14,42 s · m. 4-5", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; une vue par temps, en flou horizontal : gros plan, le cuir levé, sur l'étoile, la turbine, tenu en l'air, de côté, porté, de face.", "Vidéo 2", "Seul, détouré"],
+    ["5 · La nuit", "14,42 – 16,70 s · m. 6", "Le même cadre passe en vidéo : les quatre plans de nuit de Washington, un par temps (turbine, main, étiquette, sac posé).", "Vidéo 2 + TikTok", "Vidéo réelle"],
+    ["6 · La carte", "16,70 – 18,99 s · m. 7", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
+    ["7 · World Tour", "18,99 – 25,85 s · m. 8-10", "ENGINE BAG WORLD TOUR, 12 CITIES · 4 CONTINENTS ; les 12 villes de l'affiche, une par temps, de Toronto à Seoul, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
+    ["8 · Choose your city", "25,85 – 28,13 s · m. 11", "Flash noir « CHOOSE YOUR CITY » ; la turbine réelle revient au centre et la caméra plonge dedans.", "Vidéo 1", "Plongée"],
+    ["9 · L'affiche", "28,13 – 35 s · m. 12-14", "Coupe sur le temps fort par la turbine de l'affiche ; la caméra recule jusqu'à l'affiche entière, un reflet chrome passe sur sa turbine ; les six dates passées se rayent au feutre, chacune avec son bruit ; Paris passe SOLD OUT ; l'affiche reste.", "Votre affiche", "Rendu 3D, sur l'affiche"]
   ];
   document.getElementById("shots").innerHTML = SHOTS.map(s => `<tr><td class="bg">${esc(s[0])}</td><td class="n">${esc(s[1])}</td><td>${esc(s[2])}</td><td class="bg">${esc(s[3])}</td><td class="bg">${esc(s[4])}</td></tr>`).join("");
 
   const RULES = [
-    "Chaque changement de plan tombe sur une mesure (128 BPM, 1,875 s) ; vues, plans de nuit et villes changent sur les temps.",
+    "Chaque changement de plan tombe sur une mesure (105 BPM, 2,29 s) ; vues, plans de nuit et villes changent sur les temps.",
     "Le courant va vers la gauche : produits, photos et villes entrent par la droite et sortent par la gauche.",
     "Les flashs (blanc, bleu roi, prune) durent deux images, seulement sur les temps forts.",
     "Les changements de produit se font en flou de mouvement horizontal, jamais en fondu enchaîné.",
@@ -351,6 +396,71 @@ td.bg{white-space:nowrap}
     if (!playing) { t = 3.6; setPlay(false); }
     show(); requestAnimationFrame(tick);
   };
+
+  // the music: two versions of the same cut, one shared timeline
+  const PEAKS = {"montee":[35,26,33,32,35,27,29,21,21,18,43,19,16,15,16,12,44,25,18,19,17,13,16,12,37,19,16,19,16,13,44,37,27,61,61,59,36,43,52,55,35,28,61,61,43,50,52,31,35,61,33,61,27,58,46,61,36,40,12,61,38,29,36,61,61,31,37,61,47,36,34,61,49,34,30,61,59,53,44,38,27,43,53,61,61,15,16,61,61,32,41,61,61,18,12,8,40,7,38,22,61,61,61,59,59,36,33,36,61,44,42,42,43,30,61,49,61,50,30,39,61,54,51,43,61,61,20,25,61,61,36,51,61,61,37,50,47,56,30,27,47,61,41,31,34,35,36,47,29,61,46,46,40,61,34,54,32,61,53,56,26,61,49,61,58,61,61,61,22,55,56,35,28,61,61,45,49,61,26,47,55,61,61,38,26,58,57,30,42,61,61,34,25,56,61,32,33,29,61,50,37,29,55,30,21,14,61,61,43,35,54,51,48,61,61,58,42,39,61,41,49,27,61,61,31,13,61,54,41,54,61,61,41,24,61,58,24,26,61,61,61,61,54,61,61,52,28,61,45,37,36,61,43,55,36,61,35,25,51,61,59,29,32,61,61,35,44,60,61,35,21,61,61,44,30,35,30,42,50,61,61,22,18,61,61,27,59,29,61,28,19,33,61,58,61,61,61,61,55,51,61,51,56,42,61,58,42,41,61,45,61,44,61,59,45,40,61,52,61,48,61,61,32,30,61,61,53,47,61,61,61,36,48,61,31,45,61,61,33,61,61,59,46,59,58,61,56,46,55,61,48,61,43,61,61,31,58,61,39,58,58,61,61,48,60,61,44,57,43,61,61,48,34,61,56,60,61,61,61,46,35,61,61,31,61,61,61,60,39,57,61,38,59,43,61,58,30,39,61,35,61,46,61,61,34,37,41,39,61,61,61,61,41,29,61,55,61,61,61,61,41,28,61,61,50,61,61,61,49,61,59,61,37,59,73,83,50,31,63,58,53,40,48,82,59,58,28,76,54,57,17,77,60,47,25,69,56,41,8,3,1,0,0,0,0,0,0,83,83,83,48,52,37,63,60,62,61,55,51,54,53,46,48,36,43,28,22,21,31,29,25,22,21,16,14,8,10,7,4,2],"directe":[47,59,59,29,38,41,54,35,28,30,59,44,44,51,42,20,59,41,59,52,56,55,59,36,39,18,59,59,24,35,59,59,29,36,59,59,35,35,59,56,28,33,59,59,51,42,39,36,27,52,29,59,22,16,12,59,21,40,12,59,52,11,8,39,12,37,22,59,54,59,57,57,40,30,35,59,59,42,41,42,28,52,59,56,59,24,33,59,59,51,49,59,59,22,25,59,59,24,50,41,59,43,49,39,54,37,26,24,59,40,30,33,30,34,46,29,59,56,44,43,59,42,52,32,59,59,55,38,59,59,56,59,59,59,59,21,54,55,37,27,59,59,56,20,59,37,24,54,33,59,49,31,14,56,32,41,21,59,46,25,20,59,50,32,28,59,59,40,28,54,45,20,16,59,59,42,41,45,53,48,46,59,59,41,38,59,59,27,48,59,59,36,12,59,59,26,52,37,59,49,33,37,59,35,25,25,59,58,59,41,59,59,59,36,59,52,44,35,59,48,53,35,59,59,25,48,59,59,29,31,59,59,39,35,57,59,39,30,59,59,46,31,34,29,26,49,39,59,27,17,15,59,32,58,24,59,49,20,32,59,59,59,59,59,59,59,49,59,59,54,43,59,59,41,40,59,43,54,59,59,59,46,44,58,59,36,59,57,59,31,29,30,59,49,52,34,59,59,46,28,59,55,44,26,59,49,59,59,58,49,58,56,59,59,55,53,59,58,59,49,59,59,30,25,59,59,56,56,59,59,47,56,59,59,46,55,55,59,59,27,59,54,30,59,47,59,45,38,38,59,37,59,38,59,59,44,42,59,51,58,57,59,59,32,36,59,56,59,59,59,59,34,32,40,38,59,59,59,59,40,30,59,59,54,59,52,59,40,38,38,59,38,59,51,59,49,59,43,59,33,57,32,59,59,34,34,29,29,59,55,59,59,52,54,59,36,59,44,59,59,43,44,59,59,56,52,59,59,59,59,56,59,59,59,77,82,55,28,54,61,49,50,38,81,56,48,31,71,54,51,25,83,55,51,19,67,54,40,7,3,1,0,0,0,0,0,0,83,83,69,55,39,45,53,60,60,60,58,54,53,52,30,47,42,41,25,19,29,31,16,20,12,20,18,9,12,10,5,4,1]};
+  const SCORE = {"bpm":105,"beat":0.5714285714285714,"bar":2.2857142857142856,"drop":2.987642857142857,"duration":34.98764285714286,"offsets":{"montee":0.0,"directe":2.2857142857142856},"downbeats":[2.9876,5.2734,7.5591,9.8448,12.1305,14.4162,16.7019,18.9876,21.2734,23.5591,25.8448,28.1305,30.4162,32.7019],"shots":[["1 Logo",0.0,2.9876],["2 Introducing",2.9876,5.2734],["3 Engine Bag",5.2734,9.8448],["4 Les vues",9.8448,14.4162],["5 La nuit",14.4162,16.7019],["6 La carte",16.7019,18.9876],["7 World Tour",18.9876,25.8448],["8 Choose your city",25.8448,28.1305],["9 L'affiche",28.1305,34.9876]],"cues":{"logoBeats":[0.1305,0.7019,1.2734,1.8448,2.4162],"drop":2.9876,"views":[9.8448,10.4162,10.9876,11.5591,12.1305,12.7019,13.2734,13.8448],"night":[14.4162,14.9876,15.5591,16.1305],"cities":[18.9876,19.5591,20.1305,20.7019,21.2734,21.8448,22.4162,22.9876,23.5591,24.1305,24.7019,25.2734],"plunge":[26.9876,28.1305],"posterCut":28.1305,"posterFull":29.8448,"strikes":[30.4162,30.7019,30.9876,31.2734,31.5591,31.8448],"strikeDur":0.15,"silence":[31.8448,32.7019],"stamp":32.7019,"end":34.9876},"cities":["Toronto","Montréal","New York","Washington","Atlanta","Miami","Paris","Lagos","Cotonou","Abidjan","Accra","Seoul"],"versions":{"montee":{"file":"assets/music-montee.wav","excerptStart":0.0,"lufs":-14.0,"truePeak":-1.54},"directe":{"file":"assets/music-directe.wav","excerptStart":2.2857142857142856,"lufs":-14.0,"truePeak":-1.54}}};
+  const aud = document.getElementById("aud"), mplay = document.getElementById("mplay"), mtc = document.getElementById("mtc");
+  const track = document.getElementById("track"), wave = document.getElementById("wave"), ph = document.getElementById("ph");
+  const DURM = SCORE.duration;
+  let ver = "montee";
+  document.getElementById("sband").innerHTML = SCORE.shots.map(s => { const i = s[0].indexOf(" "); return `<span style="flex-grow:${(s[2] - s[1]).toFixed(3)}" title="${esc(s[0])}"><b>${esc(s[0].slice(0, i))}</b><em> ${esc(s[0].slice(i + 1))}</em></span>`; }).join("");
+  const fmt = s => s.toFixed(2).replace(".", ",");
+  const drawWave = () => {
+    const w = wave.clientWidth, h = wave.clientHeight, dpr = window.devicePixelRatio || 1;
+    wave.width = Math.round(w * dpr); wave.height = Math.round(h * dpr);
+    const g = wave.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const X = t => t / DURM * w;
+    g.fillStyle = "#1b1d21";
+    SCORE.downbeats.forEach((d, i) => { g.fillRect(X(d), 0, 1, h); });
+    g.font = "11px Montserrat, sans-serif"; g.fillStyle = "#6d727a";
+    SCORE.downbeats.forEach((d, i) => g.fillText(String(i + 1), X(d) + 3, h - 5));
+    const pk = PEAKS[ver], bw = w / pk.length, mid = (h - 14) / 2;
+    const played = aud.currentTime || 0;
+    for (let i = 0; i < pk.length; i++) {
+      const a = pk[i] / 100 * mid * 0.95, x = i * bw;
+      g.fillStyle = (i + 0.5) * DURM / pk.length <= played ? "#f4f5f7" : "#5b6068";
+      g.fillRect(x, mid - a, Math.max(1, bw - 1), 2 * a + 1);
+    }
+    const C = SCORE.cues;
+    g.fillStyle = "#1f50d0"; g.fillRect(X(ver === "montee" ? SCORE.drop : SCORE.drop - SCORE.bar), 0, 3, h - 14);
+    g.fillStyle = "#86147a"; C.strikes.forEach(t => g.fillRect(X(t), 0, 2, h - 14));
+    g.fillStyle = "#f4f5f7"; g.fillRect(X(C.stamp), 0, 3, h - 14);
+  };
+  const show2 = () => {
+    const t = aud.currentTime || 0;
+    ph.style.left = (t / DURM * 100) + "%";
+    mtc.textContent = fmt(t) + " / " + fmt(DURM) + " s";
+    track.setAttribute("aria-valuenow", t.toFixed(1));
+  };
+  let raf = null;
+  const loop = () => { show2(); drawWave(); raf = aud.paused ? null : requestAnimationFrame(loop); };
+  const load = v => {
+    const t = aud.currentTime || 0, was = !aud.paused;
+    ver = v; aud.src = "music-" + v + ".mp3"; aud.currentTime = Math.min(t, DURM - 0.05);
+    document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (was) aud.play();
+    drawWave(); show2();
+  };
+  document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => load(b.dataset.v)));
+  mplay.addEventListener("click", () => { if (aud.paused) aud.play(); else aud.pause(); });
+  aud.addEventListener("play", () => { mplay.textContent = "Pause"; if (!raf) raf = requestAnimationFrame(loop); });
+  aud.addEventListener("pause", () => { mplay.textContent = "Écouter"; show2(); drawWave(); });
+  aud.addEventListener("ended", () => { mplay.textContent = "Écouter"; });
+  const seekTo = t => { aud.currentTime = Math.max(0, Math.min(DURM - 0.05, t)); show2(); drawWave(); };
+  const fromX = e => { const r = track.getBoundingClientRect(); return (e.clientX - r.left) / r.width * DURM; };
+  let drag = false;
+  track.addEventListener("pointerdown", e => { drag = true; track.setPointerCapture(e.pointerId); seekTo(fromX(e)); });
+  track.addEventListener("pointermove", e => { if (drag) seekTo(fromX(e)); });
+  track.addEventListener("pointerup", () => { drag = false; });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { seekTo((aud.currentTime || 0) + SCORE.beat); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { seekTo((aud.currentTime || 0) - SCORE.beat); e.preventDefault(); }
+    if (e.key === " " || e.key === "Enter") { mplay.click(); e.preventDefault(); }
+  });
+  window.addEventListener("resize", drawWave);
+  aud.src = "music-montee.mp3";
+  drawWave(); show2();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
 }
 </script>
