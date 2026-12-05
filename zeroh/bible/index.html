@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible de style Zeroh Mova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a motion studio's production bible for a streetwear label, in French, direct and warm; the pictures do the talking
+   IDEA a night by the sea: a black page where the only light is the sky sampled from the brand's own photos
+   PICTURE the colour play itself, live in a 9:16 phone: the logo figure draws itself, its line becomes the horizon, the sky turns from desert gold to blue hour, grounds flood with the clothes' colours
+   COLOUR zerohmova.com's black #08080A, white #F5F5F5, grey #A3A3A8, orange #FF6A00; every other colour is measured on the photos
+   TYPE Syne (the site's face) 400 to 800; Anton stands in for the slogan's condensed letters, Fraunces for the sleeves' serif
+   LAYOUT title, facts and the live phone side by side, then bands; phone: one column */
+@font-face{font-family:Syne;src:url(fonts/Syne-var-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Syne;src:url(fonts/Syne-var-latin-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;--bg:#08080a;--ink:#f5f5f5;--mute:#a3a3a8;--line:#2a2a2e;--panel:#121214;--org:#ff6a00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Syne,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,4.4vw,64px);padding-inline:max(5vw,16px)}
+.line{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(36px,5.4vw,66px);line-height:1;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+h1 b{color:var(--org);font-weight:800}
+h2{font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;font-weight:700;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+img{max-width:100%;height:auto;display:block}
+.lede{font-size:clamp(18px,1.6vw,20px);color:#d6d6da;max-width:56ch}
+.mute{color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:clamp(28px,5vw,72px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;max-width:560px}
+.facts div{border-top:1px solid #4a4a50;padding-top:10px}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.facts span{font-size:15px;color:var(--mute)}
+.ph{position:relative;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#08080a;box-shadow:0 0 0 1px #2a2a2e,0 30px 80px -30px rgba(255,106,0,.25)}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:#08080a}
+#st>*{position:absolute}
+#zworld,.zfl,#zhz{left:0;top:0}
+#zworld>*{position:absolute;left:0;top:0}
+#zsky{width:1080px;height:1920px}
+#zsunw{width:1080px;height:707px;overflow:hidden}
+#zsun{left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0 22%,#f8a64f 34%,rgba(232,128,52,.55) 46%,rgba(227,136,61,0) 70%)}
+#zdunes{width:2600px;height:1920px}
+#zplate{width:3440px;height:1920px;top:6px;max-width:none}
+.zfl{width:1080px;height:1920px}
+.zcut{left:-50px;top:445px;width:1180px;height:1475px;max-width:none}
+#zhz{width:1080px;height:6px;background:var(--org);transform-origin:540px 0}
+#zfig{left:154px;top:499.4px;width:760px;height:760px;transform-origin:386px 650.6px;overflow:visible}
+#zfig polyline{fill:none;stroke-width:7.2;stroke-linecap:round;stroke-linejoin:round}
+.zw{left:70px;font-weight:800;font-size:140px;line-height:.9;letter-spacing:-.01em;white-space:nowrap}
+.zs{left:60px;height:330px;font-family:Anton,Impact,sans-serif;font-size:400px;line-height:330px;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:url(img/plate-sea.webp);background-size:3440px 1920px;background-repeat:no-repeat}
+#zlogo{top:960px;width:1080px;text-align:center}
+#zlogo b{display:block;font-weight:800;font-size:150px;line-height:1;letter-spacing:.5px}
+#zlogo b span{color:var(--org)}
+#zlogo i{display:block;font-style:normal;font-size:46px;color:#c9c9cd;margin-top:34px}
+#zlogo u{display:block;text-decoration:none;font-size:42px;font-weight:700;color:var(--org);margin-top:18px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+button{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#18181b;border:1px solid #3a3a40;border-radius:6px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:var(--org)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+input[type=range]{flex:1 1 160px;accent-color:var(--org);height:44px}
+.tc{font-variant-numeric:tabular-nums;white-space:nowrap;color:#d6d6da;min-width:4.6em}
+.cap{font-size:14px;line-height:1.5;color:var(--mute);margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:22px}
+ul.dash{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.dash li{padding-left:24px;position:relative}
+ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:3px;border-radius:2px;background:var(--org)}
+ul.dash.g li::before{background:#6a6a72}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:s}
+.steps div{background:var(--panel);border-radius:10px;padding:16px;box-shadow:0 0 0 1px var(--line);counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#26262a;font-weight:800;font-size:15px;margin-bottom:10px}
+.steps .done::before{background:#3b3b40}
+.steps .now{box-shadow:0 0 0 2px var(--org)}
+.steps .now::before{background:var(--org);color:#08080a}
+.steps p{font-size:14.5px;line-height:1.5;margin:0;color:#d6d6da}
+.steps em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);margin-top:10px}
+.steps .now em{color:var(--org)}
+.hstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px;padding:5% 0;overflow:hidden;border-radius:10px;background:#0d0d10}
+.hstrip figure{margin:0;position:relative}
+.hstrip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.hz{position:absolute;left:-3px;right:-3px;height:2px;background:var(--org);box-shadow:0 0 8px rgba(255,106,0,.8);pointer-events:none}
+.grp{margin-top:30px}
+.grp h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.grp h3 span{font-size:14px;font-weight:400;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:12px}
+.thumbs figure{margin:0}
+.thumbs .im{position:relative}
+.thumbs img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.thumbs figcaption{font-size:13px;line-height:1.4;color:#d6d6da;margin-top:6px}
+.thumbs figcaption span{display:block;color:var(--mute);font-variant-numeric:tabular-nums}
+.prof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:22px}
+.pbar{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.pbar i{display:block;height:440px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.plab{position:relative;height:440px}
+.plab span{position:absolute;left:0;right:0;transform:translateY(-50%);font-size:13.5px;line-height:1.3;padding-left:16px}
+.plab span::before{content:"";position:absolute;left:0;top:50%;width:10px;height:1px;background:#6a6a72}
+.plab b{font-weight:700;font-variant-numeric:tabular-nums}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.sw div{border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.sw i{display:block;height:70px}
+.sw p{margin:0;padding:9px 12px 11px;font-size:13px;line-height:1.4;color:#d6d6da}
+.sw b{display:block;font-size:14px;color:var(--ink)}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.tech article{background:var(--panel);border-radius:12px;padding:16px;box-shadow:0 0 0 1px var(--line)}
+.tech p{font-size:15.5px;margin:12px 0 0}
+.tech h3{margin-top:14px}
+.tech .use{display:block;font-size:13.5px;font-weight:700;color:var(--org);margin-top:10px}
+.ill{border-radius:8px;overflow:hidden;background:#08080a}
+.turn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;height:220px}
+.turn i{border-radius:6px}
+.tones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tones div{aspect-ratio:4/5;border-radius:6px;overflow:hidden;display:flex;align-items:flex-end}
+.tones img{width:100%}
+.pip{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;height:220px}
+.pip div{position:relative;border-radius:6px;overflow:hidden}
+.pip .a{background:url(img/plate-sea.webp) 55% 0/auto 100%}
+.pip .ring{position:absolute;left:52%;top:25%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(0,0,0,.4)}
+.pip .b{background:url(img/plate-sea.webp) 55% 0/auto 100%}
+.pip .b::after{content:"";position:absolute;left:-30%;top:-5%;width:110%;aspect-ratio:1;border-radius:50%;background:#bf8470}
+.pip .c{background:#bf8470;display:flex;align-items:flex-end}
+.pip .c img{width:100%}
+.bands{display:grid;grid-template-rows:repeat(6,1fr);gap:3px;height:220px}
+.bands i{background:url(img/plate-sea.webp) no-repeat;background-size:190% 600%}
+.fillt{display:grid;place-items:center;height:220px;font-family:Anton,Impact,sans-serif;font-size:clamp(84px,11vw,150px);line-height:1;color:transparent;background:#08080a}
+.fillt span{background:url(img/plate-sea.webp) 40% 30%/auto 180%;-webkit-background-clip:text;background-clip:text}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.duo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.sun{display:flex;align-items:center;justify-content:center;gap:.04em;height:220px;font-weight:800;font-size:clamp(46px,6vw,84px);line-height:1;background:linear-gradient(180deg,#81614f,#c99d70 45%,#cc8648 66%,#883911 67%,#2a1307)}
+.sun span{color:#120804}
+.sun i{display:inline-block;width:.72em;height:.72em;margin:0 .06em;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0 25%,#ff9142 45%,#ff6a00 70%);box-shadow:0 0 24px 4px rgba(255,106,0,.5)}
+.type{display:grid;gap:4px;margin-top:22px}
+.type div{display:grid;grid-template-columns:minmax(0,1fr) 19em;gap:24px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.type .s{overflow-wrap:anywhere}
+.type p{margin:0;font-size:15px;color:#d6d6da}
+.t1{font-weight:800;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:.5px}
+.t1 span{color:var(--org)}
+.t2{font-size:clamp(18px,2vw,24px)}
+.t3{font-family:Anton,Impact,sans-serif;font-size:clamp(44px,7vw,96px);line-height:1;color:#f16a10}
+.t4{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(24px,3vw,38px);line-height:1.15;color:#c20308;background:#dad4c2;padding:8px 14px;border-radius:4px;display:inline-block}
+.t5 img{border-radius:6px;max-width:420px;width:100%}
+.figs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start;margin-top:22px}
+.figs img{border-radius:10px;width:100%;aspect-ratio:1080/860;object-fit:cover;object-position:50% 55%}
+ol.f8{margin:0;padding-left:1.4em;display:grid;gap:10px}
+ol.f8 li{padding-left:4px}
+ol.f8 li::marker{color:var(--org);font-weight:800}
+ol.f8 b{font-weight:700}
+.cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cuts div{background:var(--panel);border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.cuts .rs{background:transparent;box-shadow:0 0 0 1px #3a3a40 inset}
+.cuts p{font-size:15px;margin:0}
+.cuts em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--org);margin-bottom:6px}
+.cuts .rs em{color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:13px 10px;border-top:1px solid var(--line)}
+th{font-weight:700;font-size:13px;color:var(--mute)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:#d6d6da}
+td.p{font-weight:700;white-space:nowrap}
+td.bg{min-width:12em}
+td.bg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px #3a3a40}
+ol.rules{margin:18px 0 0;padding-left:1.4em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 56px}
+ol.rules li::marker{color:var(--org);font-weight:800}
+.adv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:22px}
+.adv div{border-top:1px solid #4a4a50;padding-top:12px}
+.adv p{font-size:15.5px;margin:0}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.ask div{background:var(--panel);border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.ask p{font-size:15.5px;margin:0}
+.ask p+p{margin-top:8px;color:#d6d6da}
+.ask p+p b{color:var(--org)}
+.end{font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}.hstrip{grid-template-columns:repeat(5,minmax(0,1fr))}.hstrip figure:nth-child(n+6){display:none}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.head>div:last-child{max-width:400px;width:100%;margin:0 auto}.two,.prof,.tech,.figs,.adv,.ask{grid-template-columns:minmax(0,1fr)}ol.rules{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:8px}.hstrip{grid-template-columns:repeat(4,minmax(0,1fr))}.hstrip figure:nth-child(n+5){display:none}}
+@media(max-width:520px){.steps,.cuts{grid-template-columns:minmax(0,1fr)}.facts b{font-size:26px}.pbar{grid-template-columns:64px minmax(0,1fr)}.turn,.pip,.fillt,.sun{height:170px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap head">
+  <div>
+   <h1>Bible de style Zeroh <b>Mova</b></h1>
+   <p class="lede">Un film où la couleur du ciel fait le mouvement. Vos photos ont été prises au même endroit, à la même heure : je me sers de leurs fonds, l'or du désert, le bleu de l'heure bleue, la bande pêche de l'horizon, comme d'une matière à animer.</p>
+   <p class="mute">Ci-contre, un essai en direct de ce langage, fait avec vos photos et votre logo. Ce n'est pas encore le film : c'est la façon dont il bougera.</p>
+   <div class="facts">
+    <div><b>27</b><span>images reçues, plus le site</span></div>
+    <div><b>30 s</b><span>en 9:16 d'abord, puis les autres formats</span></div>
+    <div><b>2 mondes</b><span>la mer à l'heure bleue, le désert à l'heure dorée</span></div>
+    <div><b>8 figures</b><span>qui bougent, dont celle du logo</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="ph" id="ph">
+    <div id="st" aria-hidden="true">
+     <div id="zworld">
+      <div id="zsky"></div>
+      <div id="zsunw"><div id="zsun"></div></div>
+      <svg id="zdunes" viewBox="0 0 2600 1920"><path fill="#a9561f" d="M0 735C260 715 420 700 640 722S1020 760 1240 742 1640 700 1900 724 2340 770 2600 744V1920H0Z"/><path fill="#6e2c0e" d="M0 860C300 800 520 790 760 840S1180 930 1460 880 1980 790 2260 850 2500 900 2600 880V1920H0Z"/><path fill="#3a1508" d="M0 1080C340 1000 640 990 900 1060S1400 1180 1700 1100 2240 990 2600 1070V1920H0Z"/><path fill="#1d0a04" d="M0 1420C380 1330 760 1340 1080 1400S1720 1500 2100 1420 2460 1380 2600 1400V1920H0Z"/></svg>
+      <img id="zplate" src="img/plate-sea.webp" alt="" width="2200" height="1228">
+     </div>
+     <div class="zfl" id="zf1" style="background:#c20308"></div>
+     <div class="zfl" id="zf2" style="background:#d2456b"></div>
+     <div class="zfl" id="zf3" style="background:#ff6a00"></div>
+     <img class="zcut" id="zc0" src="img/cut-desert-pretty-red-back.webp" alt="" width="1000" height="1250">
+     <img class="zcut" id="zc1" src="img/cut-sea-pretty-red.webp" alt="" width="1000" height="1250">
+     <img class="zcut" id="zc2" src="img/cut-sea-pink-sleeve-profile.webp" alt="" width="1000" height="1250">
+     <img class="zcut" id="zc3" src="img/cut-sea-pretty-black-durag.webp" alt="" width="1000" height="1250">
+     <div id="zhz"></div>
+     <div class="zw" id="zw1a" style="top:150px;color:#120804">ZÉRO</div>
+     <div class="zw" id="zw1b" style="top:276px;color:#120804">EXCUSE</div>
+     <div class="zw" id="zw2a" style="top:150px">ZÉRO</div>
+     <div class="zw" id="zw2b" style="top:276px">DOUTE</div>
+     <div class="zs" id="zs0" style="top:300px">I FEEL</div>
+     <div class="zs" id="zs1" style="top:630px">THE</div>
+     <div class="zs" id="zs2" style="top:960px">ZEROH</div>
+     <div id="zlogo"><b>ZEROH<br><span>MOVA</span></b><i>Zéro excuse, zéro doute.</i><u>zerohmova.com</u></div>
+     <svg id="zfig" viewBox="0 0 500 500"></svg>
+    </div>
+   </div>
+   <div class="ctl">
+    <button id="play" type="button">Pause</button>
+    <input id="scrub" type="range" min="0" max="12.6" step="0.02" value="0" aria-label="Position dans l'essai animé">
+    <span class="tc" id="tc">0,00 s</span>
+   </div>
+   <p class="cap">Essai de 12,6 s. La figure du logo se dessine, son sol devient l'horizon. Le ciel passe de l'or du désert au bleu de la mer. Les fonds prennent la couleur des vêtements, puis le slogan se remplit de ciel.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band line" id="avis">
+ <div class="wrap">
+  <h2>Ce que j'en pense</h2>
+  <p class="lede">C'est une très bonne matière pour un film animé : un vrai lieu, une vraie heure, un vrai texte. Il manque des images qui bougent, et c'est à l'animation de les remplacer. La couleur peut porter ce travail.</p>
+  <div class="two">
+   <div>
+    <h3>Ce qui est fort</h3>
+    <ul class="dash">
+     <li>Un seul décor, une seule lumière. Presque toutes les photos sont prises face à la mer, à l'heure bleue, et l'horizon tombe à deux hauteurs seulement. On peut aligner les photos sur leur horizon : une seule ligne traverse le film.</li>
+     <li>Les couleurs se répondent. Les fonds sont froids (bleu, mauve, nuit) et les vêtements chauds (rouge, rose, orange) : les vêtements ressortent tout seuls, et on peut pousser les fonds sans toucher aux vêtements.</li>
+     <li>Le logo est une figure en mouvement, et elle fait partie d'une famille de huit. Zeroh Mova parle de mouvement : on peut l'animer au sens propre.</li>
+     <li>La marque a un vrai texte : « Zéro excuse, zéro doute », le manifeste, « Mouvement universel ». Des phrases courtes, faites pour l'écran.</li>
+     <li>Le slogan imprimé, en lettres condensées très hautes, est déjà une image de motion design.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Ce qui demande de l'attention</h3>
+    <ul class="dash g">
+     <li>Il n'y a aucune vidéo. Tout le mouvement vient de l'animation : je détoure les modèles pour qu'ils bougent en profondeur devant leur propre ciel.</li>
+     <li>Le Z calligraphié de « Zeroh » peut se lire comme un F. Je l'ai mal lu moi-même au début. Le nom doit aussi s'écrire en capitales lisibles.</li>
+     <li>Les gros mots du slogan et de l'étiquette posent problème en publicité payante.</li>
+     <li>Le désert ne compte que deux photos : il peut ouvrir le film, pas le porter.</li>
+     <li>Le bonnet MOVA CAP n'a pas de photo. La vidéo d'accueil du site vient d'une banque d'images : ce ne sont pas vos vêtements, je ne l'utilise pas.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="etapes">
+ <div class="wrap">
+  <h2>Étape par étape</h2>
+  <p>Comme pour JLOG, on avance en six étapes et je m'arrête à chacune pour votre accord.</p>
+  <div class="steps">
+   <div class="done"><h3>Analyse</h3><p>Le site, les 27 images, les couleurs mesurées sur les photos, les 15 modèles détourés, le logo retracé trait par trait.</p><em>Fait</em></div>
+   <div class="now"><h3>Bible de style</h3><p>Cette page : le langage, le plan du film, mes conseils et mes questions.</p><em>À valider</em></div>
+   <div><h3>Storyboard</h3><p>Une vraie image par plan, faite avec vos photos, et ce qui bouge dans chaque plan.</p><em>Ensuite</em></div>
+   <div><h3>Aperçu</h3><p>Une dizaine de secondes animées des passages clés : le ciel qui tourne, la bande sur l'horizon.</p><em>Ensuite</em></div>
+   <div><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique.</p><em>Ensuite</em></div>
+   <div><h3>Versions</h3><p>15 s, 6 s, 16:9 pour le site, sans musique ; puis la livraison.</p><em>Ensuite</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="mondes">
+ <div class="wrap">
+  <h2>Deux mondes, un horizon</h2>
+  <p>J'ai mesuré la ligne d'horizon de chaque photo. Sur la mer, elle tombe vers 30 % ou vers 37 % de la hauteur de l'image. C'est le fil du film : d'une photo à l'autre, l'horizon ne saute jamais. Il reste à la même hauteur, ou il glisse pendant un mouvement de caméra.</p>
+  <div class="hstrip" id="hstrip"></div>
+  <p class="cap">Sept photos côte à côte, chacune décalée pour que son horizon tombe sur la ligne orange. Dans le film, cette bande défile vers la gauche et la ligne ne se casse pas.</p>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<section class="band line" id="couleur">
+ <div class="wrap">
+  <h2>La couleur mène la danse</h2>
+  <p class="lede">Vous m'avez demandé de jouer sur les couleurs des fonds. Toutes les couleurs ci-dessous sont mesurées sur vos photos. Le principe : le fond n'est jamais un décor fixe. Il change avec la musique, passe d'une photo à l'autre et porte les raccords.</p>
+  <div class="prof" id="prof"></div>
+  <div class="grp"><h3>Les vêtements</h3><div class="sw" id="swc"></div></div>
+  <div class="grp"><h3>La marque <span>les couleurs du site</span></h3><div class="sw" id="swb"></div></div>
+
+  <h3 style="margin-top:40px;font-size:24px">Sept façons de faire bouger la couleur</h3>
+  <div class="tech">
+   <article>
+    <div class="ill turn" id="turn"></div>
+    <h3>Le ciel qui tourne</h3>
+    <p>Derrière les modèles détourés, le ciel est un dégradé vivant, calculé à partir de vos photos. Pendant que la caméra file à gauche, il passe de l'or du désert au bleu de la mer, puis à la nuit. Quand ses couleurs rejoignent celles de la vraie photo, la photo prend le relais sans qu'on voie la jointure.</p>
+    <span class="use">Dans l'essai de 4,7 à 6 s · plans 2 et 3 du film</span>
+   </article>
+   <article>
+    <div class="ill tones">
+     <div style="background:#c20308"><img src="img/cut-sea-pretty-red.webp" alt="Pretty Mova rouge sur fond rouge" loading="lazy" width="1000" height="1250"></div>
+     <div style="background:#d2456b"><img src="img/cut-sea-pink-sleeve-profile.webp" alt="Zeroh Sleeve rose sur fond rose" loading="lazy" width="1000" height="1250"></div>
+     <div style="background:#ff6a00"><img src="img/cut-sea-pretty-black-durag.webp" alt="Pretty Mova noir sur fond orange" loading="lazy" width="1000" height="1250"></div>
+    </div>
+    <h3>Le fond prend la couleur du vêtement</h3>
+    <p>Sur un temps fort, le fond se remplit de la couleur du vêtement. En ton sur ton, le vêtement se fond dans le fond : il reste le visage et l'écriture blanche, et le nom ressort. Avec le noir, le fond passe à l'orange de la marque. Le modèle suivant entre avec sa couleur, du même mouvement.</p>
+    <span class="use">Dans l'essai de 6,9 à 10 s · plan 4 du film</span>
+   </article>
+   <article>
+    <div class="ill pip"><div class="a"><span class="ring"></span></div><div class="b"></div><div class="c"><img src="img/cut-sea-black-sleeve-front.webp" alt="Zeroh Sleeve noir sur le fond pêche" loading="lazy" width="1000" height="1250"></div></div>
+    <h3>La pipette</h3>
+    <p>Un point de la photo, la bande pêche de l'horizon ou une manche rose, grossit en disque jusqu'à remplir l'écran et devient le fond du plan suivant. Le raccord est porté par une couleur que l'œil a déjà vue.</p>
+    <span class="use">Plan 5 du film, en sortie de bande</span>
+   </article>
+   <article>
+    <div class="ill bands" id="bands"></div>
+    <h3>Les bandes d'horizon</h3>
+    <p>La photo est découpée en bandes horizontales qui suivent son dégradé : ciel, bande pêche, horizon, reflet. Chaque bande glisse à sa vitesse, celles du haut plus lentement, et la mer prend de la profondeur. Pour entrer ou sortir, les bandes partent l'une après l'autre.</p>
+    <span class="use">Plan 6 du film, sous le manifeste</span>
+   </article>
+   <article>
+    <div class="ill fillt"><span>ZEROH</span></div>
+    <h3>Les lettres remplies de ciel</h3>
+    <p>Les grandes lettres sont des fenêtres sur le ciel de la mer. On lit le mot et on voit déjà la couleur du plan qui arrive. Le ciel bouge dans les lettres pendant qu'elles restent en place.</p>
+    <span class="use">Dans l'essai de 10 à 11,3 s · plan 8 du film</span>
+   </article>
+   <article>
+    <div class="ill duo"><img src="img/ph-sea-trio.webp" alt="Le trio, en couleurs" loading="lazy" width="560" height="700"><img src="img/duo-trio-orange.webp" alt="Le trio, en bichromie nuit et orange" loading="lazy" width="560" height="700"><img src="img/duo-pink.webp" alt="La Zeroh Sleeve rose, en bichromie nuit et rose" loading="lazy" width="560" height="700"></div>
+    <h3>La bichromie sur le temps</h3>
+    <p>Le temps d'un coup de caisse claire, la photo passe en deux couleurs, la nuit de la mer et l'orange de la marque ou le rose de l'impression, puis revient en couleurs. Ça marque le rythme sans couper. Deux ou trois fois dans le film, pas plus.</p>
+    <span class="use">Plan 5 du film, une photo sur quatre</span>
+   </article>
+   <article>
+    <div class="ill sun"><span>ZER</span><i></i><span>H</span></div>
+    <h3>Le soleil devient le O</h3>
+    <p>Dans le désert, le soleil couchant est un disque orange, presque l'orange de la marque. Il glisse, devient le O de ZEROH, et à la fin la caméra passe à travers ce O pour arriver sur le logo.</p>
+    <span class="use">Plans 2 et 9 du film</span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="jlog">
+ <div class="wrap">
+  <h2>Ce que je reprends du film JLOG, et ce que je fais mieux</h2>
+  <div class="two">
+   <div>
+    <h3>Je reprends</h3>
+    <ul class="dash g">
+     <li>La bande continue d'images entières, que vous avez validée. Ici, elle est alignée sur l'horizon.</li>
+     <li>Les coupes sur les temps forts de la musique, en plein mouvement.</li>
+     <li>Un seul sens de marche, vers la gauche. Les autres sens sont gardés pour les moments qui comptent.</li>
+     <li>Le zoom à travers un objet pour changer de plan : la turbine chez JLOG, ici le O de ZEROH.</li>
+     <li>Un aperçu court des passages difficiles avant le film complet.</li>
+     <li>Des textes de 28 px minimum sur l'image, lisibles sur un téléphone.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Je fais mieux</h3>
+    <ul class="dash">
+     <li>La couleur porte le raccord : le fond passe d'un plan à l'autre, et l'œil le suit.</li>
+     <li>Les modèles sont détourés. Ils avancent devant leur ciel, qui bouge plus lentement : une photo fixe devient un plan en profondeur.</li>
+     <li>Le fond n'est jamais un aplat fixe, il change à chaque mesure.</li>
+     <li>Le logo se dessine en direct, trait par trait, à partir de votre dessin.</li>
+     <li>Le film est pensé en 9:16 dès le départ, pas recadré après.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="lettres">
+ <div class="wrap">
+  <h2>Les lettres</h2>
+  <div class="type">
+   <div><span class="s t1">ZEROH <span>MOVA</span></span><p>Syne 800, la police du site, pour le nom et les titres. MOVA en orange #FF6A00, comme sur le site.</p></div>
+   <div><span class="s t2">Zéro excuse, zéro doute, juste du mouvement vers l'avant.</span><p>Syne 400 pour les phrases et le manifeste.</p></div>
+   <div><span class="s t3">I FEEL THE ZEROH</span><p>Anton remplace la police condensée du slogan imprimé, pour les mots qui claquent. Si vous avez le nom de la police d'origine, je la prends.</p></div>
+   <div><span class="s"><span class="t4">Il faut être bête pour ne pas y croire</span></span><p>Fraunces remplace l'empattement doux des manches, pour les phrases imprimées sur les vêtements.</p></div>
+   <div><span class="s t5"><img src="img/script-real.webp" alt="L'écriture Zeroh Mova sur le Pretty Mova rouge" loading="lazy" width="640" height="280"></span><p>L'écriture Zeroh Mova n'est jamais redessinée. Elle vient de vos photos, ou du fichier vectoriel si vous l'envoyez.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="figures">
+ <div class="wrap">
+  <h2>Les huit figures</h2>
+  <p>Le logo est l'une des huit figures de l'impression. Chacune fait un geste, et ce geste peut lancer la suite du film.</p>
+  <div class="figs">
+   <img src="img/art-figures-orange.webp" alt="Les huit figures orange de l'impression" loading="lazy" width="720" height="900">
+   <ol class="f8">
+    <li><b>Soulever.</b> La barre se relève et devient l'horizon.</li>
+    <li><b>Photographier.</b> Le flash blanc coupe vers le plan suivant.</li>
+    <li><b>Skater, bras croisés.</b> C'est le logo. Il glisse le long de l'horizon, comme dans l'essai.</li>
+    <li><b>Faire la fête.</b> La bouteille saute et lance un coup de couleur.</li>
+    <li><b>Mixer.</b> Chaque touche tombe sur un temps de la musique.</li>
+    <li><b>Jongler.</b> Le ballon monte et devient le soleil.</li>
+    <li><b>Peindre.</b> Le pinceau peint le fond de la couleur suivante.</li>
+    <li><b>Chanter.</b> Les mots du manifeste sortent du micro.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="raccords">
+ <div class="wrap">
+  <h2>Les raccords</h2>
+  <p>Trois raccords font tout le film. Deux autres sont gardés pour l'ouverture et la fin.</p>
+  <div class="cuts">
+   <div><em>Le plus utilisé</em><h3>L'horizon</h3><p>On coupe d'une photo à l'autre pendant que la caméra file à gauche, horizons à la même hauteur. Entre une photo à 30 % et une à 37 %, l'horizon glisse pendant le filé.</p></div>
+   <div><em>Sur les temps forts</em><h3>Le coup de couleur</h3><p>Le fond change de couleur et le modèle suivant entre avec lui, du même mouvement. Pour sortir, le fond se resserre jusqu'à redevenir la ligne d'horizon.</p></div>
+   <div><em>Le cœur du film</em><h3>La bande continue</h3><p>Les photos entières défilent vers la gauche sans jamais s'arrêter et accélèrent sur les temps. La ligne d'horizon passe d'une photo à l'autre.</p></div>
+   <div class="rs"><em>Gardé pour l'ouverture</em><h3>La ligne devient l'horizon</h3><p>Le sol de la figure s'étire jusqu'aux bords, monte et devient l'horizon, puis le ciel s'ouvre depuis la ligne.</p></div>
+   <div class="rs"><em>Gardé pour la fin</em><h3>Le zoom à travers le O</h3><p>La caméra plonge dans le O de ZEROH et ressort sur le logo. C'est l'arrivée.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="film">
+ <div class="wrap">
+  <h2>Le film en neuf plans</h2>
+  <p>Ma proposition pour 30 secondes en 9:16. Les temps sont indicatifs : ils se caleront sur les temps forts de la musique choisie.</p>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Plan</th><th>Temps</th><th>Ce qu'on voit</th><th>Le fond</th><th>Raccord de sortie</th></tr></thead>
+    <tbody id="shots"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="regles">
+ <div class="wrap">
+  <h2>Règles de mouvement</h2>
+  <ol class="rules" id="rules"></ol>
+ </div>
+</section>
+
+<section class="band line" id="conseils">
+ <div class="wrap">
+  <h2>Conseils et recommandations</h2>
+  <div class="adv" id="adv"></div>
+ </div>
+</section>
+
+<section class="band line" id="questions">
+ <div class="wrap">
+  <h2>À valider</h2>
+  <p>Mes questions, avec ma proposition pour chacune. Si la proposition vous va, un « oui » suffit.</p>
+  <div class="ask" id="ask"></div>
+  <p class="end" style="margin-top:28px">Après votre accord : le storyboard, une vraie image par plan, faite avec vos photos.</p>
+ </div>
+</section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- colours measured on the photos ---------- */
+  const SEA = ["#254e84","#315c90","#456e9d","#6b7ca4","#9089a3","#b19195","#bf8470","#8b4745","#2b2a3f","#37334a","#61475e","#9d7480","#ae8c96","#97849b","#7c7491","#55597a","#3b4767","#283858","#1f2b46","#1c233b","#1c1b2b","#1c1622","#1d131b","#1c1115","#1b0f10"];
+  const DES = ["#52342a","#5c3f33","#6e4e3f","#81614f","#9a7359","#b58a64","#c99d70","#d09c64","#cc8648","#883911","#6a2c0e","#56230b","#4a1e0a","#3f190a","#3a170a","#341409","#2e1208","#291007","#240e06","#200c05","#1d0b05","#1b0a04","#190904","#170804","#160804"];
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const out3 = u => 1 - (1 - u) ** 3, in3 = u => u ** 3, out4 = u => 1 - (1 - u) ** 4, in4 = u => u ** 4;
+  const io3 = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+  const gam = c => c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055;
+  const toLab = h => {
+    const [r, g, b] = rgb(h).map(lin);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b);
+    const m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b);
+    const s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+  };
+  const fromLab = ([L, A, B]) => {
+    const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, s = (L - .0894841775 * A - 1.291485548 * B) ** 3;
+    const c = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+    return "rgb(" + c.map(v => Math.round(gam(clamp(v)) * 255)).join(",") + ")";
+  };
+  const SL = SEA.map(toLab), DL = DES.map(toLab);
+  const sky = u => "linear-gradient(180deg," + SL.map((s, i) => fromLab(s.map((v, j) => lerp(DL[i][j], v, u))) + " " + (i / 24 * 100).toFixed(2) + "%").join(",") + ")";
+  const mixHex = (a, b, u) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(lerp(v, B[i], u) * 255)).join(",") + ")"; };
+
+  /* ---------- the live test, a pure function of t ---------- */
+  const D = 12.6, HZ = 707;
+  const FIG = ["264,65 277,65 289,69 300,79 303,85 304,91","253,69 245,77 240,84 235,96 233,107","258,106 263,102 283,93 303,92","304,92 306,95 306,104 304,112 299,123 293,129 293,131","205,100 213,100 228,108 232,108","194,106 177,122 166,136 155,156 152,165 152,176 157,186 167,196 170,197 176,202","233,110 233,116 237,126 243,133 250,137 259,139 272,139 283,136 290,132 292,132","293,132 301,143 313,169 315,179 314,192 310,200 297,213 278,223 265,225","210,143 224,143 231,146 238,153 239,158","194,150 189,154 188,160 193,162 197,162 201,166 203,165 205,166 215,165 227,161 234,161 239,159","281,155 280,160 276,167 272,172 267,174","240,159 246,161 251,161 257,164 266,173","266,175 265,179 257,185 242,184 227,189 223,193","224,194 224,197 228,205 239,217 249,223 256,225 263,225","177,202 185,204 194,204 200,202","215,397 208,395 200,387 193,376 184,357 175,327 171,306 170,293 169,292 167,261 168,260 168,245 169,244 170,224 176,203","264,227 263,254 264,255 265,269 269,289 279,319 293,346 307,365 321,379 328,382 331,380 333,376 333,373 338,359 338,354 340,350","211,294 215,292 222,292 227,295 241,309 296,387 312,404 322,412 334,419 348,420 351,417 355,406 355,378 354,373 347,353 342,350","339,339 341,349","214,364 214,366 221,378 241,403 242,411 240,414 227,419 206,424 196,425 189,428"];
+  const fig = $("zfig");
+  fig.innerHTML = FIG.map(p => `<polyline points="${p}"/>`).join("");
+  const PL = [...fig.querySelectorAll("polyline")];
+  const LEN = FIG.map(p => { const q = p.split(" ").map(s => s.split(",").map(Number)); let L = 0; for (let i = 1; i < q.length; i++) L += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); return L + 0.01; });
+  PL.forEach((p, i) => p.setAttribute("stroke-dasharray", LEN[i] + " " + LEN[i]));
+
+  const E = id => $(id).style;
+  const S = { world: E("zworld"), sky: E("zsky"), sun: E("zsun"), dunes: E("zdunes"), plate: E("zplate"), f1: E("zf1"), f2: E("zf2"), f3: E("zf3"),
+    c: [0, 1, 2, 3].map(i => E("zc" + i)), hz: E("zhz"), w1: [E("zw1a"), E("zw1b")], w2: [E("zw2a"), E("zw2b")], zs: [0, 1, 2].map(i => E("zs" + i)), logo: E("zlogo"), fig: fig.style };
+  const SLOG_TOP = [300, 630, 960];
+  const show = (s, on) => { s.visibility = on ? "visible" : "hidden"; };
+  let lastSky = -1;
+
+  function render(t) {
+    /* figure: draws itself, rides the line up, skates off; drawn again for the end card */
+    let dx = 0, dy = 0, sc = 1, rot = 0, col = "#ff6a00", vis = true;
+    if (t < 11.2) {
+      PL.forEach((p, i) => p.setAttribute("stroke-dashoffset", LEN[i] * (1 - out3(seg(t, .15 + i * .05, .65 + i * .05)))));
+      const rise = io3(seg(t, 1.75, 2.25));
+      dy = -443 * rise; sc = lerp(1, .32, rise);
+      dx = -760 * in3(seg(t, 2.55, 3.05)); rot = -10 * seg(t, 2.45, 2.7);
+      col = mixHex("#ff6a00", "#120804", seg(t, 2.2, 2.5));
+      vis = t < 3.1;
+    } else {
+      PL.forEach((p, i) => p.setAttribute("stroke-dashoffset", LEN[i] * (1 - out3(seg(t, 11.25 + i * .012, 11.7 + i * .012)))));
+      dy = -270; sc = .6;
+    }
+    show(S.fig, vis);
+    S.fig.transform = `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sc})`;
+    S.fig.stroke = col;
+
+    /* the line under the feet becomes the horizon; it comes back when the orange ground drains into it */
+    let hy = 1150, hk = 0, ho = 0;
+    if (t < 3) { hk = out3(seg(t, 1.35, 1.75)); hy = lerp(1150, HZ, io3(seg(t, 1.75, 2.25))); ho = 1 - seg(t, 2.45, 2.75); }
+    else if (t >= 10.1 && t < 11.3) { hk = 1; hy = HZ; ho = 1 - seg(t, 11.0, 11.3); }
+    S.hz.transform = `translateY(${hy}px) scaleX(${hk})`;
+    S.hz.opacity = ho; show(S.hz, ho > 0 && hk > 0);
+
+    /* the world: opens from the line, desert sky turns into the sea's, then the real photo takes over */
+    const wv = t >= 2.15 && t < 9.75;
+    S.world.display = wv ? "" : "none";
+    if (wv) {
+      const o = out3(seg(t, 2.15, 2.6));
+      S.world.clipPath = o < 1 ? `inset(${HZ * (1 - o)}px 0 ${(1920 - HZ) * (1 - o)}px 0)` : "none";
+      const k = Math.round(io3(seg(t, 4.7, 6.0)) * 200) / 200;
+      if (k !== lastSky) { S.sky.background = sky(k); lastSky = k; }
+      const sy = lerp(560, 690, seg(t, 2.15, 4.7)) + 220 * in3(seg(t, 4.7, 5.4));
+      S.sun.transform = `translate(${720 - 14 * (t - 2.15)}px,${sy}px)`;
+      show(S.sun, t < 5.4);
+      S.dunes.transform = `translate(${-34 * (t - 2.15)}px,${70 * in3(seg(t, 4.7, 5.5))}px)`;
+      S.dunes.opacity = 1 - seg(t, 4.9, 5.6);
+      show(S.dunes, t < 5.6);
+      S.plate.opacity = io3(seg(t, 5.7, 6.1));
+      S.plate.transform = `translateX(${-1180 - 40 * (t - 4.7)}px)`;
+      show(S.plate, t >= 5.7);
+    }
+
+    /* colour floods on the beats */
+    const r1 = 2300 * out3(seg(t, 6.9, 7.3));
+    show(S.f1, t >= 6.9 && t < 8.4); S.f1.clipPath = `circle(${r1}px at 560px 1250px)`;
+    show(S.f2, t >= 7.85 && t < 9.45); S.f2.transform = `translateX(${1080 * (1 - out4(seg(t, 7.85, 8.35)))}px)`;
+    show(S.f3, t >= 8.9 && t < 10.15);
+    S.f3.transform = `translateX(${1080 * (1 - out4(seg(t, 8.9, 9.4)))}px)`;
+    const dr = in3(seg(t, 9.75, 10.15));
+    S.f3.clipPath = dr > 0 ? `inset(${HZ * dr}px 0 ${(1920 - HZ - 6) * dr}px 0)` : "none";
+
+    /* the models, cut out, enter mid-flight from the right and leave fast to the left */
+    const CUT = [[2.7, 3.4, 5.0, 45], [5.32, 5.95, 7.55, 40], [7.85, 8.45, 8.6, 40], [8.9, 9.5, 9.75, 40]];
+    CUT.forEach(([a, b, x, v], i) => {
+      const on = t >= a && t < x + .3;
+      show(S.c[i], on);
+      if (on) S.c[i].transform = `translateX(${1000 * (1 - out4(seg(t, a, b))) - v * (t - a) - 900 * in4(seg(t, x, x + .3))}px)`;
+    });
+
+    /* words: ZÉRO EXCUSE on the desert, ZÉRO DOUTE on the sea */
+    const words = (arr, a, x) => arr.forEach((s, i) => {
+      const on = t >= a + i * .08 && t < x + i * .04 + .3;
+      show(s, on);
+      if (on) { s.transform = `translateX(${520 * (1 - out4(seg(t, a + i * .08, a + .55 + i * .08))) - 1000 * in4(seg(t, x + i * .04, x + .3 + i * .04))}px)`; s.opacity = seg(t, a + i * .08, a + .1 + i * .08); }
+    });
+    words(S.w1, 3.0, 5.0);
+    words(S.w2, 5.45, 6.9);
+
+    /* the slogan, its letters filled with the sea's sky, which keeps moving inside them */
+    const px = -1180 - 60 * (t - 10);
+    S.zs.forEach((s, i) => {
+      const on = t >= 10 + i * .07 && t < 11.35 + i * .03;
+      show(s, on);
+      if (on) {
+        const x = 600 * (1 - out4(seg(t, 10 + i * .07, 10.55 + i * .07))) - 1300 * in4(seg(t, 11.0 + i * .03, 11.3 + i * .03));
+        s.transform = `translateX(${x}px)`;
+        s.backgroundPosition = `${px - 60 - x}px ${6 - SLOG_TOP[i]}px`;
+      }
+    });
+
+    /* end card */
+    show(S.logo, t >= 11.25);
+    S.logo.transform = `translateX(${520 * (1 - out4(seg(t, 11.25, 11.8)))}px)`;
+    S.logo.opacity = seg(t, 11.25, 11.35);
+  }
+
+  /* fit the 1080 x 1920 stage to the phone frame */
+  const ph = $("ph"), st = $("st");
+  const fit = () => { st.style.transform = `scale(${ph.clientWidth / 1080})`; };
+  new ResizeObserver(fit).observe(ph); fit();
+
+  const play = $("play"), scrub = $("scrub"), tc = $("tc");
+  let t = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, last = null;
+  const paint = () => { render(t); scrub.value = t.toFixed(2); tc.textContent = t.toFixed(2).replace(".", ",") + " s"; play.textContent = playing ? "Pause" : "Lecture"; };
+  const tick = now => { if (playing) { if (last !== null) t = (t + Math.min(.1, (now - last) / 1000)) % D; last = now; paint(); requestAnimationFrame(tick); } else last = null; };
+  play.addEventListener("click", () => { playing = !playing; paint(); if (playing) requestAnimationFrame(tick); });
+  scrub.addEventListener("input", () => { playing = false; t = +scrub.value; paint(); });
+  paint(); if (playing) requestAnimationFrame(tick);
+
+  /* ---------- two worlds, one horizon ---------- */
+  const PH = {
+    "sea-black-sleeve-front": ["Zeroh Sleeve noir, face", .304], "sea-pretty-black-down": ["Pretty Mova noir, regard bas", .304],
+    "sea-trio": ["Le trio, Zeroh Sleeve rouge et rose", .304], "sea-duo-site": ["Pretty Mova rouge et noir, en duo", .304],
+    "sea-pretty-black-hand-2": ["Pretty Mova noir, la main", .305], "sea-pretty-black-hand": ["Pretty Mova noir, la main, autre cadre", .267],
+    "sea-pretty-red": ["Pretty Mova rouge", .311], "sea-two-backs": ["Deux dos, la phrase en anglais", .279],
+    "sea-pretty-black-bow": ["Pretty Mova noir, penchée", .368], "sea-black-sleeve-profile": ["Zeroh Sleeve noir, profil", .367],
+    "sea-pink-back": ["Zeroh Sleeve rose, de dos", .369], "sea-pretty-black-durag": ["Pretty Mova noir, face", .368],
+    "sea-pink-sleeve-profile": ["Zeroh Sleeve rose, profil", .366],
+    "desert-pretty-red-back": ["Pretty Mova rouge, de dos", null], "desert-red-sleeve-sit": ["Zeroh Sleeve rouge, assis", null]
+  };
+  const pct = h => (h * 100).toFixed(1).replace(".", ",") + " %";
+  const REF = .368;
+  $("hstrip").innerHTML = ["sea-pretty-black-durag", "sea-trio", "sea-pink-sleeve-profile", "sea-pretty-red", "sea-pretty-black-bow", "sea-black-sleeve-front", "sea-black-sleeve-profile"].map(n =>
+    `<figure style="transform:translateY(${((REF - PH[n][1]) * 100).toFixed(2)}%)"><img src="img/ph-${n}.webp" alt="${esc(PH[n][0])}" loading="lazy" width="560" height="700"><span class="hz" style="top:calc(${(PH[n][1] * 100).toFixed(2)}% - 1px)"></span></figure>`).join("");
+  const GROUPS = [
+    ["La mer, horizon bas", "vers 30 % de la hauteur", ["sea-black-sleeve-front", "sea-pretty-black-down", "sea-trio", "sea-duo-site", "sea-pretty-black-hand-2", "sea-pretty-red", "sea-two-backs", "sea-pretty-black-hand"]],
+    ["La mer, horizon haut", "vers 37 % de la hauteur", ["sea-pretty-black-bow", "sea-black-sleeve-profile", "sea-pink-back", "sea-pretty-black-durag", "sea-pink-sleeve-profile"]],
+    ["Le désert, l'heure dorée", "une ligne de dune, pas d'horizon droit : il ouvre le film", ["desert-pretty-red-back", "desert-red-sleeve-sit"]]
+  ];
+  const PROD = [["mock-pretty-red-front", "Pretty Mova rouge, rendu produit"], ["mock-pretty-black-front", "Pretty Mova noir, rendu produit"], ["mock-pretty-black-back", "Pretty Mova noir, le dos"], ["mock-collar-label-sea", "L'étiquette MOVA"], ["tee-slogan-orange", "I Feel The Zeroh, orange"], ["tee-slogan-pink", "I Feel The Zeroh, rose"], ["tee-figures-orange", "Les figures, orange"], ["tee-figures-pink", "Les figures, rose"]];
+  $("groups").innerHTML = GROUPS.map(([h, sub, list]) => `<div class="grp"><h3>${esc(h)} <span>${esc(sub)}</span></h3><div class="thumbs">${list.map(n =>
+    `<figure><div class="im"><img src="img/ph-${n}.webp" alt="${esc(PH[n][0])}" loading="lazy" width="560" height="700">${PH[n][1] ? `<span class="hz" style="top:calc(${(PH[n][1] * 100).toFixed(1)}% - 1px)"></span>` : ""}</div><figcaption>${esc(PH[n][0])}${PH[n][1] ? `<span>horizon à ${pct(PH[n][1])}</span>` : ""}</figcaption></figure>`).join("")}</div></div>`).join("")
+    + `<div class="grp"><h3>Les produits <span>rendus et t-shirts posés sur la mer, pour les plans produit</span></h3><div class="thumbs">${PROD.map(([n, c]) =>
+    `<figure><div class="im"><img src="img/${n}.webp" alt="${esc(c)}" loading="lazy" width="720" height="900"></div><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div></div>`;
+
+  /* ---------- colour ---------- */
+  const PROF = [
+    ["Le ciel de la mer", "mesuré sur la photo de la mer seule", SEA, [[0, "#254E84", "haut du ciel"], [4, "#9089A3", "mauve"], [6, "#BF8470", "bande pêche"], [7, "#8B4745", "braise sous la bande"], [8.85, "#2B2A3F", "l'horizon, à 37 %"], [12, "#AE8C96", "le reflet"], [17, "#283858", "l'eau"], [24, "#1B0F10", "la nuit au premier plan"]]],
+    ["Le ciel du désert", "mesuré sur les bords des photos du désert", DES, [[0, "#52342A", "haut du ciel"], [6, "#C99D70", "l'or"], [8, "#CC8648", "la lueur du soleil"], [9, "#883911", "la crête de dune"], [13, "#3F190A", "l'ombre des dunes"], [24, "#160804", "le pied des dunes"]]]
+  ];
+  $("prof").innerHTML = PROF.map(([h, sub, stops, labs]) => `<div><h3>${esc(h)}</h3><p class="cap" style="margin:0 0 12px">${esc(sub)}</p><div class="pbar"><i style="background:linear-gradient(180deg,${stops.map((c, i) => c + " " + (i / 24 * 100).toFixed(2) + "%").join(",")})"></i><div class="plab">${labs.map(([i, c, n]) =>
+    `<span style="top:${(i / 24 * 100).toFixed(2)}%"><b>${c}</b> ${esc(n)}</span>`).join("")}</div></div></div>`).join("");
+  const SWC = [["#c20308", "Rouge", "#C20308 · Zeroh Sleeve rouge"], ["#78050a", "Rouge à l'ombre", "#78050A · Pretty Mova rouge"], ["#d2456b", "Rose", "#D2456B · Zeroh Sleeve rose"], ["#df1c66", "Rose vif", "#DF1C66 · l'impression rose"], ["#f16a10", "Orange", "#F16A10 · l'impression orange"], ["#dad4c2", "Blanc cassé", "#DAD4C2 · le corps des manches"], ["#08080a", "Noir", "#08080A · Pretty Mova noir, t-shirts"]];
+  const SWB = [["#ff6a00", "Orange", "#FF6A00 · MOVA, boutons"], ["linear-gradient(135deg,#ff6a00,#cc5500)", "Bouton", "#FF6A00 → #CC5500 · Timeless Store"], ["#ff9142", "Orange clair", "#FF9142"], ["#08080a", "Noir", "#08080A · le fond"], ["#f5f5f5", "Blanc", "#F5F5F5 · les textes"], ["#a3a3a8", "Gris", "#A3A3A8 · les phrases"]];
+  const sw = l => l.map(([c, n, d]) => `<div><i style="background:${c}"></i><p><b>${esc(n)}</b>${esc(d)}</p></div>`).join("");
+  $("swc").innerHTML = sw(SWC); $("swb").innerHTML = sw(SWB);
+  $("turn").innerHTML = [0, .2, .4, .6, .8, 1].map(k => `<i style="background:${sky(k)}"></i>`).join("");
+  $("bands").innerHTML = [0, 1, 2, 3, 4, 5].map(i => `<i style="background-position:${[0, 22, 44, 64, 82, 100][i]}% ${i * 20}%"></i>`).join("");
+
+  /* ---------- the film ---------- */
+  const SHOTS = [
+    ["1 · La figure", "0 – 2,5 s", "Noir. La figure du logo se dessine en orange, trait par trait. Son sol s'étire jusqu'aux bords, monte et devient l'horizon ; le ciel s'ouvre depuis la ligne.", [["#08080a", "Noir"], ["#c99d70", "puis l'or"]], "La ligne devient l'horizon"],
+    ["2 · Zéro excuse", "2,5 – 5,5 s", "Le désert à l'heure dorée. La figure part en skate le long de l'horizon. Le modèle de dos en Pretty Mova rouge entre détourée ; le ciel, le soleil et les dunes glissent plus lentement derrière elle. ZÉRO EXCUSE.", [["#c99d70", "Or"], ["#cc8648", "soleil"]], "Le ciel tourne"],
+    ["3 · Zéro doute", "5,5 – 8 s", "La caméra file à gauche, le ciel passe de l'or au bleu et la mer apparaît. Pretty Mova rouge face caméra, ZÉRO DOUTE.", [["#254e84", "Bleu"], ["#bf8470", "bande pêche"]], "Coup de couleur"],
+    ["4 · Les couleurs", "8 – 11 s", "Un temps, une couleur : fond rouge pour le Pretty Mova rouge (en ton sur ton, l'écriture blanche ressort), rose pour la Zeroh Sleeve rose, orange pour le Pretty Mova noir.", [["#c20308", "Rouge"], ["#d2456b", "rose"], ["#ff6a00", "orange"]], "Le fond se resserre en ligne"],
+    ["5 · La bande", "11 – 16 s", "La ligne redevient l'horizon et les photos de la mer défilent vers la gauche sans s'arrêter, alignées sur leur horizon. La bande accélère sur chaque temps ; une photo sur quatre passe en bichromie le temps d'un coup.", [["#456e9d", "Le ciel de chaque photo"]], "La pipette"],
+    ["6 · Le manifeste", "16 – 19 s", "Respiration. La mer seule, en bandes qui glissent. « Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. » Mot à mot, posé sur l'horizon.", [["#1c1b2b", "La nuit qui monte"]], "Filé à gauche"],
+    ["7 · Les figures", "19 – 22,5 s", "Les huit figures s'animent, une par temps, orange puis rose ; chacune lance la suivante. Les t-shirts orange et rose arrivent sur la mer.", [["#08080a", "Noir"], ["#f16a10", "orange"], ["#df1c66", "rose"]], "Les lettres remplies de ciel"],
+    ["8 · I feel the Zeroh", "22,5 – 26 s", "Le slogan en très grand, les lettres remplies par le ciel. Paris, Londres, New York, Cotonou, Pékin défilent sur l'horizon ; puis le trio.", [["#08080a", "Noir, le ciel dans les lettres"]], "Zoom dans le O"],
+    ["9 · Zeroh Mova", "26 – 30 s", "La caméra traverse le O de ZEROH et ressort sur le logo : la figure, ZEROH MOVA (MOVA en orange), « Zéro excuse, zéro doute. », zerohmova.com et le bouton Timeless Store. Léger recul jusqu'à la fin.", [["#08080a", "Noir"], ["#ff6a00", "orange"]], "Fin"]
+  ];
+  $("shots").innerHTML = SHOTS.map(s => `<tr><td class="p">${esc(s[0])}</td><td class="n">${esc(s[1])}</td><td>${esc(s[2])}</td><td class="bg">${s[3].map(([c, n]) => `<i style="background:${c}"></i>${esc(n)}`).join("<br>")}</td><td>${esc(s[4])}</td></tr>`).join("");
+
+  const RULES = [
+    "Rien ne reste immobile. Chaque photo bouge au moins en profondeur : le modèle détouré devant son ciel.",
+    "Le fond bouge environ deux fois moins vite que le modèle.",
+    "La couleur change sur les temps forts de la musique, jamais entre deux.",
+    "L'horizon ne saute jamais : il reste à la même hauteur d'un plan à l'autre, ou il glisse pendant un filé.",
+    "Le film va vers la gauche. Vers le haut veut dire « on révèle », le zoom avant « on plonge », le recul « on arrive ».",
+    "Une coupe tombe en plein mouvement, des deux côtés, jamais sur une image arrêtée.",
+    "Une image entière à la fois : on ne colle pas un morceau de vêtement à côté d'un modèle.",
+    "Une respiration de 0,3 à 0,75 s avant les moments forts : le manifeste, le logo.",
+    "Le nom s'écrit en capitales lisibles au début et à la fin. L'écriture Zeroh Mova vient des photos ou du fichier officiel, jamais redessinée.",
+    "Textes de 28 px minimum sur l'image de 1080 × 1920, pour un téléphone."
+  ];
+  $("rules").innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join("");
+
+  const ADV = [
+    ["Tournez un peu de vidéo", "Il n'y a aucune vidéo des vêtements. L'animation peut tout porter, mais trois à cinq plans de trois secondes au prochain shooting, à la même heure bleue et en vertical, changeraient beaucoup : le zip qu'on remonte, un tour sur soi, le tissu dans le vent, une marche le long de l'eau."],
+    ["Envoyez le logo en vectoriel", "Avec le fichier SVG, AI ou PDF de l'écriture Zeroh Mova, je peux la faire s'écrire trait par trait, comme la figure dans l'essai. Sans lui, je la reprends des photos, et elle sera moins nette."],
+    ["Faites lire le nom", "Le Z calligraphié se lit facilement comme un F. Dans le film, ZEROH MOVA en capitales ouvre et ferme ; l'écriture vient en plus, jamais seule."],
+    ["Prévoyez une version publicité", "« I D'ONT GIVE A FUCK » et l'étiquette « ZEROH FOR THIS SHIT » risquent d'être refusés en publicité payante sur Meta et TikTok, qui n'acceptent pas les grossièretés. Gardez le slogan entier pour vos publications, et une version avec « I FEEL THE ZEROH » seul pour la pub."],
+    ["Vérifiez l'orthographe", "« U gotta be dump » (dumb ?) et « I D'ONT » (DON'T ?). Si c'est voulu, c'est un style et on le garde. Sinon, c'est à corriger sur la prochaine série ; dans le film, je n'écris ces phrases en grand qu'avec votre accord."],
+    ["Remplacez la vidéo du site", "La vidéo d'accueil de zerohmova.com vient d'une banque d'images et ne montre pas vos vêtements. Une version 16:9 de ce film, sans texte et en boucle, ferait l'accueil."],
+    ["Un seul orange", "Gardez l'orange #FF6A00 comme seule couleur d'interface : boutons, MOVA, liens. Toutes les autres couleurs viennent des photos, et c'est ce qui rend l'ensemble cohérent."],
+    ["Le bonnet", "Le MOVA CAP n'a aucune photo. Ses photos produit sont sur le site, hébergées sur res.cloudinary.com, que je ne lis pas d'ici sans votre accord. Si vous voulez le bonnet dans le film, envoyez deux photos sur la mer."],
+    ["Déclinez", "Une fois le film fait, les autres formats sortent du même projet : 30 s en 9:16 (Reels, TikTok, Snapchat), 15 s pour la pub, 6 s pour une accroche, 16:9 pour le site, 4:5 pour le fil Instagram."],
+    ["Personnalisez", "Vos t-shirts disent « ZEROH FOR #YOUR NAME ». La fin du film peut faire pareil : ZEROH FOR COTONOU, ZEROH FOR PARIS, ou un prénom. Une version par ville, c'est un mot à changer."]
+  ];
+  $("adv").innerHTML = ADV.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+
+  const ASK = [
+    ["Le format", "30 s en 9:16 d'abord, les autres formats ensuite."],
+    ["La musique : avez-vous un titre ?", "Un afro (amapiano ou afro-house) entre 110 et 120 BPM, avec une montée nette pour le manifeste. Envoyez le fichier ou le titre."],
+    ["La langue", "Les phrases en français, comme sur le site ; les slogans en anglais, comme sur les vêtements."],
+    ["La version publicité", "Deux versions : vos publications avec le slogan entier, la pub avec I FEEL THE ZEROH seul."],
+    ["« dump » et « D'ONT » : c'est voulu ?", "On montre les vêtements tels quels, et je n'écris pas ces deux mots en grand."],
+    ["Les prix", "Pas de prix dans le film. À la fin : zerohmova.com et le bouton Timeless Store."],
+    ["Le bonnet", "Vous envoyez deux photos, sinon il attend la prochaine vidéo."],
+    ["Le logo vectoriel", "Vous l'envoyez ; sinon je pars des photos."],
+    ["Les rendus produit", "Je les utilise en plans produit entre les modèles : face, dos et étiquette MOVA."],
+    ["La fin", "La figure, ZEROH MOVA, « Zéro excuse, zéro doute. », zerohmova.com et @zeroh_mova."]
+  ];
+  $("ask").innerHTML = ASK.map(([q, p]) => `<div><p><b>${esc(q)}</b></p><p><b>Proposition :</b> ${esc(p)}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

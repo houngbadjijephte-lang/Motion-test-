@@ -1,0 +1,146 @@
+{
+ "sea-black-sleeve-front": {
+  "h": 0.304,
+  "top": "#2b2a45",
+  "mid": "#586475",
+  "glow": "#7a4946",
+  "low": "#312a44",
+  "sea": "#4e3539",
+  "deep": "#180b0d"
+ },
+ "sea-black-sleeve-profile": {
+  "h": 0.367,
+  "top": "#21213d",
+  "mid": "#3f495f",
+  "glow": "#262e4e",
+  "low": "#232745",
+  "sea": "#292a3d",
+  "deep": "#181218"
+ },
+ "sea-duo-site": {
+  "h": 0.304,
+  "top": "#241f2e",
+  "mid": "#404046",
+  "glow": "#402223",
+  "low": "#211724",
+  "sea": "#391c1e",
+  "deep": "#270d0c"
+ },
+ "sea-pink-back": {
+  "h": 0.369,
+  "top": "#180f13",
+  "mid": "#2c2128",
+  "glow": "#140808",
+  "low": "#191017",
+  "sea": "#180d0e",
+  "deep": "#110602"
+ },
+ "sea-pink-sleeve-profile": {
+  "h": 0.366,
+  "top": "#2b2b4e",
+  "mid": "#3d5074",
+  "glow": "#2f355a",
+  "low": "#2c2f54",
+  "sea": "#2e3048",
+  "deep": "#1f151d"
+ },
+ "sea-pretty-black-bow": {
+  "h": 0.368,
+  "top": "#292339",
+  "mid": "#3e4254",
+  "glow": "#1e0e0b",
+  "low": "#241a24",
+  "sea": "#302329",
+  "deep": "#1d0e0d"
+ },
+ "sea-pretty-black-down": {
+  "h": 0.304,
+  "top": "#34395b",
+  "mid": "#717585",
+  "glow": "#824c48",
+  "low": "#40303f",
+  "sea": "#704f4e",
+  "deep": "#1f1418"
+ },
+ "sea-pretty-black-durag": {
+  "h": 0.368,
+  "top": "#343b6b",
+  "mid": "#5878a5",
+  "glow": "#323856",
+  "low": "#343653",
+  "sea": "#48435a",
+  "deep": "#211419"
+ },
+ "sea-pretty-black-hand-2": {
+  "h": 0.305,
+  "top": "#31365a",
+  "mid": "#5a6781",
+  "glow": "#6d4d56",
+  "low": "#3b3248",
+  "sea": "#57454e",
+  "deep": "#1e1115"
+ },
+ "sea-pretty-black-hand": {
+  "h": 0.306,
+  "top": "#303253",
+  "mid": "#4d5b7e",
+  "glow": "#59444e",
+  "low": "#342c39",
+  "sea": "#4a3c45",
+  "deep": "#1f0f0d"
+ },
+ "sea-pretty-red": {
+  "h": 0.311,
+  "top": "#333d76",
+  "mid": "#505076",
+  "glow": "#3e334b",
+  "low": "#2c253c",
+  "sea": "#382b3c",
+  "deep": "#211319"
+ },
+ "sea-trio": {
+  "h": 0.304,
+  "top": "#2a2b47",
+  "mid": "#4b4f59",
+  "glow": "#763e36",
+  "low": "#302539",
+  "sea": "#724749",
+  "deep": "#362823"
+ },
+ "sea-two-backs": {
+  "h": 0.279,
+  "top": "#282237",
+  "mid": "#302c3a",
+  "glow": "#6f4a49",
+  "low": "#6b514c",
+  "sea": "#7b2b48",
+  "deep": "#794956"
+ },
+ "plate-sea": {
+  "h": 0.363,
+  "top": "#2f466c",
+  "mid": "#7c5d5b",
+  "glow": "#663b39",
+  "low": "#2d1f2c",
+  "sea": "#573a44",
+  "deep": "#282d44"
+ },
+ "desert-pretty-red-back": {
+  "h": 0.475,
+  "top": "#1b1109",
+  "mid": "#684226",
+  "glow": "#a94e10",
+  "low": "#a75217",
+  "sea": "#4b1907",
+  "deep": "#5a3019"
+ },
+ "desert-red-sleeve-sit": {
+  "h": 0.6,
+  "top": "#56392e",
+  "mid": "#c89157",
+  "glow": "#b15c20",
+  "low": "#914417",
+  "sea": "#3c1f10",
+  "deep": "#331b10"
+ }
+}
