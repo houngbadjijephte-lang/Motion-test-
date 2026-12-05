@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible de style JLOG</title>
+<style>
+/* VOICE work: a studio's production bible for a fashion brand, quiet and exact; the frames do the talking
+   IDEA the printed bible a motion studio hands the brand before animating, set in jlogfly.com's own black and chrome
+   PICTURE the JLOG emblem animation itself, live and scrubbable, full width under the title
+   COLOUR black ground, white ink, chrome greys; royal blue #1F50D0 and plum #86147A from the clothes as the only accents
+   TYPE Montserrat (the site's face): 300 for titles, 400/500 for text, 800 italic for the one slam word
+   LAYOUT title and figures across the top, the live frame full width beneath, then bands; phone: one column */
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#f4f5f7;--mute:#9a9fa6;--line:#24262a;--panel:#0d0e10;--blue:#1f50d0;--plum:#86147a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+img{max-width:100%;height:auto}
+.lede{font-size:17px;color:#c9cdd3;max-width:64ch}
+.mute{color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts div{border-top:1px solid #6d727a;padding-top:8px}
+.facts b{display:block;font-size:26px;font-weight:300;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #2a2c31}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+button{font:inherit;font-size:15px;color:var(--ink);background:#141518;border:1px solid #3a3d43;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:#8c9299}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input[type=range]{flex:1 1 220px;accent-color:#dcdfe3;height:44px}
+.tc{font-variant-numeric:tabular-nums;white-space:nowrap;color:#c9cdd3;min-width:5.5em}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.line{border-top:1px solid var(--line)}
+.pairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px}
+.pairs figure{margin:0}
+.pairs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.pairs img+img{margin-top:4px}
+.pairs figcaption{font-size:13px;line-height:1.45;color:#c9cdd3;margin-top:8px}
+.pairs figcaption b{display:block;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.bag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.bags{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:10px;align-items:end;background:radial-gradient(60% 70% at 50% 55%,#26282c,#000);border-radius:12px;padding:24px 16px}
+.bags figure{margin:0;text-align:center}
+.bags img{max-width:100%;display:block;margin:0 auto}
+.bags figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.rules li{padding-left:22px;position:relative}
+ul.rules li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:#dcdfe3}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.sw div{border-radius:10px;overflow:hidden;background:#0d0e10;box-shadow:0 0 0 1px #2a2c31}
+.sw i{display:block;height:84px}
+.sw p{margin:0;padding:10px 12px;font-size:13px;line-height:1.45}
+.sw b{display:block;font-size:14px;font-weight:600}
+.type{display:grid;gap:18px;margin-top:18px}
+.type div{display:grid;grid-template-columns:minmax(0,1fr) 15em;gap:18px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.type .s{overflow-wrap:anywhere}
+.t1{font-weight:300;font-size:clamp(26px,4vw,46px);letter-spacing:.14em}
+.t2{font-weight:800;font-style:italic;font-size:clamp(34px,6vw,72px);letter-spacing:-.02em;line-height:1}
+.t3{font-weight:500;font-size:clamp(14px,1.6vw,18px);letter-spacing:.3em}
+.t4{font-weight:300;font-size:clamp(20px,2.4vw,28px);letter-spacing:.2em}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.refs h3{margin-top:4px}
+.refs p{font-size:15px}
+.k{font-size:13px;font-weight:600;color:#fff;display:block;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-top:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:#c9cdd3}
+td.bg{white-space:nowrap}
+#rules{margin:16px 0 0;padding-left:1.3em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.ask div{background:#0d0e10;border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px #2a2c31}
+.ask p{font-size:15px;margin:0}
+@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:minmax(0,1fr)}.bag{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}.bags figure:first-child{grid-column:1/-1}table{font-size:13px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){.frame{outline:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>JLOG FLY, Engine Bag World Tour&nbsp;: la bible de style</h1>
+      <p class="lede">Un film de 21 secondes en 16:9, noir et chrome comme jlogfly.com, avec les textes du site en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, les vêtements l'accompagnent. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
+    </div>
+    <div class="facts">
+      <div><b>16:9</b><span>1920 × 1080, 30 images/s</span></div>
+      <div><b>~21 s</b><span>7 plans, calés sur la musique</span></div>
+      <div><b>6 plans / 7</b><span>montrent le sac</span></div>
+      <div><b>0 prix</b><span>ni date inventés</span></div>
+    </div>
+  </div>
+  <div class="frame" id="frame"><div class="wait" id="wait">Chargement du logo…</div><svg id="logo" viewBox="0 0 1920 1080" role="img" aria-label="Animation du logo JLOG"></svg></div>
+  <div class="ctl">
+    <button id="play" type="button">Pause</button>
+    <button id="prev" type="button" aria-label="Image précédente">‹ image</button>
+    <button id="next" type="button" aria-label="Image suivante">image ›</button>
+    <input id="scrub" type="range" min="0" max="4.4" step="0.0333" value="0" aria-label="Position dans l'animation">
+    <span class="tc" id="tc">0,00 s</span>
+  </div>
+  <p class="cap">L'emblème est redessiné en vectoriel d'après le seul fichier du site (305 px de large) : ailes tracées sur l'original, globe en vraie géographie, J et R en Montserrat. Lecture en boucle ; le curseur et les boutons avancent image par image.</p>
+</div></header>
+
+<section class="band line"><div class="wrap">
+  <h2>Le logo suit votre vidéo, temps par temps</h2>
+  <p class="mute">En haut votre référence, en bas JLOG au même moment. Le blanc devient noir, le rouge devient le bleu roi et le prune des vêtements, la virgule devient les ailes.</p>
+  <div class="pairs" id="pairs"></div>
+</div></section>
+
+<section class="band line"><div class="wrap bag">
+  <div>
+    <h2>Le sac d'abord, les vêtements ensuite</h2>
+    <p>C'est l'Engine Bag qui est présenté à la JLOG Expo : il porte le film. Les trois vues viennent des photos de campagne du site, détourées ; aucune image du sac n'est inventée.</p>
+    <ul class="rules">
+      <li>Le sac est dans 6 plans sur 7, toujours l'objet le plus grand de l'image (au moins 45 % de sa hauteur).</li>
+      <li>Son nom, ENGINE BAG, s'affiche dans 4 plans ; aucun vêtement n'est nommé seul.</li>
+      <li>Les vêtements n'apparaissent que portés, dans les photos cadrées sur le sac, et dans une seule phrase : « with the new collection ».</li>
+      <li>La turbine de face est la vue héros. Je proposerai au storyboard de faire tourner ses pales, si le test est propre.</li>
+    </ul>
+  </div>
+  <div class="bags">
+    <figure><img src="img/bag-front.webp" alt="Engine Bag, turbine de face" width="700" height="701"><figcaption>Turbine de face</figcaption></figure>
+    <figure><img src="img/bag-side.webp" alt="Engine Bag, vue de côté" width="606" height="700"><figcaption>De côté</figcaption></figure>
+    <figure><img src="img/bag-carry.webp" alt="Engine Bag porté à la main" width="363" height="451"><figcaption>Porté</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Noir et chrome, deux couleurs prises aux vêtements</h2>
+  <p class="mute">Le bleu roi et le prune viennent du pull bleu et du haut JLOG FLY GIRL des photos. Ils ne servent qu'aux échos, aux flashs et à la tête du trait, jamais au texte.</p>
+  <div class="sw" id="sw"></div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Montserrat, la police du site, fine et très espacée</h2>
+  <p class="mute">Une seule exception en gras italique : le mot du produit, comme le gros titre de la vidéo Nike.</p>
+  <div class="type">
+    <div><span class="s t1">ENGINE BAG WORLD TOUR</span><span class="mute">Titres · 300, capitales, espacement 0,14 em · 88 px à l'écran</span></div>
+    <div><span class="s t2">ENGINE BAG</span><span class="mute">Le mot du produit · 800 italique · 190 px à l'écran</span></div>
+    <div><span class="s t4">TORONTO · PARIS · COTONOU</span><span class="mute">Villes · 300, espacement 0,2 em · 64 px</span></div>
+    <div><span class="s t3">YOUR TICKET →</span><span class="mute">Pastilles et boutons · 500, espacement 0,3 em · 34 px</span></div>
+  </div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Ce que je prends à chaque vidéo</h2>
+  <div class="refs" id="refs"></div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Le film en sept plans</h2>
+  <p class="mute">Les temps sont approximatifs : chaque changement de plan sera posé sur un temps fort de la musique, à l'étape suivante.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Plan</th><th>Temps</th><th>Ce qu'on voit</th><th>Pris à</th><th>Le sac</th></tr></thead>
+    <tbody id="shots"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Huit règles de mouvement</h2>
+  <ol id="rules"></ol>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>À confirmer avant le storyboard</h2>
+  <div class="ask">
+    <div><h3>Le logo en vectoriel</h3><p>Si vous avez l'emblème J🌍R en SVG, AI ou PDF, je remplace mon tracé par le vôtre. Sinon le tracé ci-dessus sert.</p></div>
+    <div><h3>Les photos</h3><p>J'utilise les quatre photos de campagne visibles sur jlogfly.com. Si vous avez d'autres photos du sac (fond neutre, haute définition), le sac sera encore plus net.</p></div>
+    <div><h3>Les villes</h3><p>Les 11 étapes du site, dans son ordre : Toronto, Montreal, New York, Washington DC, Atlanta, Miami, Paris, Cotonou, Abidjan, Seoul, et la conférence de presse de Cotonou. Aucune date n'est affichée.</p></div>
+    <div><h3>La phrase du produit</h3><p>« Presented at JLOG EXPO with the new collection. » est la seule phrase qui n'est pas sur le site ; elle reprend ce que vous m'avez dit. Je peux la remplacer.</p></div>
+  </div>
+</div></section>
+
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/land-50m.js"></script>
+<script src="lib/logo.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PAIRS = [
+    ["0,50 s", "Le fond s'allume, un point monte du bas avec ses échos."],
+    ["0,75 s", "Le point se pose au centre et attend."],
+    ["1,10 s", "Il devient un trait, tête bleue, qui dessine le crochet du J."],
+    ["1,25 s", "Le trait part vers la droite et se réduit à un point."],
+    ["1,55 s", "Le contour des ailes se dessine dans les deux sens depuis le haut."],
+    ["1,90 s", "Le contour s'efface, les ailes se remplissent depuis les pointes, gris puis noir."],
+    ["2,20 s", "Le globe naît au centre et tourne jusqu'à l'Afrique."],
+    ["2,50 s", "J et R arrivent à toute vitesse, un écho bleu puis prune derrière."],
+    ["3,00 s", "Un reflet chrome traverse l'emblème."],
+    ["3,60 s", "L'emblème se réduit, JLOG FLY apparaît dessous."]
+  ];
+  document.getElementById("pairs").innerHTML = PAIRS.map((p, i) =>
+    `<figure><img src="img/r3_${i}.webp" alt="Référence, ${esc(p[0])}" loading="lazy" width="640" height="360"><img src="img/j_${i}.webp" alt="JLOG, ${esc(p[0])}" loading="lazy" width="640" height="360"><figcaption><b>${esc(p[0])}</b>${esc(p[1])}</figcaption></figure>`).join("");
+
+  const SW = [
+    ["#000000", "Noir", "#000000 · le fond, comme le site"],
+    ["radial-gradient(circle at 50% 50%,#26282c,#000 75%)", "Projecteur", "#26282C → noir · la lumière au centre"],
+    ["linear-gradient(180deg,#fff 0%,#dcdfe3 45%,#8c9299 56%,#eef0f3 100%)", "Chrome", "blanc → #8C9299 → blanc · lettres, reflets"],
+    ["#f4f5f7", "Blanc", "#F4F5F7 · tous les textes"],
+    ["#8c9299", "Gris", "#8C9299 · textes secondaires"],
+    ["#1f50d0", "Bleu roi", "#1F50D0 · le pull · échos, flashs"],
+    ["#86147a", "Prune", "#86147A · le haut FLY GIRL · échos, flashs"]
+  ];
+  document.getElementById("sw").innerHTML = SW.map(s => `<div><i style="background:${s[0]}"></i><p><b>${esc(s[1])}</b>${esc(s[2])}</p></div>`).join("");
+
+  const REFS = [
+    ["r1", "Vidéo 1 · Nike, catalogue", "« Introducing », le produit qui tombe avec un flash de couleur sur le temps fort, le gros titre en italique gras avec des vignettes, le carrousel avec une pastille de nom en haut et une pastille en bas, « Where to buy? », le flash noir de « Order now! ».", "Je laisse : le fond blanc, les prix, les logos des revendeurs. La pastille du bas dit YOUR TICKET → au lieu d'un prix."],
+    ["r2", "Vidéo 2 · Balenciaga, produit", "Le nom qui claque avec une aberration chromatique, le cadre arrondi avec flèches ‹ › et le nom en filigrane, les changements de produit en flou de mouvement horizontal, la carte noire au bord lumineux avec nom, texte et deux boutons, le produit qui tourne.", "Je laisse : le papier crème, le prix. Les deux boutons deviennent CHOOSE YOUR CITY et YOUR TICKET →."],
+    ["r3", "Vidéo 3 · logo", "Tout l'ordre de l'animation : le point, le trait bicolore, le contour dessiné puis effacé, le remplissage depuis la pointe, les lettres à toute vitesse avec un écho coloré, le reflet, la réduction finale.", "Je change : le fond blanc devient noir, le rouge devient bleu roi et prune, et j'ajoute le globe qui tourne, absent de la référence."]
+  ];
+  document.getElementById("refs").innerHTML = REFS.map(r => {
+    const imgs = r[0] === "r3" ? [1, 2, 4, 5, 7, 8] : [0, 2, 3];
+    const pool = r[0] === "r3" ? imgs.map(i => `img/r3_${i}.webp`) : imgs.map(i => `img/${r[0]}_${i}.webp`);
+    const more = r[0] === "r3" ? [] : [1, 4, 5].map(i => `img/${r[0]}_${i}.webp`);
+    return `<div><div class="strip">${pool.concat(more).map(s => `<img src="${s}" alt="" loading="lazy" width="480" height="270">`).join("")}</div><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><span class="k">Ce que je laisse ou change</span><p class="mute">${esc(r[3])}</p></div>`;
+  }).join("");
+
+  const SHOTS = [
+    ["1 · Logo", "0 – 3,6 s", "L'emblème J🌍R se construit, comme ci-dessus, et se réduit avec JLOG FLY dessous.", "Vidéo 3", "—"],
+    ["2 · Introducing", "3,6 – 5,5 s", "« Introducing » souligné, puis la turbine tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
+    ["3 · Engine Bag", "5,5 – 8,5 s", "La turbine en très grand à gauche, ENGINE BAG en italique gras, les vues de côté et portée en vignettes.", "Vidéo 1", "Héros"],
+    ["4 · Dans la rue", "8,5 – 12 s", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; les quatre photos de campagne, cadrées sur le sac, défilent en flou horizontal.", "Vidéo 2", "Porté"],
+    ["5 · La carte", "12 – 14,5 s", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
+    ["6 · World Tour", "14,5 – 18 s", "ENGINE BAG WORLD TOUR ; les 11 étapes défilent en carrousel, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
+    ["7 · Fin", "18 – 21 s", "Flash noir « CHOOSE YOUR CITY », le sac traverse une dernière fois, puis l'emblème, JLOG EXPO et jlogfly.com/jlog-expo.", "Vidéos 1 et 3", "Dernier passage"]
+  ];
+  document.getElementById("shots").innerHTML = SHOTS.map(s => `<tr><td class="bg">${esc(s[0])}</td><td class="n">${esc(s[1])}</td><td>${esc(s[2])}</td><td class="bg">${esc(s[3])}</td><td class="bg">${esc(s[4])}</td></tr>`).join("");
+
+  const RULES = [
+    "Chaque changement de plan tombe sur un temps fort de la musique.",
+    "Le courant va vers la gauche : produits, photos et villes entrent par la droite et sortent par la gauche.",
+    "Les flashs (blanc, bleu roi, prune) durent deux images, seulement sur les temps forts.",
+    "Les changements de produit se font en flou de mouvement horizontal, jamais en fondu enchaîné.",
+    "Les mots arrivent vite et s'arrêtent net, avec un écho bleu puis prune qui arrive en dernier.",
+    "Le point porte l'œil au début, le globe le reprend à la fin : le film commence et finit sur l'emblème.",
+    "Le reflet chrome est réservé à l'emblème et à la turbine.",
+    "Rien ne flotte ni ne respire : entre deux temps forts, la caméra avance ou le sac fait quelque chose."
+  ];
+  document.getElementById("rules").innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join("");
+
+  // the live logo: a pure function of time, played in a loop with a 0.8 s hold
+  const svg = document.getElementById("logo"), scrub = document.getElementById("scrub"), tc = document.getElementById("tc"), playB = document.getElementById("play");
+  const END = 4.4, FPS = 30;
+  let logo = null, t = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, last = null;
+  const show = () => { if (!logo) return; logo.render(t); scrub.value = t.toFixed(3); tc.textContent = t.toFixed(2).replace(".", ",") + " s"; };
+  const tick = now => {
+    if (playing && last !== null) { t += (now - last) / 1000; if (t > END) t = 0; show(); }
+    last = now; requestAnimationFrame(tick);
+  };
+  const setPlay = p => { playing = p; playB.textContent = p ? "Pause" : "Lecture"; };
+  playB.addEventListener("click", () => setPlay(!playing));
+  scrub.addEventListener("input", () => { setPlay(false); t = +scrub.value; show(); });
+  document.getElementById("prev").addEventListener("click", () => { setPlay(false); t = Math.max(0, Math.round(t * FPS - 1) / FPS); show(); });
+  document.getElementById("next").addEventListener("click", () => { setPlay(false); t = Math.min(END, Math.round(t * FPS + 1) / FPS); show(); });
+  const start = () => {
+    try { logo = window.JLOGLogo(svg, { id: "bl" }); document.getElementById("wait").remove(); }
+    catch (e) { document.getElementById("wait").textContent = "Le logo n'a pas pu se charger."; return; }
+    if (!playing) { t = 3.6; setPlay(false); }
+    show(); requestAnimationFrame(tick);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
+}
+</script>
+</body>
+</html>
