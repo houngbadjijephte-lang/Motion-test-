@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ZEROH MOVA, storyboard, une image par plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: Syne; src: url(../bible/fonts/Syne-var-latin.woff2) format("woff2"); font-weight: 400 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+  @font-face { font-family: Syne; src: url(../bible/fonts/Syne-var-latin-ext.woff2) format("woff2"); font-weight: 400 800; unicode-range: U+0100-024F, U+1E00-1EFF; }
+  body { margin: 0; background: #2a2833; padding: 20px; display: grid; grid-template-columns: repeat(3, 1080px); gap: 20px; }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #08080a; }
+  .stage > *, .stage .abs { position: absolute; }
+  .a { position: absolute; } /* invisible anchors for the bible's numbered markers */
+  .w { font-family: Syne, sans-serif; font-weight: 800; font-size: 140px; line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
+  .slog { font-family: Anton, Impact, sans-serif; font-size: 370px; line-height: 330px; height: 330px; white-space: nowrap; }
+  .fig polyline { fill: none; stroke-width: 7.2; stroke-linecap: round; stroke-linejoin: round; }
+  .card { overflow: hidden; }
+  .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .duo { background: #ff6a00; }
+  .duo img { filter: grayscale(1) contrast(1.2) brightness(1.15); mix-blend-mode: multiply; }
+  .q { font-family: Syne, sans-serif; font-weight: 400; font-size: 84px; line-height: 1.1; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duo-o" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".6"/><feFuncG type="gamma" exponent=".6"/><feFuncB type="gamma" exponent=".6"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".03 1 1"/><feFuncG type="table" tableValues=".03 .42 .9"/><feFuncB type="table" tableValues=".04 0 .7"/></feComponentTransfer></filter>
+  <filter id="t-o" color-interpolation-filters="sRGB"><feFlood flood-color="#ff6a00"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-o2" color-interpolation-filters="sRGB"><feFlood flood-color="#ff9142"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-pk" color-interpolation-filters="sRGB"><feFlood flood-color="#df1c66"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-ps" color-interpolation-filters="sRGB"><feFlood flood-color="#d2456b"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-rd" color-interpolation-filters="sRGB"><feFlood flood-color="#c20308"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-pe" color-interpolation-filters="sRGB"><feFlood flood-color="#bf8470"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-mv" color-interpolation-filters="sRGB"><feFlood flood-color="#9089a3"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-bl" color-interpolation-filters="sRGB"><feFlood flood-color="#254e84"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-sky" color-interpolation-filters="sRGB"><feFlood flood-color="#5b84bd"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="t-cr" color-interpolation-filters="sRGB"><feFlood flood-color="#dad4c2"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</svg>
+
+<!-- 1 · La figure, 0 - 2.5 s: the orange opens from the line, the figure turns black with its echoes (2.3 s) -->
+<div class="stage" id="f1">
+  <div style="left:0;top:240px;width:1080px;height:980px;background:#ff6a00"></div>
+  <svg class="fig" data-fig="#08080a" data-echo="#dad4c2,#254e84,#df1c66" data-d="16" viewBox="0 0 500 500" style="left:277px;top:262px;width:520px;height:520px;overflow:visible"></svg>
+  <span class="a a-fig" style="left:440px;top:330px;width:10px;height:40px"></span>
+  <span class="a a-edge" style="left:120px;top:240px;width:10px;height:10px"></span>
+  <span class="a a-echo" style="left:650px;top:600px;width:10px;height:40px"></span>
+</div>
+
+<!-- 2 · Zéro excuse, 2.5 - 5.5 s: the orange sky turns to the desert's gold, the sun goes down (4.2 s) -->
+<div class="stage" id="f2" style="background:linear-gradient(#ff6a00 0, #ff7a1a 380px, #f08a3a 760px, #d09c64 1100px)">
+  <img src="../assets/plate/desert.jpg" style="left:-54px;top:435px;width:1188px;height:1485px;-webkit-mask-image:linear-gradient(transparent 0,#000 640px);mask-image:linear-gradient(transparent 0,#000 640px)" alt="">
+  <div style="left:0;top:0;width:1080px;height:1100px;overflow:hidden">
+    <div style="left:150px;top:930px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fff1d6 0,#ffd09a 38%,#ffb067 52%,rgba(255,145,66,0) 70%);position:absolute"></div>
+  </div>
+  <div style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(rgba(255,106,0,.85) 0,rgba(255,106,0,.45) 700px,rgba(255,106,0,.12) 1300px,rgba(255,106,0,0) 1920px)"></div>
+  <img src="../assets/cut/desert-pretty-red-back.png" style="left:50px;top:435px;width:1188px;filter:url(#t-mv)" alt="">
+  <img src="../assets/cut/desert-pretty-red-back.png" style="left:24px;top:435px;width:1188px;filter:url(#t-pe)" alt="">
+  <img src="../assets/cut/desert-pretty-red-back.png" style="left:-2px;top:435px;width:1188px;filter:url(#t-pk)" alt="">
+  <img src="../assets/cut/desert-pretty-red-back.png" style="left:-28px;top:435px;width:1188px;filter:url(#t-o2)" alt="">
+  <img class="m2" src="../assets/cut/desert-pretty-red-back.png" style="left:-54px;top:435px;width:1188px" alt="">
+  <div class="w w2" style="left:70px;top:150px;color:#08080a">ZÉRO</div>
+  <div class="w" style="left:70px;top:276px;color:#08080a">EXCUSE</div>
+  <span class="a a-word" style="left:840px;top:160px;width:10px;height:40px"></span>
+  <span class="a a-model" style="left:470px;top:900px;width:10px;height:40px"></span>
+  <span class="a a-sun" style="left:250px;top:1000px;width:10px;height:40px"></span>
+  <span class="a a-echo" style="left:1000px;top:1300px;width:10px;height:40px"></span>
+</div>
+
+<!-- 3 · Zéro doute, 5.5 - 8 s: the sea, Pretty Mova rouge face to camera with her orange and pink echoes (7.4 s) -->
+<div class="stage" id="f3">
+  <img src="../assets/src/plate-sea.jpg" style="left:-1250px;top:5px;width:3468px;height:1935px" alt="">
+  <img src="../assets/cut/sea-pretty-red.png" style="left:84px;top:445px;width:1180px;filter:url(#t-ps)" alt="">
+  <img src="../assets/cut/sea-pretty-red.png" style="left:58px;top:445px;width:1180px;filter:url(#t-o2)" alt="">
+  <img src="../assets/cut/sea-pretty-red.png" style="left:32px;top:445px;width:1180px;filter:url(#t-pk)" alt="">
+  <img src="../assets/cut/sea-pretty-red.png" style="left:6px;top:445px;width:1180px;filter:url(#t-o)" alt="">
+  <img src="../assets/cut/sea-pretty-red.png" style="left:-20px;top:445px;width:1180px" alt="">
+  <div class="w" style="left:70px;top:150px;color:#f5f5f5">ZÉRO</div>
+  <div class="w" style="left:70px;top:276px;color:#f5f5f5">DOUTE</div>
+  <span class="a a-model" style="left:430px;top:1000px;width:10px;height:40px"></span>
+  <span class="a a-word" style="left:840px;top:160px;width:10px;height:40px"></span>
+  <span class="a a-sky" style="left:930px;top:520px;width:10px;height:40px"></span>
+  <span class="a a-echo" style="left:1000px;top:1250px;width:10px;height:40px"></span>
+</div>
+
+<!-- 4 · Les couleurs, 8 - 11 s: orange bands sweep over the pink on beat 9.0, the black Pretty Mova arrives with them (9.1 s) -->
+<div class="stage" id="f4" style="background:#df1c66">
+  <div id="bands4" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <img src="../assets/cut/mock-pretty-black-front.png" style="left:298px;top:560px;width:900px;filter:url(#t-o2)" alt="">
+  <img src="../assets/cut/mock-pretty-black-front.png" style="left:268px;top:560px;width:900px;filter:url(#t-cr)" alt="">
+  <img src="../assets/cut/mock-pretty-black-front.png" style="left:238px;top:560px;width:900px;filter:url(#t-bl)" alt="">
+  <img src="../assets/cut/mock-pretty-black-front.png" style="left:208px;top:560px;width:900px;filter:url(#t-pk)" alt="">
+  <img src="../assets/cut/mock-pretty-black-front.png" style="left:178px;top:560px;width:900px" alt="">
+  <span class="a a-prod" style="left:420px;top:900px;width:10px;height:40px"></span>
+  <span class="a a-band" style="left:560px;top:180px;width:10px;height:40px"></span>
+  <span class="a a-echo" style="left:1010px;top:1250px;width:10px;height:40px"></span>
+</div>
+
+<!-- 5 · La bande, 11 - 16 s: whole sea photos on their horizon, colour bands between them, one in orange duotone (13.4 s) -->
+<div class="stage" id="f5">
+  <img src="../assets/src/plate-sea.jpg" style="left:-1900px;top:5px;width:3468px;height:1935px;filter:brightness(.75)" alt="">
+  <div class="card" style="left:-200px;top:509px;width:520px;height:650px"><img src="../assets/src/sea-black-sleeve-front.jpg" alt=""></div>
+  <div style="left:320px;top:420px;width:60px;height:800px;background:#ff6a00"></div>
+  <div class="card" style="left:380px;top:468px;width:520px;height:650px"><img src="../assets/src/sea-pretty-black-bow.jpg" style="filter:url(#duo-o)" alt=""></div>
+  <div style="left:900px;top:420px;width:60px;height:800px;background:#df1c66"></div>
+  <div class="card" style="left:960px;top:526px;width:520px;height:650px"><img src="../assets/src/sea-two-backs.jpg" alt=""></div>
+  <span class="a a-card" style="left:60px;top:640px;width:10px;height:40px"></span>
+  <span class="a a-band" style="left:340px;top:440px;width:10px;height:10px"></span>
+  <span class="a a-duo" style="left:640px;top:560px;width:10px;height:40px"></span>
+</div>
+
+<!-- 6 · Le manifeste, 16 - 19 s: the sea alone, the quote word by word, the last word in orange (18.6 s) -->
+<div class="stage" id="f6">
+  <img src="../assets/src/plate-sea.jpg" style="left:-2150px;top:5px;width:3468px;height:1935px" alt="">
+  <div style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(rgba(8,8,10,0) 38%,rgba(8,8,10,.62) 52%,rgba(8,8,10,.7) 100%)"></div>
+  <div class="q" style="left:80px;top:1010px;width:940px">
+    <span style="color:#dad4c2">Il</span> <span style="color:#bf8470">n'existe</span> <span style="color:#9089a3">aucun</span><br>
+    <span style="color:#d2456b">monde,</span> <span style="color:#dad4c2">aucune</span><br>
+    <span style="color:#bf8470">galaxie,</span> <span style="color:#9089a3">où tu es</span><br>
+    <span style="color:#dad4c2">destiné à</span> <b class="last" style="color:#ff6a00;font-weight:800">échouer.</b>
+  </div>
+  <span class="a a-q" style="left:800px;top:1000px;width:10px;height:40px"></span>
+  <span class="a a-last" style="left:880px;top:1420px;width:10px;height:40px"></span>
+  <span class="a a-sea" style="left:900px;top:620px;width:10px;height:40px"></span>
+</div>
+
+<!-- 7 · Les figures, 19 - 22.5 s: the eight figures of the print, one per half-beat, each in its colour (20.9 s) -->
+<div class="stage" id="f7">
+  <div id="figs7" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <span class="a a-f1" style="left:150px;top:300px;width:10px;height:40px"></span>
+  <span class="a a-sk" style="left:620px;top:700px;width:10px;height:40px"></span>
+  <span class="a a-f8" style="left:640px;top:1560px;width:10px;height:40px"></span>
+</div>
+
+<!-- 8 · I feel the Zeroh, 22.5 - 26 s: the slogan, a colour per beat with its echoes, the cities run below (24.2 s) -->
+<div class="stage" id="f8">
+  <div style="left:0;top:704px;width:1080px;height:6px;background:#ff6a00"></div>
+  <div id="slog8" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div style="left:0;top:1640px;width:1080px;height:5px;background:#ff6a00"></div>
+  <div class="w" style="left:-70px;top:1568px;font-size:58px;color:#f5f5f5;letter-spacing:.02em">NEW YORK&nbsp;&nbsp;&nbsp;<span style="color:#ff6a00">COTONOU</span>&nbsp;&nbsp;&nbsp;PÉKIN</div>
+  <span class="a a-l1" style="left:960px;top:340px;width:10px;height:40px"></span>
+  <span class="a a-l2" style="left:640px;top:670px;width:10px;height:40px"></span>
+  <span class="a a-o" style="left:470px;top:1100px;width:10px;height:40px"></span>
+  <span class="a a-city" style="left:560px;top:1680px;width:10px;height:40px"></span>
+</div>
+
+<!-- 9 · Zeroh Mova, 26 - 30 s: out of the O onto the orange: the figure, the name, the line, the links (28.4 s) -->
+<div class="stage" id="f9" style="background:#ff6a00">
+  <svg class="fig" data-fig="#08080a" data-echo="#dad4c2,#254e84,#df1c66" data-d="14" viewBox="0 0 500 500" style="left:300px;top:160px;width:480px;height:480px;overflow:visible"></svg>
+  <div class="w" style="left:0;top:700px;width:1080px;text-align:center;font-size:160px;color:#08080a">ZEROH</div>
+  <div class="w" style="left:0;top:860px;width:1080px;text-align:center;font-size:160px;color:#f5f5f5">MOVA</div>
+  <div class="w" style="left:0;top:1110px;width:1080px;text-align:center;font-size:52px;font-weight:500;line-height:1.2;color:#08080a">Zéro excuse, zéro doute.</div>
+  <div class="w" style="left:0;top:1230px;width:1080px;text-align:center;font-size:46px;font-weight:700;line-height:1.2;color:#f5f5f5">zerohmova.com</div>
+  <div class="w" style="left:330px;top:1350px;width:420px;height:104px;border-radius:52px;background:#08080a;color:#f5f5f5;font-size:40px;font-weight:700;line-height:104px;text-align:center">Timeless Store</div>
+  <div class="w" style="left:0;top:1510px;width:1080px;text-align:center;font-size:40px;font-weight:600;line-height:1.2;color:#08080a">@zeroh_mova</div>
+  <span class="a a-fig" style="left:470px;top:250px;width:10px;height:40px"></span>
+  <span class="a a-name" style="left:580px;top:640px;width:10px;height:40px"></span>
+  <span class="a a-line" style="left:200px;top:1112px;width:10px;height:50px"></span>
+  <span class="a a-link" style="left:300px;top:1360px;width:10px;height:80px"></span>
+</div>
+
+<script>
+const FIG = ["264,65 277,65 289,69 300,79 303,85 304,91","253,69 245,77 240,84 235,96 233,107","258,106 263,102 283,93 303,92","304,92 306,95 306,104 304,112 299,123 293,129 293,131","205,100 213,100 228,108 232,108","194,106 177,122 166,136 155,156 152,165 152,176 157,186 167,196 170,197 176,202","233,110 233,116 237,126 243,133 250,137 259,139 272,139 283,136 290,132 292,132","293,132 301,143 313,169 315,179 314,192 310,200 297,213 278,223 265,225","210,143 224,143 231,146 238,153 239,158","194,150 189,154 188,160 193,162 197,162 201,166 203,165 205,166 215,165 227,161 234,161 239,159","281,155 280,160 276,167 272,172 267,174","240,159 246,161 251,161 257,164 266,173","266,175 265,179 257,185 242,184 227,189 223,193","224,194 224,197 228,205 239,217 249,223 256,225 263,225","177,202 185,204 194,204 200,202","215,397 208,395 200,387 193,376 184,357 175,327 171,306 170,293 169,292 167,261 168,260 168,245 169,244 170,224 176,203","264,227 263,254 264,255 265,269 269,289 279,319 293,346 307,365 321,379 328,382 331,380 333,376 333,373 338,359 338,354 340,350","211,294 215,292 222,292 227,295 241,309 296,387 312,404 322,412 334,419 348,420 351,417 355,406 355,378 354,373 347,353 342,350","339,339 341,349","214,364 214,366 221,378 241,403 242,411 240,414 227,419 206,424 196,425 189,428"];
+// the logo figure: echoes behind (farthest first), the main stroke on top; d is the echo step in viewBox units
+for (const svg of document.querySelectorAll("svg.fig")) {
+  const echo = svg.dataset.echo.split(","), d = +svg.dataset.d;
+  const g = (c, dx) => `<g transform="translate(${dx} 0)" stroke="${c}">${FIG.map(p => `<polyline points="${p}"/>`).join("")}</g>`;
+  svg.innerHTML = echo.map((c, i) => g(c, d * (echo.length - i))).join("") + g(svg.dataset.fig, 0);
+}
+
+// 4 · six horizontal bands of 320 px from the right, three layers each (orange clair, pêche, then the orange that stays)
+const B = document.getElementById("bands4");
+const lead = [400, 470, 540, 620, 700, 790];
+B.innerHTML = lead.map((x, i) => [["#ff9142", x - 230], ["#bf8470", x - 115], ["#ff6a00", x]].map(([c, l]) =>
+  `<div class="abs" style="left:${l}px;top:${i * 320}px;width:${1080 - l}px;height:320px;background:${c}"></div>`).join("")).join("");
+
+// 7 · the eight figures, two columns by four rows, each in its colour; the logo figure (skater) in orange
+const F7 = [["soulever", "#df1c66"], ["photographier", "#c20308"], ["skater", "#ff6a00"], ["fete", "#bf8470"],
+            ["mixer", "#9089a3"], ["jongler", "#5b84bd"], ["peindre", "#dad4c2"], ["chanter", "#ff9142"]];
+const tint = { "#df1c66": "t-pk", "#c20308": "t-rd", "#ff6a00": "t-o", "#bf8470": "t-pe", "#9089a3": "t-mv", "#5b84bd": "t-sky", "#dad4c2": "t-cr", "#ff9142": "t-o2" };
+document.getElementById("figs7").innerHTML = F7.map(([n, c], i) => {
+  const col = i % 2, row = Math.floor(i / 2), cx = col ? 790 : 290, cy = 250 + row * 440;
+  const k = n === "skater" ? 1.45 : 1.15;
+  return `<img class="abs" src="../assets/fig8/${n}.png" style="left:${cx}px;top:${cy}px;height:${Math.round(300 * k)}px;transform:translate(-50%,0);filter:url(#${tint[c]})" alt="">`;
+}).join("");
+
+// 8 · the slogan, three lines with two echoes each
+const L8 = [["I FEEL", 300, "#df1c66", ["#254e84", "#ff6a00"]], ["THE", 630, "#ff6a00", ["#9089a3", "#bf8470"]], ["ZEROH", 960, "#ff9142", ["#254e84", "#c20308"]]];
+document.getElementById("slog8").innerHTML = L8.map(([w, top, c, e]) =>
+  [[e[0], 40], [e[1], 20], [c, 0]].map(([cc, dx]) => `<div class="abs slog" style="left:${60 + dx}px;top:${top}px;color:${cc}">${w}</div>`).join("")).join("");
+
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => document.body.dataset.ready = "1");
+</script>
+</body>
+</html>

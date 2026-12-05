@@ -1,0 +1,121 @@
+{
+  "note": "One frame per shot, 1080 x 1920. marks: elements numbered on the frame. events: [time, mark number (0 = camera), what happens]. Times are film seconds on a 120 BPM grid (beat 0.5 s, bar 2 s) until the music is chosen.",
+  "shots": [
+    {
+      "f": "f1", "title": "La figure", "range": "0 – 2,5 s · mesure 1", "phrase": "",
+      "marks": [[".a-fig", 0], [".a-edge", 0], [".a-echo", 0]],
+      "events": [
+        ["0 → 1,0", 1, "Noir. La figure du logo se dessine en orange, trait par trait : les 20 traits de votre dessin, retracés."],
+        ["1,2 → 1,55", 0, "Son sol s'étire jusqu'aux deux bords de l'image."],
+        ["1,55 → 2,0", 2, "La ligne monte et se pose à la hauteur de l'horizon des photos de la mer, à 37 % de l'image."],
+        ["2,0", 2, "Premier temps fort : l'écran s'ouvre en orange depuis la ligne, vers le haut et vers le bas (l'image)."],
+        ["2,0 → 2,3", 1, "La figure passe du trait orange au noir."],
+        ["2,2 → 2,45", 3, "Ses échos crème, bleu et rose se détachent derrière elle."],
+        ["2,5", 1, "Elle part en skate vers la gauche : la coupe tombe en plein mouvement."]
+      ],
+      "sound": "l'intro du morceau ; le premier temps fort, à 2,0 s, ouvre l'orange."
+    },
+    {
+      "f": "f2", "title": "Zéro excuse", "range": "2,5 – 5,5 s · mesures 2-3", "phrase": "ZÉRO EXCUSE",
+      "marks": [[".a-model", 0], [".a-word", 0], [".a-sun", 0], [".a-echo", 0]],
+      "events": [
+        ["2,5", 1, "Dans le même mouvement vers la gauche, le modèle de dos en Pretty Mova rouge arrive par la droite sur l'orange."],
+        ["2,5 → 3,0", 4, "Quatre échos la suivent : orange clair, rose vif, pêche, mauve. Ils s'étirent sur chaque temps."],
+        ["3,0 → 3,5", 2, "ZÉRO tombe sur le temps, EXCUSE sur le suivant, en noir."],
+        ["3,5 → 5,0", 3, "Le ciel orange glisse vers l'or du désert : les dunes de votre photo apparaissent sous l'orange et le soleil descend derrière elles (l'image, 4,2 s)."],
+        ["2,5 → 5,0", 0, "La caméra avance lentement vers la gauche ; le ciel et le soleil bougent deux fois moins vite que le modèle."],
+        ["5,0 → 5,5", 0, "Filé vers la gauche, de plus en plus vite ; l'horizon du désert remonte jusqu'à la ligne de la mer."]
+      ],
+      "sound": "le beat est lancé ; ZÉRO et EXCUSE tombent sur deux temps."
+    },
+    {
+      "f": "f3", "title": "Zéro doute", "range": "5,5 – 8 s · mesures 3-4", "phrase": "ZÉRO DOUTE",
+      "marks": [[".a-model", 0], [".a-word", 0], [".a-sky", 0], [".a-echo", 0]],
+      "events": [
+        ["5,5", 3, "Le filé continue : le ciel passe de l'or à la pêche, au mauve, puis au bleu. La mer de vos photos apparaît, son horizon sur la ligne."],
+        ["6,0", 1, "Pretty Mova rouge, face caméra, entre par la droite."],
+        ["6,0 → 6,5", 4, "Ses échos orange, rose vif, orange clair et rose la suivent."],
+        ["6,5 → 7,0", 2, "ZÉRO, puis DOUTE, en blanc, un mot par temps."],
+        ["7,0 → 7,5", 0, "La caméra ralentit, le ciel finit bleu (l'image, 7,4 s)."],
+        ["7,5 → 8,0", 1, "La pipette : un disque rouge, pris sur sa veste, grandit jusqu'à remplir l'écran."]
+      ],
+      "sound": "le beat ; ZÉRO et DOUTE sur deux temps, comme EXCUSE."
+    },
+    {
+      "f": "f4", "title": "Les couleurs", "range": "8 – 11 s · mesures 5-6", "phrase": "",
+      "marks": [[".a-prod", 0], [".a-band", 0], [".a-echo", 0]],
+      "events": [
+        ["8,0", 2, "Temps fort : des bandes orange balaient le rouge de la pipette, de droite à gauche. Le garçon de profil, manche rose, glisse avec elles, ses échos derrière lui."],
+        ["8,5", 2, "Bandes rose vif, en trois couleurs : rose, pêche, puis le rose reste."],
+        ["9,0", 1, "Bandes orange ; la Pretty Mova noire, votre photo produit de face, arrive avec elles (l'image, 9,1 s)."],
+        ["9,0 → 9,5", 3, "Ses échos rose vif, bleu, crème et orange clair s'étirent à chaque temps."],
+        ["9,5", 2, "Bandes rouge."],
+        ["10,0", 1, "Bandes orange ; la Pretty Mova noire de dos, avec la petite figure brodée entre les épaules."],
+        ["10,5", 2, "Bandes bleu."],
+        ["10,75 → 11,0", 0, "L'orange revient d'un coup, puis se resserre jusqu'à redevenir la ligne de l'horizon."]
+      ],
+      "sound": "le refrain ; une couleur par temps, l'orange un temps sur deux."
+    },
+    {
+      "f": "f5", "title": "La bande", "range": "11 – 16 s · mesures 6-8", "phrase": "",
+      "marks": [[".a-card", 0], [".a-band", 0], [".a-duo", 0]],
+      "events": [
+        ["11,0", 0, "La ligne redevient l'horizon : la mer revient derrière elle."],
+        ["11,0 → 15,5", 1, "Vos photos entières de la mer défilent vers la gauche sans jamais s'arrêter, chacune calée sur l'horizon : la ligne ne se casse pas. Elles accélèrent sur chaque temps."],
+        ["11,0 → 15,5", 1, "Dans l'ordre : manche noire de face · Pretty Mova noire, mains ouvertes (l'image, 13,4 s) · les deux de dos · le duo · Pretty Mova noire, tête baissée · manche noire de profil · l'étiquette MOVA · la main levée."],
+        ["11,0 → 15,5", 2, "Entre deux photos passe une bande : orange, rose vif ou pêche."],
+        ["11,0 → 15,5", 3, "Une photo sur quatre passe en bichromie orange le temps d'un temps."],
+        ["15,5 → 16,0", 0, "Une dernière bande, couleur nuit, traverse de droite à gauche et emporte les photos : derrière elle, la mer seule."]
+      ],
+      "sound": "le refrain continue ; la bande accélère sur chaque temps."
+    },
+    {
+      "f": "f6", "title": "Le manifeste", "range": "16 – 19 s · mesures 9-10", "phrase": "« Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. »",
+      "marks": [[".a-q", 0], [".a-last", 0]],
+      "events": [
+        ["16,0", 0, "Respiration : la mer seule glisse lentement vers la gauche. Plus de couleur qui claque."],
+        ["16,25 → 18,0", 1, "Le manifeste du site s'écrit mot à mot sur les demi-temps, chaque mot d'une couleur des photos : crème, pêche, mauve, rose."],
+        ["18,0 → 18,5", 0, "Silence d'un temps : rien ne bouge que la mer."],
+        ["18,5", 2, "« échouer. » arrive seul, en orange, plus gras (l'image, 18,6 s)."]
+      ],
+      "sound": "la montée : le morceau se retient, puis repart sur « échouer. »"
+    },
+    {
+      "f": "f7", "title": "Les figures", "range": "19 – 22,5 s · mesures 10-12", "phrase": "",
+      "marks": [[".a-f1", 0], [".a-sk", 0], [".a-f8", 0]],
+      "events": [
+        ["19,0", 0, "Temps fort : des bandes noires balaient la mer de droite à gauche, le plan commence sur le noir."],
+        ["19,0 → 20,75", 1, "Les huit figures de votre impression tombent une par demi-temps, chacune dans sa couleur, avec un petit saut : soulever (rose vif), photographier (rouge), skater (orange), faire la fête (pêche), mixer (mauve), jongler (bleu), peindre (crème), chanter (orange clair) (l'image, 20,9 s)."],
+        ["21,0", 2, "Les sept autres reculent ; la figure du logo, en orange, glisse au centre et grandit."],
+        ["21,5 → 22,5", 3, "Vos t-shirts noirs aux figures arrivent sur la mer par la droite, entiers : l'orange, puis le rose sur le temps suivant."]
+      ],
+      "sound": "le refrain repart ; une figure par demi-temps."
+    },
+    {
+      "f": "f8", "title": "I feel the Zeroh", "range": "22,5 – 26 s · mesures 12-13", "phrase": "I FEEL THE ZEROH · Paris, Londres, New York, Cotonou, Pékin",
+      "marks": [[".a-l1", 0], [".a-l2", 0], [".a-o", 0], [".a-city", 0]],
+      "events": [
+        ["22,5 → 23,5", 1, "I FEEL, THE, ZEROH claquent un par temps, en très grand, chacun avec deux échos de couleur."],
+        ["23,5 → 25,0", 2, "À chaque temps, les trois lignes changent de couleur : rose vif, orange, orange clair, rouge, pêche (l'image, 24,2 s)."],
+        ["23,0 → 25,0", 4, "En bas, sur une ligne orange, défilent Paris, Londres, New York, Cotonou, Pékin, une ville par demi-temps ; la ville du moment est orange."],
+        ["25,0", 0, "Le trio de vos photos, détouré, monte sous le slogan avec ses échos."],
+        ["25,5", 1, "Dernier temps : tout passe en orange."],
+        ["25,5 → 26,0", 3, "La caméra plonge dans le O de ZEROH, de plus en plus vite."]
+      ],
+      "sound": "le dernier refrain ; une couleur par temps."
+    },
+    {
+      "f": "f9", "title": "Zeroh Mova", "range": "26 – 30 s · mesures 14-15", "phrase": "ZEROH MOVA · Zéro excuse, zéro doute. · zerohmova.com · Timeless Store · @zeroh_mova",
+      "marks": [[".a-fig", 0], [".a-name", 0], [".a-line", 0], [".a-link", 0]],
+      "events": [
+        ["26,0", 0, "On ressort du O sur l'orange : la caméra recule et tout se pose. C'est l'arrivée."],
+        ["26,0 → 26,5", 1, "La figure se redessine en noir, trait par trait, ses échos crème, bleu et rose derrière elle."],
+        ["26,5 → 27,0", 2, "ZEROH en noir, puis MOVA en blanc sur le temps suivant."],
+        ["27,0 → 27,5", 3, "« Zéro excuse, zéro doute. »"],
+        ["27,5 → 28,0", 4, "zerohmova.com, le bouton Timeless Store, puis @zeroh_mova (l'image, 28,4 s)."],
+        ["28,0 → 30,0", 0, "Léger recul continu jusqu'à la fin ; sur le dernier temps, les échos de la figure se rangent derrière elle."]
+      ],
+      "sound": "la fin du morceau, qui s'éteint à 30 s."
+    }
+  ]
+}
