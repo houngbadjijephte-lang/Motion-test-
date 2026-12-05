@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>JLOG FLY, storyboard, une image par plan</title>
+<link rel="stylesheet" href="film.css">
+<style>
+  body { margin: 0; background: #2a2833; padding: 20px; display: grid; gap: 20px; justify-content: start; }
+  .a { position: absolute; } /* invisible anchors for the bible's numbered markers */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="tint-blue" color-interpolation-filters="sRGB"><feFlood flood-color="#1f50d0"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="tint-plum" color-interpolation-filters="sRGB"><feFlood flood-color="#86147a"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</svg>
+
+<!-- 1 · Logo, 0 - 2.99 s: J and R slam in on the beat at 2.42 s, blue then plum echoes -->
+<div class="stage black" id="f1" data-t="2.52">
+  <svg id="logo1" viewBox="0 0 1920 1080" style="left:0;top:0;width:1920px;height:1080px"></svg>
+  <span class="a a-globe" style="left:800px;top:380px;width:300px;height:320px"></span>
+  <span class="a a-wings" style="left:400px;top:566px;width:40px;height:40px"></span>
+  <span class="a a-letters" style="left:520px;top:470px;width:160px;height:130px"></span>
+</div>
+
+<!-- 2 · Introducing, 2.99 - 5.27 s: the real turbine falls in, just before it lands on beat 3 -->
+<div class="stage" id="f2" data-t="4.05">
+  <div class="title t2" style="left:0;top:132px;width:1920px;text-align:center;font-size:60px;letter-spacing:0.3em;padding-left:0.3em">Introducing</div>
+  <div class="chrome-line ul2" style="top:226px;height:3px"></div>
+  <img class="echo p" src="../assets/bag/bag-day.png" style="left:672px;top:268px;height:590px;transform:rotate(-9deg)" alt="">
+  <img class="echo b" src="../assets/bag/bag-day.png" style="left:668px;top:330px;height:590px;transform:rotate(-8deg)" alt="">
+  <img class="bag" src="../assets/bag/bag-day.png" style="left:664px;top:396px;height:590px;transform:rotate(-7deg)" alt="">
+  <span class="a a-word" style="left:652px;top:132px;width:10px;height:70px"></span>
+  <span class="a a-echo" style="left:1140px;top:300px;width:10px;height:40px"></span>
+</div>
+
+<!-- 3 · Engine Bag, 5.27 - 9.85 s: the close-up huge on the left, the title, the phrase word by word, two thumbnails -->
+<div class="stage" id="f3" data-t="9.4">
+  <img class="bag" src="../assets/bag/bag-close.png" style="left:-330px;top:70px;height:980px" alt="">
+  <div class="slam" style="left:1000px;top:118px;font-size:184px">ENGINE<br>BAG</div>
+  <div class="title phrase" style="left:1008px;top:500px;font-size:34px;line-height:1.5">We transformed<br>an airplane engine<br>into a duffel bag</div>
+  <div class="thumb" style="left:1008px;top:716px;width:250px;height:250px"><img src="../assets/bag/bag-skyline.png" alt=""></div>
+  <div class="thumb" style="left:1282px;top:716px;width:250px;height:250px"><img src="../assets/bag/bag-star.png" alt=""></div>
+</div>
+
+<!-- 4 · The views, 9.85 - 14.42 s: one real view per beat in the rounded frame; here the 2nd, the leather lifted -->
+<div class="stage" id="f4" data-t="10.6">
+  <div class="watermark" style="left:0;top:448px;width:1920px;text-align:center;font-size:200px;padding-left:0.14em">Engine Bag</div>
+  <div class="frame" style="left:480px;top:180px;width:960px;height:720px"></div>
+  <img class="bag" src="../assets/bag/bag-lift.png" style="left:600px;top:232px;width:720px" alt="">
+  <div class="frame-edge" style="left:480px;top:180px;width:960px;height:720px"></div>
+  <div class="arrow" style="left:434px;top:494px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+  <div class="arrow" style="left:1394px;top:494px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="dots" data-n="8" data-on="1" style="top:950px"></div>
+  <span class="a a-wm" style="left:250px;top:470px;width:10px;height:60px"></span>
+</div>
+
+<!-- 5 · The night, 14.42 - 16.70 s: the same frame plays the four night clips, one per beat; here the hand on the cone -->
+<div class="stage" id="f5" data-t="15.2">
+  <div class="watermark" style="left:0;top:448px;width:1920px;text-align:center;font-size:200px;padding-left:0.14em">Engine Bag</div>
+  <div class="frame" style="left:480px;top:180px;width:960px;height:720px"><img src="img/night-spin.jpg" style="position:absolute;left:0;top:0;width:960px;height:720px;object-fit:cover" alt=""></div>
+  <div class="frame-edge" style="left:480px;top:180px;width:960px;height:720px"></div>
+  <div class="arrow" style="left:434px;top:494px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+  <div class="arrow" style="left:1394px;top:494px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="dots" data-n="4" data-on="1" style="top:950px"></div>
+</div>
+
+<!-- 6 · The card, 16.70 - 18.99 s: the frame widens into a black card with a lit edge -->
+<div class="stage" id="f6" data-t="18.3">
+  <div class="card" style="left:190px;top:150px;width:1540px;height:720px">
+    <div class="watermark" style="position:absolute;left:40px;top:250px;font-size:190px;color:#121315">Engine Bag</div>
+    <img class="bag" src="../assets/bag/bag-side.png" style="position:absolute;left:150px;top:40px;height:640px" alt="">
+    <div class="slam" style="position:absolute;left:700px;top:92px;font-size:112px">ENGINE BAG</div>
+    <div class="small mute" style="position:absolute;left:706px;top:226px;font-size:24px">JLOG FLY</div>
+    <div class="sent" style="position:absolute;left:704px;top:300px;font-size:42px;line-height:1.35;font-weight:400">Presented at JLOG EXPO<br>with the new collection.</div>
+    <div style="position:absolute;left:704px;top:500px;display:flex;gap:22px">
+      <span class="pill out" style="font-size:24px;letter-spacing:0.18em">Choose your city</span>
+      <span class="pill fill" style="font-size:24px;letter-spacing:0.18em">Your ticket →</span>
+    </div>
+  </div>
+  <div class="small mute" style="left:0;top:920px;width:1920px;text-align:center;font-size:22px;letter-spacing:0.5em;padding-left:0.5em">JLOG FLY</div>
+</div>
+
+<!-- 7 · World Tour, 18.99 - 25.85 s: one city per beat on the route; here Paris, 22.42 s -->
+<div class="stage" id="f7" data-t="22.5">
+  <canvas id="map7" width="1920" height="1080" style="left:0;top:0"></canvas>
+  <svg id="route7" width="1920" height="1080" style="left:0;top:0"></svg>
+  <div id="cities7" style="left:0;top:0;width:1920px;height:1080px"></div>
+  <img class="bag" src="../assets/bag/bag-skyline.png" style="left:452px;top:470px;height:510px;transform:rotate(-4deg)" alt="">
+  <span class="a a-bag" style="left:720px;top:600px;width:10px;height:60px"></span>
+  <div class="title" style="left:120px;top:84px;font-size:62px">Engine Bag World Tour</div>
+  <div class="small mute" style="left:124px;top:168px;font-size:24px">12 cities · 4 continents</div>
+  <span class="pill dark city-pill" style="top:186px">Paris</span>
+  <span class="pill fill ticket" style="top:958px">Your ticket →</span>
+</div>
+
+<!-- 8 · Choose your city, 25.85 - 28.13 s: the words on black, the real turbine back in the centre, the plunge begins -->
+<div class="stage" id="f8" data-t="26.95">
+  <div class="title" style="left:0;top:116px;width:1920px;text-align:center;font-size:104px;padding-left:0.14em">Choose your city</div>
+  <span class="a a-words" style="left:330px;top:116px;width:20px;height:120px"></span>
+  <img class="bag" src="../assets/bag/bag-face.png" style="left:570px;top:292px;height:730px" alt="">
+</div>
+
+<!-- 9 · The poster, 28.13 - 35 s: the poster as it is, six dates struck, Paris SOLD OUT -->
+<div class="stage grey" id="f9" data-t="33.5">
+  <img id="poster9" src="../assets/poster/engine-world-tour.jpg" style="left:528px;top:0;width:864px;height:1080px" alt="">
+  <span class="a a-turb" style="left:800px;top:400px;width:170px;height:200px"></span>
+  <span class="a a-grab" style="left:586px;top:992px;width:720px;height:46px"></span>
+  <div class="stamp" style="left:1206px;top:739px">SOLD OUT</div>
+  <span class="a a-stamp" style="left:1504px;top:728px;width:10px;height:40px"></span>
+</div>
+
+<div id="frames"></div>
+<script src="../assets/lib/d3-array.min.js"></script>
+<script src="../assets/lib/d3-geo.min.js"></script>
+<script src="../assets/lib/topojson-client.min.js"></script>
+<script src="../assets/lib/land-50m.js"></script>
+<script src="../assets/logo/logo.js"></script>
+<script>
+// ---------------------------------------------------------------- 1 · the logo, the real animation at that time
+JLOGLogo(document.getElementById('logo1'), { id: 'sb1' }).render(+document.getElementById('f1').dataset.t);
+
+// ---------------------------------------------------------------- 9 · the strikes, in poster pixels (x = 528 + px * 0.4, y = py * 0.4)
+const STRIKES = [[156, 857, 1900, -0.9], [159, 920, 2000, 0.6], [159, 889, 2100, -0.5], [156, 996, 2199, 0.6], [155, 837, 2299, -0.7], [159, 711, 2399, 0.5]];
+const f9 = document.getElementById('f9');
+for (const [x0, x1, y, r] of STRIKES) {
+  const s = document.createElement('i');
+  s.className = 'strike';
+  s.style.cssText = `left:${528 + x0 * 0.4}px;top:${y * 0.4 - 3}px;width:${(x1 - x0) * 0.4}px;transform:rotate(${r}deg)`;
+  f9.insertBefore(s, f9.querySelector('.stamp'));
+}
+
+// ---------------------------------------------------------------- 4, 5 · the carousel dots
+for (const d of document.querySelectorAll('.dots')) {
+  d.innerHTML = Array.from({ length: +d.dataset.n }, (_, i) => `<i class="${i === +d.dataset.on ? 'on' : ''}"></i>`).join('');
+}
+
+// ---------------------------------------------------------------- 7 · the world map, the route and the twelve cities
+const CITIES = [
+  ['Toronto', -79.38, 43.65], ['Montréal', -73.57, 45.50], ['New York', -74.01, 40.71], ['Washington', -77.04, 38.91],
+  ['Atlanta', -84.39, 33.75], ['Miami', -80.19, 25.76], ['Paris', 2.35, 48.86], ['Lagos', 3.38, 6.52],
+  ['Cotonou', 2.42, 6.37], ['Abidjan', -4.01, 5.36], ['Accra', -0.19, 5.60], ['Seoul', 126.98, 37.57]];
+const ACTIVE = 6; // Paris
+const proj = d3.geoMercator().scale(596).translate([0, 0]);
+const at = proj([CITIES[ACTIVE][1], CITIES[ACTIVE][2]]);
+proj.translate([1250 - at[0], 300 - at[1]]);
+{
+  const land = topojson.feature(JLOG_LAND, JLOG_LAND.objects.land);
+  const off = document.createElement('canvas'); off.width = 1920; off.height = 1080;
+  const og = off.getContext('2d'); og.fillStyle = '#fff'; og.beginPath(); d3.geoPath(proj, og)(land); og.fill();
+  const px = og.getImageData(0, 0, 1920, 1080).data;
+  const g = document.getElementById('map7').getContext('2d');
+  const STEP = 13;
+  for (let y = STEP / 2; y < 1080; y += STEP) for (let x = STEP / 2; x < 1920; x += STEP) {
+    if (px[(Math.round(y) * 1920 + Math.round(x)) * 4] < 128) continue;
+    const d = Math.hypot((x - 1100) / 1100, (y - 560) / 700);
+    g.fillStyle = `rgba(140,146,153,${(0.62 - 0.3 * Math.min(1, d)).toFixed(3)})`;
+    g.beginPath(); g.arc(x, y, 2.6, 0, 2 * Math.PI); g.fill();
+  }
+  const P = CITIES.map(c => proj([c[1], c[2]]));
+  const arc = (a, b) => { // a gentle bow between two cities, like a flight path
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], k = 0.18;
+    return `M${a[0]},${a[1]} Q${mx + dy * k},${my - Math.abs(dx) * k} ${b[0]},${b[1]}`;
+  };
+  let svg = '';
+  for (let i = 0; i < P.length - 1; i++) {
+    const done = i < ACTIVE, head = i === ACTIVE - 1;
+    svg += `<path d="${arc(P[i], P[i + 1])}" fill="none" stroke="${head ? '#1f50d0' : done ? '#dcdfe3' : '#6d727a'}" stroke-width="${head ? 4 : 2.5}" stroke-linecap="round" ${done ? '' : 'stroke-dasharray="2 12"'} opacity="${done ? 0.9 : 0.7}"/>`;
+  }
+  document.getElementById('route7').innerHTML = svg;
+  document.getElementById('cities7').innerHTML = P.map((p, i) => {
+    if (i === ACTIVE) return `<span class="city-on" style="position:absolute;left:${p[0] - 30}px;top:${p[1] - 30}px;width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 2px #f4f5f7,0 0 30px rgba(244,245,247,.45)"><i style="position:absolute;left:19px;top:19px;width:22px;height:22px;border-radius:50%;background:#f4f5f7"></i></span>`;
+    const s = i < ACTIVE ? 12 : 12, bg = i < ACTIVE ? '#dcdfe3' : 'transparent', ring = i < ACTIVE ? 'none' : '0 0 0 2px #8c9299';
+    return `<i style="position:absolute;left:${p[0] - s / 2}px;top:${p[1] - s / 2}px;width:${s}px;height:${s}px;border-radius:50%;background:${bg};box-shadow:${ring}"></i>`;
+  }).join('');
+}
+
+// ---------------------------------------------------------------- centring that needs measured widths
+window.layout = () => {
+  const t2 = document.querySelector('#f2 .t2'), r = document.createRange();
+  r.selectNodeContents(t2);
+  const b = r.getBoundingClientRect(), s = document.getElementById('f2').getBoundingClientRect();
+  const ul = document.querySelector('#f2 .ul2');
+  ul.style.left = (b.left - s.left + 4) + 'px'; ul.style.width = (b.width - 0.3 * 60 - 8) + 'px';
+  for (const p of document.querySelectorAll('#f7 .city-pill, #f7 .ticket')) p.style.left = (1250 - p.offsetWidth / 2) + 'px';
+  for (const d of document.querySelectorAll('.dots')) d.style.left = (960 - d.offsetWidth / 2) + 'px';
+};
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
+  window.layout(); document.body.dataset.ready = '1';
+});
+</script>
+</body>
+</html>

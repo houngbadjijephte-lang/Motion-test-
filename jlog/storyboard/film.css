@@ -1,0 +1,64 @@
+/* JLOG film kit: the look fixed by the style bible, at film scale (1920 x 1080).
+   The storyboard frames use it now; the compositions reuse it when the film is animated. */
+@font-face { font-family: Montserrat; src: url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Montserrat; src: url("../assets/fonts/montserrat-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+
+:root { --black: #000; --spot: #26282c; --white: #f4f5f7; --grey: #8c9299; --blue: #1f50d0; --plum: #86147a; --poster: #b0b0b0; }
+
+.stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--white);
+  background: radial-gradient(58% 72% at 50% 52%, #26282c 0%, #0d0e10 55%, #000 100%);
+  font-family: Montserrat, sans-serif; font-weight: 400; }
+.stage.black { background: #000; }
+.stage.grey { background: var(--poster); }
+.stage * { box-sizing: border-box; }
+.stage > * { position: absolute; }
+
+/* type, as in the bible */
+.title { font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.1; white-space: nowrap; }
+.slam { font-weight: 800; font-style: italic; letter-spacing: -0.02em; line-height: 0.92; white-space: nowrap; }
+.small { font-weight: 500; text-transform: uppercase; letter-spacing: 0.3em; white-space: nowrap; }
+.mute { color: var(--grey); }
+
+/* chrome: lettering and thin lines */
+.chrome-line { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #8c9299, #ffffff 40%, #dcdfe3 60%, #8c9299); }
+
+/* the bag: a real photo, cut out; echoes are the same cut-out tinted blue, then plum */
+.bag { display: block; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); }
+.echo { display: block; }
+.echo.b { filter: url(#tint-blue) blur(6px); opacity: 0.5; }
+.echo.p { filter: url(#tint-plum) blur(10px); opacity: 0.32; }
+
+/* the rounded frame of shots 4 and 5 (Balenciaga reference), 4:3 like the night footage */
+.frame { border-radius: 64px; overflow: hidden; }
+.frame-edge { border-radius: 64px; border: 3px solid transparent; pointer-events: none;
+  background: linear-gradient(160deg, #ffffff, #8c9299 35%, #f4f5f7 55%, #6d727a) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; }
+.arrow { width: 92px; height: 92px; border-radius: 50%; background: var(--white); display: grid; place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
+.dots { display: flex; gap: 16px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #3a3d43; }
+.dots i.on { background: var(--white); width: 36px; border-radius: 6px; }
+.watermark { font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; color: #1d1f23; line-height: 1; }
+
+/* the black card of shot 6, with its lit edge */
+.card { border-radius: 52px; background: linear-gradient(160deg, #0d0e10, #050506 60%, #0a0b0c);
+  box-shadow: 0 0 0 2px rgba(244, 245, 247, 0.9), 0 0 28px rgba(244, 245, 247, 0.35), 0 0 90px rgba(244, 245, 247, 0.10),
+              inset 0 0 40px rgba(255, 255, 255, 0.05); overflow: hidden; }
+
+/* pills and buttons: 500, wide tracking */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 76px; padding: 0 38px; border-radius: 999px;
+  font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; font-size: 26px; white-space: nowrap; }
+.pill.out { box-shadow: inset 0 0 0 2px var(--white); color: var(--white); }
+.pill.fill { background: var(--white); color: #000; }
+.pill.dark { background: rgba(13, 14, 16, 0.85); box-shadow: inset 0 0 0 2px #6d727a; color: var(--white); }
+
+/* thumbnails of shot 3 (Nike reference) */
+.thumb { border-radius: 26px; background: radial-gradient(70% 70% at 50% 45%, #26282c, #0d0e10); box-shadow: 0 0 0 2px #3a3d43, 0 18px 40px rgba(0, 0, 0, 0.5);
+  display: grid; place-items: center; overflow: hidden; }
+.thumb img { max-width: 86%; max-height: 86%; }
+
+/* the poster's felt-marker strikes and the stamp */
+.strike { height: 6px; background: #111; border-radius: 3px; transform-origin: 0 50%; }
+.stamp { height: 42px; padding: 0 14px; border-radius: 6px; background: var(--blue); color: #fff; font: 800 27px/42px Montserrat, sans-serif;
+  letter-spacing: 0.06em; white-space: nowrap; transform: rotate(-5deg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
