@@ -87,7 +87,20 @@ td.bg{white-space:nowrap}
 .ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .ask div{background:#0d0e10;border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px #2a2c31}
 .ask p{font-size:15px;margin:0}
-@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:minmax(0,1fr)}.bag{grid-template-columns:minmax(0,1fr)}}
+.advice{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 48px;align-items:start}
+.advice .alt{grid-column:2;margin:6px 0 0}
+.night{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.night figure,.end figure{margin:0}
+.night img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.night figcaption,.end figcaption{font-size:13px;line-height:1.45;color:#c9cdd3;margin-top:8px}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.words div{border-top:1px solid #6d727a;padding-top:10px}
+.words q{display:block;font-weight:300;font-size:clamp(18px,1.8vw,22px);letter-spacing:.06em;line-height:1.3;quotes:none;text-transform:uppercase}
+.words span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.end img{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;box-shadow:0 0 0 1px #2a2c31}
+.end figcaption b{display:block;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs,.words{grid-template-columns:minmax(0,1fr)}.bag,.advice{grid-template-columns:minmax(0,1fr)}.advice .alt{grid-column:auto}.night{grid-template-columns:repeat(2,minmax(0,1fr))}.end{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}table{font-size:13px}th,td{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){.frame{outline:0}}
 </style>
@@ -97,13 +110,13 @@ td.bg{white-space:nowrap}
   <div class="head">
     <div>
       <h1>JLOG FLY, Engine Bag World Tour&nbsp;: la bible de style</h1>
-      <p class="lede">Un film de 21 secondes en 16:9, noir et chrome comme jlogfly.com, avec les textes du site en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, seul à l'image, détouré de vos photos. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
+      <p class="lede">Un film de 30 secondes en 16:9, noir et chrome comme jlogfly.com, textes en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, seul à l'image, toujours en photo réelle détourée ; le film finit sur votre affiche du World Tour, montrée telle quelle. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
     </div>
     <div class="facts">
       <div><b>16:9</b><span>1920 × 1080, 30 images/s</span></div>
-      <div><b>~21 s</b><span>7 plans, calés sur la musique</span></div>
-      <div><b>6 plans / 7</b><span>montrent le sac</span></div>
-      <div><b>0 prix</b><span>ni date inventés</span></div>
+      <div><b>30 s</b><span>9 plans sur 16 mesures à 128 BPM</span></div>
+      <div><b>8 plans / 9</b><span>montrent le sac : 7 en photo réelle, 1 sur l'affiche</span></div>
+      <div><b>0 prix</b><span>ni date inventés ; les dates ne sont que sur l'affiche</span></div>
     </div>
   </div>
   <div class="frame" id="frame"><div class="wait" id="wait">Chargement du logo…</div><svg id="logo" viewBox="0 0 1920 1080" role="img" aria-label="Animation du logo JLOG"></svg></div>
@@ -117,6 +130,20 @@ td.bg{white-space:nowrap}
   <p class="cap">L'emblème est redessiné en vectoriel d'après le seul fichier du site (305 px de large) : ailes tracées sur l'original, globe en vraie géographie, J et R en Montserrat. Lecture en boucle ; le curseur et les boutons avancent image par image.</p>
 </div></header>
 
+<section class="band line"><div class="wrap advice">
+  <div>
+    <h2>30 secondes, c'est ce que je conseille</h2>
+    <p>Vous hésitiez entre 30 et 40 secondes. Je garde 30, pour quatre raisons.</p>
+  </div>
+  <ul class="rules">
+    <li>À 128 BPM, 30 s font exactement 16 mesures : chaque plan dure une à trois mesures et chaque coupe tombe sur un temps fort.</li>
+    <li>Les 12 villes de votre affiche passent une par temps, en trois mesures : toute la tournée tient, sans en couper une.</li>
+    <li>L'affiche reste 5,6 s à l'écran, dont près de 2 s immobile : le temps de trouver sa ville et le lien.</li>
+    <li>Vos trois vidéos de référence vont vite. À 40 s, il faudrait remontrer les mêmes vues du sac ou ralentir, et il perdrait de sa force.</li>
+  </ul>
+  <p class="mute alt">Si vous préférez 40 s (21 mesures, 39,4 s), j'ajouterais cinq mesures : deux pour une séquence de nuit plus longue à Washington, une pour la phrase « We transformed an airplane engine into a duffel bag » seule à l'écran, une pour davantage de vues du sac, une de plus sur l'affiche.</p>
+</div></section>
+
 <section class="band line"><div class="wrap">
   <h2>Le logo suit votre vidéo, temps par temps</h2>
   <p class="mute">En haut votre référence, en bas JLOG au même moment. Le blanc devient noir, le rouge devient le bleu roi et le prune des vêtements, la virgule devient les ailes.</p>
@@ -125,21 +152,41 @@ td.bg{white-space:nowrap}
 
 <section class="band line"><div class="wrap bag">
   <div>
-    <h2>Le sac seul, détouré de vos photos</h2>
-    <p>C'est l'Engine Bag qui est présenté à la JLOG Expo : il porte le film. Il est détouré de vos photos, sans la mannequin : cinq vues réelles, aucune image du sac n'est inventée.</p>
+    <h2>Le sac seul, détouré de vrais shootings</h2>
+    <p>C'est l'Engine Bag qui est présenté à la JLOG Expo : il porte le film. Huit vues réelles, sans mannequin : vos deux photos, trois photos du site et trois photos de vos comptes TikTok. Aucune image du sac n'est inventée.</p>
     <ul class="rules">
-      <li>Le sac est dans 6 plans sur 7, toujours l'objet le plus grand de l'image (au moins 45 % de sa hauteur).</li>
-      <li>Son nom, ENGINE BAG, s'affiche dans 4 plans ; aucun vêtement n'est nommé seul.</li>
-      <li>Aucune mannequin à l'image : le sac seul, détouré. Les vêtements ne sont cités qu'une fois, dans « with the new collection ».</li>
+      <li>Le sac est dans 8 plans sur 9, toujours l'objet le plus grand de l'image (au moins 45 % de sa hauteur).</li>
+      <li>À l'écran, le sac est toujours une photo réelle de shooting, détourée. Le rendu 3D n'est jamais détouré ni redessiné : on ne le voit que sur votre affiche, entière, à la fin.</li>
+      <li>Aucune mannequin à l'image. Dans les plans de nuit, seule une main entre dans le cadre.</li>
+      <li>Son nom, ENGINE BAG, s'affiche dans 5 plans et sur l'affiche ; aucun vêtement n'est nommé seul : ils ne sont cités qu'une fois, dans « with the new collection ».</li>
       <li>Le gros plan de votre photo rapprochée est la vue héros. Je proposerai au storyboard de faire tourner les pales de la turbine, si le test est propre.</li>
     </ul>
   </div>
   <div class="bags">
     <figure class="hero"><img src="img/bag-close.webp" alt="Engine Bag, gros plan sur la turbine" width="760" height="575"><figcaption>Gros plan · votre photo</figcaption></figure>
+    <figure><img src="img/bag-skyline.webp" alt="Engine Bag tenu en l'air, turbine de trois quarts" width="760" height="588"><figcaption>Tenu en l'air · @jlogfly</figcaption></figure>
+    <figure><img src="img/bag-star.webp" alt="Engine Bag posé au sol, vu du dessus" width="746" height="760"><figcaption>Posé sur une étoile · @jlogtv</figcaption></figure>
+    <figure><img src="img/bag-face.webp" alt="Engine Bag, la turbine de face" width="691" height="641"><figcaption>La turbine · @jlogtv</figcaption></figure>
     <figure><img src="img/bag-walk.webp" alt="Engine Bag, porté en marchant" width="479" height="487"><figcaption>En marchant · votre photo</figcaption></figure>
-    <figure><img src="img/bag-front.webp" alt="Engine Bag, turbine de face" width="515" height="516"><figcaption>De face</figcaption></figure>
-    <figure><img src="img/bag-side.webp" alt="Engine Bag, vue de côté" width="500" height="700"><figcaption>De côté</figcaption></figure>
-    <figure><img src="img/bag-carry.webp" alt="Engine Bag porté à la main" width="357" height="449"><figcaption>Porté</figcaption></figure>
+    <figure><img src="img/bag-side.webp" alt="Engine Bag, vue de côté" width="500" height="700"><figcaption>De côté · site</figcaption></figure>
+    <figure><img src="img/bag-carry.webp" alt="Engine Bag porté à la main" width="357" height="449"><figcaption>Porté · site</figcaption></figure>
+    <figure><img src="img/bag-front.webp" alt="Engine Bag, turbine de face" width="515" height="516"><figcaption>De face · site</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>Ce que je prends à vos comptes TikTok</h2>
+  <p class="mute">J'ai regardé 24 publications du sac sur @jlogtv et @jlogfly. En plus des trois vues détourées ci-dessus, je garde quatre plans de nuit tournés à Washington (@jlogtv), vos propres mots et votre affiche. Ces vidéos sont en 576 p : elles passent dans le cadre arrondi, jamais en plein écran.</p>
+  <div class="night">
+    <figure><img src="img/night-turbine.webp" alt="De nuit, la turbine du sac en gros plan" loading="lazy" width="640" height="480"><figcaption>La turbine en gros plan</figcaption></figure>
+    <figure><img src="img/night-spin.webp" alt="De nuit, une main fait tourner le cône de la turbine" loading="lazy" width="640" height="480"><figcaption>La main qui la fait tourner</figcaption></figure>
+    <figure><img src="img/night-tag.webp" alt="L'étiquette THE JLOG IS YOURS sur la sangle" loading="lazy" width="640" height="480"><figcaption>L'étiquette THE JLOG IS YOURS</figcaption></figure>
+    <figure><img src="img/night-ground.webp" alt="Le sac posé au sol, le Washington Monument flou derrière" loading="lazy" width="640" height="480"><figcaption>Posé devant le Washington Monument</figcaption></figure>
+  </div>
+  <div class="words">
+    <div><q>We transformed an airplane engine into a duffel bag</q><span>Vos sous-titres, vidéo de Washington sur @jlogfly · plan 3, un mot par temps</span></div>
+    <div><q>12 cities, 4 continents</q><span>La même vidéo · plan 7, sous ENGINE BAG WORLD TOUR</span></div>
+    <div><q>Grab your city ticket on jlogfly.com</q><span>Votre affiche · dernière ligne du film, telle quelle</span></div>
   </div>
 </div></section>
 
@@ -166,12 +213,22 @@ td.bg{white-space:nowrap}
 </div></section>
 
 <section class="band line"><div class="wrap">
-  <h2>Le film en sept plans</h2>
-  <p class="mute">Les temps sont approximatifs : chaque changement de plan sera posé sur un temps fort de la musique, à l'étape suivante.</p>
+  <h2>Le film en neuf plans, sur 16 mesures</h2>
+  <p class="mute">À 128 BPM, une mesure dure 1,875 s et un temps 0,47 s. Chaque plan commence sur une mesure ; la musique, à l'étape suivante, posera ses accents sur ces coupes.</p>
   <div class="scroll"><table>
     <thead><tr><th>Plan</th><th>Temps</th><th>Ce qu'on voit</th><th>Pris à</th><th>Le sac</th></tr></thead>
     <tbody id="shots"></tbody>
   </table></div>
+</div></section>
+
+<section class="band line"><div class="wrap">
+  <h2>La fin : votre affiche, telle quelle</h2>
+  <p>Le rendu 3D du sac reste sur votre affiche : il n'est ni détouré ni redessiné, et aucune lettre n'est retouchée ni recouverte. La transition passe par la turbine : le sac réel plonge dans la sienne, et l'on ressort par celle de l'affiche.</p>
+  <div class="end">
+    <figure><img src="img/end-1.webp" alt="La turbine du sac réel remplit l'image sur fond noir" loading="lazy" width="960" height="540"><figcaption><b>Plan 8 · jusqu'à 24,38 s</b>La caméra plonge dans la turbine du sac réel.</figcaption></figure>
+    <figure><img src="img/end-2.webp" alt="La turbine de l'affiche remplit l'image" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 24,38 s, sur le temps fort</b>Coupe : la turbine de l'affiche, au même endroit et à la même taille. La caméra recule.</figcaption></figure>
+    <figure><img src="img/end-3.webp" alt="L'affiche Engine Bag World Tour entière, centrée sur un fond du même gris" loading="lazy" width="960" height="540"><figcaption><b>Plan 9 · 26,25 – 30 s</b>L'affiche entière, sur un fond de son propre gris (#B0B0B0), sans cadre. Un reflet chrome passe une fois sur sa turbine, puis plus rien ne bouge jusqu'à la fin.</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band line"><div class="wrap">
@@ -183,9 +240,9 @@ td.bg{white-space:nowrap}
   <h2>À confirmer avant le storyboard</h2>
   <div class="ask">
     <div><h3>Le logo en vectoriel</h3><p>Si vous avez l'emblème J🌍R en SVG, AI ou PDF, je remplace mon tracé par le vôtre. Sinon le tracé ci-dessus sert.</p></div>
-    <div><h3>Les photos</h3><p>Le sac vient de vos deux nouvelles photos et de trois photos du site, toujours sans mannequin. Si vous en avez d'autres, envoyez-les&nbsp;: je les détoure de la même façon.</p></div>
-    <div><h3>Les villes</h3><p>Les 11 étapes du site, dans son ordre : Toronto, Montreal, New York, Washington DC, Atlanta, Miami, Paris, Cotonou, Abidjan, Seoul, et la conférence de presse de Cotonou. Aucune date n'est affichée.</p></div>
-    <div><h3>La phrase du produit</h3><p>« Presented at JLOG EXPO with the new collection. » est la seule phrase qui n'est pas sur le site ; elle reprend ce que vous m'avez dit. Je peux la remplacer.</p></div>
+    <div><h3>Les photos</h3><p>Le sac vient de vos photos, du site et de vos comptes TikTok, toujours en photo réelle et sans mannequin. Les images TikTok sont compressées : si vous avez les fichiers HD des shootings, envoyez-les, je les détoure de la même façon.</p></div>
+    <div><h3>Les villes et l'affiche</h3><p>Les 12 villes de votre affiche, dans son ordre : Toronto, Montréal, New York, Washington, Atlanta, Miami, Paris, Lagos, Cotonou, Abidjan, Accra, Seoul. Elle montre aussi les dates, dont celles déjà passées (Toronto à Miami) : si vous avez une version à jour, je la mets à la place.</p></div>
+    <div><h3>Les phrases</h3><p>« Presented at JLOG EXPO with the new collection. » reprend ce que vous m'avez dit ; « We transformed an airplane engine into a duffel bag » et « 12 cities, 4 continents » viennent de votre vidéo. Je peux remplacer l'une ou l'autre.</p></div>
   </div>
 </div></section>
 
@@ -236,24 +293,26 @@ td.bg{white-space:nowrap}
   }).join("");
 
   const SHOTS = [
-    ["1 · Logo", "0 – 3,6 s", "L'emblème J🌍R se construit, comme ci-dessus, et se réduit avec JLOG FLY dessous.", "Vidéo 3", "—"],
-    ["2 · Introducing", "3,6 – 5,5 s", "« Introducing » souligné, puis la turbine tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
-    ["3 · Engine Bag", "5,5 – 8,5 s", "La turbine en très grand à gauche, ENGINE BAG en italique gras, les vues de côté et portée en vignettes.", "Vidéo 1", "Héros"],
-    ["4 · Cinq vues", "8,5 – 12 s", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; les cinq vues du sac détouré se succèdent en flou horizontal : gros plan, en marchant, de face, de côté, porté.", "Vidéo 2", "Seul, détouré"],
-    ["5 · La carte", "12 – 14,5 s", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
-    ["6 · World Tour", "14,5 – 18 s", "ENGINE BAG WORLD TOUR ; les 11 étapes défilent en carrousel, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
-    ["7 · Fin", "18 – 21 s", "Flash noir « CHOOSE YOUR CITY », le sac traverse une dernière fois, puis l'emblème, JLOG EXPO et jlogfly.com/jlog-expo.", "Vidéos 1 et 3", "Dernier passage"]
+    ["1 · Logo", "0 – 3,75 s · m. 1-2", "L'emblème J🌍R se construit, comme ci-dessus, et se réduit avec JLOG FLY dessous.", "Vidéo 3", "—"],
+    ["2 · Introducing", "3,75 – 5,63 s · m. 3", "« Introducing » souligné, puis la turbine réelle tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
+    ["3 · Engine Bag", "5,63 – 9,38 s · m. 4-5", "Le gros plan en très grand à gauche, ENGINE BAG en italique gras ; puis votre phrase, un mot par temps : WE TRANSFORMED AN AIRPLANE ENGINE INTO A DUFFEL BAG. En vignettes : tenu en l'air, sur l'étoile.", "Vidéo 1 + TikTok", "Héros"],
+    ["4 · Les vues réelles", "9,38 – 13,13 s · m. 6-7", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; une vue par temps, en flou horizontal : gros plan, tenu en l'air, sur l'étoile, la turbine, en marchant, de côté, porté, de face.", "Vidéo 2", "Seul, détouré"],
+    ["5 · La nuit", "13,13 – 15 s · m. 8", "Le même cadre passe en vidéo : les quatre plans de nuit de Washington, un par temps (turbine, main, étiquette, sac posé).", "Vidéo 2 + TikTok", "Vidéo réelle"],
+    ["6 · La carte", "15 – 16,88 s · m. 9", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
+    ["7 · World Tour", "16,88 – 22,5 s · m. 10-12", "ENGINE BAG WORLD TOUR, 12 CITIES · 4 CONTINENTS ; les 12 villes de l'affiche, une par temps, de Toronto à Seoul, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
+    ["8 · Choose your city", "22,5 – 24,38 s · m. 13", "Flash noir « CHOOSE YOUR CITY » ; la turbine réelle revient au centre et la caméra plonge dedans.", "Vidéo 1", "Plongée"],
+    ["9 · L'affiche", "24,38 – 30 s · m. 14-16", "Coupe sur le temps fort par la turbine de l'affiche ; la caméra recule jusqu'à l'affiche entière, un reflet chrome passe sur sa turbine, puis l'affiche reste, intacte.", "Votre affiche", "Rendu 3D, sur l'affiche"]
   ];
   document.getElementById("shots").innerHTML = SHOTS.map(s => `<tr><td class="bg">${esc(s[0])}</td><td class="n">${esc(s[1])}</td><td>${esc(s[2])}</td><td class="bg">${esc(s[3])}</td><td class="bg">${esc(s[4])}</td></tr>`).join("");
 
   const RULES = [
-    "Chaque changement de plan tombe sur un temps fort de la musique.",
+    "Chaque changement de plan tombe sur une mesure (128 BPM, 1,875 s) ; vues, plans de nuit et villes changent sur les temps.",
     "Le courant va vers la gauche : produits, photos et villes entrent par la droite et sortent par la gauche.",
     "Les flashs (blanc, bleu roi, prune) durent deux images, seulement sur les temps forts.",
     "Les changements de produit se font en flou de mouvement horizontal, jamais en fondu enchaîné.",
     "Les mots arrivent vite et s'arrêtent net, avec un écho bleu puis prune qui arrive en dernier.",
-    "Le point porte l'œil au début, le globe le reprend à la fin : le film commence et finit sur l'emblème.",
-    "Le reflet chrome est réservé à l'emblème et à la turbine.",
+    "Le point porte l'œil au début ; à la fin, c'est la turbine : le sac réel plonge dans la sienne et l'on ressort par celle de l'affiche.",
+    "Le reflet chrome est réservé à l'emblème et aux turbines, celle du sac et celle de l'affiche.",
     "Rien ne flotte ni ne respire : entre deux temps forts, la caméra avance ou le sac fait quelque chose."
   ];
   document.getElementById("rules").innerHTML = RULES.map(r => `<li>${esc(r)}</li>`).join("");
@@ -261,10 +320,10 @@ td.bg{white-space:nowrap}
   // the live logo: a pure function of time, played in a loop with a 0.8 s hold
   const svg = document.getElementById("logo"), scrub = document.getElementById("scrub"), tc = document.getElementById("tc"), playB = document.getElementById("play");
   const END = 4.4, FPS = 30;
-  let logo = null, t = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, last = null;
+  let logo = null, t = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, last = null;
   const show = () => { if (!logo) return; logo.render(t); scrub.value = t.toFixed(3); tc.textContent = t.toFixed(2).replace(".", ",") + " s"; };
   const tick = now => {
-    if (playing && last !== null) { t += (now - last) / 1000; if (t > END) t = 0; show(); }
+    if (playing && last !== null) { t += (now - last) / 1000; if (t > END) t = 0; show(); }
     last = now; requestAnimationFrame(tick);
   };
   const setPlay = p => { playing = p; playB.textContent = p ? "Pause" : "Lecture"; };
