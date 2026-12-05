@@ -31,7 +31,12 @@ montée version) and the nine storyboard frames. Every cut is on a downbeat: 2.9
 ## Measured, looked at, not checked
 
 - Measured: `hyperframes check` (0 error), the seam gate on the 6 cuts (0 fail, 6 cut-grid warnings, see below).
-- Looked at: 50 frames across the film (every scene, every cut, the plunge and the match cut frame by frame).
+- Renders (in `renders/`, kept out of git with the song): H.264 1920 x 1080, 30 fps, 1050 frames, 35.0 s, AAC 48 kHz
+  stereo. `jlog-engine-bag-world-tour-35s.mp4` (montée) −14.0 LUFS, −1.4 dBFS peak; `…-directe.mp4` −14.0 LUFS,
+  −1.6 dBFS (same picture, the song one bar later: the beat drops at 0.70 s); `…-sans-musique.mp4` strikes and
+  stamp only, −1.5 dBFS. First strike sound at 30.41 s, the stamp at 32.70 s, as in the score.
+- Looked at: 50 frames across the film (every scene, every cut, the plunge and the match cut frame by frame), and
+  12 frames pulled from the rendered MP4, which match the previews.
 - Not checked: the sound was measured, not heard; the strikes and the stamp are synced from the score's cue list.
 
 ## Weakest shot, and what I would change with more time
