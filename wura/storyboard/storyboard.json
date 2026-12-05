@@ -1,0 +1,148 @@
+{
+  "note": "One frame per shot. marks: elements numbered on the frame. events: [time, mark number (0 = camera), what happens]. Times are film seconds and match music/score.json.",
+  "shots": [
+    {
+      "f": "f1", "title": "Ouverture", "range": "0,0 – 2,5 s", "phrase": "Voici Wura",
+      "marks": [[".world > span", 0], [".hl", 0]],
+      "events": [
+        ["0,0", 1, "Le W éclôt en plein écran."],
+        ["0,0", 0, "Départ à ×2,6, penché de −14°."],
+        ["0,35", 2, "« Voici » et « Wura » montent de part et d’autre du W."],
+        ["0,35 → 1,2", 0, "Recul jusqu’à ×1 en se redressant."],
+        ["1,2 → 2,2", 0, "Poussée lente."],
+        ["2,2", 0, "Filé ← : tout part vers la gauche, flou de 40 px."]
+      ],
+      "sound": "intro étouffée, pop sur le W, souffle du filé."
+    },
+    {
+      "f": "f2", "title": "Promesse", "range": "2,5 – 5,0 s", "phrase": "Envoyez de l’Afrique vers l’Europe avec votre Mobile Money.",
+      "marks": [[".hl", 0], [".world > div", 0]],
+      "events": [
+        ["2,5", 0, "Filé ← d’entrée."],
+        ["2,6", 1, "La phrase monte mot par mot ; « avec votre Mobile Money. » arrive en violet à 3,2 s."],
+        ["2,9 → 4,4", 0, "Travelling latéral avec zoom ×1 → ×1,1."],
+        ["3,0 → 4,25", 2, "Les six drapeaux éclosent un par un, toutes les 0,25 s, leur nom dessous."],
+        ["4,65", 0, "Roulis de sortie."]
+      ],
+      "sound": "le rythme démarre à 2,5 s, un pop accordé par drapeau, tourbillon du roulis."
+    },
+    {
+      "f": "f3", "title": "Montant", "range": "5,0 – 8,0 s", "phrase": "Vous envoyez 120 000 F. Marie reçoit 175,95 €.",
+      "marks": [[".hl .ln", 0], [".chip.sel", 0], [".amt", 0], [".hl .ln.vio", 0], [".amt", 1]],
+      "events": [
+        ["5,0", 0, "Roulis d’entrée, dans le même sens que la sortie du plan 2."],
+        ["5,15", 1, "« Vous envoyez 120 000 F. » monte."],
+        ["5,75", 2, "Clic sur 120 000 : la puce passe en violet, coup de zoom."],
+        ["5,8 → 6,3", 3, "Le montant compte jusqu’à 120 000."],
+        ["5,8 → 6,5", 0, "Poussée vers le montant."],
+        ["6,5", 4, "« Marie reçoit 175,95 €. » arrive en violet ; la première phrase passe au gris."],
+        ["6,5 → 7,0", 0, "Travelling ↑ vers la carte du bénéficiaire."],
+        ["6,55 → 7,05", 5, "175,95 compte, en vert."],
+        ["7,5", 0, "Clic sur Suivant, puis recul."]
+      ],
+      "sound": "clic, tics des compteurs."
+    },
+    {
+      "f": "f4", "title": "Paiement", "range": "8,0 – 11,0 s", "phrase": "Payez avec MTN, Moov ou Celtiis.",
+      "marks": [[".tile", 1], [".hl", 0], [".tile.sel", 0], ["#f4-num", 0], [".ck", 0]],
+      "events": [
+        ["8,0", 1, "L’étape 2 pousse l’étape 1 vers la gauche, comme dans l’app."],
+        ["8,15", 0, "Poussée sur les tuiles."],
+        ["8,15", 2, "« Payez avec » monte ; « MTN, Moov ou Celtiis. » arrive en violet à 8,9 s."],
+        ["9,25", 3, "Clic sur MTN MoMo : anneau violet, coup de zoom."],
+        ["9,3 → 9,85", 4, "Le numéro +229 01 96 22 41 03 s’écrit."],
+        ["9,25 → 9,85", 0, "Travelling ↑ vers le numéro."],
+        ["9,9", 5, "La coche verte éclôt."],
+        ["10,0 → 10,6", 0, "Poussée, clic sur Suivant à 10,5 s, roulis de sortie."]
+      ],
+      "sound": "clic, tics des chiffres, pop sur la coche."
+    },
+    {
+      "f": "f5", "title": "Récapitulatif", "range": "11,0 – 14,0 s", "phrase": "Vous voyez tout avant de payer.",
+      "marks": [[".hl", 0], ["#f5-tot", 0], [".btn", 0]],
+      "events": [
+        ["11,0", 0, "Roulis d’entrée sur l’étape 3."],
+        ["11,15", 1, "« Vous voyez tout » monte ; « avant de payer. » arrive en violet à 11,8 s."],
+        ["11,2 → 12,0", 0, "Travelling ↑ jusqu’aux totaux."],
+        ["12,0 et 12,3", 2, "« Total à payer 122 900 F », puis « Marie reçoit 175,95 € » s’allument."],
+        ["12,4 → 13,35", 0, "Poussée lente vers le bouton."],
+        ["13,0", 3, "Clic sur Suivant."],
+        ["13,35 → 13,85", 0, "Image figée : seul le son monte."],
+        ["13,85 → 14,0", 0, "Zoom à travers le bouton."]
+      ],
+      "sound": "montée de 12,5 à 13,85 s, silence de 13,88 à 14,0 s."
+    },
+    {
+      "f": "f6", "title": "Reçu", "range": "14,0 – 17,5 s", "phrase": "C’est arrivé. En euros.",
+      "marks": [["#rc", 0], [".hl", 0], ["#rc .pill", 0], ["#rc-amt", 0], [".sub", 0]],
+      "events": [
+        ["14,0", 1, "Impact : le reçu sort du bouton, en grand."],
+        ["14,0 → 14,5", 0, "Fin du zoom traversant, de ×0,8 à ×1."],
+        ["14,2", 2, "« C’est arrivé. » monte ; « En euros. » arrive en violet à 14,8 s."],
+        ["14,35", 3, "« Transfert réussi » éclôt."],
+        ["14,3 → 14,9", 4, "175,95 € compte, à 200 px."],
+        ["15,0 → 16,2", 0, "Travelling ↑ sur De / À, la date, la référence et le taux."],
+        ["15,4", 5, "« Sous 24 heures ouvrées. » se pose."],
+        ["17,15", 0, "Filé → de sortie."]
+      ],
+      "sound": "impact grave à 14,0 s, le rythme repart plus fort, la mélodie de cloches entre."
+    },
+    {
+      "f": "f7", "title": "Pays", "range": "17,5 – 20,5 s", "phrase": "Six pays. Tous vos opérateurs.",
+      "marks": [[".hl", 0], [".card", 0], [".card", 1]],
+      "events": [
+        ["17,5", 0, "Filé → d’entrée."],
+        ["17,6", 1, "« Six pays. » monte ; « Tous vos opérateurs. » arrive en violet à 18,3 s, « Six pays. » passe au gris."],
+        ["17,8 → 19,05", 2, "Les six cartes tombent une par une en se redressant : drapeau, pays, opérateurs."],
+        ["18,0 → 19,5", 0, "Travelling ↑ avec zoom."],
+        ["19,6", 3, "Poussée sur la Côte d’Ivoire et ses quatre opérateurs."],
+        ["20,15", 0, "Zoom traversant vers la carte Visa."]
+      ],
+      "sound": "un pop par carte, souffle du zoom."
+    },
+    {
+      "f": "f8", "title": "Carte", "range": "20,5 – 23,5 s", "phrase": "Une carte Visa, rechargée par Mobile Money.",
+      "marks": [["#vc", 0], [".hl", 0], ["#rech", 0], ["#gel", 0], ["#gelee", 0]],
+      "events": [
+        ["20,5", 1, "La carte arrive en zoom, penchée, et se redresse."],
+        ["20,6", 2, "« Une carte Visa, » monte ; « rechargée par Mobile Money. » arrive en violet à 21,3 s."],
+        ["21,3 → 21,9", 0, "Poussée sur le solde, qui compte jusqu’à 125,00 $."],
+        ["21,5", 3, "« Recharge par Mobile Money » et « Gel en un geste » éclosent."],
+        ["22,0 → 22,4", 0, "Travelling vers « Gel en un geste »."],
+        ["22,5", 4, "Clic sur « Gel en un geste » : la carte se givre."],
+        ["22,5", 5, "L’étiquette « Carte gelée » se pose sur la carte."],
+        ["22,85", 0, "Roulis, puis filé ← à 23,15 s."]
+      ],
+      "sound": "tics du solde, clic, pop."
+    },
+    {
+      "f": "f9", "title": "Business", "range": "23,5 – 26,5 s", "phrase": "Vos fournisseurs, payés depuis le franc CFA.",
+      "marks": [[".hl", 0], ["#bz > span", 4], ["#bz > span", 6], ["#bz-ok", 0]],
+      "events": [
+        ["23,5", 0, "Filé ← d’entrée."],
+        ["23,6", 1, "« Nouveau · Wura Business », puis « Vos fournisseurs, » ; « payés depuis le franc CFA. » arrive en violet à 24,3 s."],
+        ["23,9 → 24,6", 0, "Poussée sur le montant."],
+        ["24,0 → 24,5", 2, "8 450,00 € compte."],
+        ["24,7 → 25,2", 0, "Travelling ↑ vers la validation."],
+        ["24,8", 3, "« Préparé · Comptabilité » se pose."],
+        ["25,5", 4, "Clic : « Approuvé · Direction », le badge « Approuvé » s’allume."],
+        ["25,55", 0, "Roulis, puis l’image monte (filé ↑) à 26,15 s."]
+      ],
+      "sound": "tics, pop, clic."
+    },
+    {
+      "f": "f10", "title": "Fin", "range": "26,5 – 30,0 s", "phrase": "Wura. Découvrir wura-pay.com. Télécharger l’app.",
+      "marks": [[".world > span", 0], ["#cta", 0], ["#st1", 0]],
+      "events": [
+        ["26,5", 0, "L’image monte (filé ↑ d’entrée)."],
+        ["26,7", 1, "Le W éclôt, « Wura » monte."],
+        ["27,0 → 28,4", 0, "Poussée lente."],
+        ["27,3", 2, "Le bouton « Découvrir wura-pay.com » arrive ; le curseur entre par le bas."],
+        ["28,0", 2, "Clic sur le bouton : il s’enfonce, coup de zoom."],
+        ["28,3 → 28,45", 3, "« Télécharger l’app », puis les boutons App Store et Google Play éclosent, avec leurs logos."],
+        ["28,5 → 30,0", 0, "L’image tient."]
+      ],
+      "sound": "accord final au clic, résonance jusqu’à 30 s."
+    }
+  ]
+}
