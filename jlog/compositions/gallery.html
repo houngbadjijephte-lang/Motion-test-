@@ -4,17 +4,18 @@
     #gallery-wm { position: absolute; left: 0; top: 448px; width: 1920px; text-align: center; font-size: 200px; padding-left: 0.14em;
       font-weight: 300; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; color: #1d1f23; line-height: 1; }
     .gallery-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-    #gallery-box { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-    .gallery-it { position: absolute; }
-    .gallery-pair { left: 0; top: 0; width: 1920px; height: 1080px; }
-    .gallery-ph, .gallery-p3 { position: absolute; top: 180px; width: 478px; height: 720px; overflow: hidden; background: #0d0e10; }
-    .gallery-ph { left: 480px; }
-    .gallery-p3 { left: 962px; }
-    .gallery-ph img, .gallery-ph video { position: absolute; left: 0; top: 0; width: 478px; height: 720px; object-fit: cover; display: block; }
-    .gallery-p3 .b3d { left: -322px; top: -157.5px; }
-    .gallery-arrow { position: absolute; top: 494px; width: 92px; height: 92px; border-radius: 50%; background: #f4f5f7; display: grid; place-items: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
-    #gallery-dots i { position: absolute; top: 950px; height: 12px; border-radius: 6px; }
+    #gallery-mov, #gallery-strip, #gallery-box { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    /* one card of the strip: a whole image, 440 x 660 (the photos and clips are 2:3), placed by its centre from the script */
+    .gallery-c { position: absolute; left: 0; top: 210px; width: 440px; height: 660px; border-radius: 28px; overflow: hidden; background: #0d0e10;
+      transform-origin: 220px 330px; box-shadow: 0 0 0 2px #2a2c31, 0 24px 50px rgba(0, 0, 0, 0.55); }
+    .gallery-c > img, .gallery-c > video { position: absolute; left: 0; top: 0; width: 440px; height: 660px; object-fit: cover; display: block; }
+    /* a card of the 3D bag: the whole bag on the dark card, lit from behind, with the chrome edge of the frame */
+    .gallery-c3d { border: 3px solid transparent;
+      background: radial-gradient(60% 42% at 50% 50%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 70%) padding-box,
+        linear-gradient(135deg, #0d0e10, #050506 60%, #0a0b0c) padding-box,
+        linear-gradient(135deg, #ffffff, #8c9299 35%, #f4f5f7 55%, #6d727a) border-box; }
+    .gallery-c3d .b3d { left: -344px; top: -190.5px; }
+    .gallery-dim { position: absolute; inset: 0; display: block; background: #000; opacity: 0; }
     #gallery-side { left: -7.5px; top: 22.5px; }
     .gallery-slam { left: 890px; top: 272px; font-size: 112px; }
     #gallery-sb { color: #1f50d0; filter: blur(5px); opacity: 0; }
@@ -35,55 +36,58 @@
       <div class="spot"></div>
       <div class="world" id="gallery-world">
         <div id="gallery-wm" aria-hidden="true">Engine Bag</div>
-        <!-- the rounded frame (shots 4 and 5) that widens into the black card (shot 6) -->
-        <svg class="gallery-svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="gallery-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0e10" /><stop offset="0.6" stop-color="#050506" /><stop offset="1" stop-color="#0a0b0c" /></linearGradient>
-          </defs>
-          <rect id="gallery-fill" x="480" y="180" width="960" height="720" rx="64" fill="url(#gallery-card)" opacity="0" />
-        </svg>
-        <div id="gallery-box">
-          <!-- the scroll, one slide per beat: first the whole 3D bag, then on every slide a model in JLOG clothes with the bag
-               (left) and a part of the 3D bag (right); from slide 8 the blades turn and the models move (Place Vendome) -->
-          <div class="b3d gallery-it" id="gallery-i0" style="left: 399px; top: 22.5px"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag" /></div>
-          <div class="gallery-it gallery-pair" id="gallery-i1"><div class="gallery-ph"><img src="assets/models/m1-site-girl.jpg" alt="a model in the JLOG FLY GIRL top, kneeling with the Engine Bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i2"><div class="gallery-ph"><img src="assets/models/m2-paris-girl.jpg" alt="a model in the JLOG FLY GIRL top, walking in Paris with the bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the cone" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i3"><div class="gallery-ph"><img src="assets/models/m3-site-hoodie.jpg" alt="a model in the blue JLOG hoodie, the bag on his shoulder" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the handles and clasps" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i4"><div class="gallery-ph"><img src="assets/models/m4-expo-girl.jpg" alt="a model in the JLOG FLY GIRL top holding the bag up at the exhibition" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the chrome lip" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i5"><div class="gallery-ph"><img src="assets/models/m5-paris-back.jpg" alt="a model in the blue JLOG top seen from the back, the bag in hand" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the lip and the turbine" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i6"><div class="gallery-ph"><img src="assets/models/m6-site-curls.jpg" alt="a model in the JLOG FLY GIRL top kneeling by the bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, tilted" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i7"><div class="gallery-ph"><img src="assets/models/m7-uniform-night.jpg" alt="a model in a pilot uniform opening the bag at night" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the lip and the blades" /></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i8"><div class="gallery-ph"><video id="gallery-v8" class="clip" src="assets/models/v8-vendome-far.mp4" data-start="4.5714" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="a model in the blue JLOG top swinging off a lamp post, Place Vendome"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i9"><div class="gallery-ph"><video id="gallery-v9" class="clip" src="assets/models/v9-vendome-lean.mp4" data-start="5.1429" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="the model leaning off the lamp post, the bag in his hand"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i10"><div class="gallery-ph"><img src="assets/models/m10-miami-print.jpg" alt="a model in the JLOG jacket with its printed back, the bag on his shoulder, Miami" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the cone, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
-          <div class="gallery-it gallery-pair" id="gallery-i11"><div class="gallery-ph"><video id="gallery-v11" class="clip" src="assets/models/v11-vendome-hang.mp4" data-start="6.2857" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="the model hanging from the lamp post with the bag"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
-          <!-- the card -->
-          <div class="b3d" id="gallery-side"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the 3D render" /></div>
-          <div class="slam gallery-slam" id="gallery-sp" aria-hidden="true">ENGINE BAG</div>
-          <div class="slam gallery-slam" id="gallery-sb" aria-hidden="true">ENGINE BAG</div>
-          <div class="slam gallery-slam" id="gallery-slam">ENGINE BAG</div>
-          <div class="small mute" id="gallery-by">JLOG FLY</div>
-          <div id="gallery-sent">
-            <span class="w"><span id="gallery-s1">Presented at JLOG EXPO</span></span><br />
-            <span class="w"><span id="gallery-s2">with the new collection.</span></span>
+        <div id="gallery-mov">
+          <!-- the strip: whole images, one card every 480 px, scrolling left without a stop and surging on every beat.
+               The models in JLOG clothes with the bag, and between them the whole 3D bag, its blades turning faster each time -->
+          <div id="gallery-strip">
+            <div class="gallery-c" id="gallery-c0"><img src="assets/models/m7-uniform-night.jpg" alt="a model in a pilot uniform opening the bag at night" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c gallery-c3d" id="gallery-c1"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag" /></div><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c2"><img src="assets/models/m1-site-girl.jpg" alt="a model in the JLOG FLY GIRL top, kneeling with the Engine Bag" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c3"><img src="assets/models/m3-site-hoodie.jpg" alt="a model in the blue JLOG hoodie, the bag on his shoulder" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c4"><img src="assets/models/m2-paris-girl.jpg" alt="a model in the JLOG FLY GIRL top, walking in Paris with the bag" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c gallery-c3d" id="gallery-c5"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, tilted, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c6"><img src="assets/models/m4-expo-girl.jpg" alt="a model in the JLOG FLY GIRL top holding the bag up at the exhibition" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c7"><video id="gallery-v1" class="clip" src="assets/models/v-vendome-lean.mp4" data-start="1.9" data-duration="2.75" data-media-start="0" data-track-index="3" muted playsinline aria-label="a model in the blue JLOG top leaning off a lamp post with the bag, Place Vendome"></video><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c8"><img src="assets/models/m6-site-curls.jpg" alt="a model in the JLOG FLY GIRL top kneeling by the bag" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c gallery-c3d" id="gallery-c9"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, blades turning fast" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c10"><img src="assets/models/m5-paris-back.jpg" alt="a model in the blue JLOG top seen from the back, the bag in hand" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c11"><img src="assets/models/m10-miami-print.jpg" alt="a model in the JLOG jacket with its printed back, the bag on his shoulder, Miami" /><i class="gallery-dim"></i></div>
+            <div class="gallery-c" id="gallery-c12"><video id="gallery-v2" class="clip" src="assets/models/v-vendome-hang.mp4" data-start="4.63" data-duration="2.2" data-media-start="0" data-track-index="3" muted playsinline aria-label="the model in the blue JLOG top hanging from the lamp post with the bag, Place Vendome"></video><i class="gallery-dim"></i></div>
           </div>
-          <div id="gallery-btns">
-            <span class="pill out" id="gallery-choose">Choose your city</span>
-            <span class="pill fill" id="gallery-ticket">Your ticket →</span>
+          <!-- the last card of the strip is drawn here: it stops in the centre and widens into the black card -->
+          <svg class="gallery-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gallery-card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0e10" /><stop offset="0.6" stop-color="#050506" /><stop offset="1" stop-color="#0a0b0c" /></linearGradient>
+              <radialGradient id="gallery-litg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1" /><stop offset="0.8" stop-color="#ffffff" stop-opacity="0" /></radialGradient>
+            </defs>
+            <rect id="gallery-fill" x="0" y="210" width="440" height="660" rx="28" fill="url(#gallery-card)" />
+            <rect id="gallery-lit" x="0" y="210" width="440" height="660" rx="28" fill="url(#gallery-litg)" />
+          </svg>
+          <div id="gallery-box">
+            <div class="b3d" id="gallery-side"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the 3D render" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div>
+            <div class="slam gallery-slam" id="gallery-sp" aria-hidden="true">ENGINE BAG</div>
+            <div class="slam gallery-slam" id="gallery-sb" aria-hidden="true">ENGINE BAG</div>
+            <div class="slam gallery-slam" id="gallery-slam">ENGINE BAG</div>
+            <div class="small mute" id="gallery-by">JLOG FLY</div>
+            <div id="gallery-sent">
+              <span class="w"><span id="gallery-s1">Presented at JLOG EXPO</span></span><br />
+              <span class="w"><span id="gallery-s2">with the new collection.</span></span>
+            </div>
+            <div id="gallery-btns">
+              <span class="pill out" id="gallery-choose">Choose your city</span>
+              <span class="pill fill" id="gallery-ticket">Your ticket →</span>
+            </div>
           </div>
+          <svg class="gallery-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gallery-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="0.35" stop-color="#8c9299" /><stop offset="0.55" stop-color="#f4f5f7" /><stop offset="1" stop-color="#6d727a" /></linearGradient>
+              <filter id="gallery-gl" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="14" /></filter>
+            </defs>
+            <rect id="gallery-glow" x="0" y="210" width="440" height="660" rx="28" fill="none" stroke="#f4f5f7" stroke-width="10" filter="url(#gallery-gl)" opacity="0" />
+            <rect id="gallery-edge" x="0" y="210" width="440" height="660" rx="28" fill="none" stroke="url(#gallery-chrome)" stroke-width="3" />
+            <rect id="gallery-neon" x="0" y="210" width="440" height="660" rx="28" fill="none" stroke="#f4f5f7" stroke-width="2.5" opacity="0" />
+          </svg>
         </div>
-        <svg class="gallery-svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="gallery-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="0.35" stop-color="#8c9299" /><stop offset="0.55" stop-color="#f4f5f7" /><stop offset="1" stop-color="#6d727a" /></linearGradient>
-            <filter id="gallery-gl" x="-0.1" y="-0.1" width="1.2" height="1.2"><feGaussianBlur stdDeviation="14" /></filter>
-          </defs>
-          <rect id="gallery-glow" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="#f4f5f7" stroke-width="10" filter="url(#gallery-gl)" opacity="0" />
-          <rect id="gallery-edge" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="url(#gallery-chrome)" stroke-width="3" />
-          <rect id="gallery-neon" x="480" y="180" width="960" height="720" rx="64" fill="none" stroke="#f4f5f7" stroke-width="2.5" opacity="0" />
-        </svg>
-        <div class="gallery-arrow" id="gallery-al" style="left: 434px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg></div>
-        <div class="gallery-arrow" id="gallery-ar" style="left: 1394px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg></div>
-        <div id="gallery-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="small mute" id="gallery-under">JLOG FLY</div>
       </div>
       <div class="flash" id="gallery-flash"></div>
@@ -91,12 +95,12 @@
   </div>
   <script>
     (() => {
-      // 4 + 5 + 6. THE VIEWS, THE NIGHT, THE CARD (9.85 - 18.99 s, bars 4-7), one scene so the frame persists.
-      // The 3D bag lands in a rounded frame whose chrome edge draws itself. On every beat the › arrow presses and the next
-      // slide comes in from the right: a model in JLOG clothes with the bag beside a part of the 3D bag, both pushing in
-      // through the beat (7 photos, then the blades turn faster and faster while the models move). Then the frame widens into a
-      // black card with a lit edge: the side view, ENGINE BAG, the sentence, two buttons; CHOOSE YOUR CITY presses on the
-      // beat with a two-frame white flash, and the whole card whips left into the world tour.
+      // 4 + 5 + 6. THE STRIP, THE CARD (9.85 - 18.99 s, bars 4-7), one scene so the last card persists.
+      // A strip of whole images scrolls left from the first frame and never stops: the models in JLOG clothes with the
+      // bag, and between them the whole 3D bag, whose blades turn faster each time it comes back. The scroll surges on
+      // every beat. The last card is the 3D bag: it slows to a stop in the centre on beat 11.5, the strip slides away
+      // under it and it widens into the black card with a lit edge: the side view, ENGINE BAG, the sentence, two buttons;
+      // CHOOSE YOUR CITY presses on the beat with a two-frame white flash, and the whole card whips left into the world tour.
       const ID = "gallery", D = 9.1428, B = 60 / 105;
       const SEAM_IN = { type: "zout", dur: 0.3 };
       const SEAM_OUT = { type: "whip", dir: -1, dist: 1170, dur: 0.2858 };
@@ -154,21 +158,37 @@
         if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
       }
       // ---- end engine
-      const N = 12, T_MORPH = 11.5 * B, T_CARD = 12 * B;
-      const items = Array.from({ length: N }, (_, k) => $("i" + k));
-      // the 3D part of each slide: scale of the render, the point of the render held at the centre of its panel, tilt;
-      // slide 0 is the whole bag in the whole frame, the others sit in the right panel beside a model. Both push 6 % over the beat
-      const VIEW = [[0.62, 561, 517.5, 0], [0.95, 300, 705, 0], [2.1, 390, 690, 0], [1.05, 600, 230, 0], [1.9, 330, 420, 0], [1.0, 440, 560, 0],
-        [0.4, 561, 517.5, -9], [1.5, 320, 880, 0], [0.95, 300, 705, 0], [1.9, 250, 800, 0], [1.5, 400, 690, 0], [0.4, 561, 517.5, 0]];
-      // the blades turn from slide 8, faster on each beat (deg/s)
-      const OMEGA = { 8: 150, 9: 350, 10: 700, 11: 1000 };
-      const bags = items.map((el, k) => (k === 0 ? el : el.querySelector(".b3d")));
-      const photos = items.map((el) => el.querySelector(".gallery-ph img"));
-      const spins = bags.map((el) => [...el.querySelectorAll(".b3d-spin img")]);
-      const box = $("box"), cbf = $("cbf");
-      const rects = ["fill", "glow", "edge", "neon"].map((s) => $(s));
-      const edge = $("edge"), al = $("al"), ar = $("ar"), dots = [...document.querySelectorAll("#gallery-dots i")];
-      const side = $("side"), slam = $("slam"), sb = $("sb"), sp = $("sp");
+      const T_MORPH = 11.5 * B, T_CARD = 12 * B;
+      // the strip: card j (-1 to 12) has its centre at 960 + (j - total) * 480. total runs 12 cards in 11.5 beats with a
+      // surge on each beat (speed x1.5 on the beat, x0.5 between: 440 to 1320 px/s); after beat 11 it slows to rest on
+      // card 12 at T_MORPH, from the speed of the surge (cubic Hermite, no jolt)
+      const PITCH = 480, PB = 12 / 11.5, AMP = 0.5;
+      function total(t) {
+        if (t >= T_MORPH) return 12;
+        const k = Math.floor(t / B), u = t / B - k;
+        if (k >= 11) {
+          const T = T_MORPH - 11 * B, s = (t - 11 * B) / T, v0 = (PB * (1 + AMP)) / B, d = 12 - 11 * PB;
+          return 11 * PB + T * v0 * (s ** 3 - 2 * s * s + s) + d * (3 * s * s - 2 * s ** 3);
+        }
+        return PB * (k + u + (AMP * Math.sin(2 * Math.PI * u)) / (2 * Math.PI));
+      }
+      // as the last card widens, the rest of the strip slides away left under it
+      const away = (t) => 1100 * seg(t, T_MORPH, T_CARD) ** 2;
+      const SLOT = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      const OMEGA = { 5: 250, 9: 600 }; // the blades of the 3D cards (deg/s)
+      const cards = SLOT.map((_, i) => $("c" + i));
+      const dims = cards.map((el) => el.querySelector(".gallery-dim"));
+      const cardSpins = cards.map((el) => [...el.querySelectorAll(".b3d-spin img")]);
+      const cardBags = cards.map((el) => el.querySelector(".b3d"));
+      const TILT = { 5: -6 };
+      // the card in the centre is full size and lit, the others recede a little and darken
+      const near = (x) => Math.min(1, Math.abs(x - 960) / PITCH);
+      const strip = $("strip"), mov = $("mov"), cbf = $("cbf"), box = $("box");
+      const rects = ["fill", "lit", "glow", "edge", "neon"].map((s) => $(s));
+      const [fill, lit, glow, edge, neon] = rects;
+      const side = $("side"), sideSpins = [...side.querySelectorAll(".b3d-spin img")];
+      const slam = $("slam"), sb = $("sb"), sp = $("sp");
+      const BAG = 0.355; // the whole bag in a card
 
       const tl = gsap.timeline({ paused: true });
       // the card: the maker under the title, the sentence on the half-beat, the two buttons, the press
@@ -190,93 +210,50 @@
       gsap.set("#gallery-under", { opacity: 0 });
       tl.fromTo("#gallery-under", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 12.5 * B);
 
-      // the frame: from the 4:3 window to the card
       const lerp = (a, b, v) => a + (b - a) * v;
-      function frameAt(t) {
-        const m = EZ.io3(seg(t, T_MORPH, T_CARD));
-        return { x: lerp(480, 190, m), y: 180, w: lerp(960, 1540, m), h: 720, r: lerp(64, 52, m), m };
-      }
-      // one item per beat (980 px clears the frame): the outgoing one leaves left in the last 0.13 s, the next one enters from the right in 0.22 s
-      function itemX(k, t) {
-        const a = k * B, b = (k + 1) * B;
-        if (t < a || t > b + 0.001) return null;
-        if (k > 0 && t < a + 0.22) return 980 * (1 - EZ.o4(seg(t, a, a + 0.22)));
-        if (t > b - 0.13) return -980 * EZ.i3(seg(t, b - 0.13, b));
-        return 0;
-      }
-      function contentBlur(t) {
-        const k = Math.round(t / B);
-        if (k < 1 || k > N) return 0;
-        const tk = k * B;
-        if (t < tk) return 22 * seg(t, tk - 0.13, tk) ** 3;
-        return k < N ? 22 * (1 - seg(t, tk, tk + 0.22)) ** 3 : 0;
-      }
-      function press(t) {
-        const k = Math.round((t + 0.13) / B);
-        if (k < 1 || k >= N) return 1;
-        const tk = k * B;
-        if (t < tk - 0.13 || t > tk + 0.2) return 1;
-        return t < tk ? 1 - 0.14 * EZ.o2(seg(t, tk - 0.13, tk)) : 0.86 + 0.14 * EZ.o2(seg(t, tk, tk + 0.2));
-      }
-      const dotOf = (k) => (k < 8 ? k : k - 8);
-      function placeDots(t, fade) {
-        const k = Math.max(0, Math.min(N - 1, Math.floor(t / B)));
-        const u = k === 0 ? 1 : EZ.o3(seg(t, k * B, k * B + 0.18));
-        const cur = dotOf(k), prev = k > 0 ? dotOf(k - 1) : -1;
-        const four = EZ.o3(seg(t, 8 * B, 8 * B + 0.2));
-        const P = dots.map((_, i) => (i < 4 ? 1 : 1 - four));
-        const A = dots.map((_, i) => (i === cur ? u : 0) + (i === prev && prev !== cur ? 1 - u : 0));
-        const W = dots.map((_, i) => (12 + 24 * A[i]) * P[i]);
-        const total = W.reduce((s, w) => s + w, 0) + 16 * P.slice(1).reduce((s, p) => s + p, 0);
-        let x = 960 - total / 2;
-        dots.forEach((d, i) => {
-          d.style.left = x.toFixed(2) + "px";
-          d.style.width = W[i].toFixed(2) + "px";
-          const c = [58, 61, 67].map((v, j) => Math.round(v + ([244, 245, 247][j] - v) * A[i]));
-          d.style.background = `rgb(${c.join(",")})`;
-          d.style.opacity = (P[i] * fade).toFixed(3);
-          x += W[i] + (i < dots.length - 1 ? 16 * P[i + 1] : 0);
-        });
-      }
+      const cardX = (j, t) => 960 + (j - total(t)) * PITCH - (j < 12 ? away(t) : 0);
+      // the hero's blades: 1000 deg/s down to rest as the card opens, on a whole number of blades
+      const W = 1000, DM = T_CARD - T_MORPH, REST = W * T_MORPH + (W * DM) / 3, OFF = REST % 12.8;
+      const heroTheta = (t) => (t < T_MORPH ? W * t : W * T_MORPH + ((W * DM) / 3) * (1 - (1 - seg(t, T_MORPH, T_CARD)) ** 3)) - OFF;
+      const heroOmega = (t) => W * (1 - seg(t, T_MORPH, T_CARD)) ** 2;
       function scene(t) {
-        const f = frameAt(t);
-        for (const r of rects) { r.setAttribute("x", f.x.toFixed(2)); r.setAttribute("width", f.w.toFixed(2)); r.setAttribute("rx", f.r.toFixed(2)); r.setAttribute("ry", f.r.toFixed(2)); }
-        // the chrome edge draws itself as the frame lands, then hands over to the lit card edge
-        const L = 2 * (f.w + f.h) - 8 * f.r + 2 * Math.PI * f.r, d = EZ.o3(seg(t, 0, 0.4));
-        edge.setAttribute("stroke-dasharray", d < 1 ? `${(L * d).toFixed(1)} ${L.toFixed(1)}` : "none");
-        edge.setAttribute("opacity", (1 - f.m).toFixed(3));
-        rects[0].setAttribute("opacity", f.m.toFixed(3));
-        rects[1].setAttribute("opacity", (0.45 * f.m).toFixed(3));
-        rects[3].setAttribute("opacity", (0.9 * f.m).toFixed(3));
-        $("wm").style.opacity = (1 - f.m).toFixed(3);
-        box.style.clipPath = `inset(${f.y}px ${(1920 - f.x - f.w).toFixed(2)}px ${(1080 - f.y - f.h).toFixed(2)}px ${f.x.toFixed(2)}px round ${f.r.toFixed(2)}px)`;
-        items.forEach((el, k) => {
-          const x = itemX(k, t);
-          el.style.opacity = x === null ? "0" : "1";
-          if (x === null) return;
-          const u = seg(t, k * B, (k + 1) * B), [s, fx, fy, r] = VIEW[k], S = s * (1 + 0.06 * u);
-          const view = `translate(${(-(fx - 561) * S).toFixed(1)}px,${(-(fy - 517.5) * S).toFixed(1)}px) rotate(${r}deg) scale(${S.toFixed(4)})`;
-          if (k === 0) el.style.transform = `translateX(${x.toFixed(1)}px) ${view}`;
-          else {
-            el.style.transform = `translateX(${x.toFixed(1)}px)`;
-            bags[k].style.transform = view;
-            if (photos[k]) photos[k].style.transform = `scale(${(1 + 0.06 * u).toFixed(4)})`;
-          }
-          if (OMEGA[k]) spinBlades(spins[k], OMEGA[k] * (t - k * B), OMEGA[k]);
+        // the strip
+        cards.forEach((el, i) => {
+          const x = cardX(SLOT[i], t), n = near(x), s = 1 - 0.12 * n;
+          const on = x + 220 * s > -40 && x - 220 * s < 1960;
+          el.style.opacity = on ? "1" : "0";
+          if (!on) return;
+          el.style.transform = `translateX(${(x - 220).toFixed(1)}px) scale(${s.toFixed(4)})`;
+          dims[i].style.opacity = (0.4 * n).toFixed(3);
+          if (cardBags[i]) cardBags[i].style.transform = `rotate(${TILT[i] || 0}deg) scale(${BAG})`;
+          if (OMEGA[i]) spinBlades(cardSpins[i], OMEGA[i] * t, OMEGA[i]);
         });
-        const bx = contentBlur(t);
-        if (bx > 0.4) { cbf.setAttribute("stdDeviation", `${bx.toFixed(1)} 0`); box.style.filter = "url(#gallery-cb)"; }
-        else box.style.filter = "none";
-        // the arrows ride the edges as the frame widens, and go
-        const fadeA = 1 - f.m;
-        al.style.transform = `translateX(${(f.x - 480).toFixed(1)}px)`;
-        ar.style.transform = `translateX(${(f.x + f.w - 1440).toFixed(1)}px) scale(${press(t).toFixed(3)})`;
-        al.style.opacity = ar.style.opacity = fadeA.toFixed(3);
-        placeDots(t, fadeA);
-        // the card: the side view lands, ENGINE BAG slams with its echoes
-        const sx = 220 * (1 - EZ.o4(seg(t, T_CARD, T_CARD + 0.3)));
-        side.style.opacity = t < T_CARD ? "0" : "1";
-        side.style.transform = `translateX(${sx.toFixed(1)}px) scale(0.541)`;
+        // the last card: in the strip, then from T_MORPH widening into the black card
+        const x12 = cardX(12, t), s12 = 1 - 0.12 * near(x12), m = EZ.io3(seg(t, T_MORPH, T_CARD));
+        const f = { x: lerp(x12 - 220 * s12, 190, m), y: lerp(540 - 330 * s12, 180, m), w: lerp(440 * s12, 1540, m), h: lerp(660 * s12, 720, m), r: lerp(28 * s12, 52, m) };
+        for (const r of rects) {
+          r.setAttribute("x", f.x.toFixed(2)); r.setAttribute("y", f.y.toFixed(2));
+          r.setAttribute("width", f.w.toFixed(2)); r.setAttribute("height", f.h.toFixed(2));
+          r.setAttribute("rx", f.r.toFixed(2)); r.setAttribute("ry", f.r.toFixed(2));
+        }
+        lit.setAttribute("opacity", (1 - m).toFixed(3));
+        edge.setAttribute("opacity", (1 - m).toFixed(3));
+        glow.setAttribute("opacity", (0.45 * m).toFixed(3));
+        neon.setAttribute("opacity", (0.9 * m).toFixed(3));
+        box.style.clipPath = `inset(${f.y.toFixed(2)}px ${(1920 - f.x - f.w).toFixed(2)}px ${(1080 - f.y - f.h).toFixed(2)}px ${f.x.toFixed(2)}px round ${f.r.toFixed(2)}px)`;
+        side.style.transform = `translate(${(lerp(x12, 553.5, m) - 553.5).toFixed(1)}px,0px) scale(${lerp(BAG * s12, 0.541, m).toFixed(4)})`;
+        spinBlades(sideSpins, heroTheta(t), heroOmega(t));
+        // the word behind the strip drifts at a third of its speed, and goes as the card opens
+        const wm = $("wm");
+        wm.style.transform = `translateX(${(-40 * total(t)).toFixed(1)}px)`;
+        wm.style.opacity = (1 - m).toFixed(3);
+        // motion blur along the scroll: the whole strip while it runs, then only the cards sliding away under the card
+        const dt = 1 / 30, run = (total(t) - total(t - dt)) * PITCH / dt, gone = (away(t) - away(t - dt)) / dt;
+        const bx = t < T_MORPH ? Math.min(6, Math.max(0, (run - 500) / 160)) : Math.min(8, gone / 400);
+        if (bx > 0.4) cbf.setAttribute("stdDeviation", `${bx.toFixed(1)} 0`);
+        mov.style.filter = t < T_MORPH && bx > 0.4 ? "url(#gallery-cb)" : "none";
+        strip.style.filter = t >= T_MORPH && bx > 0.4 ? "url(#gallery-cb)" : "none";
+        // the card: ENGINE BAG slams with its echoes
         const T_SLAM = 12.5 * B, slamX = (u) => 200 * (1 - EZ.o4(seg(u, T_SLAM, T_SLAM + 0.3)));
         const on = t >= T_SLAM ? 1 : 0, fade = 1 - seg(t, T_SLAM + 0.3, T_SLAM + 0.5);
         slam.style.opacity = on;
