@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a studio's production bible, calm and exact, the film's own frames do the talking
-   IDEA the printed bible a motion studio hands the client before animating: frames, swatches, rules, timing strip
-   PICTURE a live 16:9 frame of shot 3 (the amount screen) playing the film's grammar in a loop
+   IDEA the printed bible a motion studio hands the client before animating: frames, swatches, camera moves, timing strip
+   PICTURE a live 16:9 frame of shot 3: the camera whips in, punches on the click, pushes into the amount, rolls out
    COLOUR film ground #F5F4F8 with a dot grid, Wura ink #23202F, Wura violet #6A5AC7, app green #0C7A57
    TYPE Inter (display optical size) 600 for the film and titles, Inter 400/500 for text
    LAYOUT title and key figures across the top, the frame full width beneath, then bands; phone: one column */
@@ -36,13 +36,13 @@ p{margin:0 0 12px;max-width:68ch}
 /* film frame */
 .frame{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#f5f4f8;color:#23202f;box-shadow:0 0 0 1px rgba(35,32,47,.08)}
 .g{position:absolute;inset:0;background-color:#f5f4f8;background-image:radial-gradient(circle,#d8d5e1 calc(1.7*var(--p)),transparent calc(2.2*var(--p)));background-size:calc(30*var(--p)) calc(30*var(--p))}
-.hl{position:absolute;left:calc(138*var(--p));top:calc(372*var(--p));font-weight:600;font-size:calc(84*var(--p));line-height:1.1;letter-spacing:-.025em;white-space:nowrap}
+.hl{position:absolute;left:calc(120*var(--p));top:calc(372*var(--p));font-weight:600;font-size:calc(96*var(--p));line-height:1.04;letter-spacing:-.025em;white-space:nowrap}
 .hl.c{left:0;right:0;text-align:center}
 .ln{display:block}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .w>span{display:inline-block}
 .vio{color:#6a5ac7}.gry{color:#a9a6b4}
-.ph{position:absolute;left:calc(1088*var(--p));top:calc(92*var(--p));width:calc(572*var(--p));height:calc(1180*var(--p));border-radius:calc(92*var(--p));background:#fbfafd;border:calc(12*var(--p)) solid #e9e6ef;box-shadow:0 calc(30*var(--p)) calc(70*var(--p)) rgba(35,32,47,.10),0 calc(3*var(--p)) calc(10*var(--p)) rgba(35,32,47,.06)}
+.ph{position:absolute;width:calc(572*var(--p));height:calc(1180*var(--p));border-radius:calc(92*var(--p));background:#fbfafd;border:calc(12*var(--p)) solid #e9e6ef;box-shadow:0 calc(30*var(--p)) calc(70*var(--p)) rgba(35,32,47,.10),0 calc(3*var(--p)) calc(10*var(--p)) rgba(35,32,47,.06)}
 .ph *{position:absolute}
 .isl{left:calc(199*var(--p));top:calc(20*var(--p));width:calc(150*var(--p));height:calc(42*var(--p));border-radius:99px;background:#15131c}
 .t{font-weight:600;white-space:nowrap}
@@ -55,6 +55,10 @@ p{margin:0 0 12px;max-width:68ch}
 .chip{top:calc(716*var(--p));width:calc(150*var(--p));height:calc(76*var(--p));border-radius:99px;background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #e6e3ec;display:grid;place-items:center;font-size:calc(28*var(--p));font-weight:600}
 .btn{left:calc(34*var(--p));top:calc(878*var(--p));width:calc(480*var(--p));height:calc(100*var(--p));border-radius:99px;background:#6a5ac6;color:#fff;display:grid;place-items:center;font-size:calc(32*var(--p));font-weight:600}
 .cursor{position:absolute;left:0;top:0;width:calc(134*var(--p));height:calc(134*var(--p));transform-origin:21% 10%;will-change:transform}
+#lens{position:absolute;inset:0;transform-origin:50% 50%}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+#world>.g{inset:auto;left:calc(-3000*var(--p));top:calc(-3000*var(--p));width:calc(9000*var(--p));height:calc(9000*var(--p))}
+.phs{position:absolute;left:calc(980*var(--p));top:calc(60*var(--p));transform:scale(1.6);transform-origin:0 0}
 /* sections */
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
@@ -76,6 +80,13 @@ p{margin:0 0 12px;max-width:68ch}
 .fl{display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:600;width:62px;text-align:center;line-height:1.2}
 .fl span{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:block}
 .fl svg{width:100%;height:100%;display:block}
+.cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 22px;margin-top:18px}
+.cam{border-top:2px solid var(--ink);padding-top:12px}
+.cam svg{display:block;width:100%;height:auto;max-width:300px;margin:4px 0 10px;border-radius:8px;background:#f5f4f8}
+.cam p{font-size:15px;margin:0;color:var(--mute)}
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.law div{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px}
+.law b{display:block;font-size:22px;letter-spacing:-.02em;margin-bottom:2px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px;margin-top:18px}
 .rule{border-top:2px solid var(--ink);padding-top:12px}
 .rule p{font-size:15px;margin:0 0 10px;color:var(--mute)}
@@ -90,30 +101,33 @@ p{margin:0 0 12px;max-width:68ch}
 .tr .track{position:absolute;left:76px;right:0;top:0;bottom:0;background:var(--panel);border-radius:6px}
 .track>*{position:absolute}
 .shot{top:4px;bottom:4px;border-radius:4px;background:color-mix(in srgb,var(--vio) 14%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vio) 30%,transparent);font-size:11.5px;font-weight:600;padding:0 5px;line-height:32px;white-space:nowrap;overflow:hidden}
+.mv{top:7px;bottom:7px;border-radius:4px;font-size:11px;font-weight:700;line-height:26px;text-align:center;overflow:hidden;white-space:nowrap;color:#fff}
+.mv.f{background:var(--vio)}.mv.z{background:var(--ink);color:var(--bg)}.mv.r{background:#c99a2e}.mv.m{background:color-mix(in srgb,var(--vio) 30%,var(--bg));color:var(--ink)}.mv.s{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .tick{top:6px;bottom:6px;width:2px;background:var(--ink);border-radius:1px}
 .tick.v{background:var(--vio)}
 .cut{top:0;bottom:0;width:0;border-left:2px dashed var(--vio)}
-.cut b{position:absolute;top:-1px;left:4px;font-size:11px;color:var(--vio)}
 .beat{top:0;bottom:0;width:1px;background:var(--line)}
 .beat.bar{background:color-mix(in srgb,var(--ink) 25%,transparent)}
 .blk{top:8px;bottom:8px;border-radius:4px;background:color-mix(in srgb,#e3b341 55%,var(--bg))}
 .secs{position:relative;margin-left:76px;height:18px;font-size:11px;color:var(--mute)}
 .secs span{position:absolute;transform:translateX(-50%);white-space:nowrap}.secs span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 20px;margin-top:18px}
 .shotc .frame{border-radius:10px}
 .shotc h3{margin-top:10px;display:flex;gap:8px;align-items:baseline}
 .shotc h3 span{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
 .shotc p{font-size:14px;line-height:1.45;margin:0 0 6px}
+.shotc p b{font-weight:600}
 .sil{position:absolute;background:#fff;box-shadow:0 0 0 calc(2*var(--p)) #e6e3ec,0 calc(10*var(--p)) calc(30*var(--p)) rgba(35,32,47,.08)}
 .bars{display:grid;gap:8px;margin-top:14px}
-.bars .r{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.bars .r{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
 .bars .r b{display:block;height:14px;border-radius:3px;background:var(--vio)}
-.bars .r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bars .r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 ul.plain{padding-left:18px;margin:8px 0 0}
 ul.plain li{margin-bottom:6px}
 .note{border-left:3px solid #e3b341;padding:4px 0 4px 14px;font-size:15px;max-width:none}
 @media(max-width:760px){.head,.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.cursor{transition:none}}
 </style>
 </head>
 <body>
@@ -122,42 +136,46 @@ ul.plain li{margin-bottom:6px}
   <div class="head">
    <div>
     <h1>Wura en 30 secondes, la bible de style</h1>
-    <p class="lede">Le rythme et la grammaire de la vidéo Cue. Les couleurs, les fonctionnalités et les chiffres de Wura. Rien n'est animé tant que cette page n'est pas validée.</p>
+    <p class="lede">La grammaire de la vidéo Cue, poussée plus loin : une caméra qui zoome, file et tourne sans arrêt, et l'interface de Wura filmée en très grand. Les couleurs, les fonctionnalités et les chiffres viennent de Wura.</p>
    </div>
    <div class="facts">
     <div><b>30 s</b><span>16:9, 1920 × 1080</span></div>
     <div><b>120 BPM</b><span>1 temps = 0,5 s</span></div>
-    <div><b>10 plans</b><span>une phrase par plan</span></div>
-    <div><b>2,5–3,5 s</b><span>entre deux phrases</span></div>
+    <div><b>38</b><span>mouvements de caméra</span></div>
+    <div><b>≥ 44 px</b><span>le plus petit texte à l'écran</span></div>
    </div>
   </div>
-  <div class="frame" id="hero" role="img" aria-label="Plan 3 du film : à gauche « Vous envoyez 120 000 F. Marie reçoit 175,95 €. », à droite le téléphone sur l'écran Montant, le curseur clique sur 120 000.">
-   <div class="g"></div>
-   <div id="stage" style="position:absolute;inset:0">
-    <div class="hl">
-     <span class="ln" id="l1"><span class="w"><span>Vous</span></span> <span class="w"><span>envoyez</span></span> <span class="w"><span>120&#8239;000&nbsp;F.</span></span></span>
-     <span class="ln vio" id="l2"><span class="w"><span>Marie</span></span> <span class="w"><span>reçoit</span></span> <span class="w"><span>175,95&nbsp;€.</span></span></span>
+  <div class="frame" id="hero" role="img" aria-label="Plan 3 du film : la caméra arrive en filé sur le téléphone en grand, le curseur clique sur 120 000, la caméra pousse vers le montant qui compte, descend vers 175,95 €, puis ressort en tournant. À gauche : « Vous envoyez 120 000 F. Marie reçoit 175,95 €. »">
+   <div id="lens">
+    <div id="world">
+     <div class="g"></div>
+     <div class="phs"><div class="ph">
+      <i class="isl"></i>
+      <span class="t" style="left:calc(46*var(--p));top:calc(22*var(--p));font-size:calc(26*var(--p))">9:41</span>
+      <span style="left:calc(34*var(--p));top:calc(100*var(--p));width:calc(66*var(--p));height:calc(66*var(--p));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #e6e3ec"></span>
+      <span class="t" style="left:calc(120*var(--p));top:calc(94*var(--p));font-size:calc(38*var(--p))">Envoyer</span>
+      <span class="s28" style="left:calc(120*var(--p));top:calc(142*var(--p))">Étape 1 sur 4 · Montant</span>
+      <span style="left:calc(34*var(--p));top:calc(206*var(--p));width:calc(480*var(--p));height:calc(9*var(--p));border-radius:9px;background:linear-gradient(90deg,#6a5ac6 0 23%,transparent 23% 26%,#e9e6ef 26% 48%,transparent 48% 52%,#e9e6ef 52% 74%,transparent 74% 77%,#e9e6ef 77%)"></span>
+      <span class="t" style="left:calc(34*var(--p));top:calc(246*var(--p));font-size:calc(36*var(--p))">Combien envoyez-vous ?</span>
+      <span class="crd" style="top:calc(318*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Vous envoyez</span><span class="amt" id="a1">0</span><span class="cur"><span class="dot" data-flag="bj"></span>F</span></span>
+      <span class="s28" id="rate" style="left:0;right:0;text-align:center;top:calc(488*var(--p))">Votre taux : 1 € = 682 F</span>
+      <span class="crd" id="c2" style="top:calc(540*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Le bénéficiaire reçoit</span><span class="amt" id="a2" style="color:#0c7a57">0,00</span><span class="cur"><span class="dot" style="background:#1f3a93;color:#fff;font-size:calc(22*var(--p))">€</span>€</span></span>
+      <span class="chip" style="left:calc(34*var(--p))">50&#8239;000</span>
+      <span class="chip" id="ch" style="left:calc(199*var(--p))">120&#8239;000</span>
+      <span class="chip" style="left:calc(364*var(--p))">250&#8239;000</span>
+      <span class="btn">Suivant</span>
+     </div></div>
     </div>
-    <div class="ph">
-     <i class="isl"></i>
-     <span class="t" style="left:calc(46*var(--p));top:calc(22*var(--p));font-size:calc(26*var(--p))">9:41</span>
-     <span style="left:calc(34*var(--p));top:calc(100*var(--p));width:calc(66*var(--p));height:calc(66*var(--p));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #e6e3ec"></span>
-     <span class="t" style="left:calc(120*var(--p));top:calc(94*var(--p));font-size:calc(38*var(--p))">Envoyer</span>
-     <span class="s28" style="left:calc(120*var(--p));top:calc(142*var(--p))">Étape 1 sur 4 · Montant</span>
-     <span style="left:calc(34*var(--p));top:calc(206*var(--p));width:calc(480*var(--p));height:calc(9*var(--p));border-radius:9px;background:linear-gradient(90deg,#6a5ac6 0 23%,transparent 23% 26%,#e9e6ef 26% 48%,transparent 48% 52%,#e9e6ef 52% 74%,transparent 74% 77%,#e9e6ef 77%)"></span>
-     <span class="t" style="left:calc(34*var(--p));top:calc(246*var(--p));font-size:calc(36*var(--p))">Combien envoyez-vous ?</span>
-     <span class="crd" style="top:calc(318*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Vous envoyez</span><span class="amt" id="a1">0</span><span class="cur"><span class="dot" data-flag="bj"></span>F</span></span>
-     <span class="s28" id="rate" style="left:0;right:0;text-align:center;top:calc(488*var(--p))">Votre taux : 1 € = 682 F</span>
-     <span class="crd" id="c2" style="top:calc(540*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Le bénéficiaire reçoit</span><span class="amt" id="a2" style="color:#0c7a57">0,00</span><span class="cur"><span class="dot" style="background:#1f3a93;color:#fff;font-size:calc(22*var(--p))">€</span>€</span></span>
-     <span class="chip" style="left:calc(34*var(--p))">50&#8239;000</span>
-     <span class="chip" id="ch" style="left:calc(199*var(--p))">120&#8239;000</span>
-     <span class="chip" style="left:calc(364*var(--p))">250&#8239;000</span>
-     <span class="btn">Suivant</span>
+    <div class="hl" style="top:calc(330*var(--p))">
+     <span class="ln l1"><span class="w"><span>Vous</span></span> <span class="w"><span>envoyez</span></span></span>
+     <span class="ln l1"><span class="w"><span>120&#8239;000&nbsp;F.</span></span></span>
+     <span class="ln vio l2"><span class="w"><span>Marie</span></span> <span class="w"><span>reçoit</span></span></span>
+     <span class="ln vio l2"><span class="w"><span>175,95&nbsp;€.</span></span></span>
     </div>
    </div>
-   <svg class="cursor" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="rgba(0,0,0,.22)" transform="translate(.35 .7)"/><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+   <svg class="cursor" id="cur" viewBox="0 0 24 24" aria-hidden="true"><use href="#cp"/></svg>
   </div>
-  <p class="cap">Plan 3, « Montant » (5,0 → 8,0 s), en boucle : la phrase monte mot par mot, le curseur clique, le montant compte, la seconde phrase arrive en violet et la première passe au gris.</p>
+  <p class="cap">Plan 3, « Montant » (5,0 → 8,0 s), en boucle. La caméra arrive en filé, donne un coup de zoom au clic, pousse vers le montant, descend vers 175,95 € puis ressort en tournant. Le téléphone est filmé à ×1,6, puis ×1,4 de plus : le montant fait 140 px à l'écran. Le flou de mouvement n'apparaît que dans le film.</p>
  </div>
 </header>
 
@@ -165,17 +183,17 @@ ul.plain li{margin-bottom:6px}
  <div class="wrap grid2">
   <div>
    <h2>Un sol clair, une encre, un violet</h2>
-   <p class="mute">Le fond ne change jamais. La couleur vient de l'interface et de la fin de chaque phrase.</p>
+   <p class="mute">Le fond ne change jamais de couleur. Ses points bougent avec la caméra : on sent chaque mouvement, même sur une image vide.</p>
    <div class="sw" id="swatches"></div>
   </div>
   <div>
-   <h2>Une seule famille : Inter, en demi-gras</h2>
-   <p class="mute">Une phrase coupée en deux garde ses deux tons. Deux phrases qui s'opposent : la première passe au gris quand la seconde arrive.</p>
-   <div class="frame" style="margin-top:18px"><div class="g"></div><div class="hl" style="top:calc(390*var(--p))"><span class="ln">Vous voyez tout</span><span class="ln vio">avant de payer.</span></div></div>
-   <div class="frame" style="margin-top:12px"><div class="g"></div><div class="hl" style="top:calc(390*var(--p))"><span class="ln gry">Six pays.</span><span class="ln vio">Tous vos opérateurs.</span></div></div>
+   <h2>Inter en demi-gras, en très gros</h2>
+   <p class="mute">Des phrases courtes, coupées en lignes de deux ou trois mots. Une phrase coupée en deux garde ses deux tons. Deux phrases qui s'opposent : la première passe au gris quand la seconde arrive.</p>
+   <div class="frame" style="margin-top:18px"><div class="g"></div><div class="hl" style="top:calc(400*var(--p))"><span class="ln">Vous voyez tout</span><span class="ln vio">avant de payer.</span></div></div>
+   <div class="frame" style="margin-top:12px"><div class="g"></div><div class="hl" style="top:calc(350*var(--p))"><span class="ln gry">Six pays.</span><span class="ln vio">Tous vos</span><span class="ln vio">opérateurs.</span></div></div>
    <ul class="specs">
-    <li><b>Phrases :</b> Inter Display 600, 84 px à 1080p, interligne 1,1, approche −2,5 %, collées à gauche à x = 138 px. Centrées en haut (y ≈ 250 px) quand l'objet est dessous.</li>
-    <li><b>Interface :</b> titres d'écran 38 px 600, étiquettes 28 px 500 en #77738A, montants 62 px 600 en chiffres tabulaires. Rien sous 28 px.</li>
+    <li><b>Phrases :</b> Inter Display 600, 96 px à 1080p, interligne 1,04, approche −2,5 %, à x = 120 px. Centrées en haut à 88 px quand l'objet est dessous. Une phrase reste posée au moins 1,2 s, droite (moins de 3° de rotation).</li>
+    <li><b>Interface à l'écran, caméra comprise :</b> étiquettes 44 px et plus, titres d'écran 60 px, montants 100 à 200 px. Le téléphone est filmé entre ×1,6 et ×2,4, souvent coupé par le bord du cadre.</li>
    </ul>
   </div>
  </div>
@@ -193,45 +211,60 @@ ul.plain li{margin-bottom:6px}
    <div><h3>Curseur 134 px, repos puis clic à 0,84</h3><div class="row" style="gap:26px"><svg width="70" height="70" viewBox="0 0 24 24"><use href="#cp"/></svg><svg width="59" height="59" viewBox="0 0 24 24"><use href="#cp"/></svg></div></div>
    <div><h3>Logo, appel à l'action, stores</h3><div class="row"><span style="width:46px;height:46px;border-radius:11px;background:#6a5ac7;color:#e7ce92;display:grid;place-items:center;font-weight:800;font-size:28px">W</span><span style="font-size:30px;font-weight:650;letter-spacing:-.02em">Wura</span></div><div class="row"><span class="pill" style="background:#6a5ac6;color:#fff;font-size:15px;padding:8px 16px">Découvrir wura-pay.com</span><span class="pill" style="background:#15131c;color:#fff">App Store</span><span class="pill" style="background:#15131c;color:#fff">Google Play</span></div></div>
   </div>
-  <svg width="0" height="0" style="position:absolute"><defs><g id="cp"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="rgba(0,0,0,.22)" transform="translate(.35 .7)"/><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></g></defs></svg>
+  <svg width="0" height="0" style="position:absolute"><defs><g id="cp"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="rgba(0,0,0,.22)" transform="translate(.35 .7)"/><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></g><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6a5ac7"/></marker></defs></svg>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>Huit règles de mouvement</h2>
+  <h2>La caméra ne tient pas en place</h2>
+  <p class="mute">Six mouvements, combinés et enchaînés. Chaque plan en compte trois à cinq. Les flèches montrent le sens où part l'image.</p>
+  <div class="cams" id="cams"></div>
+  <div class="law">
+   <div><b>0,5 s</b>au plus sans mouvement de caméra, sauf le silence avant le reçu.</div>
+   <div><b>← ↑ → ↑</b>Les filés changent de sens à chaque fois, sans jamais repartir dans le sens opposé juste après.</div>
+   <div><b>1 cause</b>pour chaque changement de direction : un clic, un temps fort, un impact.</div>
+   <div><b>1,2 s</b>au moins de phrase nette et droite avant que la caméra ne l'emporte.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Huit règles pour tout le reste</h2>
   <p class="mute">Chaque barre est à l'échelle : 0 à 1,2 seconde.</p>
   <div class="rules" id="rules"></div>
  </div>
 </section>
 
-<section class="band" style="background:var(--panel)">
+<section class="band">
  <div class="wrap">
   <h2>30 secondes à 120 BPM</h2>
-  <p class="mute">Les changements de plan tombent sur un temps, les phrases toutes les 2,5 à 3,5 s, les clics sur la croche. Un seul sommet : le reçu à 14,0 s.</p>
+  <p class="mute">Les changements de plan tombent sur un temps, les clics sur la croche. La caméra bouge sur toute la durée. Un seul sommet : le reçu à 14,0 s.</p>
   <div class="scroll"><div class="tl" id="tl"></div></div>
  </div>
 </section>
 
-<section class="band">
+<section class="band" style="background:var(--panel)">
  <div class="wrap">
   <h2>Plan par plan</h2>
-  <p class="mute">Les phrases exactes, à l'échelle du film. Le gris clair marque la place de l'interface.</p>
+  <p class="mute">Les phrases exactes, à l'échelle du film. Le blanc marque la place de l'interface, filmée de près.</p>
   <div class="shots" id="shots"></div>
   <p class="note" style="margin-top:26px">Awa Konaté, Marie Dupont et leurs montants sont les exemples que l'app Wura montre sur le site. Écartée : la phrase « Pas besoin de l'IBAN du receveur », car la FAQ du site dit le contraire.</p>
  </div>
 </section>
 
-<section class="band" style="background:var(--panel)">
+<section class="band">
  <div class="wrap grid2">
   <div>
-   <h2>Le son : une musique composée en code</h2>
-   <p class="mute">Comme pour le showreel : écrite et synthétisée ici, calée sur l'image à l'image près. Les essais MusicGen sont écartés (craquements, tempo instable).</p>
+   <h2>Le son suit la caméra</h2>
+   <p class="mute">Une musique composée et synthétisée en code, calée à l'image près. Les essais MusicGen sont écartés : ils craquaient et le tempo n'était pas stable.</p>
    <ul class="plain">
-    <li>120 BPM, tonalité claire, kick à chaque temps, clap sur 2 et 4, shaker en doubles croches.</li>
-    <li>Basse ronde et marimba, une nappe douce. Intro filtrée de 0 à 2,5 s, le groove entre avec la promesse.</li>
-    <li>−14 LUFS intégrés, crête vraie ≤ −1 dBTP, fondu sous la carte de fin.</li>
-    <li>Bruitages : clic à chaque clic du curseur, pop accordé sur chaque pastille et chaque drapeau, tic des compteurs toutes les 2 images, souffle sur chaque coupe en Z (trois prises en rotation), montée de 12,5 à 14,0 s, impact grave à 14,0 s. Chaque son tombe une image après son événement.</li>
+    <li>120 BPM, en fa majeur, d'une énergie afro-pop : kick à chaque temps, clap sur 2 et 4, shaker en doubles croches, basse ronde, marimba, nappe douce.</li>
+    <li>Intro filtrée de 0 à 2,5 s. Le groove tombe avec le premier filé, monte de 12,5 à 13,85 s, se tait de 13,88 à 14,0 s, puis repart plus fort avec l'impact du reçu à 14,0 s. Accord final au clic sur le bouton, à 28,0 s.</li>
+    <li>Un bruitage par mouvement de caméra : souffle sur chaque filé et chaque zoom traversant, tourbillon sur les roulis, coup sourd sur chaque coup de zoom.</li>
+    <li>Et sur l'interface : clic à chaque clic du curseur, pop accordé sur chaque pastille, chaque drapeau et chaque carte, tic des compteurs toutes les 2 images. Chaque son tombe une image après son événement.</li>
+    <li>−14 LUFS intégrés, crête vraie ≤ −1 dBTP, fondu final.</li>
    </ul>
   </div>
   <div>
@@ -242,25 +275,26 @@ ul.plain li{margin-bottom:6px}
  </div>
 </section>
 
-<section class="band">
+<section class="band" style="background:var(--panel)">
  <div class="wrap grid2">
   <div>
    <h2>Pris à la référence</h2>
    <ul class="plain">
-    <li>Le sol clair à grille de points, qui ne change jamais.</li>
+    <li>Le sol clair à grille de points.</li>
     <li>Les phrases en deux tons, la fin en couleur, qui montent mot par mot.</li>
     <li>La phrase passée qui grisonne au lieu de partir.</li>
     <li>L'interface blanche construite pièce par pièce, ses pastilles d'état, la validation qui passe à « Approuvé ».</li>
-    <li>Le curseur qui clique pour lancer la suite, les zooms avec flou, peu de coupes franches.</li>
+    <li>Le curseur qui clique pour lancer la suite, les zooms avec flou.</li>
     <li>La fin : logo, puis App Store et Google Play.</li>
    </ul>
   </div>
   <div>
-   <h2>Laissé à la référence</h2>
+   <h2>Poussé plus loin, ou laissé</h2>
    <ul class="plain">
-    <li>Ses mascottes, son nom, ses textes, ses décors photo.</li>
-    <li>Du site Wura : les captures d'écran, les bordures noires épaisses, les ombres dures décalées et la police Bricolage Grotesque. Seuls ses couleurs, ses fonctionnalités et ses chiffres restent.</li>
-    <li>Fondus enchaînés, flottements, rebonds élastiques.</li>
+    <li>Plus loin que Cue : une caméra qui file, zoome et tourne en continu, et une interface deux fois plus grande.</li>
+    <li>Laissés à Cue : ses mascottes, son nom, ses textes, ses décors photo.</li>
+    <li>Laissés au site Wura : les captures d'écran, les bordures noires épaisses, les ombres dures décalées et la police Bricolage Grotesque.</li>
+    <li>Bannis : fondus enchaînés, flottements, rebonds élastiques.</li>
    </ul>
   </div>
  </div>
@@ -286,93 +320,128 @@ document.querySelectorAll('[data-flag]').forEach(e=>e.innerHTML=flag(e.dataset.f
 const SW=[['#f5f4f8','Sol','#F5F4F8 + points #D8D5E1','le fond, de la première à la dernière image'],['#23202f','Encre','#23202F','le début de chaque phrase, les montants'],['#6a5ac7','Violet Wura','#6A5AC7','la fin de chaque phrase, boutons, sélection'],['#a9a6b4','Gris passé','#A9A6B4','la phrase précédente, une fois dépassée'],['#ffffff','Carte','#FFFFFF, ombre douce','toutes les surfaces d’interface'],['#0c7a57','Vert de l’app','#0C7A57 sur #E4F4EF','ce qui est reçu ou réussi'],['#e7ce92','Or du logo','#E7CE92','le W, et rien d’autre']];
 $('#swatches').innerHTML=SW.map(s=>`<div><i style="background:${s[0]}"></i><p><b>${s[1]}</b><code>${s[2]}</code><br>${s[3]}</p></div>`).join('');
 
+// camera vocabulary: tiny diagrams in a 160x90 frame
+const box=(x,y,w,h,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fff" stroke="#d8d5e1" stroke-width="1.5" ${extra}/>`;
+const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6a5ac7" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const ghost=(x,y,w,h,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="#a9a6b4" stroke-width="1.5" stroke-dasharray="4 4" ${t}/>`;
+const CAM=[
+ ['Le filé','Un écran entier en 0,3 s, flou directionnel de 40 px, freinage power4 en miroir de part et d’autre de la coupe.',ghost(96,24,44,44)+[0,1,2].map(i=>`<line x1="${40+i*8}" y1="${34+i*12}" x2="${84+i*8}" y2="${34+i*12}" stroke="#d8d5e1" stroke-width="3" stroke-linecap="round"/>`).join('')+box(20,24,44,44)+ar(120,80,70,80)],
+ ['La poussée','Vers le chiffre qui change : ×1 → ×1,4 en 0,7 s, power3.inOut. Elle arrive quand le chiffre arrive.',ghost(30,14,100,62)+box(58,31,44,28)+ar(56,29,40,20)+ar(104,61,120,70)],
+ ['Le zoom traversant','On entre dans un élément (bouton, carte) : ×1 → ×4 en 0,3 s avec flou 18 px. Le plan suivant arrive de ×0,8 à ×1, toujours en grandissant.',box(30,14,100,62)+box(62,32,36,26,'fill="#6a5ac7" stroke="none"')+ar(80,45,80,45)+`<circle cx="80" cy="45" r="4" fill="#fff"/>`+ar(34,18,58,30)+ar(126,72,102,60)],
+ ['Le roulis','Rotation de 15 à 30° mêlée à un zoom, 0,45 s. Elle sort d’un plan et entre dans le suivant en tournant dans le même sens.',ghost(45,20,70,50,'transform="rotate(-18 80 45)"')+box(45,20,70,50,'transform="rotate(12 80 45)"')+`<path d="M122 22 A48 48 0 0 1 128 62" fill="none" stroke="#6a5ac7" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`],
+ ['Le coup de zoom','Sur chaque clic et chaque impact : ×1 → ×1,06 en 0,1 s, retour en 0,25 s. L’image encaisse le geste.',ghost(36,16,88,58)+box(44,22,72,46)+`<path d="M24 45 h8 M128 45 h8 M80 6 v6 M80 78 v6" stroke="#6a5ac7" stroke-width="3" stroke-linecap="round"/>`],
+ ['L’inclinaison','La caméra arrive penchée de 4 à 8° et se redresse en se posant. Jamais de penché tenu pendant une phrase.',ghost(42,20,76,50,'transform="rotate(-8 80 45)"')+box(42,20,76,50)+`<path d="M30 76 A60 60 0 0 1 24 52" fill="none" stroke="#6a5ac7" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)"/>`]];
+$('#cams').innerHTML=CAM.map(c=>`<div class="cam"><h3>${c[0]}</h3><svg viewBox="0 0 160 90" role="img" aria-label="${c[0]}">${c[2]}</svg><p>${c[1]}</p></div>`).join('');
+
 const RU=[
  ['Les mots montent','Chaque mot sort d’un masque posé sur sa ligne de base : 0,30 s, power3.out, un mot toutes les 0,07 s.',[[0,.3,'Vous'],[.07,.3,'voyez'],[.14,.3,'tout']]],
  ['La phrase passée grisonne','Elle reste en place et passe de l’encre au gris en 0,25 s, à l’image où la suivante commence.',[[0,.25,'encre → gris'],[0,.3,'nouvelle phrase',1]]],
- ['L’interface se construit','Un élément par croche (0,25 s) ou par temps (0,5 s) : +24 px → 0 et opacité 0 → 1 en 0,35 s.',[[0,.35,'carte'],[.25,.35,'taux'],[.5,.35,'puces'],[.75,.35,'bouton']]],
- ['Les pastilles éclosent','Échelle 0,6 → 1 en 0,3 s, back.out(1,6). Même geste pour les drapeaux et le W.',[[0,.3,'0,6 → 1']]],
- ['Le curseur cause la suite','134 px. Il entre par le bas en 0,6 s (power3.out). Clic : 0,84 en 0,1 s puis 1 en 0,22 s. La cible réagit à la même image.',[[0,.6,'entrée'],[.6,.1,'0,84',1],[.7,.22,'1']]],
- ['Les compteurs tournent','Une valeur par image, du zéro au vrai chiffre : 120 000 F, 175,95 €, 125,00 $.',[[0,.5,'0 → 120 000 F']]],
- ['On change de plan en zoom','Poussée en Z avec flou, coupée en plein mouvement : sortie ×1 → ×1,25 et flou 18 px en 0,21 s, entrée ×0,8 → ×1 et flou 18 → 0 en 0,5 s. Pour la fin seulement, on monte.',[[0,.21,'sortie',1],[.21,.5,'entrée']]],
- ['Un silence avant le sommet','0,5 s d’image immobile avant le reçu, pendant que le son monte, puis l’impact à 14,0 s.',[[0,.5,'immobile',1],[.5,.05,'']]]];
+ ['L’interface se construit','Un élément par croche (0,25 s) ou par temps (0,5 s) : +40 px → 0 et opacité 0 → 1 en 0,35 s.',[[0,.35,'carte'],[.25,.35,'taux'],[.5,.35,'puces'],[.75,.35,'bouton']]],
+ ['Les pastilles éclosent','Échelle 0,6 → 1 en 0,3 s, back.out(1,6). Même geste pour les drapeaux, les cartes pays et le W.',[[0,.3,'0,6 → 1']]],
+ ['Le curseur cause la suite','134 px, au-dessus de la caméra. Il entre par le bas en 0,5 s (power3.out). Clic : 0,84 en 0,1 s puis 1 en 0,22 s. La cible et la caméra réagissent à la même image.',[[0,.5,'entrée'],[.5,.1,'0,84',1],[.6,.22,'1']]],
+ ['Les compteurs tournent','Une valeur par image, du zéro au vrai chiffre : 120 000 F, 175,95 €, 125,00 $, 8 450,00 €.',[[0,.5,'0 → 120 000 F']]],
+ ['Les écrans glissent','Dans le téléphone, l’étape suivante pousse la précédente vers la gauche en 0,4 s, power4.inOut, comme dans l’app.',[[0,.4,'étape 1 → 2']]],
+ ['Un silence avant le sommet','0,35 s d’image figée après le dernier clic, le son monte seul. Puis zoom à travers le bouton en 0,15 s, et l’impact à 14,0 s.',[[0,.35,'figé',1],[.35,.15,'zoom']]]];
 $('#rules').innerHTML=RU.map(r=>`<div class="rule"><h3>${r[0]}</h3><p>${r[1]}</p><div class="tbar" style="height:${r[2].length*22+6}px">${r[2].map((s,j)=>`<i class="${s[3]?'alt':''}" style="top:${4+j*22}px;left:${s[0]/1.2*100}%;width:${s[1]/1.2*100}%">${s[2]}</i>`).join('')}</div><div class="tscale"><span>0</span><span>0,6 s</span><span>1,2 s</span></div></div>`).join('');
 
+// timeline
 const SH=[[0,2.5,'Ouverture'],[2.5,5,'Promesse'],[5,8,'Montant'],[8,11,'Paiement'],[11,14,'Récap.'],[14,17.5,'Reçu'],[17.5,20.5,'Pays'],[20.5,23.5,'Carte'],[23.5,26.5,'Business'],[26.5,30,'Fin']];
-const LN=[[.15,0],[2.6,0],[3.3,1],[5.15,0],[6.5,1],[8.15,0],[9,1],[11.15,0],[11.8,1],[14.2,0],[14.8,1],[17.6,0],[18.3,1],[20.6,0],[21.3,1],[23.6,0],[24.3,1],[26.7,0],[27.4,1]];
-const CU=[[2.5,'Z'],[5,'Z'],[14,'Z'],[17.5,'Z'],[20.5,'Z'],[23.5,'Z'],[26.5,'↑']];
-const CL=[6,9.3,13,22.6,25.4,28.6];
-const x=t=>`left:${t/30*100}%`;
+// camera moves: [t0,t1,kind,label]  f=filé z=zoom/poussée r=roulis m=travelling s=figé
+const MV=[[0,1.2,'r','recul'],[1.2,2.2,'z','pouss.'],[2.2,2.85,'f','←'],[2.9,4.4,'m','trav.'],[4.65,5.45,'r','roul.'],[5.8,6.5,'z','pouss.'],[6.5,7.0,'m','↑'],[7.55,8.1,'z','recul'],[8.15,8.75,'z','pouss.'],[9.25,9.85,'m','↑'],[10.0,10.5,'z','pouss.'],[10.55,11.1,'r','roul.'],[11.2,12.0,'m','↑'],[12.4,13.35,'z','pouss.'],[13.35,13.85,'s',''],[13.85,14.5,'z','zoom'],[15.0,16.2,'m','↑'],[17.15,17.85,'f','→'],[18.0,19.5,'m','↑'],[19.6,20.1,'z','pouss.'],[20.15,21.0,'z','zoom'],[21.3,21.9,'z','pouss.'],[22.0,22.4,'m','↑'],[22.85,23.15,'r','roul.'],[23.15,23.85,'f','←'],[23.9,24.6,'z','pouss.'],[24.7,25.2,'m','↑'],[25.55,26.1,'r','roul.'],[26.15,27.0,'f','↑'],[27.0,28.4,'z','pouss.']];
+const LN=[[.35,0],[2.6,0],[3.2,1],[5.15,0],[6.5,1],[8.15,0],[8.9,1],[11.15,0],[11.8,1],[14.2,0],[14.8,1],[17.6,0],[18.3,1],[20.6,0],[21.3,1],[23.6,0],[24.3,1],[26.7,0]];
+const CU=[2.5,5,14,17.5,20.5,23.5,26.5];
+const CL=[5.75,7.5,9.25,10.5,13.0,22.5,25.5,28.0];
+const x=t=>`left:${t/30*100}%`,wd=(a,b)=>`width:calc(${(b-a)/30*100}% - 2px)`;
 let beats='';for(let b=0;b<=60;b++)beats+=`<i class="beat${b%4?'':' bar'}" style="${x(b/2)}"></i>`;
 const row=(l,inner)=>`<div class="tr"><span class="lab">${l}</span><div class="track">${inner}</div></div>`;
 $('#tl').innerHTML=
- row('Plans',SH.map(s=>`<span class="shot" style="${x(s[0])};width:calc(${(s[1]-s[0])/30*100}% - 2px)">${s[2]}</span>`).join(''))+
+ row('Plans',SH.map(s=>`<span class="shot" style="${x(s[0])};${wd(s[0],s[1])}">${s[2]}</span>`).join(''))+
+ row('Caméra',CU.map(c=>`<span class="cut" style="${x(c)}"></span>`).join('')+MV.map(m=>`<span class="mv ${m[2]}" style="${x(m[0])};${wd(m[0],m[1])}">${m[3]}</span>`).join(''))+
  row('Phrases',beats+LN.map(l=>`<i class="tick${l[1]?' v':''}" style="${x(l[0])}"></i>`).join(''))+
- row('Coupes',CU.map(c=>`<span class="cut" style="${x(c[0])}"><b>${c[1]}</b></span>`).join(''))+
  row('Clics',beats+CL.map(c=>`<i class="tick v" style="${x(c)}"></i>`).join(''))+
- row('Son',beats+`<i class="blk" style="${x(12.5)};width:${1.5/30*100}%"></i><i class="tick" style="${x(14)};width:4px"></i><i class="blk" style="${x(28)};width:${2/30*100}%;opacity:.5"></i>`)+
+ row('Son',beats+`<i class="blk" style="${x(12.5)};width:${1.35/30*100}%"></i><i class="tick" style="${x(14)};width:4px"></i><i class="tick" style="${x(28)};width:4px"></i><i class="blk" style="${x(28)};width:${2/30*100}%;opacity:.5"></i>`)+
  `<div class="secs">${[0,5,10,14,20,25,30].map(s=>`<span style="${x(s)}">${s} s</span>`).join('')}</div>`+
- `<p class="cap">Traits noirs : début de phrase ; traits violets : fin en couleur et clics. Bandes jaunes : montée sonore (12,5 → 14,0 s) et fondu final. Trait épais : impact.</p>`;
+ `<div class="legend"><span><i style="background:var(--vio)"></i>filé</span><span><i style="background:var(--ink)"></i>zoom, poussée, recul</span><span><i style="background:#c99a2e"></i>roulis</span><span><i style="background:color-mix(in srgb,var(--vio) 30%,var(--bg))"></i>travelling</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--ink)"></i>image figée</span><span><i style="border-left:2px dashed var(--vio);border-radius:0;width:2px"></i>changement de plan</span></div>`+
+ `<p class="cap">Phrases : trait noir au début, trait violet à l'arrivée de la fin en couleur. Son : montée de 12,5 à 13,85 s, silence jusqu'à 14,0 s, impact à 14,0 s, accord final à 28,0 s et sa résonance.</p>`;
 
+// storyboard
 const P=v=>`calc(${v}*var(--p))`;
+const S=(l,t,w,h,r,bg)=>`<span class="sil" style="left:${P(l)};top:${P(t)};width:${P(w)};height:${P(h)};border-radius:${typeof r==='number'?P(r):r}${bg?';background:'+bg+';box-shadow:none':''}"></span>`;
 const SIL={
- lock:`<span class="sil" style="left:${P(898)};top:${P(478)};width:${P(124)};height:${P(124)};border-radius:${P(36)};background:#6a5ac7;box-shadow:none"></span>`,
- flags:[0,1,2,3,4,5].map(i=>`<span class="sil" style="left:${P(450+i*180)};top:${P(560)};width:${P(120)};height:${P(120)};border-radius:50%"></span>`).join(''),
- phone:`<span class="sil" style="left:${P(1088)};top:${P(92)};width:${P(572)};height:${P(1180)};border-radius:${P(92)}"></span>`,
- card:`<span class="sil" style="left:${P(1010)};top:${P(170)};width:${P(720)};height:${P(740)};border-radius:${P(44)}"></span>`,
- grid:[0,1,2,3,4,5].map(i=>`<span class="sil" style="left:${P(1000+(i%2)*380)};top:${P(150+Math.floor(i/2)*270)};width:${P(350)};height:${P(240)};border-radius:${P(32)}"></span>`).join(''),
- visa:`<span class="sil" style="left:${P(660)};top:${P(440)};width:${P(600)};height:${P(370)};border-radius:${P(40)};background:#6a5ac7;box-shadow:none"></span><span class="sil" style="left:${P(660)};top:${P(850)};width:${P(600)};height:${P(150)};border-radius:${P(32)}"></span>`,
- biz:`<span class="sil" style="left:${P(1200)};top:${P(170)};width:${P(600)};height:${P(740)};border-radius:${P(44)}"></span>`,
- end:`<span class="sil" style="left:${P(760)};top:${P(640)};width:${P(400)};height:${P(96)};border-radius:99px;background:#6a5ac7;box-shadow:none"></span>`};
+ lock:S(864,458,150,150,36,'#6a5ac7'),
+ flags:[0,1,2,3,4,5].map(i=>S(185+i*270,560,200,200,'50%')).join(''),
+ phone:S(900,60,915,1900,147),
+ receipt:S(860,110,980,1040,60),
+ grid:[0,1,2,3,4,5].map(i=>S(120+(i%3)*580,430+Math.floor(i/3)*300,540,270,40)).join(''),
+ visa:S(530,330,860,540,50,'#6a5ac7'),
+ biz:S(960,110,860,940,56),
+ end:S(470,300,170,170,40,'#6a5ac7')+S(560,600,800,120,'99px','#6a5ac7')+S(690,780,250,80,'99px','#15131c')+S(980,780,250,80,'99px','#15131c')};
 const ST=[
- ['0,0 – 2,5 s','Ouverture','Voici <span style="display:inline-block;width:1.3em"></span> Wura','', 'c','lock','Le W éclôt entre les deux mots, sur le 2e temps.','Intro filtrée, pop sur le W.'],
- ['2,5 – 5,0 s','Promesse','Envoyez de l’Afrique vers l’Europe','avec votre Mobile Money.','t','flags','Six drapeaux ronds éclosent un par un, toutes les 0,25 s, leurs noms dessous.','Le groove entre, six pops accordés.'],
- ['5,0 – 8,0 s','Montant','<span class="gry">Vous envoyez 120 000 F.</span>','Marie reçoit 175,95 €.','l','phone','Étape 1 sur 4. Clic sur 120 000 : le montant compte, la carte « Le bénéficiaire reçoit » se remplit, taux 1 € = 682 F.','Clic, tics du compteur.'],
- ['8,0 – 11,0 s','Paiement','Payez avec','MTN, Moov ou Celtiis.','l','phone','Étape 2 sur 4, pays d’envoi Bénin. Clic sur MTN MoMo : anneau violet, le numéro +229 01 96 22 41 03 s’écrit, coche verte.','Clic, pop sur la coche.'],
- ['11,0 – 14,0 s','Récapitulatif','Vous voyez tout','avant de payer.','l','phone','Étape 3 sur 4, Marie Dupont, France. « Total à payer 122 900 F » et « Marie reçoit 175,95 € » s’allument, puis « Rien n’est débité tant que vous n’avez pas validé ». Clic sur Suivant à 13,0 s, puis immobile.','Montée, coupure nette à 13,95 s.'],
- ['14,0 – 17,5 s','Reçu','Il reçoit','des euros.','l','card','Le reçu arrive en zoom : « Transfert réussi » éclôt, 175,95 € compte, De Awa K. (Bénin · MTN) à Marie D. (France · banque), 24 oct. 2026 · 14:31, WUR-7AF3E33FE0. Sous la phrase : « sous 24 heures ouvrées ».','Impact grave à 14,0 s.'],
- ['17,5 – 20,5 s','Pays','<span class="gry">Six pays.</span>','Tous vos opérateurs.','l','grid','Six cartes pays se posent une par une, chacune avec ses opérateurs : Bénin MTN · Moov · Celtiis, Côte d’Ivoire MTN · Moov · Orange · Wave…','Six pops, un par carte.'],
- ['20,5 – 23,5 s','Carte','Une carte Visa,','rechargée par Mobile Money.','t','visa','Phrase centrée en haut, la carte dessous. Carte virtuelle en dollars •••• 4821, le solde compte jusqu’à 125,00 $. Clic sur « Gel en un geste » : la carte se fige, pastille « Carte gelée ».','Clic, tics, pop.'],
- ['23,5 – 26,5 s','Business','Vos fournisseurs,','payés depuis le franc CFA.','l','biz','Paiement fournisseur : Durand Matériaux SAS, 8 450,00 €, 5 542 837 F CFA au taux fixe de 655,957. « Préparé · Comptabilité » se pose, le curseur valide : « Approuvé · Direction ».','Clic, pop.'],
- ['26,5 – 30,0 s','Fin','Découvrez','wura-pay.com','c','end','On monte. Le W et « Wura », puis le bouton « Découvrir wura-pay.com » et les pastilles App Store et Google Play. Le curseur clique le bouton à 28,6 s.','Accord final, fondu sous la carte.']];
+ ['0,0 – 2,5 s','Ouverture',[['Voici <span style="display:inline-block;width:1.25em"></span> Wura',0]],'lock','Le W remplit l’écran, puis la caméra recule en tournant et les deux mots montent de part et d’autre.','recul ×2,6 → ×1 avec roulis de −14° à 0, poussée lente, filé ← à 2,2 s.','intro filtrée, pop sur le W, souffle du filé.'],
+ ['2,5 – 5,0 s','Promesse',[['Envoyez de l’Afrique vers l’Europe',0],['avec votre Mobile Money.',1]],'flags','Six drapeaux de 200 px éclosent un par un toutes les 0,25 s, leurs noms dessous en 40 px.','filé ← d’entrée, travelling latéral avec zoom ×1 → ×1,1, roulis de sortie.','le groove tombe à 2,5 s, six pops accordés.'],
+ ['5,0 – 8,0 s','Montant',[['Vous envoyez',2],['120 000 F.',2],['Marie reçoit',1],['175,95 €.',1]],'phone','Étape 1 sur 4, téléphone filmé à ×1,6. Clic sur 120 000 à 5,75 s : le montant compte à 140 px, puis 175,95 € sur la carte du bénéficiaire. Clic sur Suivant à 7,5 s.','roulis d’entrée, coup de zoom au clic, poussée vers le montant, travelling ↑ vers 175,95 €, recul.','clic, tics du compteur.'],
+ ['8,0 – 11,0 s','Paiement',[['Payez avec',0],['MTN, Moov',1],['ou Celtiis.',1]],'phone','L’étape 2 pousse l’étape 1 vers la gauche. Tuiles MTN MoMo, Moov Money et Celtiis Cash en grand. Clic sur MTN à 9,25 s : anneau violet, le numéro +229 01 96 22 41 03 s’écrit, coche verte. Clic sur Suivant à 10,5 s.','poussée sur les tuiles, travelling ↑ vers le numéro, poussée, roulis.','clic, tics des chiffres, pop sur la coche.'],
+ ['11,0 – 14,0 s','Récapitulatif',[['Vous voyez tout',0],['avant de payer.',1]],'phone','Étape 3 : Marie Dupont, France. « Total à payer 122 900 F » et « Marie reçoit 175,95 € » s’allument, puis « Rien n’est débité tant que vous n’avez pas validé ». Clic sur Suivant à 13,0 s.','travelling ↑ jusqu’aux totaux, poussée lente ×1,4 → ×1,7, image figée de 13,35 à 13,85 s, zoom à travers le bouton jusqu’à 14,0 s.','montée, silence de 13,88 à 14,0 s.'],
+ ['14,0 – 17,5 s','Reçu',[['Il reçoit',0],['des euros.',1]],'receipt','Le reçu en grand : « Transfert réussi » éclôt, 175,95 € compte à 200 px. De Awa K. (Bénin · MTN) à Marie D. (France · banque), 24 oct. 2026 · 14:31, WUR-7AF3E33FE0. Sous la phrase, en 44 px : « sous 24 heures ouvrées ».','entrée en zoom depuis le bouton, travelling ↑ sur les détails avec poussée, filé → de sortie.','impact grave à 14,0 s, le groove repart plus fort.'],
+ ['17,5 – 20,5 s','Pays',[['Six pays.',2],['Tous vos opérateurs.',1]],'grid','Six cartes de 540 × 270 px tombent une par une en se redressant : drapeau, nom en 54 px, opérateurs en 40 px.','filé → d’entrée, travelling ↑ avec zoom, poussée sur la Côte d’Ivoire, zoom traversant.','six pops, un par carte.'],
+ ['20,5 – 23,5 s','Carte',[['Une carte Visa,',0],['rechargée par Mobile Money.',1]],'visa','La carte virtuelle en 860 × 540 arrive penchée et se redresse. •••• 4821, le solde compte jusqu’à 125,00 $ en 96 px. Clic sur « Gel en un geste » à 22,5 s : la carte se fige, pastille « Carte gelée ».','entrée en zoom et rotation, poussée sur le solde, travelling ↑ vers l’interrupteur, roulis, filé ←.','tics, clic, pop.'],
+ ['23,5 – 26,5 s','Business',[['Vos fournisseurs,',0],['payés depuis',1],['le franc CFA.',1]],'biz','Paiement fournisseur en grand : Durand Matériaux SAS, 8 450,00 € en 110 px, 5 542 837 F CFA au taux fixe de 655,957. « Préparé · Comptabilité » se pose, clic à 25,5 s : « Approuvé · Direction ».','filé ← d’entrée, poussée sur le montant, travelling ↑ vers la validation, roulis, l’image monte.','tics, clic, pop.'],
+ ['26,5 – 30,0 s','Fin',[['<span style="display:inline-block;width:1.4em"></span>Wura',0]],'end','L’image monte. Le W et « Wura » en 150 px, le bouton « Découvrir wura-pay.com » en 64 px, puis App Store et Google Play. Le curseur clique le bouton à 28,0 s.','l’image monte, poussée lente, coup de zoom au clic.','accord final au clic, résonance jusqu’à 30 s.']];
 $('#shots').innerHTML=ST.map((s,i)=>{
- const top=s[4]==='t'?250:s[4]==='c'?(s[5]==='end'?420:500):390, cls=s[4]==='l'?'hl':'hl c';
- const big=s[5]==='lock'?' style="font-size:'+P(120)+';top:'+P(470)+'"':` style="top:${P(top)}${s[4]==='t'?';font-size:'+P(70):''}"`;
- const txt=s[2]+(s[3]?`<span class="ln vio">${s[3]}</span>`:'');
- return `<div class="shotc"><div class="frame"><div class="g"></div>${SIL[s[5]]}<div class="${cls}"${big}><span class="ln">${s[2]}</span>${s[3]?`<span class="ln vio">${s[3]}</span>`:''}</div></div><h3>${i+1}. ${s[1]} <span>${s[0]}</span></h3><p>${s[6]}</p><p class="mute">${s[7]}</p></div>`}).join('');
+ const L=s[2],lay=s[3];let pos;
+ if(lay==='lock')pos=`class="hl c" style="font-size:${P(130)};top:${P(458)}"`;
+ else if(lay==='end')pos=`class="hl" style="font-size:${P(150)};left:${P(670)};top:${P(300)}"`;
+ else if(lay==='flags'||lay==='visa')pos=`class="hl c" style="font-size:${P(lay==='flags'?76:88)};top:${P(lay==='flags'?150:110)}"`;
+ else if(lay==='grid')pos=`class="hl" style="top:${P(150)}"`;
+ else pos=`class="hl" style="top:${P(540-L.length*50)}"`;
+ const lines=L.map(l=>`<span class="ln${l[1]===1?' vio':l[1]===2&&L.some(m=>m[1]===1)?' gry':''}">${l[0]}</span>`).join('');
+ const extra=lay==='end'?`<span style="position:absolute;left:${P(560)};top:${P(600)};width:${P(800)};height:${P(120)};display:grid;place-items:center;color:#fff;font-weight:600;font-size:${P(56)}">Découvrir wura-pay.com</span>`:'';
+ return `<div class="shotc"><div class="frame"><div class="g"></div>${SIL[lay]}${extra}<div ${pos}>${lines}</div></div><h3>${i+1}. ${s[1]} <span>${s[0]}</span></h3><p>${s[4]}</p><p><b>Caméra :</b> ${s[5]}</p><p class="mute">Son : ${s[6]}</p></div>`}).join('');
 
-const BA=[['20–80 Hz',29],['80–150 Hz',31],['150–400 Hz',22],['400 Hz–2 kHz',16],['2–16 kHz',2]];
-$('#bars').innerHTML=BA.map(b=>`<div class="r"><span>${b[0]}</span><span><b style="width:${b[1]/31*100}%"></b></span><em>${b[1]} %</em></div>`).join('')+`<p class="cap">Visé : 120 BPM (référence 124,9), −14 LUFS (référence −14,1).</p>`;
+const BA=[['20–80 Hz',29,28],['80–150 Hz',31,31],['150–400 Hz',22,19],['400 Hz–2 kHz',16,19],['2–16 kHz',2,3]];
+$('#bars').innerHTML=BA.map(b=>`<div class="r"><span>${b[0]}</span><span><b style="width:${b[1]/31*100}%"></b></span><em>${b[1]} % · nous ${b[2]} %</em></div>`).join('')+`<p class="cap">Barre : la référence. « nous » : le morceau composé pour le film. 120 BPM (référence 124,9), −14,0 LUFS (référence −14,1), crête vraie −4,8 dBTP.</p>`;
 
-// hero loop: 6 s of the film's grammar
-const hero=$('#hero'),cur=$('#cur'),stage=$('#stage'),a1=$('#a1'),a2=$('#a2'),c2=$('#c2'),rate=$('#rate'),ch=$('#ch');
-const W1=[...document.querySelectorAll('#l1 .w>span')],W2=[...document.querySelectorAll('#l2 .w>span')],l1=$('#l1');
-const cl=v=>Math.max(0,Math.min(1,v)),o3=v=>1-(1-v)**3,i2=v=>v*v;
+// hero loop: the camera grammar on shot 3, 4.2 s
+const hero=$('#hero'),lens=$('#lens'),world=$('#world'),cur=$('#cur'),a1=$('#a1'),a2=$('#a2'),c2=$('#c2'),rate=$('#rate'),ch=$('#ch');
+const W1=[...document.querySelectorAll('.l1 .w>span')],W2=[...document.querySelectorAll('.l2 .w>span')],L1=[...document.querySelectorAll('.l1')];
+const cl=v=>Math.max(0,Math.min(1,v)),o3=v=>1-(1-v)**3,o4=v=>1-(1-v)**4,i2=v=>v*v,i3=v=>v*v*v,io3=v=>v<.5?4*v*v*v:1-((-2*v+2)**3)/2,io1=v=>v;
 const k=(t,t0,d,e=o3)=>e(cl((t-t0)/d));
 const nb=n=>n.toLocaleString('fr-FR').replace(/\s/g,' ');
+// keys: [t, cx, cy, zoom, roll, ease into this key]
+const K=[[0,-420,1250,1,-8],[.45,1180,1060,1,-2,o4],[1.0,1180,1060,1,-2],[1.7,1094,740,1.4,1,io3],[1.75,1094,740,1.4,1],[2.3,1094,1010,1.4,0,io3],[3.8,1110,1035,1.5,0,io1]];
+function cam(t){
+ let a=K[0];if(t<=a[0])return a.slice(1,5);
+ for(let i=1;i<K.length;i++){const b=K[i];if(t<=b[0]){const v=(b[5]||io1)((t-a[0])/(b[0]-a[0]));return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*v)}a=b}
+ return a.slice(1,5)}
+const CHIP=[1437,1285];
+const toScreen=(c,wx,wy)=>{const r=c[3]*Math.PI/180,dx=wx-c[0],dy=wy-c[1];return [960+c[2]*(Math.cos(r)*dx-Math.sin(r)*dy),540+c[2]*(Math.sin(r)*dx+Math.cos(r)*dy)]};
 function render(t){
- const p=hero.clientWidth/1920;
+ const p=hero.clientWidth/1920,c=cam(t);
+ const punch=t<.95?0:t<1.05?.05*k(t,.95,.1,o3):.05*(1-k(t,1.05,.25,io3));
+ const z=c[2]*(1+punch);
+ world.style.transform=`translate(${960*p}px,${540*p}px) rotate(${c[3]}deg) scale(${z}) translate(${-c[0]*p}px,${-c[1]*p}px)`;
+ const e=k(t,3.8,.35,i3);
+ lens.style.transform=`rotate(${22*e}deg) scale(${1+1.1*e})`;
  W1.forEach((w,i)=>w.style.transform=`translateY(${(1-k(t,.15+i*.07,.3))*112}%)`);
- W2.forEach((w,i)=>w.style.transform=`translateY(${(1-k(t,1.95+i*.07,.3))*112}%)`);
- const g=k(t,1.95,.25,v=>v);
- l1.style.color=`rgb(${35+g*134},${32+g*134},${47+g*133})`;
- a1.textContent=nb(Math.round(120000*k(t,1.02,.45,v=>1-(1-v)**2)/1000)*1000);
- a2.textContent=(175.95*k(t,1.45,.45,v=>1-(1-v)**2)).toFixed(2).replace('.',',');
- for(const [el,t0] of [[c2,1.25],[rate,1.35]]){const v=k(t,t0,.35);el.style.opacity=v;el.style.transform=`translateY(${(1-v)*24*p}px)`}
- const sel=t>=1.0;ch.style.background=sel?'#efeafc':'#fff';ch.style.color=sel?'#6a5ac6':'#23202f';ch.style.boxShadow=`0 0 0 ${(sel?3:1.5)*p}px ${sel?'#6a5ac6':'#e6e3ec'}`;
- ch.style.transform=`scale(${t>=1&&t<1.1?.94:1})`;
- let cx=1500,cy=1200;
- if(t>=.4){const v=k(t,.4,.6);cx=1500+(1346-1500)*v;cy=1200+(842-1200)*v}
- if(t>=2.5){const v=k(t,2.5,.6,i2);cx=1346+(1760-1346)*v;cy=842+(1240-842)*v}
- const s=t<1?1:t<1.1?1-.16*k(t,1,.1,i2):1-.16*(1-k(t,1.1,.22));
+ W2.forEach((w,i)=>w.style.transform=`translateY(${(1-k(t,1.9+i*.07,.3))*112}%)`);
+ const g=k(t,1.9,.25,io1);L1.forEach(l=>l.style.color=`rgb(${35+g*134},${32+g*134},${47+g*133})`);
+ a1.textContent=nb(Math.round(120000*k(t,1.05,.5,v=>1-(1-v)**2)/1000)*1000);
+ a2.textContent=(175.95*k(t,1.8,.5,v=>1-(1-v)**2)).toFixed(2).replace('.',',');
+ for(const [el,t0] of [[c2,1.3],[rate,1.4]]){const v=k(t,t0,.35);el.style.opacity=v;el.style.transform=`translateY(${(1-v)*25}%)`}
+ const sel=t>=.95;ch.style.background=sel?'#efeafc':'#fff';ch.style.color=sel?'#6a5ac6':'#23202f';ch.style.boxShadow=`0 0 0 ${(sel?3:1.5)*p}px ${sel?'#6a5ac6':'#e6e3ec'}`;
+ const tgt=toScreen(cam(.95),CHIP[0],CHIP[1]);
+ let cx=1500,cy=1250;
+ if(t>=.4){const v=k(t,.4,.5);cx=1500+(tgt[0]-28-1500)*v;cy=1250+(tgt[1]-14-1250)*v}
+ if(t>=1.35){const v=k(t,1.35,.5,i2);cx=tgt[0]-28+(1860-tgt[0])*v;cy=tgt[1]-14+(1250-tgt[1])*v}
+ const s=t<.95?1:t<1.05?1-.16*k(t,.95,.1,i2):1-.16*(1-k(t,1.05,.22));
  cur.style.transform=`translate(${cx*p}px,${cy*p}px) scale(${s})`;
- stage.style.opacity=cur.style.opacity=t>5.3?1-k(t,5.3,.4,v=>v):1;
 }
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let on=true,t0=performance.now();
+let on=true;const t0=performance.now();
 const io=new IntersectionObserver(es=>{on=es[0].isIntersecting});io.observe(hero);
-function loop(now){if(on)render(((now-t0)/1000)%6);requestAnimationFrame(loop)}
-if(still){render(4)}else{requestAnimationFrame(loop)}
-const ro=new ResizeObserver(()=>{if(still)render(4)});ro.observe(hero);
+function loop(now){if(on)render(((now-t0)/1000)%4.2);requestAnimationFrame(loop)}
+if(still){render(3)}else{requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(still)render(3)});ro.observe(hero);
 }
 </script>
 </body>
