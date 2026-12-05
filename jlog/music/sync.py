@@ -57,20 +57,20 @@ SHOTS = [  # (name, start, end) in film seconds
     ("2 Introducing", bar(1), bar(2)),
     ("3 Engine Bag", bar(2), bar(4)),
     ("4 Les vues", bar(4), bar(6)),
-    ("5 La nuit", bar(6), bar(7)),
+    ("5 Les pales", bar(6), bar(7)),
     ("6 La carte", bar(7), bar(8)),
     ("7 World Tour", bar(8), bar(11)),
     ("8 Choose your city", bar(11), bar(12)),
     ("9 L'affiche", bar(12), DUR),
 ]
 CITIES = ["Toronto", "Montréal", "New York", "Washington", "Atlanta", "Miami",
-          "Paris", "Lagos", "Cotonou", "Abidjan", "Accra", "Seoul"]
+          "Paris", "Cotonou", "Abidjan", "Seoul"]
 CUES = {
     "logoBeats": [round(PHASE + k * BEAT, 4) for k in range(5)],  # 0.131 0.702 1.273 1.845 2.416
     "drop": round(DROP, 4),
     "views": [round(bar(4, k), 4) for k in range(8)],
-    "night": [round(bar(6, k), 4) for k in range(4)],
-    "cities": [round(bar(8, k), 4) for k in range(12)],
+    "night": [round(bar(6, k), 4) for k in range(4)],  # the four views with the blades turning
+    "cities": [round(bar(8, k), 4) for k in (0, 1, 2, 3, 4, 5, 7, 8, 9, 10)],  # Paris after the long crossing
     "plunge": [round(bar(11, 2), 4), round(bar(12), 4)],
     "posterCut": round(bar(12), 4),
     "posterFull": round(bar(12, 3), 4),

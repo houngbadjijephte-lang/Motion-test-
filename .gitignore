@@ -14,6 +14,7 @@ wura/assets/bgm/
 wura/renders/
 jlog/.hyperframes/
 jlog/renders/
+jlog/.transcode-cache/
 jlog/bible/bible-jlog.html
 jlog/assets/score-original.wav
 jlog/assets/song/

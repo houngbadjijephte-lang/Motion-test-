@@ -55,6 +55,16 @@
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
       }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
+      }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
       function placeWorld(c) {

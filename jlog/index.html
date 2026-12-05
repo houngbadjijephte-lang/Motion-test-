@@ -38,8 +38,15 @@
       .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
       .w > span { display: inline-block; }
 
-      /* the bag: a real photo, cut out */
+      /* the bag: the 3D render, cut out of the poster (assets/bag3d/bag-3d.png, 1122 x 1035, hub at 440, 690) */
       .bag { position: absolute; display: block; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); }
+      /* .b3d holds the render at its own size, placed by its centre (left = cx - 561, top = cy - 517.5) and sized by a
+         scale; its .b3d-spin layer turns the blades: copies of the render under the blade mask, rotated about the hub */
+      .b3d { position: absolute; width: 1122px; height: 1035px; transform-origin: 561px 517.5px; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55)); }
+      .b3d img { position: absolute; left: 0; top: 0; width: 1122px; height: 1035px; display: block; }
+      .b3d-spin { position: absolute; left: 0; top: 0; width: 1122px; height: 1035px;
+        -webkit-mask: url("assets/bag3d/blades-mask.png") 0 0 / 1122px 1035px no-repeat; mask: url("assets/bag3d/blades-mask.png") 0 0 / 1122px 1035px no-repeat; }
+      .b3d-spin img { transform-origin: 440px 690px; }
 
       /* pills and buttons */
       .pill { position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: 76px; padding: 0 38px; border-radius: 999px;

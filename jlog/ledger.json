@@ -11,7 +11,7 @@
       "exit": { "selector": "#gallery-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#tour-lens", "axis": "x", "dir": -1 } },
     { "id": "tour→choose", "cut": 25.8448, "technique": "whip LEFT into the dark",
       "exit": { "selector": "#tour-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#choose-lens", "axis": "x", "dir": -1 } },
-    { "id": "choose→poster", "cut": 28.1305, "technique": "zoom-through match cut: the real turbine into the poster's turbine",
-      "exit": { "selector": "#choose-bag", "axis": "z", "dir": 1 }, "entry": { "selector": "#poster-img", "axis": "z", "dir": 1 } }
+    { "id": "choose→poster", "cut": 28.1305, "technique": "zoom-through match cut: the 3D turbine into the poster's own turbine",
+      "exit": { "selector": "#choose-bag", "axis": "z", "dir": 1 }, "entry": { "selector": "#poster-bag", "axis": "z", "dir": 1, "scanRoot": "#poster-img" } }
   ]
 }

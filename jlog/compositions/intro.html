@@ -6,7 +6,7 @@
     #intro-word { display: inline-block; position: relative; padding-left: 0.3em; }
     #intro-ul { position: absolute; left: 0.3em; right: 0.3em; bottom: -28px; height: 3px; border-radius: 2px; transform-origin: 0 50%;
       background: linear-gradient(90deg, #8c9299, #ffffff 40%, #dcdfe3 60%, #8c9299); }
-    .intro-b { left: 664px; top: 396px; height: 590px; }
+    .intro-b { left: 640.2px; top: 396px; height: 590px; }
     #intro-e1 { filter: url(#intro-tb) blur(6px); opacity: 0.5; }
     #intro-e2 { filter: url(#intro-tp) blur(10px); opacity: 0.32; }
   </style>
@@ -20,9 +20,9 @@
       <div class="spot"></div>
       <div class="flash" id="intro-flash"></div>
       <div class="world" id="intro-world">
-        <img class="bag intro-b" id="intro-e2" src="assets/bag/bag-day.png" alt="" />
-        <img class="bag intro-b" id="intro-e1" src="assets/bag/bag-day.png" alt="" />
-        <img class="bag intro-b" id="intro-bag" src="assets/bag/bag-day.png" alt="Engine Bag, the turbine seen from the front" />
+        <img class="bag intro-b" id="intro-e2" src="assets/bag3d/bag-3d.png" alt="" />
+        <img class="bag intro-b" id="intro-e1" src="assets/bag3d/bag-3d.png" alt="" />
+        <img class="bag intro-b" id="intro-bag" src="assets/bag3d/bag-3d.png" alt="Engine Bag, the 3D render" />
       </div>
       <div class="title" id="intro-text"><span id="intro-word">Introducing<i id="intro-ul"></i></span></div>
     </div>
@@ -30,7 +30,7 @@
   <script>
     (() => {
       // 2. INTRODUCING (2.99 - 5.27 s, bar 1). The bass drops: the word arrives shrinking, in the same pull as the emblem,
-      // and its line draws. On beat 2 the real turbine falls from the top with a blue then a plum echo and lands on beat 3
+      // and its line draws. On beat 2 the 3D bag falls from the top with a blue then a plum echo and lands on beat 3
       // with a two-frame royal blue flash; the camera pushes in, then everything whips left.
       const ID = "intro", D = 2.2858, B = 60 / 105;
       const SEAM_IN = { type: "zout", dur: 0.3 };
@@ -73,6 +73,16 @@
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
       }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
+      }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
       function placeWorld(c) {
@@ -82,7 +92,7 @@
       const bag = $("bag"), e1 = $("e1"), e2 = $("e2");
       const T0 = B, T1 = 2 * B; // falls on beat 2, lands on beat 3
       const fallY = (t) => -1000 * (1 - EZ.i2(seg(t, T0, T1)));
-      const tilt = (t) => -18 + 11 * EZ.o2(seg(t, T0, T1));
+      const tilt = (t) => -15 + 11 * EZ.o2(seg(t, T0, T1));
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#intro-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 0.05);

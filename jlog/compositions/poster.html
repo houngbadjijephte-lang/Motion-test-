@@ -1,14 +1,15 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #b0b0b0; }
-    #poster-ground { position: absolute; inset: 0; background: #b0b0b0; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #b2b2b2; }
+    #poster-ground { position: absolute; inset: 0; background: #b2b2b2; }
     #poster-shake { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-    #poster-img { position: absolute; left: 528px; top: 0; width: 864px; height: 1080px; }
+    /* the new poster (1128 x 1042) at x0.96 */
+    #poster-img { position: absolute; left: 418.56px; top: 40px; width: 1082.88px; height: 1000.32px; }
     .poster-strike { position: absolute; height: 6px; background: #111; border-radius: 3px; transform-origin: 0 50%; }
-    #poster-glint { position: absolute; left: 752px; top: 396px; width: 264px; height: 260px; clip-path: ellipse(132px 130px at 50% 50%); }
-    #poster-band { position: absolute; left: 72px; top: -70px; width: 120px; height: 400px; opacity: 0;
+    #poster-glint { position: absolute; left: 689.8px; top: 431.8px; width: 311.2px; height: 342.4px; clip-path: ellipse(155.6px 171.2px at 50% 50%); }
+    #poster-band { position: absolute; left: 95.6px; top: -58.8px; width: 120px; height: 460px; opacity: 0;
       background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0)); }
-    #poster-stamp { position: absolute; left: 1206px; top: 739px; height: 42px; padding: 0 14px; border-radius: 6px; background: #1f50d0; color: #fff;
+    #poster-stamp { position: absolute; left: 1272px; top: 838px; height: 42px; padding: 0 14px; border-radius: 6px; background: #1f50d0; color: #fff;
       font: 800 28px/42px Montserrat, sans-serif; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); opacity: 0; }
   </style>
   <div id="root" data-composition-id="poster" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
@@ -17,16 +18,18 @@
       <div id="poster-ground"></div>
       <div class="world" id="poster-world">
         <div id="poster-shake">
-          <!-- the poster as it is: the 3D render is never cut out -->
-          <img id="poster-img" src="assets/poster/engine-world-tour.jpg" alt="Engine Bag World Tour poster, with the twelve dates" />
+          <img id="poster-img" src="assets/poster/engine-world-tour-v2.jpg" alt="Engine Bag World Tour poster, with the ten dates" />
+          <!-- over the poster's bag, the same render cut out of the first poster (1.85x sharper), laid on it to the pixel:
+               the blades still turn after the cut and come to rest on the poster's own -->
+          <div class="b3d" id="poster-bag" style="left: 419.8px; top: -11.8px"><img src="assets/bag3d/bag-3d.png" alt="" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div>
           <div id="poster-glint"><div id="poster-band"></div></div>
-          <!-- the six past dates, struck with a felt marker (poster pixels x 0.4) -->
-          <i class="poster-strike" id="poster-x0" style="left: 590.4px; top: 757px; width: 280.4px"></i>
-          <i class="poster-strike" id="poster-x1" style="left: 591.6px; top: 797px; width: 304.4px"></i>
-          <i class="poster-strike" id="poster-x2" style="left: 591.6px; top: 837px; width: 292px"></i>
-          <i class="poster-strike" id="poster-x3" style="left: 590.4px; top: 876.6px; width: 336px"></i>
-          <i class="poster-strike" id="poster-x4" style="left: 590px; top: 916.6px; width: 272.8px"></i>
-          <i class="poster-strike" id="poster-x5" style="left: 591.6px; top: 956.6px; width: 220.8px"></i>
+          <!-- the six past dates, struck with a felt marker -->
+          <i class="poster-strike" id="poster-x0" style="left: 494.4px; top: 805.0px; width: 353.3px"></i>
+          <i class="poster-strike" id="poster-x1" style="left: 494.4px; top: 855.9px; width: 383.0px"></i>
+          <i class="poster-strike" id="poster-x2" style="left: 494.4px; top: 906.8px; width: 369.6px"></i>
+          <i class="poster-strike" id="poster-x3" style="left: 493.4px; top: 957.6px; width: 424.3px"></i>
+          <i class="poster-strike" id="poster-x4" style="left: 492.5px; top: 1008.5px; width: 342.7px"></i>
+          <i class="poster-strike" id="poster-x5" style="left: 1146.2px; top: 805.0px; width: 279.4px"></i>
           <div id="poster-stamp">SOLD OUT</div>
         </div>
       </div>
@@ -35,15 +38,18 @@
   <script>
     (() => {
       // 9. THE POSTER (28.13 - 35 s, bars 12-14). The cut lands inside the poster's own turbine at the same place and
-      // size; the plunge settles in 0.3 s, then the camera pulls back in two beats to the whole poster on its grey.
+      // size, its blades still turning down to rest; the plunge settles in 0.3 s, then the camera pulls back in two beats
+      // to the whole poster on its grey.
       // A chrome glint crosses the turbine once. The six past dates are struck one per half-beat with the felt-marker
       // sounds, from Toronto to Miami; a silence; SOLD OUT lands on PARIS on 32.70 s. The poster holds to the end.
       const ID = "poster", D = 6.8695, B = 60 / 105;
       const SEAM_IN = null;
       const SEAM_OUT = null;
       const T_STAMP = 8 * B;
-      // the blade disc enters at the size the real one left (x7.3), and the plunge settles at x8.2
-      const CAM = [[0, 896, 520, Math.log(7.3)], [0.32, 896, 520, Math.log(8.2), "o4"], [B, 896, 520, Math.log(8.2)], [3 * B, 960, 540, 0, "io3"],
+      // the hub of the render (440, 690) on the poster: the bag enters at the size it left (x2.164 the render, so x4.172
+      // here) and the plunge carries on to x5.2 in 0.3 s, so its first frames move at the speed the plunge left at
+      const BS = 0.51873, HUB = [419.8 + 561 + (440 - 561) * BS, -11.8 + 517.5 + (690 - 517.5) * BS];
+      const CAM = [[0, ...HUB, Math.log(2.164 / BS)], [0.3, ...HUB, Math.log(5.2), "o4"], [B, ...HUB, Math.log(5.2)], [3 * B, 960, 540, 0, "io3"],
         [T_STAMP + 0.3, 960, 540, 0], [D, 960, 540, Math.log(1.025), "lin"]];
       // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
@@ -82,6 +88,16 @@
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
       }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
+      }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
       function placeWorld(c) {
@@ -89,13 +105,16 @@
       }
       // ---- end engine
       const ROT = [-0.9, 0.6, -0.5, 0.6, -0.7, 0.5];
-      const shake = $("shake");
+      const shake = $("shake"), bag = $("bag"), spins = [...bag.querySelectorAll(".b3d-spin img")];
+      // the blades: 1100 deg/s at the cut, slowing to rest in 0.55 s, on an angle that is a whole number of blades (960 deg)
+      const omega = (t) => 1100 * (1 - seg(t, 0, 0.55)) ** 2;
+      const theta = (t) => 960 - ((1100 * 0.55) / 3) * (1 - seg(t, 0, 0.55)) ** 3;
 
       const tl = gsap.timeline({ paused: true });
       // the glint, once, as the poster arrives whole
-      gsap.set("#poster-band", { x: -260, rotation: 18, opacity: 0 });
+      gsap.set("#poster-band", { x: -300, rotation: 18, opacity: 0 });
       tl.set("#poster-band", { opacity: 1 }, 3 * B);
-      tl.fromTo("#poster-band", { x: -260 }, { x: 260, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 3 * B);
+      tl.fromTo("#poster-band", { x: -300 }, { x: 300, duration: 0.42, ease: "power2.inOut", immediateRender: false }, 3 * B);
       tl.set("#poster-band", { opacity: 0 }, 3 * B + 0.42);
       // the strikes, left to right in 0.15 s, on the felt-marker sounds
       ROT.forEach((r, k) => {
@@ -111,6 +130,8 @@
       function scene(t) {
         const u = t - T_STAMP, k = u > 0 && u < 0.3 ? Math.exp(-u * 14) : 0;
         shake.style.transform = `translate(${(5 * k * Math.sin(u * 2 * Math.PI * 22)).toFixed(2)}px,${(4 * k * Math.cos(u * 2 * Math.PI * 17)).toFixed(2)}px)`;
+        bag.style.transform = `scale(${BS})`;
+        spinBlades(spins, theta(t), omega(t));
       }
       function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t, 14 * (1 - EZ.o2(seg(t, 0, 0.25)))); }
       const P = { t: 0 };

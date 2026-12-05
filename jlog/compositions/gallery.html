@@ -6,12 +6,16 @@
     .gallery-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
     #gallery-box { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .gallery-it { position: absolute; }
-    .gallery-v { position: absolute; left: 480px; top: 180px; width: 960px; height: 720px; }
-    .gallery-v video { position: absolute; left: 0; top: 0; width: 960px; height: 720px; object-fit: cover; }
+    .gallery-pair { left: 0; top: 0; width: 1920px; height: 1080px; }
+    .gallery-ph, .gallery-p3 { position: absolute; top: 180px; width: 478px; height: 720px; overflow: hidden; background: #0d0e10; }
+    .gallery-ph { left: 480px; }
+    .gallery-p3 { left: 962px; }
+    .gallery-ph img, .gallery-ph video { position: absolute; left: 0; top: 0; width: 478px; height: 720px; object-fit: cover; display: block; }
+    .gallery-p3 .b3d { left: -322px; top: -157.5px; }
     .gallery-arrow { position: absolute; top: 494px; width: 92px; height: 92px; border-radius: 50%; background: #f4f5f7; display: grid; place-items: center;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
     #gallery-dots i { position: absolute; top: 950px; height: 12px; border-radius: 6px; }
-    #gallery-side { left: 340px; top: 220px; height: 640px; }
+    #gallery-side { left: -7.5px; top: 22.5px; }
     .gallery-slam { left: 890px; top: 272px; font-size: 112px; }
     #gallery-sb { color: #1f50d0; filter: blur(5px); opacity: 0; }
     #gallery-sp { color: #86147a; filter: blur(8px); opacity: 0; }
@@ -39,21 +43,22 @@
           <rect id="gallery-fill" x="480" y="180" width="960" height="720" rx="64" fill="url(#gallery-card)" opacity="0" />
         </svg>
         <div id="gallery-box">
-          <img class="bag gallery-it" id="gallery-i0" src="assets/bag/bag-close.png" style="left: 580px; top: 252.35px; width: 760px" alt="Engine Bag, close-up on the turbine" />
-          <img class="bag gallery-it" id="gallery-i1" src="assets/bag/bag-lift.png" style="left: 613.05px; top: 240px; height: 600px" alt="Engine Bag, the leather lifted" />
-          <img class="bag gallery-it" id="gallery-i2" src="assets/bag/bag-star.png" style="left: 665.55px; top: 240px; height: 600px" alt="Engine Bag on the star" />
-          <img class="bag gallery-it" id="gallery-i3" src="assets/bag/bag-face.png" style="left: 636.6px; top: 240px; height: 600px" alt="Engine Bag, the turbine face" />
-          <img class="bag gallery-it" id="gallery-i4" src="assets/bag/bag-skyline.png" style="left: 580px; top: 246.2px; width: 760px" alt="Engine Bag held up against the skyline" />
-          <img class="bag gallery-it" id="gallery-i5" src="assets/bag/bag-side.png" style="left: 745.85px; top: 240px; height: 600px" alt="Engine Bag from the side" />
-          <img class="bag gallery-it" id="gallery-i6" src="assets/bag/bag-carry.png" style="left: 721.45px; top: 240px; height: 600px" alt="Engine Bag carried" />
-          <img class="bag gallery-it" id="gallery-i7" src="assets/bag/bag-day.png" style="left: 659.25px; top: 240px; height: 600px" alt="Engine Bag from the front" />
-          <!-- the night in Washington: one clip per beat -->
-          <div class="gallery-v" id="gallery-i8"><video id="gallery-n0" class="clip" src="assets/footage/night-turbine.mp4" data-start="4.5714" data-duration="0.5715" data-media-start="0.2" data-track-index="3" muted playsinline></video></div>
-          <div class="gallery-v" id="gallery-i9"><video id="gallery-n1" class="clip" src="assets/footage/night-spin.mp4" data-start="5.1429" data-duration="0.5714" data-media-start="0.6" data-track-index="3" muted playsinline></video></div>
-          <div class="gallery-v" id="gallery-i10"><video id="gallery-n2" class="clip" src="assets/footage/night-tag.mp4" data-start="5.7143" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline></video></div>
-          <div class="gallery-v" id="gallery-i11"><video id="gallery-n3" class="clip" src="assets/footage/night-ground.mp4" data-start="6.2857" data-duration="0.5715" data-media-start="0.15" data-track-index="3" muted playsinline></video></div>
+          <!-- the scroll, one slide per beat: first the whole 3D bag, then on every slide a model in JLOG clothes with the bag
+               (left) and a part of the 3D bag (right); from slide 8 the blades turn and the models move (Place Vendome) -->
+          <div class="b3d gallery-it" id="gallery-i0" style="left: 399px; top: 22.5px"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag" /></div>
+          <div class="gallery-it gallery-pair" id="gallery-i1"><div class="gallery-ph"><img src="assets/models/m1-site-girl.jpg" alt="a model in the JLOG FLY GIRL top, kneeling with the Engine Bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i2"><div class="gallery-ph"><img src="assets/models/m2-paris-girl.jpg" alt="a model in the JLOG FLY GIRL top, walking in Paris with the bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the cone" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i3"><div class="gallery-ph"><img src="assets/models/m3-site-hoodie.jpg" alt="a model in the blue JLOG hoodie, the bag on his shoulder" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the handles and clasps" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i4"><div class="gallery-ph"><img src="assets/models/m4-expo-girl.jpg" alt="a model in the JLOG FLY GIRL top holding the bag up at the exhibition" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the chrome lip" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i5"><div class="gallery-ph"><img src="assets/models/m5-paris-back.jpg" alt="a model in the blue JLOG top seen from the back, the bag in hand" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the lip and the turbine" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i6"><div class="gallery-ph"><img src="assets/models/m6-site-curls.jpg" alt="a model in the JLOG FLY GIRL top kneeling by the bag" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, tilted" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i7"><div class="gallery-ph"><img src="assets/models/m7-uniform-night.jpg" alt="a model in a pilot uniform opening the bag at night" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the lip and the blades" /></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i8"><div class="gallery-ph"><video id="gallery-v8" class="clip" src="assets/models/v8-vendome-far.mp4" data-start="4.5714" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="a model in the blue JLOG top swinging off a lamp post, Place Vendome"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i9"><div class="gallery-ph"><video id="gallery-v9" class="clip" src="assets/models/v9-vendome-lean.mp4" data-start="5.1429" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="the model leaning off the lamp post, the bag in his hand"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i10"><div class="gallery-ph"><img src="assets/models/m10-miami-print.jpg" alt="a model in the JLOG jacket with its printed back, the bag on his shoulder, Miami" /></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the cone, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
+          <div class="gallery-it gallery-pair" id="gallery-i11"><div class="gallery-ph"><video id="gallery-v11" class="clip" src="assets/models/v11-vendome-hang.mp4" data-start="6.2857" data-duration="0.5714" data-media-start="0" data-track-index="3" muted playsinline aria-label="the model hanging from the lamp post with the bag"></video></div><div class="gallery-p3"><div class="b3d"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag, blades turning" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div></div></div>
           <!-- the card -->
-          <img class="bag abs" id="gallery-side" src="assets/bag/bag-side.png" alt="Engine Bag from the side" />
+          <div class="b3d" id="gallery-side"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the 3D render" /></div>
           <div class="slam gallery-slam" id="gallery-sp" aria-hidden="true">ENGINE BAG</div>
           <div class="slam gallery-slam" id="gallery-sb" aria-hidden="true">ENGINE BAG</div>
           <div class="slam gallery-slam" id="gallery-slam">ENGINE BAG</div>
@@ -87,8 +92,9 @@
   <script>
     (() => {
       // 4 + 5 + 6. THE VIEWS, THE NIGHT, THE CARD (9.85 - 18.99 s, bars 4-7), one scene so the frame persists.
-      // The close-up lands in a rounded frame whose chrome edge draws itself. On every beat the › arrow presses and the next
-      // real view slides in from the right (8 photos, then the 4 night clips from Washington). Then the frame widens into a
+      // The 3D bag lands in a rounded frame whose chrome edge draws itself. On every beat the › arrow presses and the next
+      // slide comes in from the right: a model in JLOG clothes with the bag beside a part of the 3D bag, both pushing in
+      // through the beat (7 photos, then the blades turn faster and faster while the models move). Then the frame widens into a
       // black card with a lit edge: the side view, ENGINE BAG, the sentence, two buttons; CHOOSE YOUR CITY presses on the
       // beat with a two-frame white flash, and the whole card whips left into the world tour.
       const ID = "gallery", D = 9.1428, B = 60 / 105;
@@ -132,6 +138,16 @@
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
       }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
+      }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
       function placeWorld(c) {
@@ -140,6 +156,15 @@
       // ---- end engine
       const N = 12, T_MORPH = 11.5 * B, T_CARD = 12 * B;
       const items = Array.from({ length: N }, (_, k) => $("i" + k));
+      // the 3D part of each slide: scale of the render, the point of the render held at the centre of its panel, tilt;
+      // slide 0 is the whole bag in the whole frame, the others sit in the right panel beside a model. Both push 6 % over the beat
+      const VIEW = [[0.62, 561, 517.5, 0], [0.95, 300, 705, 0], [2.1, 390, 690, 0], [1.05, 600, 230, 0], [1.9, 330, 420, 0], [1.0, 440, 560, 0],
+        [0.4, 561, 517.5, -9], [1.5, 320, 880, 0], [0.95, 300, 705, 0], [1.9, 250, 800, 0], [1.5, 400, 690, 0], [0.4, 561, 517.5, 0]];
+      // the blades turn from slide 8, faster on each beat (deg/s)
+      const OMEGA = { 8: 150, 9: 350, 10: 700, 11: 1000 };
+      const bags = items.map((el, k) => (k === 0 ? el : el.querySelector(".b3d")));
+      const photos = items.map((el) => el.querySelector(".gallery-ph img"));
+      const spins = bags.map((el) => [...el.querySelectorAll(".b3d-spin img")]);
       const box = $("box"), cbf = $("cbf");
       const rects = ["fill", "glow", "edge", "neon"].map((s) => $(s));
       const edge = $("edge"), al = $("al"), ar = $("ar"), dots = [...document.querySelectorAll("#gallery-dots i")];
@@ -228,7 +253,16 @@
         items.forEach((el, k) => {
           const x = itemX(k, t);
           el.style.opacity = x === null ? "0" : "1";
-          el.style.transform = `translateX(${(x || 0).toFixed(1)}px)`;
+          if (x === null) return;
+          const u = seg(t, k * B, (k + 1) * B), [s, fx, fy, r] = VIEW[k], S = s * (1 + 0.06 * u);
+          const view = `translate(${(-(fx - 561) * S).toFixed(1)}px,${(-(fy - 517.5) * S).toFixed(1)}px) rotate(${r}deg) scale(${S.toFixed(4)})`;
+          if (k === 0) el.style.transform = `translateX(${x.toFixed(1)}px) ${view}`;
+          else {
+            el.style.transform = `translateX(${x.toFixed(1)}px)`;
+            bags[k].style.transform = view;
+            if (photos[k]) photos[k].style.transform = `scale(${(1 + 0.06 * u).toFixed(4)})`;
+          }
+          if (OMEGA[k]) spinBlades(spins[k], OMEGA[k] * (t - k * B), OMEGA[k]);
         });
         const bx = contentBlur(t);
         if (bx > 0.4) { cbf.setAttribute("stdDeviation", `${bx.toFixed(1)} 0`); box.style.filter = "url(#gallery-cb)"; }
@@ -242,7 +276,7 @@
         // the card: the side view lands, ENGINE BAG slams with its echoes
         const sx = 220 * (1 - EZ.o4(seg(t, T_CARD, T_CARD + 0.3)));
         side.style.opacity = t < T_CARD ? "0" : "1";
-        side.style.transform = `translateX(${sx.toFixed(1)}px)`;
+        side.style.transform = `translateX(${sx.toFixed(1)}px) scale(0.541)`;
         const T_SLAM = 12.5 * B, slamX = (u) => 200 * (1 - EZ.o4(seg(u, T_SLAM, T_SLAM + 0.3)));
         const on = t >= T_SLAM ? 1 : 0, fade = 1 - seg(t, T_SLAM + 0.3, T_SLAM + 0.5);
         slam.style.opacity = on;

@@ -1,7 +1,9 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
-    #title-bag { left: -330px; top: 70px; height: 980px; }
+    /* the turbine big on the left, cut by the edge; the body fades into the dark before the words */
+    #title-bag { left: -234px; top: -371px; width: 1514.7px; height: 1397.25px;
+      -webkit-mask-image: linear-gradient(90deg, #000 61%, rgba(0, 0, 0, 0) 80%); mask-image: linear-gradient(90deg, #000 61%, rgba(0, 0, 0, 0) 80%); }
     .title-slam { left: 1000px; top: 118px; font-size: 184px; }
     #title-sb { color: #1f50d0; filter: blur(6px); opacity: 0; }
     #title-sp { color: #86147a; filter: blur(10px); opacity: 0; }
@@ -9,13 +11,14 @@
     .title-th { position: absolute; top: 716px; width: 250px; height: 250px; border-radius: 26px; overflow: hidden; display: grid; place-items: center; opacity: 0;
       background: radial-gradient(70% 70% at 50% 45%, #26282c, #0d0e10); box-shadow: 0 0 0 2px #3a3d43, 0 18px 40px rgba(0, 0, 0, 0.5); }
     .title-th img { max-width: 86%; max-height: 86%; }
+    #title-th2 img { position: absolute; max-width: none; max-height: none; left: 17px; top: -128.8px; width: 403.9px; height: 372.6px; }
   </style>
   <div id="root" data-composition-id="title" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
     <svg class="fx" aria-hidden="true"><filter id="title-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="title-mbf" stdDeviation="0 0" /></filter></svg>
     <div class="lens" id="title-lens">
       <div class="spot"></div>
       <div class="world" id="title-world">
-        <img class="bag" id="title-bag" src="assets/bag/bag-close.png" alt="Engine Bag, the turbine in close-up" />
+        <img class="bag" id="title-bag" src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine in close-up" />
       </div>
       <div class="slam title-slam" id="title-sp" aria-hidden="true">ENGINE<br />BAG</div>
       <div class="slam title-slam" id="title-sb" aria-hidden="true">ENGINE<br />BAG</div>
@@ -25,20 +28,20 @@
         <span class="w"><span id="title-w3">an</span></span> <span class="w"><span id="title-w4">airplane</span></span> <span class="w"><span id="title-w5">engine</span></span><br />
         <span class="w"><span id="title-w6">into a</span></span> <span class="w"><span id="title-w7">duffel bag</span></span>
       </div>
-      <div class="title-th" id="title-th1" style="left: 1008px"><img src="assets/bag/bag-skyline.png" alt="Engine Bag held up against the skyline" /></div>
-      <div class="title-th" id="title-th2" style="left: 1282px"><img src="assets/bag/bag-star.png" alt="Engine Bag on the star" /></div>
+      <div class="title-th" id="title-th1" style="left: 1008px"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the whole bag" /></div>
+      <div class="title-th" id="title-th2" style="left: 1282px"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the turbine" /></div>
     </div>
   </div>
   <script>
     (() => {
       // 3. ENGINE BAG (5.27 - 9.85 s, bars 2-3). Whip in from the right: the close-up lands cut by the left edge and
       // ENGINE BAG slams with a blue then plum echo. The sentence writes itself one word group per beat; on the next bar
-      // two thumbnails slide in. A slow push on the turbine (x1 to x1.08), then the lens pulls back into the frame of shot 4.
+      // two thumbnails slide in (the whole bag, the turbine). A slow push on the turbine (x1 to x1.08), then the lens pulls back into the frame of shot 4.
       const ID = "title", D = 4.5714, B = 60 / 105;
       const SEAM_IN = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
       const SEAM_OUT = { type: "zout", dur: 0.28 };
-      // the push keeps the turbine (430, 570) in place on screen
-      const CAM = [[0, 960, 540, 0], [D, 430 + 530 / 1.08, 570 - 30 / 1.08, Math.log(1.08), "lin"]];
+      // the push keeps the cone (300, 560) in place on screen
+      const CAM = [[0, 960, 540, 0], [D, 300 + 660 / 1.08, 560 - 20 / 1.08, Math.log(1.08), "lin"]];
       // ---- engine (same in every scene): eases, keyed paths, lens seams, camera
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
         io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
@@ -75,6 +78,16 @@
         const bu = Math.max(o.bu, extraBlur);
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
       }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }

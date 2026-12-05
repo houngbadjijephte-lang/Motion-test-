@@ -12,11 +12,15 @@
     .tour-ring::after { content: ""; position: absolute; left: 19px; top: 19px; width: 22px; height: 22px; border-radius: 50%; background: #f4f5f7; }
     #tour-vig { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0, rgba(0, 0, 0, 0) 240px),
       radial-gradient(70% 80% at 60% 42%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.88) 100%); }
-    #tour-bag { left: 452px; top: 470px; height: 510px; }
     #tour-head { left: 120px; top: 84px; font-size: 62px; }
     #tour-sub { left: 124px; top: 166px; font-size: 28px; }
     #tour-pills { position: absolute; left: 1250px; top: 186px; width: 0; height: 0; }
     #tour-pills .pill { left: 0; top: 0; opacity: 0; font-size: 30px; }
+    /* the models' photo, on the cities where it was shot: pinned to the map beside the city, above the vignette */
+    #tour-cards { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .tour-card { position: absolute; left: 0; top: 0; width: 300px; height: 400px; border-radius: 22px; overflow: hidden; opacity: 0; transform-origin: 0 0;
+      box-shadow: 0 0 0 2px #dcdfe3, 0 24px 50px rgba(0, 0, 0, 0.6); }
+    .tour-card img { display: block; width: 300px; height: 400px; }
     #tour-ticket { left: 1250px; top: 958px; font-size: 28px; }
   </style>
   <div id="root" data-composition-id="tour" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
@@ -37,22 +41,18 @@
             <path class="pre" d="M1487.1,768.4 Q1460.9,788.0 1410.6,835.1" />
             <path class="pre" d="M1410.6,835.1 Q1449.7,875.2 1454.3,931.0" />
             <path class="pre" d="M1454.3,931.0 Q1828.4,623.1 2312.9,624.3" />
-            <path class="pre" d="M2312.9,624.3 Q2411.2,880.5 2323.6,1140.5" />
-            <path class="pre" d="M2323.6,1140.5 Q2318.9,1139.5 2313.6,1142.0" />
+            <path class="pre" d="M2312.9,624.3 Q2406.4,883.0 2313.6,1142.0" />
             <path class="pre" d="M2313.6,1142.0 Q2282.1,1135.3 2246.8,1152.6" />
-            <path class="pre" d="M2246.8,1152.6 Q2266.2,1144.2 2286.5,1150.1" />
-            <path class="pre" d="M2286.5,1150.1 Q2882.4,730.0 3609.3,786.2" />
+            <path class="pre" d="M2246.8,1152.6 Q2862.1,724.1 3609.3,786.2" />
             <path class="leg" id="tour-l0" pathLength="1" d="M1462.8,702.8 Q1488.1,678.4 1523.2,675.8" />
             <path class="leg" id="tour-l1" pathLength="1" d="M1523.2,675.8 Q1533.2,709.1 1518.6,744.1" />
             <path class="leg" id="tour-l2" pathLength="1" d="M1518.6,744.1 Q1507.2,750.6 1487.1,768.4" />
             <path class="leg" id="tour-l3" pathLength="1" d="M1487.1,768.4 Q1460.9,788.0 1410.6,835.1" />
             <path class="leg" id="tour-l4" pathLength="1" d="M1410.6,835.1 Q1449.7,875.2 1454.3,931.0" />
             <path class="leg" id="tour-l5" pathLength="1" d="M1454.3,931.0 Q1828.4,623.1 2312.9,624.3" />
-            <path class="leg" id="tour-l6" pathLength="1" d="M2312.9,624.3 Q2411.2,880.5 2323.6,1140.5" />
-            <path class="leg" id="tour-l7" pathLength="1" d="M2323.6,1140.5 Q2318.9,1139.5 2313.6,1142.0" />
-            <path class="leg" id="tour-l8" pathLength="1" d="M2313.6,1142.0 Q2282.1,1135.3 2246.8,1152.6" />
-            <path class="leg" id="tour-l9" pathLength="1" d="M2246.8,1152.6 Q2266.2,1144.2 2286.5,1150.1" />
-            <path class="leg" id="tour-l10" pathLength="1" d="M2286.5,1150.1 Q2882.4,730.0 3609.3,786.2" />
+            <path class="leg" id="tour-l6" pathLength="1" d="M2312.9,624.3 Q2406.4,883.0 2313.6,1142.0" />
+            <path class="leg" id="tour-l7" pathLength="1" d="M2313.6,1142.0 Q2282.1,1135.3 2246.8,1152.6" />
+            <path class="leg" id="tour-l8" pathLength="1" d="M2246.8,1152.6 Q2862.1,724.1 3609.3,786.2" />
           </svg>
           <i class="tour-dot" id="tour-c0" style="left: 1462.8px; top: 702.8px"></i><span class="tour-ring" id="tour-r0" style="left: 1462.8px; top: 702.8px"></span>
           <i class="tour-dot" id="tour-c1" style="left: 1523.2px; top: 675.8px"></i><span class="tour-ring" id="tour-r1" style="left: 1523.2px; top: 675.8px"></span>
@@ -61,17 +61,20 @@
           <i class="tour-dot" id="tour-c4" style="left: 1410.6px; top: 835.1px"></i><span class="tour-ring" id="tour-r4" style="left: 1410.6px; top: 835.1px"></span>
           <i class="tour-dot" id="tour-c5" style="left: 1454.3px; top: 931px"></i><span class="tour-ring" id="tour-r5" style="left: 1454.3px; top: 931px"></span>
           <i class="tour-dot" id="tour-c6" style="left: 2312.9px; top: 624.3px"></i><span class="tour-ring" id="tour-r6" style="left: 2312.9px; top: 624.3px"></span>
-          <i class="tour-dot" id="tour-c7" style="left: 2323.6px; top: 1140.5px"></i><span class="tour-ring" id="tour-r7" style="left: 2323.6px; top: 1140.5px"></span>
-          <i class="tour-dot" id="tour-c8" style="left: 2313.6px; top: 1142px"></i><span class="tour-ring" id="tour-r8" style="left: 2313.6px; top: 1142px"></span>
-          <i class="tour-dot" id="tour-c9" style="left: 2246.8px; top: 1152.6px"></i><span class="tour-ring" id="tour-r9" style="left: 2246.8px; top: 1152.6px"></span>
-          <i class="tour-dot" id="tour-c10" style="left: 2286.5px; top: 1150.1px"></i><span class="tour-ring" id="tour-r10" style="left: 2286.5px; top: 1150.1px"></span>
-          <i class="tour-dot" id="tour-c11" style="left: 3609.3px; top: 786.2px"></i><span class="tour-ring" id="tour-r11" style="left: 3609.3px; top: 786.2px"></span>
+          <i class="tour-dot" id="tour-c7" style="left: 2313.6px; top: 1142px"></i><span class="tour-ring" id="tour-r7" style="left: 2313.6px; top: 1142px"></span>
+          <i class="tour-dot" id="tour-c8" style="left: 2246.8px; top: 1152.6px"></i><span class="tour-ring" id="tour-r8" style="left: 2246.8px; top: 1152.6px"></span>
+          <i class="tour-dot" id="tour-c9" style="left: 3609.3px; top: 786.2px"></i><span class="tour-ring" id="tour-r9" style="left: 3609.3px; top: 786.2px"></span>
         </div>
       </div>
       <div id="tour-vig"></div>
-      <img class="bag" id="tour-bag" src="assets/bag/bag-skyline.png" alt="Engine Bag held up, flying the route" />
+      <div id="tour-cards">
+        <div class="tour-card" id="tour-k3"><img src="assets/models/city-washington.jpg" alt="Two models in JLOG clothes with the Engine Bag in Washington DC" /></div>
+        <div class="tour-card" id="tour-k5"><img src="assets/models/city-miami.jpg" alt="A model in a JLOG jacket with the Engine Bag on a red car in Miami" /></div>
+        <div class="tour-card" id="tour-k6"><img src="assets/models/city-paris.jpg" alt="Two models in JLOG clothes with the Engine Bag, Place Vendome, Paris" /></div>
+      </div>
+      <div class="b3d" id="tour-bag" style="left: 199px; top: 212.5px"><img src="assets/bag3d/bag-3d.png" alt="Engine Bag, the 3D render, flying the route" /><div class="b3d-spin"><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /><img src="assets/bag3d/bag-3d.png" alt="" /></div></div>
       <div class="title" id="tour-head"><span class="w"><span id="tour-h1">Engine</span></span> <span class="w"><span id="tour-h2">Bag</span></span> <span class="w"><span id="tour-h3">World</span></span> <span class="w"><span id="tour-h4">Tour</span></span></div>
-      <div class="small mute" id="tour-sub"><span class="w"><span id="tour-s1">12 cities · 4 continents</span></span></div>
+      <div class="small mute" id="tour-sub"><span class="w"><span id="tour-s1">10 cities · 4 continents</span></span></div>
       <div id="tour-pills">
         <span class="pill dark" id="tour-p0">Toronto</span>
         <span class="pill dark" id="tour-p1">Montréal</span>
@@ -80,21 +83,20 @@
         <span class="pill dark" id="tour-p4">Atlanta</span>
         <span class="pill dark" id="tour-p5">Miami</span>
         <span class="pill dark" id="tour-p6">Paris</span>
-        <span class="pill dark" id="tour-p7">Lagos</span>
-        <span class="pill dark" id="tour-p8">Cotonou</span>
-        <span class="pill dark" id="tour-p9">Abidjan</span>
-        <span class="pill dark" id="tour-p10">Accra</span>
-        <span class="pill dark" id="tour-p11">Seoul</span>
+        <span class="pill dark" id="tour-p7">Cotonou</span>
+        <span class="pill dark" id="tour-p8">Abidjan</span>
+        <span class="pill dark" id="tour-p9">Seoul</span>
       </div>
       <span class="pill fill" id="tour-ticket">Your ticket →</span>
     </div>
   </div>
   <script>
     (() => {
-      // 7. WORLD TOUR (18.99 - 25.85 s, bars 8-10). Whip in: the world in chrome dots. One city per beat in the poster's
-      // order: its dot lights, the blue line joins it to the last one, its name pops in the pill, the ticket glows.
-      // The camera rides the route; two long blurred hops (the Atlantic, then Asia). The bag takes off from the bottom
-      // and banks on every hop. Then everything whips left into the dark.
+      // 7. WORLD TOUR (18.99 - 25.85 s, bars 8-10). Whip in: the world in chrome dots. The ten cities of the poster on
+      // the beats: the dot lights, the blue line joins it to the last one, its name pops in the pill, the ticket glows.
+      // In Washington, Miami and Paris the models' photo from that stop pops beside the city. The camera rides the
+      // route; two long blurred hops (the Atlantic, then Asia). The 3D bag takes off from the bottom, its blades turning
+      // with the speed, and banks on every hop. Then everything whips left into the dark.
       const ID = "tour", D = 6.8572, B = 60 / 105;
       const SEAM_IN = { type: "whip", dir: -1, dist: 1170, dur: 0.26 };
       const SEAM_OUT = { type: "whip", dir: -1, dist: 1170, dur: 0.2858 };
@@ -136,17 +138,28 @@
         if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
         else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
       }
+      // the 3D bag's blades: the copies in a .b3d-spin layer turn about the hub with the disc's aspect, by the angle modulo
+      // the blade spacing (12.8 deg, so a wrap lands blade on blade); spread over one frame of rotation, they average
+      function spinBlades(imgs, theta, omega) {
+        const d = Math.abs(omega) / 30 / imgs.length;
+        imgs.forEach((el, j) => {
+          const a = (((theta - j * d) % 12.8) + 12.8) % 12.8;
+          el.style.opacity = (1 / (j + 1)).toFixed(4);
+          el.style.transform = `scale(0.8,1) rotate(${a.toFixed(3)}deg) scale(1.25,1)`;
+        });
+      }
       // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
       function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
       function placeWorld(c) {
         if (world) world.style.transform = `translate(960px,540px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
       }
       // ---- end engine
-      // the twelve cities in map pixels (assets/tour/map.json); one per beat from the cut
+      // the ten cities in map pixels (assets/tour/map.json), on the beats from the cut; the long hops take longer:
+      // Paris lands on beat 7 after a 0.8 s crossing, Seoul on beat 10
       const C = [[1462.8, 702.8], [1523.2, 675.8], [1518.6, 744.1], [1487.1, 768.4], [1410.6, 835.1], [1454.3, 931],
-        [2312.9, 624.3], [2323.6, 1140.5], [2313.6, 1142], [2246.8, 1152.6], [2286.5, 1150.1], [3609.3, 786.2]];
-      const TI = C.map((_, i) => i * B);
-      const HOP = C.map((_, i) => (i === 6 || i === 11 ? 0.4 : 0.3)); // the hop that arrives on city i
+        [2312.9, 624.3], [2313.6, 1142], [2246.8, 1152.6], [3609.3, 786.2]];
+      const TI = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10].map((k) => k * B);
+      const HOP = C.map((_, i) => (i === 6 ? 0.8 : i === 9 ? 0.45 : 0.3)); // the hop that arrives on city i
       const ROWS = [[0, ...C[0]]];
       for (let i = 1; i < C.length; i++) ROWS.push([TI[i] - HOP[i], ...C[i - 1]], [TI[i], ...C[i], "io3"]);
       const posAt = (t) => path(ROWS, t, 2);
@@ -158,7 +171,14 @@
       const legs = C.slice(1).map((_, i) => $("l" + i));
       const dots = C.map((_, i) => $("c" + i)), rings = C.map((_, i) => $("r" + i)), pills = C.map((_, i) => $("p" + i));
       const cam = $("cam"), cbf = $("cbf"), bag = $("bag"), ticket = $("ticket");
-      const active = (t) => Math.max(0, Math.min(C.length - 1, Math.floor((t + 1e-6) / B)));
+      const active = (t) => { let a = 0; TI.forEach((v, i) => { if (t + 1e-6 >= v) a = i; }); return a; };
+      // the blades: a steady turn, plus the distance flown (the hops spin them up)
+      const DIST = C.map((c, i) => (i ? Math.hypot(c[0] - C[i - 1][0], c[1] - C[i - 1][1]) : 0));
+      const flown = (t) => DIST.reduce((sum, d, i) => sum + (i ? d * EZ.io3(seg(t, TI[i] - HOP[i], TI[i])) : 0), 0);
+      const spin = [...bag.querySelectorAll(".b3d-spin img")];
+      // the cities with the models' photo: the card is pinned to the map 60 px right of the city and pops with its ring
+      const CARDS = [3, 5, 6].map((i) => [i, $("k" + i)]);
+      const cards = $("cards");
 
       const tl = gsap.timeline({ paused: true });
       ["#tour-h1", "#tour-h2", "#tour-h3", "#tour-h4"].forEach((el, k) => {
@@ -195,6 +215,15 @@
           pills[i].style.opacity = i === a ? "1" : "0";
           pills[i].style.transform = `translate(-50%,0) scale(${(0.82 + 0.18 * EZ.o3(seg(t, TI[i], TI[i] + 0.22))).toFixed(3)})`;
         });
+        CARDS.forEach(([i, el]) => {
+          const on = t >= TI[i] && t < (TI[i + 1] || D); // carried off by the hop, gone when the next city lands
+          el.style.opacity = on ? "1" : "0";
+          if (!on) return;
+          const pop = 0.7 + 0.3 * EZ.o3(seg(t, TI[i], TI[i] + 0.2));
+          const x = 960 + (C[i][0] + 60 - c[0]) * c[2], y = 540 + (C[i][1] + 20 - c[1]) * c[2];
+          el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(-2deg) scale(${(pop * c[2]).toFixed(4)})`;
+        });
+        cards.style.filter = cam.style.filter;
         const g = 1 - EZ.o2(seg(t, TI[a], TI[a] + 0.45));
         ticket.style.boxShadow = `0 0 ${(12 + 40 * g).toFixed(1)}px rgba(244,245,247,${(0.15 + 0.5 * g).toFixed(3)})`;
         ticket.style.transform = `translate(-50%,0) scale(${(1 + 0.04 * g).toFixed(3)})`;
@@ -202,7 +231,8 @@
         const lift = EZ.o3(seg(t, 0, B));
         const bx = Math.max(-1, Math.min(1, vx / 2500)), by = Math.max(-1, Math.min(1, vy / 2500));
         const rot = -14 + 10 * lift - 7 * bx + 4 * by;
-        bag.style.transform = `translate(${(26 * bx).toFixed(1)}px,${(620 * (1 - lift) - 18 * Math.hypot(bx, by)).toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+        bag.style.transform = `translate(${(26 * bx).toFixed(1)}px,${(620 * (1 - lift) - 18 * Math.hypot(bx, by)).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(-0.4541,0.4541)`;
+        spinBlades(spin, 420 * t + 0.35 * flown(t), 420 + 0.35 * Math.hypot(vx, vy));
       }
       function render(t) { scene(t); lensAt(t); }
       const P = { t: 0 };
