@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f5f4f8; }
+    #phone-t3 { top: 332px; }
+    #phone-t4 { top: 385px; }
+    #phone-t5 { top: 440px; }
+    #phone-strip { position: absolute; left: 0; top: 0; width: 1644px; height: 1216px; }
+    .ph .hi { border-radius: 18px; background: #efeafc; }
+  </style>
+  <div id="root" data-composition-id="phone" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="phone-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="phone-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="phone-lens">
+      <div class="world" id="phone-world">
+        <div class="grid"></div>
+        <div class="ph" id="phone-ph" style="left:980px;top:60px;transform:scale(1.6)">
+          <div id="phone-strip">
+            <div class="scr" style="left:0"><i class="isl"></i><span class="clock">9:41</span><span class="back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#23202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ttl">Envoyer</span><span class="stp">Étape 1 sur 4 · Montant</span><span class="prog"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>
+            <span class="q">Combien envoyez-vous ?</span>
+            <span class="fld" style="top:318px;height:150px"><span class="lab">Vous envoyez</span><span class="amt" id="phone-a1">120&#8239;000</span><span class="cur"><span class="flag" style="width:36px;height:36px;"><svg viewBox="0.5 0 2 2" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="1.2" height="2" fill="#008751"/><rect x="1.2" y="0" width="1.8" height="1" fill="#fcd116"/><rect x="1.2" y="1" width="1.8" height="1" fill="#e8112d"/></svg></span>F</span></span>
+            <span class="rate" style="top:490px">Votre taux : 1 € = 682 F</span>
+            <span class="fld" style="top:540px;height:150px"><span class="lab">Le bénéficiaire reçoit</span><span class="amt grn" id="phone-a2">175,95</span><span class="cur"><span style="width:36px;height:36px;border-radius:50%;background:#1f3a93;color:#fff;display:grid;place-items:center;font-size:22px">€</span>€</span></span>
+            <span class="chip" style="left:34px">50&#8239;000</span><span class="chip" id="phone-chip" style="left:199px">120&#8239;000</span><span class="chip" style="left:364px">250&#8239;000</span>
+            <span class="btn" id="phone-b1">Suivant</span></div>
+            <div class="scr" style="left:548px"><i class="isl"></i><span class="clock">9:41</span><span class="back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#23202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ttl">Envoyer</span><span class="stp">Étape 2 sur 4 · Paiement</span><span class="prog"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+            <span class="q">Comment payez-vous ?</span>
+            <span class="fld" style="top:318px;height:118px"><span class="lab">Pays d’envoi</span><span class="val" style="top:60px;display:flex;align-items:center;gap:14px"><span class="flag" style="width:40px;height:40px;"><svg viewBox="0.5 0 2 2" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="1.2" height="2" fill="#008751"/><rect x="1.2" y="0" width="1.8" height="1" fill="#fcd116"/><rect x="1.2" y="1" width="1.8" height="1" fill="#e8112d"/></svg></span>Bénin</span><span style="right:26px;top:48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#77738a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></span>
+            <span class="tile" id="phone-mtn" style="left:34px"><span class="logo" style="background:#ffcc00;color:#23202f;">MTN</span><span class="tname">MTN MoMo</span></span><span class="tile" style="left:199px"><span class="logo" style="background:#0166b3;color:#fff;">moov</span><span class="tname">Moov Money</span></span><span class="tile" style="left:364px"><span class="logo" style="background:#e9703b;color:#fff;font-size:28px">C</span><span class="tname">Celtiis Cash</span></span>
+            <span class="sect" style="top:648px">VOS INFORMATIONS</span>
+            <span class="fld" id="phone-numf" style="top:692px;height:132px"><span class="lab" id="phone-lab">Votre numéro MTN Mobile Money</span><span class="val" style="top:66px">+229 <span style="color:#d8d5e1">|</span> <span id="phone-num">01 96 22 41 03</span></span><span id="phone-ck" style="right:24px;top:62px"><span class="ck" style="width:44px;height:44px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c7a57" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></span>
+            <span class="fld" style="top:846px;height:118px"><span class="lab">Votre nom complet</span><span class="val" style="top:60px">Awa Konaté</span></span>
+            <span class="rule" style="top:990px"></span>
+            <span class="tot" style="top:1008px"><span>Total à payer</span><b>122&#8239;900 F</b></span>
+            <span class="frais" style="top:1058px">Voir les frais <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6a5ac6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>
+            <span class="btn" id="phone-b2" style="top:1104px">Suivant</span></div>
+            <div class="scr" style="left:1096px"><i class="isl"></i><span class="clock">9:41</span><span class="back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#23202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ttl">Envoyer</span><span class="stp">Étape 3 sur 4 · Bénéficiaire</span><span class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+            <span class="q">À qui envoyez-vous ?</span>
+            <span class="fld" style="top:318px;height:118px"><span class="lab">Pays de réception</span><span class="val" style="top:60px;display:flex;align-items:center;gap:14px"><span class="flag" style="width:40px;height:40px;"><svg viewBox="0.5 0 2 2" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="1" height="2" fill="#0055a4"/><rect x="1" y="0" width="1" height="2" fill="#ffffff"/><rect x="2" y="0" width="1" height="2" fill="#ef4135"/></svg></span>France</span><span style="right:26px;top:48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#77738a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></span>
+            <span class="sect" style="top:470px">BÉNÉFICIAIRE</span>
+            <span class="fld" style="top:514px;height:118px"><span class="lab">Nom complet du receveur</span><span class="val" style="top:60px">Marie Dupont</span></span>
+            <span class="fld" style="top:650px;height:118px"><span class="lab">Adresse e-mail exacte du receveur</span><span class="val" style="top:60px;font-size:32px">marie.dupont@email.com</span><span style="right:24px;top:56px"><span class="ck" style="width:40px;height:40px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0c7a57" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></span>
+            <span class="rule" style="top:850px"></span>
+            <span class="hi" id="phone-hi1" style="left:18px;top:868px;width:512px;height:66px"></span>
+            <span class="hi" id="phone-hi2" style="left:18px;top:932px;width:512px;height:66px"></span>
+            <span class="tot" style="top:880px"><span>Total à payer</span><b>122&#8239;900 F</b></span>
+            <span class="tot" style="top:944px"><span class="vio">Marie reçoit</span><b class="vio">175,95 €</b></span>
+            <span class="frais" style="top:1020px">Voir les frais <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6a5ac6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>
+            <span class="btn" id="phone-b3" style="top:1104px">Suivant</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hl" id="phone-t3"><span class="ln " id="phone-t3a"><span class="w"><span>Vous</span></span> <span class="w"><span>envoyez</span></span></span><span class="ln " id="phone-t3b"><span class="w"><span>120&#8239;000</span></span> <span class="w"><span>F.</span></span></span><span class="ln vio" id="phone-t3c"><span class="w"><span>Marie</span></span> <span class="w"><span>reçoit</span></span></span><span class="ln vio" id="phone-t3d"><span class="w"><span>175,95</span></span> <span class="w"><span>€.</span></span></span></div>
+      <div class="hl" id="phone-t4"><span class="ln " id="phone-t4a"><span class="w"><span>Payez</span></span> <span class="w"><span>avec</span></span></span><span class="ln vio" id="phone-t4b"><span class="w"><span>MTN,</span></span> <span class="w"><span>Moov</span></span></span><span class="ln vio" id="phone-t4c"><span class="w"><span>ou</span></span> <span class="w"><span>Celtiis.</span></span></span></div>
+      <div class="hl" id="phone-t5"><span class="ln " id="phone-t5a"><span class="w"><span>Vous</span></span> <span class="w"><span>voyez</span></span> <span class="w"><span>tout</span></span></span><span class="ln vio" id="phone-t5b"><span class="w"><span>avant</span></span> <span class="w"><span>de</span></span> <span class="w"><span>payer.</span></span></span></div>
+      <div class="cw" id="phone-cw"><svg class="cursor" id="phone-cur" viewBox="0 0 24 24"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 3-5. LE TÉLÉPHONE (5 - 14 s), one continuous shot on the real send flow:
+      // amount (click 120 000, the two amounts count), Suivant, the recul while step 2 pushes step 1 away,
+      // MTN MoMo (click, the number types, the check hatches), Suivant, a roll onto step 3, the totals light,
+      // a slow push to Suivant, the click, the freeze, then the zoom through the button.
+      const ID = "phone", D = 9;   // local time: film time - 5
+      const SEAM_IN = { type: "roll", dur: 0.45 };
+      const SEAM_OUT = { type: "zoom", dur: 0.15, ox: 961, oy: 723 };
+      // a roll inside the shot, from step 2 to step 3 (film 10.55 - 11.3)
+      const MID = [{ at: 6.0, out: { type: "roll", dur: 0.45 }, in: { type: "roll", dur: 0.3 } }];
+      // the phone sits at world (980, 60) at x1.6: world = 980 + 1.6 (12 + px), 60 + 1.6 (12 + py)
+      const CAM = [
+        [0, 1150, 900, 1.15, 0], [0.45, 1150, 990, 1.2, 0, "o3"], [0.8, 1150, 990, 1.2, 0],
+        [1.45, 1150, 800, 1.32, 0, "io2"], [1.5, 1150, 800, 1.32, 0], [2.0, 1150, 987, 1.32, 0, "io2"],
+        [2.45, 1150, 1560, 1.2, 0, "io3"], [2.55, 1150, 1560, 1.2, 0], [3.1, 1250, 1060, 0.9, 0, "io2"], [3.15, 1250, 1060, 0.9, 0],
+        [3.75, 1150, 1060, 1.28, 0, "io3"], [4.25, 1150, 1060, 1.28, 0], [4.85, 1148.5, 1167, 1.28, 0, "io2"], [5.0, 1148.5, 1167, 1.28, 0],
+        [5.45, 1150, 1560, 1.15, 0, "io2"], [6.0, 1150, 1600, 1.15, 0, "i2"],
+        [6.0001, 1030, 1150, 1.094, 0, "lin"], [7.0, 1030.8, 1576.8, 1.094, 0, "o2"], [7.55, 1030.8, 1576.8, 1.094, 0],
+        [8.35, 1437, 1800, 1.5, 0, "io2"], [9.0, 1437, 1800, 1.5, 0]];
+      const PUNCH = [0.75, 4.25];
+      const CUR = [
+        [0, 1500, 1250, "s"], [0.25, 1500, 1250, "s"], [0.7, 1524, 1312, "w", "o3"], [2.0, 1524, 1312, "w"],
+        [2.45, 1683, 1930, "w", "io2"], [3.6, 1683, 1930, "w"], [4.2, 1235, 897, "w", "o3"], [4.9, 1235, 897, "w"],
+        [5.45, 1683, 1930, "w", "io2"], [6.0, 1683, 1930, "w"], [6.0001, 1700, 1250, "s", "lin"], [7.2, 1700, 1250, "s"],
+        [7.95, 1683, 1930, "w", "o3"]];
+
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera, cursor
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x or y, directional blur), roll (rotation + scale), zoom (through a point)
+      function seam(S, u, entering) {
+        const o = { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        if (S.type === "whip") {
+          const d = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          const b = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+          if (S.axis === "x") { o.x = d; o.bx = b; } else { o.y = d; o.by = b; }
+        } else if (S.type === "roll") {
+          if (entering) { const k = 1 - EZ.o3(u); o.r = -14 * k; o.s = 1 - 0.4 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.r = 16 * k; o.s = 1 + 0.2 * k; o.bu = 18 * k; }
+        } else if (S.type === "zoom") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 - 0.2 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 + 3 * k; o.bu = 18 * k; o.ox = S.ox; o.oy = S.oy; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf"), cw = $("cw");
+      function lensAt(t) {
+        let o = null;
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        for (const m of MID) {
+          if (t >= m.at - m.out.dur && t < m.at) o = seam(m.out, cl((t - (m.at - m.out.dur)) / m.out.dur), false);
+          else if (t >= m.at && t < m.at + m.in.dur) o = seam(m.in, cl((t - m.at) / m.in.dur), true);
+        }
+        o = o || { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        lens.style.transformOrigin = `${o.ox}px ${o.oy}px`;
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px) rotate(${o.r.toFixed(3)}deg) scale(${o.s.toFixed(4)})`;
+        if (o.bx > 0.4 || o.by > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} ${o.by.toFixed(1)}`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = o.bu > 0.4 ? `blur(${o.bu.toFixed(1)}px)` : "none";
+      }
+      // punch-in on a click: x1.06 in 0.1 s, back in 0.25 s
+      const punchAt = (t) => PUNCH.reduce((m, p) => { const d = t - p; return d < 0 ? m : d < 0.1 ? m * (1 + 0.06 * EZ.o3(d / 0.1)) : d < 0.35 ? m * (1 + 0.06 * (1 - EZ.io3((d - 0.1) / 0.25))) : m; }, 1);
+      function camAt(t) { const c = path(CAM, t, 4); c[2] *= punchAt(t); return c; }
+      function toScreen(c, x, y) {
+        const a = (c[3] * Math.PI) / 180, dx = (x - c[0]) * c[2], dy = (y - c[1]) * c[2];
+        return [960 + dx * Math.cos(a) - dy * Math.sin(a), 540 + dx * Math.sin(a) + dy * Math.cos(a)];
+      }
+      // cursor rows [t, x, y, "w" world point | "s" screen point, ease]; the tip lands on the point
+      function cursorAt(t, c) {
+        if (!CUR.length) return;
+        const pt = (k) => (k[3] === "w" ? toScreen(c, k[1], k[2]) : [k[1], k[2]]);
+        let p = pt(CUR[0]);
+        if (t > CUR[0][0]) {
+          p = pt(CUR[CUR.length - 1]);
+          for (let i = 1; i < CUR.length; i++) {
+            const a = CUR[i - 1], b = CUR[i];
+            if (t <= b[0]) { const v = EZ[b[4] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)), pa = pt(a), pb = pt(b); p = [pa[0] + (pb[0] - pa[0]) * v, pa[1] + (pb[1] - pa[1]) * v]; break; }
+          }
+        }
+        cw.style.transform = `translate(${(p[0] - 28).toFixed(2)}px,${(p[1] - 14).toFixed(2)}px)`;
+      }
+      function frame(t) {
+        const c = camAt(t);
+        world.style.transform = `translate(960px,540px) rotate(${c[3].toFixed(3)}deg) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+        cursorAt(t, c);
+        lensAt(t);
+      }
+      const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+      // ---- the scene
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(`#${ID}-lens .w > span`, { yPercent: 112 });
+      const rise = (sel, at, st = 0.045) => tl.fromTo(sel, { yPercent: 112 }, { yPercent: 0, duration: 0.32, ease: "power3.out", stagger: st, immediateRender: false }, at);
+      const leave = (sel, at) => tl.to(sel, { yPercent: -112, duration: 0.22, ease: "power2.in", stagger: 0.012 }, at);
+      const pop = (sel, at, from = 0.5) => { gsap.set(sel, { scale: from, opacity: 0 }); tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, at); };
+      const up = (sel, at, dy = 28) => { gsap.set(sel, { y: dy, opacity: 0 }); tl.fromTo(sel, { y: dy, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, at); };
+      const press = (sel, at, s = 0.95) => { tl.to(sel, { scale: s, duration: 0.08, ease: "power2.in" }, at); tl.to(sel, { scale: 1, duration: 0.22, ease: "power2.out" }, at + 0.08); };
+      const click = (at) => { tl.to(`#${ID}-cur`, { scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "21% 10%" }, at); tl.to(`#${ID}-cur`, { scale: 1, duration: 0.22, ease: "power2.out", transformOrigin: "21% 10%" }, at + 0.1); };
+
+      // amount
+      rise("#phone-t3a .w > span, #phone-t3b .w > span", 0.15);
+      click(0.75); press("#phone-chip", 0.75, 0.92);
+      rise("#phone-t3c .w > span, #phone-t3d .w > span", 1.5);
+      tl.to("#phone-t3a, #phone-t3b", { color: "#a9a6b4", duration: 0.3, ease: "power2.out" }, 1.5);
+      click(2.5); press("#phone-b1", 2.5);
+      leave("#phone-t3 .w > span", 2.55);
+      // payment
+      rise("#phone-t4a .w > span", 3.15);
+      rise("#phone-t4b .w > span, #phone-t4c .w > span", 3.9);
+      click(4.25); press("#phone-mtn", 4.25, 0.92);
+      pop("#phone-ck", 4.9, 0.3);
+      click(5.5); press("#phone-b2", 5.5);
+      leave("#phone-t4 .w > span", 5.6);
+      // summary
+      rise("#phone-t5a .w > span", 6.15);
+      rise("#phone-t5b .w > span", 6.8);
+      gsap.set("#phone-hi1, #phone-hi2", { scaleX: 0.6, opacity: 0 });
+      tl.fromTo("#phone-hi1", { scaleX: 0.6, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 7.0);
+      tl.fromTo("#phone-hi2", { scaleX: 0.6, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 7.3);
+      leave("#phone-t5 .w > span", 7.6);
+      click(8.0); press("#phone-b3", 8.0);
+
+      // the screens' own life, as a function of time
+      const a1 = $("a1"), a2 = $("a2"), num = $("num"), strip = $("strip"), chip = $("chip"), mtn = $("mtn"), numf = $("numf"), lab = $("lab");
+      const NUM = "01 96 22 41 03";
+      const thin = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+      function scene(t) {
+        put(a1, thin(Math.round((120000 * EZ.o2(cl((t - 0.8) / 0.5))) / 100) * 100));
+        put(a2, (175.95 * EZ.o2(cl((t - 1.55) / 0.5))).toFixed(2).replace(".", ","));
+        put(num, NUM.slice(0, Math.round(NUM.length * cl((t - 4.3) / 0.55))));
+        chip.classList.toggle("sel", t >= 0.75);
+        mtn.classList.toggle("sel", t >= 4.25);
+        numf.classList.toggle("sel", t >= 4.25);
+        lab.classList.toggle("v", t >= 4.25);
+        // step 2 pushes step 1 to the left (2.9 - 3.3); step 3 is set during the roll's blur
+        const sx = t < 6 ? -548 * EZ.io3(cl((t - 2.9) / 0.4)) : -1096;
+        strip.style.transform = `translateX(${sx.toFixed(2)}px)`;
+      }
+
+      function render(t) { frame(t); scene(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+
+    })();
+  </script>
+</template>

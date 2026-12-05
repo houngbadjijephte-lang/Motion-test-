@@ -1,95 +1,151 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-    #rc-text {
-      position: absolute;
-      left: 192px;
-      top: 290px;
-      width: 720px;
-    }
-    #rc-title {
-      font-size: 130px;
-      color: #ffffff;
-    }
-    #rc-title > div {
-      position: relative;
-      z-index: 0;
-    }
-    #rc-mk-in {
-      color: var(--ink, #23202f);
-    }
-    #rc-sub {
-      margin-top: 40px;
-      max-width: 660px;
-      color: #e9e7ef;
-    }
-    /* The app's real share image (s4-recu.webp, 1290 x 2802) cropped to its white card, shown at 0.6. */
-    #rc-card {
-      position: absolute;
-      left: 964px;
-      top: 104px;
-      width: 757px;
-      height: 872px;
-      border-radius: 40px;
-      overflow: hidden;
-      background-color: #ffffff;
-      background-image: url("assets/app/s4-recu.webp");
-      background-size: 774px 1681.2px;
-      background-position: -8.4px -348px;
-      border: 3px solid var(--ink, #23202f);
-      box-shadow: 12px 14px 0 0 var(--gold, #e3b341), 12px 14px 0 3px #000000;
-    }
-    #rc-badge-patch {
-      position: absolute;
-      left: 492px;
-      top: 58px;
-      width: 236px;
-      height: 56px;
-      background: #ffffff;
-    }
-    #rc-badge {
-      position: absolute;
-      left: 492px;
-      top: 58px;
-      width: 236px;
-      height: 56px;
-      background-image: url("assets/app/s4-recu.webp");
-      background-size: 774px 1681.2px;
-      background-position: -500.4px -406px;
-      transform-origin: 50% 50%;
-      opacity: 0;
-    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f5f4f8; }
+    #receipt-text { top: 380px; }
+    #receipt-sub { top: 608px; }
+    #receipt-rc > * { position: absolute; }
+    .receipt-box { top: 484px; width: 366px; height: 206px; border-radius: 32px; background: #f4f3f8; }
+    .receipt-box > * { position: absolute; left: 32px; white-space: nowrap; }
+    .receipt-box .k { top: 24px; font-size: 44px; font-weight: 500; color: #6f6b80; }
+    .receipt-box .n { top: 80px; font-size: 52px; font-weight: 700; letter-spacing: -0.01em; }
+    .receipt-box .s { top: 140px; font-size: 44px; font-weight: 500; color: #6f6b80; }
+    .receipt-row { left: 64px; right: 64px; display: flex; justify-content: space-between; font-size: 44px; white-space: nowrap; }
+    .receipt-row span { font-weight: 500; color: #6f6b80; }
+    .receipt-row b { font-weight: 700; }
   </style>
-  <div id="root" data-composition-id="receipt" data-width="1920" data-height="1080">
-    <div id="rc-text">
-      <div id="rc-title" class="display">
-        <div><span class="w rc-in">Il</span>&nbsp;<span class="w rc-in">reçoit</span></div>
-        <div class="rc-in"><span class="mk"><i class="mk-band" id="rc-band"></i><span class="mk-in" id="rc-mk-in">des euros.</span></span></div>
+  <div id="root" data-composition-id="receipt" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="receipt-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="receipt-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="receipt-lens">
+      <div class="world" id="receipt-world">
+        <div class="grid"></div>
+        <div class="card" id="receipt-rc" style="left:880px;top:40px;width:940px;height:1000px;border-radius:56px">
+          <span style="position:absolute;left:64px;top:60px;width:92px;height:92px;border-radius:22.08px;background:#6a5ac7;color:#e7ce92;display:grid;place-items:center;font-weight:700;font-size:55.2px;letter-spacing:-0.02em">W</span>
+          <span style="left:180px;top:72px;font-size:56px;font-weight:700;letter-spacing:-0.02em">Wura</span>
+          <span class="pill" id="receipt-ok" style="right:60px;top:70px;padding:12px 28px 14px;background:#e4f4ef;color:#0c7a57;font-size:44px">Transfert réussi</span>
+          <span style="left:64px;top:206px;font-size:44px;font-weight:500;color:#6f6b80">Montant reçu</span>
+          <span id="receipt-amt" style="left:58px;top:250px;font-size:200px;font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap">175,95&nbsp;€</span>
+          <span class="receipt-box" id="receipt-b1" style="left:64px"><span class="k">De</span><span class="n">Awa K.</span><span class="s">Bénin · MTN</span></span><span class="receipt-box" id="receipt-b2" style="left:510px"><span class="k">À</span><span class="n">Marie D.</span><span class="s">France · banque</span></span>
+          <svg id="receipt-ar" style="left:436px;top:560px" width="66" height="56" viewBox="0 0 24 20" fill="none" stroke="#6a5ac7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h15M13 4l6 6-6 6"/></svg>
+          <span id="receipt-dl" style="left:64px;right:64px;top:730px;border-top:3px dashed #e1dee9"></span>
+          <span class="receipt-row" id="receipt-r0" style="top:760px"><span>Date</span><b>24 oct. 2026 · 14:31</b></span><span class="receipt-row" id="receipt-r1" style="top:832px"><span>Référence</span><b>WUR-7AF3E33FE0</b></span><span class="receipt-row" id="receipt-r2" style="top:904px"><span>Taux appliqué</span><b>1 € = 682 F</b></span>
+        </div>
       </div>
-      <div id="rc-sub" class="sub rc-in">Sur son compte bancaire en Europe, sous 24 heures ouvrées.</div>
-    </div>
-    <div id="rc-card" role="img" aria-label="Reçu Wura : 175,95 € reçus, de Awa K. (Bénin · MTN) à Marie D. (France · banque)">
-      <div id="rc-badge-patch"></div>
-      <div id="rc-badge"></div>
+      <div class="hl" id="receipt-text"><span class="ln " id="receipt-l1"><span class="w"><span>C’est</span></span> <span class="w"><span>arrivé.</span></span></span><span class="ln vio" id="receipt-l2"><span class="w"><span>En</span></span> <span class="w"><span>euros.</span></span></span></div>
+      <div class="sub" id="receipt-sub"><span class="w"><span>Sous</span></span> <span class="w"><span>24</span></span> <span class="w"><span>heures</span></span> <span class="w"><span>ouvrées.</span></span></div>
     </div>
   </div>
   <script>
-    // D — PAYOFF on ink. The receipt the app generates arrives (the master stamps the inverse zoom on this
-    // scene: it lands oversized and retracts). « Transfert réussi » stamps in, the line names what happened.
-    const tl = gsap.timeline({ paused: true });
-    gsap.set("#rc-band", { scaleX: 0 });
-    gsap.set("#rc-mk-in", { color: "#ffffff" });
-    tl.fromTo(".rc-in", { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.067, immediateRender: false }, 0.2);
-    tl.to("#rc-band", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 0.75);
-    tl.to("#rc-mk-in", { color: "#23202f", duration: 0.2, ease: "power1.inOut" }, 0.85);
-    // the badge stamps at 0.6 s (shrinks onto the card: same scale sign as the arrival)
-    tl.set("#rc-badge-patch", { opacity: 0 }, 0.6);
-    tl.fromTo("#rc-badge", { opacity: 1, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 0.6);
-    tl.set({}, {}, 4.0);
-    window.__timelines["receipt"] = tl;
+    (() => {
+      // 6. REÇU (14 - 17.5 s). Impact: the receipt comes out of the button, the amount counts in euros,
+      // the details settle while the camera travels down them, then a whip to the right.
+      const ID = "receipt", D = 3.5;   // local time: film time - 14
+      const SEAM_IN = { type: "zoom", dur: 0.5 };
+      const SEAM_OUT = { type: "whip", axis: "x", dir: 1, dur: 0.18, dist: 960 };
+      const MID = [];
+      const CAM = [[0, 960, 540, 1.0, 0], [0.5, 960, 540, 1.0, 0], [1.0, 960, 520, 1.06, 0, "io2"], [2.2, 960, 610, 1.06, 0, "io2"], [3.5, 930, 630, 1.12, 0, "i2"]];
+      const PUNCH = [];
+      const CUR = [];
+
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera, cursor
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x or y, directional blur), roll (rotation + scale), zoom (through a point)
+      function seam(S, u, entering) {
+        const o = { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        if (S.type === "whip") {
+          const d = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          const b = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+          if (S.axis === "x") { o.x = d; o.bx = b; } else { o.y = d; o.by = b; }
+        } else if (S.type === "roll") {
+          if (entering) { const k = 1 - EZ.o3(u); o.r = -14 * k; o.s = 1 - 0.4 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.r = 16 * k; o.s = 1 + 0.2 * k; o.bu = 18 * k; }
+        } else if (S.type === "zoom") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 - 0.2 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 + 3 * k; o.bu = 18 * k; o.ox = S.ox; o.oy = S.oy; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf"), cw = $("cw");
+      function lensAt(t) {
+        let o = null;
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        for (const m of MID) {
+          if (t >= m.at - m.out.dur && t < m.at) o = seam(m.out, cl((t - (m.at - m.out.dur)) / m.out.dur), false);
+          else if (t >= m.at && t < m.at + m.in.dur) o = seam(m.in, cl((t - m.at) / m.in.dur), true);
+        }
+        o = o || { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        lens.style.transformOrigin = `${o.ox}px ${o.oy}px`;
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px) rotate(${o.r.toFixed(3)}deg) scale(${o.s.toFixed(4)})`;
+        if (o.bx > 0.4 || o.by > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} ${o.by.toFixed(1)}`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = o.bu > 0.4 ? `blur(${o.bu.toFixed(1)}px)` : "none";
+      }
+      // punch-in on a click: x1.06 in 0.1 s, back in 0.25 s
+      const punchAt = (t) => PUNCH.reduce((m, p) => { const d = t - p; return d < 0 ? m : d < 0.1 ? m * (1 + 0.06 * EZ.o3(d / 0.1)) : d < 0.35 ? m * (1 + 0.06 * (1 - EZ.io3((d - 0.1) / 0.25))) : m; }, 1);
+      function camAt(t) { const c = path(CAM, t, 4); c[2] *= punchAt(t); return c; }
+      function toScreen(c, x, y) {
+        const a = (c[3] * Math.PI) / 180, dx = (x - c[0]) * c[2], dy = (y - c[1]) * c[2];
+        return [960 + dx * Math.cos(a) - dy * Math.sin(a), 540 + dx * Math.sin(a) + dy * Math.cos(a)];
+      }
+      // cursor rows [t, x, y, "w" world point | "s" screen point, ease]; the tip lands on the point
+      function cursorAt(t, c) {
+        if (!CUR.length) return;
+        const pt = (k) => (k[3] === "w" ? toScreen(c, k[1], k[2]) : [k[1], k[2]]);
+        let p = pt(CUR[0]);
+        if (t > CUR[0][0]) {
+          p = pt(CUR[CUR.length - 1]);
+          for (let i = 1; i < CUR.length; i++) {
+            const a = CUR[i - 1], b = CUR[i];
+            if (t <= b[0]) { const v = EZ[b[4] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)), pa = pt(a), pb = pt(b); p = [pa[0] + (pb[0] - pa[0]) * v, pa[1] + (pb[1] - pa[1]) * v]; break; }
+          }
+        }
+        cw.style.transform = `translate(${(p[0] - 28).toFixed(2)}px,${(p[1] - 14).toFixed(2)}px)`;
+      }
+      function frame(t) {
+        const c = camAt(t);
+        world.style.transform = `translate(960px,540px) rotate(${c[3].toFixed(3)}deg) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+        cursorAt(t, c);
+        lensAt(t);
+      }
+      const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+      // ---- the scene
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(`#${ID}-lens .w > span`, { yPercent: 112 });
+      const rise = (sel, at, st = 0.045) => tl.fromTo(sel, { yPercent: 112 }, { yPercent: 0, duration: 0.32, ease: "power3.out", stagger: st, immediateRender: false }, at);
+      const leave = (sel, at) => tl.to(sel, { yPercent: -112, duration: 0.22, ease: "power2.in", stagger: 0.012 }, at);
+      const pop = (sel, at, from = 0.5) => { gsap.set(sel, { scale: from, opacity: 0 }); tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, at); };
+      const up = (sel, at, dy = 28) => { gsap.set(sel, { y: dy, opacity: 0 }); tl.fromTo(sel, { y: dy, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, at); };
+      const press = (sel, at, s = 0.95) => { tl.to(sel, { scale: s, duration: 0.08, ease: "power2.in" }, at); tl.to(sel, { scale: 1, duration: 0.22, ease: "power2.out" }, at + 0.08); };
+      const click = (at) => { tl.to(`#${ID}-cur`, { scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "21% 10%" }, at); tl.to(`#${ID}-cur`, { scale: 1, duration: 0.22, ease: "power2.out", transformOrigin: "21% 10%" }, at + 0.1); };
+
+      rise("#receipt-l1 .w > span", 0.2);
+      up("#receipt-amt", 0.28, 30);
+      pop("#receipt-ok", 0.35, 0.5);
+      rise("#receipt-l2 .w > span", 0.8);
+      ["#receipt-b1", "#receipt-ar", "#receipt-b2", "#receipt-dl", "#receipt-r0", "#receipt-r1", "#receipt-r2"].forEach((s, i) => up(s, [0.6, 0.7, 0.75, 0.9, 1.0, 1.1, 1.2][i]));
+      rise("#receipt-sub .w > span", 1.4, 0.035);
+      const amt = $("amt");
+      function scene(t) { put(amt, (175.95 * EZ.o2(cl((t - 0.3) / 0.6))).toFixed(2).replace(".", ",") + "\u00a0€"); }
+
+      function render(t) { frame(t); scene(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+
+    })();
   </script>
 </template>

@@ -1,67 +1,66 @@
-# SPEC — Wura « 120 000 F → 175,95 € »
+# SPEC — Wura, 30 s (the film as built)
 
-GOAL:    the viewer knows they can send money from West Africa to a bank account in Europe with the Mobile
-         Money they already have, sees it done in three taps in the real app, and wants to open wura-pay.com.
-OUTPUT:  HyperFrames, 1920 x 1080, 30 fps, H.264 MP4 with the music bed and effects muxed in.
-TIME:    30 s x 30 fps = 900 frames. 120 BPM: 1 beat = 0.5 s = 15 f, 1 bar = 2 s = 60 f.
-         Cuts on beats: 3.0, 5.0, 14.0 (payoff, bar 8 downbeat), 18.0, 21.0, 23.5, 26.5.
+Replaces the first plan (sticker look, Bricolage, struck obstacles). The approved style bible (`bible/index.html`),
+the approved music (`music/`) and the approved storyboard (`storyboard/`, ten frames) are the sources; this file
+says what the compositions do, in numbers.
 
-LOOK:    the site's sticker system, flat, no texture, no glow.
-         GROUND  #FCFCFC (home: hook, app, countries, end card) · VIOLET #6A5AC7 (reveal) · INK #23202F (receipt)
-                 · GOLD #E3B341 (Visa card) · SAGE-DEEP #26413A (Wura Business). The ground hard-cuts on each seam.
-         INK     #23202F every word on light grounds; #FFFFFF on violet / ink / sage-deep.
-         ACCENT  gold-soft #F6DC8B highlighter band behind ONE phrase per shot (site's <mark>), ink text on it.
-         STICKER every object: 3 px ink border, hard offset shadow 8 x 10 px in violet / gold / sage #57B99C
-                 plus a 3 px ink edge (the site's 4x5 + 1.5 px, doubled for film scale), no blur.
-         TYPE    Bricolage Grotesque (site font, variable, assets/fonts) 700, display 140 px, tracking -0.02em,
-                 line-height 1.0, left-aligned at x = 192 (10 %); sub lines 40 px 500 #4D4A5C (#E9E7EF on dark).
-OBJECTS: THE PHONE — ink body radius 72 px, 14 px bezel, violet hard shadow, real app screens from the site
-         (assets/app, 1290 x 2802) shown at 1/3 = 430 x 934 px, phone outer 462 x 966 px, centre x 1380.
-         THE TAP — the house oversized cursor: macOS arrow, 134 px (7cqw, house size), ink #1c1c1c body, white 1.4 px stroke, drop shadow 0 4 6 30 %,
-         enters from off-screen, its click ignites the UI on the same frame.
-         THE RECEIPT — the app's real share image (s4-recu.webp) cropped to its white card.
-         The W MARK — violet tile, gold W, ink border, gold hard shadow (site's .logo-tile / mark).
-MOTION:  enter power4.out / expo.out 0.4–0.5 s; exit power3.in 0.34 s; camera punch-ins power3.inOut 0.5 s to
-         1.7x; app screen change = the app's own slide LEFT 0.35 s power3.inOut; text waterfall 0.067 s per
-         word; strike lines 0.15 s power2.in; count-ups 1.2 s; badge stamp scale 1.4 -> 1 back.out(1.6).
-         Seams stamped from ledger.json: cut-the-curve LEFT (current), inverse zoom (receipt = arrival),
-         UP (end card = conclusion). No idle motion.
-SHOTS:
-  A  f0–90    (0–3)    HOOK on #FCFCFC. « Envoyer de l'argent / vers l'Europe ? » mid-entry at f0. Stickers fall
-                       down a staircase from the right: Banque (0.7) · Agence (0.9) · Trois jours d'attente (1.1).
-                       Ink strikes cut them 1.9 / 2.05 / 2.2, each pill flattens (shadow -> 0). Exit LEFT.
-  B  f90–150  (3–5)    REVEAL on VIOLET. « Avec Wura, / votre Mobile Money / suffit. » white; the gold-soft band
-                       wipes behind « Mobile Money » 3.45–3.85 and the words turn ink. Exit LEFT.
-  C  f150–420 (5–14)   PROOF on #FCFCFC. Phone right, step text left.
-                       5.0 « 1 Entrez le montant » · punch-in on the amount · the cursor clicks the 120 000 chip
-                       at 6.2: chip selected, 120 000 fills digit by digit, 175,95 pops at 6.5 (« Ce que le
-                       bénéficiaire recevra s'affiche immédiatement. »). Click « Suivant » 7.9: the app slides.
-                       8.0 « 2 Payez par Mobile Money » · punch-in on operators · click MTN MoMo 9.0 (selected).
-                       Click « Suivant » 10.2: the beneficiary screen (Marie Dupont, France) slides in.
-                       10.2 « Vous voyez tout / avant de payer. » (band on « avant de payer. ») · punch-in on
-                       « Total à payer 122 900 F / Marie reçoit 175,95 € » · click « Suivant » 13.0, the button
-                       presses; stillness 13.1–13.79. Exit: inverse zoom (pull back) 13.79–14.0.
-  D  f420–540 (14–18)  PAYOFF on INK. The receipt arrives oversized and retracts (inverse zoom, arrival):
-                       « 175,95 € », « Transfert réussi » stamps at 14.6. Left: « Il reçoit / des euros. » (band on
-                       « des euros. ») + « Sur son compte bancaire en Europe, sous 24 heures ouvrées. » Exit LEFT.
-  E  f540–630 (18–21)  « Six pays. / Le Mobile Money que vous avez déjà. » and the six country stickers with their
-                       operators (Bénin MTN · Moov · Celtiis …) cascade in from the right. Exit LEFT.
-  F  f630–705 (21–23.5) GOLD. « Une carte Visa, / rechargée par Mobile Money. » The site's violet virtual card slaps
-                       in (rotate -4°), its balance counts 0,00 $ -> 125,00 $ 21.9–23.1. Exit LEFT.
-  G  f705–795 (23.5–26.5) SAGE-DEEP. « Wura Business » pill, « Vos fournisseurs / payés depuis le franc CFA. »
-                       The site's supplier payment card (Durand Matériaux SAS, 8 450,00 €): « Préparé · Comptabilité »
-                       lands 24.6, « Approuvé · Direction » + the « Approuvé » badge stamp 25.3. Exit UP.
-  H  f795–900 (26.5–30) END on #FCFCFC, enters UP. The W mark rises in, « Wura » wipes in beside it (26.9),
-                       « Envoyez vers l'Europe avec votre Mobile Money. » (27.2), the button « Découvrir
-                       wura-pay.com » lands 27.5; the cursor enters 27.9, clicks 28.5: the button presses and the band
-                       wipes behind « wura-pay.com ». Hold to 30.
-SOUND:   MusicGen bed (afrobeats, marimba, shaker, log drum, 120 BPM), stretched to the grid if needed, fade-out
-         1.5 s under the end card. Whoosh on each cut (3 takes rotated), click on each cursor click, pop on the
-         two badges, riser into the receipt at 14.0. Hits 1 frame after their picture. −14 LUFS, true peak ≤ −1 dBTP.
-BANNED:  dark void with small floating things; glow, particles, mesh gradients, glass cards; everything centred
-         outside the end card; fade-and-slide-up entrances; titles that drift after landing; HUD labels;
-         three cards in a row; the logo docked in a corner; invented UI (every screen is the real app or a
-         site component); idle loops; crossfades; bounce/elastic eases; any claim not on wura-pay.com.
-QA:      f0 hook readable; f60 three stickers struck; f110 band behind « Mobile Money »; f190 amount filled;
-         f275 MTN selected; f360 totals punch-in; f400 stillness; f440 receipt landed; f600 six countries;
-         f680 balance counting; f770 « Approuvé »; f860 button pressed; f899 final hold.
+GOAL:    the viewer understands they can send money from West Africa to Europe with the Mobile Money they already
+         have, sees one real transfer done in the app (120 000 F → 175,95 €), sees the rest of the product
+         (six countries, the Visa card, Wura Business) and is invited to wura-pay.com and to the app stores.
+OUTPUT:  HyperFrames, 1920 x 1080, 30 fps, H.264 MP4, the music (assets/music.wav, every effect already in it).
+TIME:    30 s, 120 BPM. Cuts at 2.5 · 5.0 · 14.0 · 17.5 · 20.5 · 23.5 · 26.5 s (all on the frame grid).
+         The phone is one continuous shot from 5 to 14 s (its two inner changes are a slide and a roll).
+
+LOOK:    ground #F5F4F8 with a 30 px dot grid (#D8D5E1) that moves with the camera; ink #23202F; violet #6A5AC7;
+         gray #A9A6B4 for a spent line; green #0C7A57 for success. Inter Display 500/600/700 ("Wura Display").
+         Phrases 96 px (80 px for the promise, 92 px for Business), left at x 120 or centred; sub lines 44 px.
+         Nothing on screen under 44 px except inside the phone, which is filmed at x1.6 to x1.5.
+CAMERA:  each scene = a lens (carries the seams) holding a world (carries the camera). The camera is a pure
+         function of time (keyed rows: centre, zoom, roll), phrases stay in screen space above it.
+SEAMS:   whip x/y (power4 in/out, 960 / 1170 px, directional blur 40 px) · roll (out: +16°, x1.2, blur 18;
+         in: −14° → 0, x0.6 → 1) · zoom through a point (out: x1 → x4 in 0.15–0.35 s; in: x0.8 → 1 in 0.5 s).
+         2.5 whip ← · 5.0 roll · 14.0 zoom through « Suivant » · 17.5 whip → · 20.5 zoom through Côte d'Ivoire ·
+         23.5 whip ← · 26.5 whip ↑. Verified by the seam gate (ledger.json): 0 fail.
+MOTION:  words rise out of a mask, 0.32 s power3.out, 0.045 s per word; leave upward 0.22 s power2.in.
+         Pops back.out(1.7) 0.34 s. Click: cursor x0.84 in 0.1 s, back in 0.22 s, pivot on the tip; the target
+         presses x0.95 on the same frame; a punch-in x1.06 on the big clicks. Counters ease out over 0.5–0.6 s.
+         No idle loops, no crossfades, no bounce or elastic.
+CURSOR:  134 px macOS arrow, ink body, white stroke; enters from below, rides the world between clicks.
+
+SHOTS (film time):
+  1  0–2.5    OUVERTURE. The W tile fills the frame at x6, −14°, and pulls back to x1 by 1.2 s while it straightens.
+              « Voici » (0.6) and « Wura » (0.67, violet) rise on each side. Slow push to x1.09. Whip ←.
+  2  2.5–5    PROMESSE. « Envoyez de l'Afrique vers l'Europe » (2.6) / « avec votre Mobile Money. » (3.2, violet).
+              Six flags hatch every 0.25 s from 3.0 (Bénin, Côte d'Ivoire, Sénégal, Togo, Burkina Faso, Mali),
+              their name rising under each. The camera travels and pushes x1 → x1.1. Roll.
+  3  5–8      MONTANT (phone, step 1). « Vous envoyez / 120 000 F. » (5.15). Click 120 000 at 5.75: the chip turns
+              violet, the amount counts to 120 000 (5.8–6.3). « Marie reçoit / 175,95 €. » (6.5, violet), the
+              first two lines gray; 175,95 counts in green (6.55–7.05). Click « Suivant » 7.5, the camera pulls back.
+  4  8–11     PAIEMENT (step 2 pushes step 1 to the left, 7.9–8.3). « Payez avec » (8.15) / « MTN, Moov / ou
+              Celtiis. » (8.9). Click MTN MoMo 9.25: violet ring, the number field selects, +229 01 96 22 41 03
+              types (9.3–9.85), the check hatches 9.9. Click « Suivant » 10.5, roll inside the shot.
+  5  11–14    RÉCAPITULATIF (step 3). « Vous voyez tout / avant de payer. » (11.15 / 11.8). The camera travels to the
+              totals; « Total à payer 122 900 F » and « Marie reçoit 175,95 € » light at 12.0 and 12.3. Push to
+              « Suivant » (12.55–13.35), click 13.0, freeze 13.35–13.85, zoom through the button.
+  6  14–17.5  REÇU. The receipt lands; « C'est arrivé. » (14.2) / « En euros. » (14.8); « Transfert réussi » 14.35;
+              175,95 € counts at 200 px (14.3–14.9); De Awa K. → À Marie D., date, reference, rate settle 14.6–15.2;
+              « Sous 24 heures ouvrées. » 15.4. The camera travels down the receipt. Whip →.
+  7  17.5–20.5 PAYS. « Six pays. » (17.6, then gray) / « Tous vos opérateurs. » (18.3). Six cards fall one per beat
+              from 17.8, each with its flag and operators (from the site). Push on Côte d'Ivoire, zoom through it.
+  8  20.5–23.5 CARTE. The Visa card arrives tilted −8° and straightens; « Une carte Visa, / rechargée par Mobile
+              Money. »; the balance counts 0,00 → 125,00 $ (21.3–21.9); « Recharge par Mobile Money » and « Gel en
+              un geste » hatch 21.5; click « Gel en un geste » 22.5: it turns violet, the card frosts, « Carte
+              gelée » lands on its edge. Camera roll +9°, whip ←.
+  9  23.5–26.5 BUSINESS. « Nouveau · Wura Business », « Vos fournisseurs, / payés depuis / le franc CFA. »; the
+              supplier payment (Durand Matériaux SAS) counts to 8 450,00 € (24.0–24.5), 5 542 837 F CFA at the
+              fixed rate 655,957; « Préparé · Comptabilité » 24.8; « En attente · Direction » until the click at
+              25.5 turns it into « Approuvé · Direction » with the « Approuvé » badge. Roll −6°, whip ↑.
+  10 26.5–30  FIN. The whip carries the W up into place; « Wura » rises (26.8); « Découvrir wura-pay.com » (27.3);
+              the cursor clicks it at 28.0 (final chord); « Télécharger l'app », App Store (28.3) and Google Play
+              (28.45) badges with their logos; the cursor leaves 28.6–29.2; slow push to x1.09, hold to 30.
+
+SOUND:   the approved score (music/compose.py, −14 LUFS): pops, clicks, ticks, whooshes, the riser into the
+         freeze, 0.12 s of silence before the impact at 14.0, the final chord on the CTA click at 28.0.
+BANNED:  invented numbers (every figure comes from wura-pay.com and the app); « pas besoin de l'IBAN du receveur »;
+         idle loops; crossfades; fade-in-place cursor; bounce/elastic; text under 44 px outside the phone.
+QA:      check: 0 error. Seam gate: 0 fail (2 speed-match warnings on the zoom-throughs, kept: see REVIEW.md).

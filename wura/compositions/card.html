@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f5f4f8; }
+    #card-text { top: 64px; }
+    #card-vc > span { position: absolute; }
+    #card-gelw { position: absolute; left: 1370px; top: 560px; }
+    #card-gelw .pill { padding: 18px 34px 20px; font-size: 44px; }
+    #card-gelon { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="card" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="card-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="card-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="card-lens">
+      <div class="world" id="card-world">
+        <div class="grid"></div>
+        <div id="card-vc" style="position:absolute;left:560px;top:350px;width:800px;height:504px;border-radius:44px;color:#fff;background:linear-gradient(135deg,#6a5ac7,#4a3fa0 60%,#2c2560);box-shadow:0 40px 80px rgba(44,37,96,.28),0 6px 16px rgba(44,37,96,.18)">
+          <span style="left:56px;top:46px;font-size:56px;font-weight:700;letter-spacing:-0.02em">Wura</span>
+          <span class="pill" style="right:48px;top:44px;padding:6px 24px 8px;background:rgba(255,255,255,.92);color:#3d3380;font-size:44px">Virtuelle</span>
+          <span style="left:56px;top:214px;font-size:52px;font-weight:500;letter-spacing:0.12em;white-space:nowrap">•••• •••• •••• 4821</span>
+          <span style="left:56px;top:322px;font-size:44px;font-weight:500;opacity:.85">Solde</span>
+          <span id="card-bal" style="left:54px;top:372px;font-size:96px;font-weight:700;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap">125,00&nbsp;$</span>
+          <span style="right:56px;top:392px;font-size:76px;font-weight:700;font-style:italic;color:#e3b341;letter-spacing:-0.01em">VISA</span>
+          <span id="card-frost" style="inset:0;border-radius:44px;background:linear-gradient(135deg,rgba(225,235,255,.34),rgba(200,214,245,.16) 55%,rgba(225,235,255,.30));box-shadow:inset 0 0 0 5px rgba(235,242,255,.55)"></span>
+        </div>
+        <span class="pill" id="card-rech" style="position:absolute;left:630px;top:900px;padding:18px 34px 20px;background:#fff;box-shadow:0 0 0 2px #ece9f2,0 14px 34px rgba(35,32,47,.10);font-size:44px"><i style="width:22px;height:22px;border-radius:50%;background:#57b99c"></i>Recharge par Mobile Money</span>
+        <div id="card-gelw">
+          <span class="pill" style="background:#fff;color:#23202f;box-shadow:0 0 0 2px #ece9f2,0 14px 34px rgba(35,32,47,.10)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6a5ac7" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Gel en un geste</span>
+          <span class="pill" id="card-gelon" style="background:#6a5ac7;color:#fff;box-shadow:0 14px 34px rgba(106,90,199,.30)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Gel en un geste</span>
+        </div>
+        <span class="pill" id="card-gelee" style="position:absolute;left:818.5px;top:314px;padding:10px 26px 12px;background:#efeafc;color:#6a5ac6;font-size:44px;box-shadow:0 10px 24px rgba(35,32,47,.12)">Carte gelée</span>
+      </div>
+      <div class="hl c" id="card-text"><span class="ln " id="card-l1"><span class="w"><span>Une</span></span> <span class="w"><span>carte</span></span> <span class="w"><span>Visa,</span></span></span><span class="ln vio" id="card-l2"><span class="w"><span>rechargée</span></span> <span class="w"><span>par</span></span> <span class="w"><span>Mobile</span></span> <span class="w"><span>Money.</span></span></span></div>
+      <div class="cw" id="card-cw"><svg class="cursor" id="card-cur" viewBox="0 0 24 24"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 8. CARTE (20.5 - 23.5 s). The Visa card arrives in the zoom, tilted, and straightens; the balance counts,
+      // the two features hatch, a click on « Gel en un geste » frosts the card, then a roll and a whip to the left.
+      const ID = "card", D = 3;   // local time: film time - 20.5
+      const SEAM_IN = { type: "zoom", dur: 0.5 };
+      const SEAM_OUT = { type: "whip", axis: "x", dir: -1, dur: 0.18, dist: 960 };
+      const MID = [];
+      const CAM = [[0, 960, 560, 1.0, -8], [0.6, 960, 560, 1.0, 0, "o3"], [1.4, 920, 570, 1.07, 0, "io2"], [1.5, 920, 570, 1.07, 0],
+        [1.9, 1060, 560, 1.08, 0, "io2"], [2.35, 1060, 560, 1.08, 0], [3.0, 1100, 560, 1.14, 9, "i2"]];
+      const PUNCH = [2.0];
+      // tip on « Gel en un geste » (world 1370..1797 x 560..652)
+      const CUR = [[0, 1500, 1250, "s"], [1.45, 1500, 1250, "s"], [1.95, 1712, 629, "w", "o3"], [2.2, 1712, 629, "w"], [2.5, 1770, 730, "w", "o2"]];
+
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera, cursor
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x or y, directional blur), roll (rotation + scale), zoom (through a point)
+      function seam(S, u, entering) {
+        const o = { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        if (S.type === "whip") {
+          const d = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          const b = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+          if (S.axis === "x") { o.x = d; o.bx = b; } else { o.y = d; o.by = b; }
+        } else if (S.type === "roll") {
+          if (entering) { const k = 1 - EZ.o3(u); o.r = -14 * k; o.s = 1 - 0.4 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.r = 16 * k; o.s = 1 + 0.2 * k; o.bu = 18 * k; }
+        } else if (S.type === "zoom") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 - 0.2 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 + 3 * k; o.bu = 18 * k; o.ox = S.ox; o.oy = S.oy; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf"), cw = $("cw");
+      function lensAt(t) {
+        let o = null;
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        for (const m of MID) {
+          if (t >= m.at - m.out.dur && t < m.at) o = seam(m.out, cl((t - (m.at - m.out.dur)) / m.out.dur), false);
+          else if (t >= m.at && t < m.at + m.in.dur) o = seam(m.in, cl((t - m.at) / m.in.dur), true);
+        }
+        o = o || { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        lens.style.transformOrigin = `${o.ox}px ${o.oy}px`;
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px) rotate(${o.r.toFixed(3)}deg) scale(${o.s.toFixed(4)})`;
+        if (o.bx > 0.4 || o.by > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} ${o.by.toFixed(1)}`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = o.bu > 0.4 ? `blur(${o.bu.toFixed(1)}px)` : "none";
+      }
+      // punch-in on a click: x1.06 in 0.1 s, back in 0.25 s
+      const punchAt = (t) => PUNCH.reduce((m, p) => { const d = t - p; return d < 0 ? m : d < 0.1 ? m * (1 + 0.06 * EZ.o3(d / 0.1)) : d < 0.35 ? m * (1 + 0.06 * (1 - EZ.io3((d - 0.1) / 0.25))) : m; }, 1);
+      function camAt(t) { const c = path(CAM, t, 4); c[2] *= punchAt(t); return c; }
+      function toScreen(c, x, y) {
+        const a = (c[3] * Math.PI) / 180, dx = (x - c[0]) * c[2], dy = (y - c[1]) * c[2];
+        return [960 + dx * Math.cos(a) - dy * Math.sin(a), 540 + dx * Math.sin(a) + dy * Math.cos(a)];
+      }
+      // cursor rows [t, x, y, "w" world point | "s" screen point, ease]; the tip lands on the point
+      function cursorAt(t, c) {
+        if (!CUR.length) return;
+        const pt = (k) => (k[3] === "w" ? toScreen(c, k[1], k[2]) : [k[1], k[2]]);
+        let p = pt(CUR[0]);
+        if (t > CUR[0][0]) {
+          p = pt(CUR[CUR.length - 1]);
+          for (let i = 1; i < CUR.length; i++) {
+            const a = CUR[i - 1], b = CUR[i];
+            if (t <= b[0]) { const v = EZ[b[4] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)), pa = pt(a), pb = pt(b); p = [pa[0] + (pb[0] - pa[0]) * v, pa[1] + (pb[1] - pa[1]) * v]; break; }
+          }
+        }
+        cw.style.transform = `translate(${(p[0] - 28).toFixed(2)}px,${(p[1] - 14).toFixed(2)}px)`;
+      }
+      function frame(t) {
+        const c = camAt(t);
+        world.style.transform = `translate(960px,540px) rotate(${c[3].toFixed(3)}deg) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+        cursorAt(t, c);
+        lensAt(t);
+      }
+      const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+      // ---- the scene
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(`#${ID}-lens .w > span`, { yPercent: 112 });
+      const rise = (sel, at, st = 0.045) => tl.fromTo(sel, { yPercent: 112 }, { yPercent: 0, duration: 0.32, ease: "power3.out", stagger: st, immediateRender: false }, at);
+      const leave = (sel, at) => tl.to(sel, { yPercent: -112, duration: 0.22, ease: "power2.in", stagger: 0.012 }, at);
+      const pop = (sel, at, from = 0.5) => { gsap.set(sel, { scale: from, opacity: 0 }); tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, at); };
+      const up = (sel, at, dy = 28) => { gsap.set(sel, { y: dy, opacity: 0 }); tl.fromTo(sel, { y: dy, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, at); };
+      const press = (sel, at, s = 0.95) => { tl.to(sel, { scale: s, duration: 0.08, ease: "power2.in" }, at); tl.to(sel, { scale: 1, duration: 0.22, ease: "power2.out" }, at + 0.08); };
+      const click = (at) => { tl.to(`#${ID}-cur`, { scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "21% 10%" }, at); tl.to(`#${ID}-cur`, { scale: 1, duration: 0.22, ease: "power2.out", transformOrigin: "21% 10%" }, at + 0.1); };
+
+      rise("#card-l1 .w > span", 0.1);
+      rise("#card-l2 .w > span", 0.8);
+      pop("#card-rech", 1.0);
+      pop("#card-gelw", 1.08);
+      click(2.0); press("#card-gelw", 2.0);
+      gsap.set("#card-gelon, #card-frost", { opacity: 0 });
+      tl.fromTo("#card-gelon", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, 2.0);
+      tl.fromTo("#card-frost", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 2.0);
+      pop("#card-gelee", 2.0, 0.5);
+      const bal = $("bal");
+      function scene(t) { put(bal, (125 * EZ.o2(cl((t - 0.8) / 0.6))).toFixed(2).replace(".", ",") + "\u00a0$"); }
+
+      function render(t) { frame(t); scene(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+
+    })();
+  </script>
+</template>

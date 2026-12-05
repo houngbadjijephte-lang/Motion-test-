@@ -1,169 +1,117 @@
 <!doctype html>
-<html
-  lang="fr"
-  data-composition-variables='[
-    {"id":"paper","type":"color","label":"Fond clair","default":"#FCFCFC"},
-    {"id":"ink","type":"color","label":"Encre","default":"#23202F"},
-    {"id":"violet","type":"color","label":"Violet Wura","default":"#6A5AC7"},
-    {"id":"gold","type":"color","label":"Or","default":"#E3B341"},
-    {"id":"gold-soft","type":"color","label":"Surligneur","default":"#F6DC8B"},
-    {"id":"sage","type":"color","label":"Vert","default":"#57B99C"},
-    {"id":"sage-deep","type":"color","label":"Vert profond","default":"#26413A"}
-  ]'
->
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
-    <title>Wura — Envoyez vers l'Europe avec votre Mobile Money</title>
+    <title>Wura en 30 secondes</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face {
-        font-family: "Bricolage Grotesque";
-        src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-        font-weight: 200 800;
-        font-style: normal;
-        font-display: block;
-      }
-      :root {
-        --paper: #fcfcfc;
-        --ink: #23202f;
-        --ink-soft: #4d4a5c;
-        --line: #e9e7ef;
-        --violet: #6a5ac7;
-        --violet-deep: #3d3380;
-        --gold: #e3b341;
-        --gold-soft: #f6dc8b;
-        --sage: #57b99c;
-        --sage-deep: #26413a;
-        --font: "Bricolage Grotesque", sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-        background: var(--paper);
-      }
-      #root {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: var(--paper);
-        font-family: var(--font);
-        color: var(--ink);
-      }
-      /* Shared brand pieces (the site's sticker system at film scale). */
-      .display {
-        font-family: var(--font);
-        font-weight: 700;
-        font-size: 140px;
-        line-height: 1;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-      }
-      .sub {
-        font-family: var(--font);
-        font-weight: 500;
-        font-size: 40px;
-        line-height: 1.3;
-        color: var(--ink-soft);
-      }
-      .w {
-        display: inline-block;
-      }
-      .mk {
-        position: relative;
-        display: inline-block;
-        isolation: isolate;
-      }
-      .mk-band {
-        position: absolute;
-        left: -0.1em;
-        right: -0.1em;
-        top: 0.1em;
-        bottom: 0.02em;
-        background: var(--gold-soft);
-        border-radius: 10px;
-        transform-origin: 0% 50%;
-        z-index: 0;
-      }
-      .mk-in {
-        position: relative;
-        z-index: 1;
-      }
-      .stk {
-        background: #fff;
-        border: 3px solid var(--ink);
-        box-shadow: 8px 10px 0 0 var(--c, var(--violet)), 8px 10px 0 3px var(--ink);
-      }
+      /* Wura film kit: the look fixed by the style bible, at film scale (1920 x 1080). Same kit as storyboard/film.css. */
+      @font-face { font-family: "Wura Display"; src: url("assets/fonts/inter-display-medium.woff2") format("woff2"); font-display: block; font-weight: 500; }
+      @font-face { font-family: "Wura Display"; src: url("assets/fonts/inter-display-semibold.woff2") format("woff2"); font-display: block; font-weight: 600; }
+      @font-face { font-family: "Wura Display"; src: url("assets/fonts/inter-display-bold.woff2") format("woff2"); font-display: block; font-weight: 700; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f5f4f8; }
+      body { color: #23202f; font-family: "Wura Display", sans-serif; font-weight: 600; }
+      /* every scene: an opaque ground, a lens that carries the seams, a world that carries the camera */
+      .lens { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+      .fx { position: absolute; width: 0; height: 0; }
+
+      /* camera: the world moves, the phrases stay in screen space */
+      .world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .grid { position: absolute; left: -6000px; top: -6000px; width: 14000px; height: 14000px;
+        background-image: radial-gradient(circle, #d8d5e1 1.7px, transparent 2.2px); background-size: 30px 30px; }
+
+      /* phrases */
+      .hl { position: absolute; left: 120px; font-weight: 600; font-size: 96px; line-height: 1.04; letter-spacing: -0.025em; white-space: nowrap; }
+      .hl.c { left: 0; right: 0; text-align: center; }
+      .hl .ln { display: block; }
+      /* a word rises out of a mask on its baseline */
+      .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+      .w > span { display: inline-block; }
+      .vio { color: #6a5ac7; } .gry { color: #a9a6b4; } .grn { color: #0c7a57; }
+      .sub { position: absolute; left: 120px; font-weight: 500; font-size: 44px; line-height: 1.25; letter-spacing: -0.01em; color: #6f6b80; white-space: nowrap; }
+      .sub.c { left: 0; right: 0; text-align: center; }
+
+      /* cursor, 134 px, tip at (28, 14); its wrapper .cw carries the position, the svg carries the click */
+      .cw { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 30; }
+      .cursor { position: absolute; left: 0; top: 0; width: 134px; height: 134px; transform-origin: 21% 10%; z-index: 30;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); }
+
+      /* white UI surfaces */
+      .card { position: absolute; background: #fff; border-radius: 40px;
+        box-shadow: 0 0 0 2px #ece9f2, 0 24px 60px rgba(35, 32, 47, 0.08), 0 4px 12px rgba(35, 32, 47, 0.04); }
+      .pill { display: inline-flex; align-items: center; gap: 14px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+      .flag { display: block; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+      .flag svg { display: block; width: 100%; height: 100%; }
+      .ck { display: grid; place-items: center; border-radius: 50%; background: #e4f4ef; }
+
+      /* the phone: 572 x 1240 phone px, filmed at 1.6 in the world */
+      .ph { position: absolute; width: 572px; height: 1240px; border-radius: 92px; border: 12px solid #e9e6ef; overflow: hidden;
+        background: radial-gradient(70% 22% at 88% 0%, rgba(106, 90, 199, 0.26), transparent 100%),
+                    radial-gradient(60% 30% at 0% 40%, rgba(227, 179, 65, 0.10), transparent 100%), #fbfafd;
+        box-shadow: 0 30px 70px rgba(35, 32, 47, 0.10), 0 3px 10px rgba(35, 32, 47, 0.06); transform-origin: 0 0; }
+      .ph .scr { position: absolute; left: 0; top: 0; width: 548px; height: 1216px; }
+      .ph .scr > * { position: absolute; }
+      .ph .isl { left: 199px; top: 20px; width: 150px; height: 42px; border-radius: 99px; background: #15131c; }
+      .ph .clock { left: 46px; top: 22px; font-size: 26px; }
+      .ph .back { left: 34px; top: 100px; width: 66px; height: 66px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #e6e3ec; display: grid; place-items: center; }
+      .ph .ttl { left: 120px; top: 92px; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
+      .ph .stp { left: 120px; top: 140px; font-size: 28px; font-weight: 500; color: #77738a; white-space: nowrap; }
+      .ph .prog { left: 34px; top: 206px; width: 480px; height: 9px; display: flex; gap: 12px; }
+      .ph .prog i { flex: 1; border-radius: 9px; background: #e9e6ef; }
+      .ph .prog i.on { background: #6a5ac6; }
+      .ph .q { left: 34px; top: 246px; font-size: 36px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+      .ph .fld { left: 34px; width: 480px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1.5px #ece9f2, 0 6px 18px rgba(35, 32, 47, 0.05); }
+      .ph .fld.sel { box-shadow: 0 0 0 3px #6a5ac6, 0 6px 18px rgba(35, 32, 47, 0.05); }
+      .ph .fld > * { position: absolute; }
+      .ph .lab { left: 28px; top: 20px; font-size: 28px; font-weight: 500; color: #77738a; white-space: nowrap; }
+      .ph .lab.v { color: #6a5ac6; }
+      .ph .val { left: 28px; font-size: 36px; font-weight: 600; white-space: nowrap; }
+      .ph .amt { left: 28px; top: 60px; font-size: 62px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ph .cur { right: 22px; top: 46px; height: 58px; padding: 0 18px 0 10px; border-radius: 99px; background: #f4f2f8; display: flex; align-items: center; gap: 10px; font-size: 28px; font-weight: 600; }
+      .ph .rate { left: 0; right: 0; text-align: center; font-size: 28px; font-weight: 500; color: #77738a; }
+      .ph .chip { top: 716px; width: 150px; height: 76px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1.5px #e6e3ec; display: grid; place-items: center; font-size: 28px; font-weight: 600; }
+      .ph .chip.sel { background: #efeafc; color: #6a5ac6; box-shadow: 0 0 0 3px #6a5ac6; }
+      .ph .tile { top: 466px; width: 150px; height: 150px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1.5px #ece9f2, 0 6px 18px rgba(35, 32, 47, 0.05); }
+      .ph .tile.sel { box-shadow: 0 0 0 3px #6a5ac6, 0 6px 18px rgba(35, 32, 47, 0.05); }
+      .ph .tile > * { position: absolute; }
+      .ph .logo { left: 40px; top: 18px; width: 70px; height: 70px; border-radius: 18px; display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+      .ph .tname { left: 0; right: 0; top: 100px; text-align: center; font-size: 24px; font-weight: 600; white-space: nowrap; }
+      .ph .sect { left: 36px; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; color: #77738a; }
+      .ph .rule { left: 34px; width: 480px; height: 2px; background: #ece9f2; }
+      .ph .tot { left: 34px; width: 480px; display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+      .ph .tot span { font-size: 30px; font-weight: 600; }
+      .ph .tot b { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+      .ph .frais { left: 0; right: 0; text-align: center; font-size: 28px; font-weight: 600; color: #6a5ac6; }
+      .ph .btn { left: 34px; top: 1104px; width: 480px; height: 96px; border-radius: 99px; background: #6a5ac6; color: #fff; display: grid; place-items: center; font-size: 32px; font-weight: 700; }
+
+      /* store buttons: the store's own logo, then its name */
+      .store { position: absolute; display: inline-flex; align-items: center; gap: 22px; height: 132px; padding: 0 44px 0 34px; border-radius: 30px;
+        background: #000; color: #fff; box-shadow: inset 0 0 0 2px #a6a6a6; white-space: nowrap; }
+      .store > span { display: flex; flex-direction: column; font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+      .store small { font-size: 44px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #f5f4f8; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
-      <div id="ground" data-composition-id="ground" data-composition-src="compositions/ground.html" data-start="0" data-duration="30" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 0"></div>
-      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="3" data-duration="2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="app" data-composition-id="app" data-composition-src="compositions/app.html" data-start="5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="receipt" data-composition-id="receipt" data-composition-src="compositions/receipt.html" data-start="14" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="pays" data-composition-id="pays" data-composition-src="compositions/pays.html" data-start="18" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="carte" data-composition-id="carte" data-composition-src="compositions/carte.html" data-start="21" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="business" data-composition-id="business" data-composition-src="compositions/business.html" data-start="23.5" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
-      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="26.5" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <!-- Eight scenes, cut on the beat at 2.5, 5, 14, 17.5, 20.5, 23.5 and 26.5 s. Each scene carries its own seams on its lens. -->
+      <div id="open" class="clip" data-composition-id="open" data-composition-src="compositions/open.html" data-start="0" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="promise" class="clip" data-composition-id="promise" data-composition-src="compositions/promise.html" data-start="2.5" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="phone" class="clip" data-composition-id="phone" data-composition-src="compositions/phone.html" data-start="5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="receipt" class="clip" data-composition-id="receipt" data-composition-src="compositions/receipt.html" data-start="14" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="countries" class="clip" data-composition-id="countries" data-composition-src="compositions/countries.html" data-start="17.5" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="card" class="clip" data-composition-id="card" data-composition-src="compositions/card.html" data-start="20.5" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="business" class="clip" data-composition-id="business" data-composition-src="compositions/business.html" data-start="23.5" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="end" class="clip" data-composition-id="end" data-composition-src="compositions/end.html" data-start="26.5" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <!-- The score: music/compose.py, 120 BPM, -14 LUFS. Every sound effect is in it, one frame after its picture event. -->
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
-      window.__timelines["main"] = tl;
-
-      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
-      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
-      gsap.set("#hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
-      gsap.set(["#reveal","#app","#pays","#carte","#business","#end"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
-      gsap.set("#receipt", { autoAlpha: 0, scale: 1.25, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
-      
-      // SEAM — hook→reveal : cut-the-curve LEFT (cut @3)
-      tl.to("#hook", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 2.66);
-      tl.set("#hook", { autoAlpha: 0 }, 3);
-      tl.fromTo("#reveal", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 3);
-      
-      // SEAM — reveal→app : cut-the-curve LEFT (cut @5)
-      tl.to("#reveal", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 4.66);
-      tl.set("#reveal", { autoAlpha: 0 }, 5);
-      tl.fromTo("#app", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 5);
-      
-      // SEAM — app→receipt : inverse zoom-through (arrival: the receipt lands) (cut @14)
-      tl.to("#app", { scale: 0.8, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 13.79);
-      tl.to("#app", { autoAlpha: 0, duration: 0.21, ease: "none" }, 13.79);
-      tl.set("#app", { autoAlpha: 0 }, 14);
-      tl.fromTo("#receipt", { autoAlpha: 0.15, scale: 1.25, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 14);
-      
-      // SEAM — receipt→pays : cut-the-curve LEFT (cut @18)
-      tl.to("#receipt", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 17.66);
-      tl.set("#receipt", { autoAlpha: 0 }, 18);
-      tl.fromTo("#pays", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 18);
-      
-      // SEAM — pays→carte : cut-the-curve LEFT (cut @21)
-      tl.to("#pays", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 20.66);
-      tl.set("#pays", { autoAlpha: 0 }, 21);
-      tl.fromTo("#carte", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 21);
-      
-      // SEAM — carte→business : cut-the-curve LEFT (cut @23.5)
-      tl.to("#carte", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 23.16);
-      tl.set("#carte", { autoAlpha: 0 }, 23.5);
-      tl.fromTo("#business", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 23.5);
-      
-      // SEAM — business→end : cut-the-curve UP (elevation: the conclusion rises) (cut @26.5)
-      tl.to("#business", { yPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 26.16);
-      tl.set("#business", { autoAlpha: 0 }, 26.5);
-      tl.fromTo("#end", { yPercent: 10, autoAlpha: 0.35 }, { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 26.5);
-      
-      // </seams:auto>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>

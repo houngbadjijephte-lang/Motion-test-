@@ -1,133 +1,153 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-    }
-    #biz-tag {
-      position: absolute;
-      left: 192px;
-      top: 210px;
-      border-radius: 999px;
-      padding: 8px 26px 10px;
-      background: var(--sage, #57b99c);
-      border: 3px solid var(--ink, #23202f);
-      font-family: var(--font);
-      font-weight: 600;
-      font-size: 30px;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-    #biz-title {
-      position: absolute;
-      left: 192px;
-      top: 320px;
-      font-size: 104px;
-      color: #ffffff;
-    }
-    /* The site's supplier payment card (.biz-mock), at film scale. */
-    #biz-card {
-      position: absolute;
-      left: 1080px;
-      top: 140px;
-      width: 660px;
-      border-radius: 40px;
-      padding: 40px 40px 44px;
-      background: #ffffff;
-      color: var(--ink, #23202f);
-      font-family: var(--font);
-      border: 3px solid var(--ink, #23202f);
-      box-shadow: 12px 14px 0 0 var(--gold, #e3b341), 12px 14px 0 3px var(--ink, #23202f);
-    }
-    .biz-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 52px;
-    }
-    .biz-label {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #6f6b80;
-    }
-    #biz-ok {
-      border: 3px solid var(--ink, #23202f);
-      background: var(--sage, #57b99c);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 4px 20px 6px;
-      font-size: 28px;
-      font-weight: 600;
-    }
-    .biz-to {
-      margin-top: 26px;
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .biz-mute {
-      font-size: 28px;
-      font-weight: 500;
-      color: #6f6b80;
-    }
-    .biz-amount {
-      margin-top: 22px;
-      font-size: 88px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-    }
-    .biz-flow {
-      margin-top: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .biz-step {
-      border: 3px solid var(--ink, #23202f);
-      border-radius: 999px;
-      padding: 6px 18px 8px;
-      font-size: 28px;
-      font-weight: 600;
-      white-space: nowrap;
-      background: #ffffff;
-    }
-    #biz-s2 {
-      background: var(--gold-soft, #f6dc8b);
-    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f5f4f8; }
+    #business-tag { position: absolute; left: 120px; top: 226px; padding: 10px 26px 12px; background: #23202f; color: #fff; font-size: 44px; }
+    #business-text { top: 332px; font-size: 92px; }
+    #business-bz > * { position: absolute; }
+    #business-bz .pill { padding: 12px 28px 14px; font-size: 44px; }
   </style>
-  <div id="root" data-composition-id="business" data-width="1920" data-height="1080">
-    <div id="biz-tag" class="biz-in">Nouveau · Wura Business</div>
-    <div id="biz-title" class="display">
-      <div class="biz-in">Vos fournisseurs</div>
-      <div class="biz-in">payés depuis</div>
-      <div class="biz-in">le franc CFA.</div>
-    </div>
-    <div id="biz-card">
-      <div class="biz-head"><span class="biz-label">PAIEMENT FOURNISSEUR</span><span id="biz-ok">Approuvé</span></div>
-      <div class="biz-to">Durand Matériaux SAS<div class="biz-mute">Virement SEPA · France</div></div>
-      <div class="biz-amount">8 450,00 €</div>
-      <div class="biz-mute">5 542 837 F CFA au taux fixe de 655,957</div>
-      <div class="biz-flow">
-        <span class="biz-step" id="biz-s1">Préparé · Comptabilité</span>
-        <span class="biz-step" id="biz-s2">Approuvé · Direction</span>
+  <div id="root" data-composition-id="business" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true"><filter id="business-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="business-mbf" stdDeviation="0 0" /></filter></svg>
+    <div class="lens" id="business-lens">
+      <div class="world" id="business-world">
+        <div class="grid"></div>
+        <div class="card" id="business-bz" style="left:1010px;top:118px;width:820px;height:880px;border-radius:52px">
+          <span style="left:56px;top:58px;font-size:44px;font-weight:500;color:#6f6b80">Paiement fournisseur</span>
+          <span class="pill" id="business-badge" style="right:52px;top:48px;padding:10px 26px 12px;background:#e4f4ef;color:#0c7a57">Approuvé</span>
+          <span style="left:56px;top:170px;font-size:56px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap">Durand Matériaux SAS</span>
+          <span style="left:56px;top:240px;font-size:44px;font-weight:500;color:#6f6b80">Virement SEPA · France</span>
+          <span id="business-amt" style="left:52px;top:330px;font-size:120px;font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap">8&#8239;450,00&nbsp;€</span>
+          <span id="business-cfa" style="left:56px;right:40px;top:474px;font-size:44px;font-weight:500;line-height:1.25;color:#6f6b80">5&#8239;542&#8239;837 F CFA au taux fixe de 655,957</span>
+          <span class="pill" id="business-prep" style="left:56px;top:640px;background:#fbf0d2;color:#7a5a0c">Préparé · Comptabilité</span>
+          <span class="pill" id="business-wait" style="left:56px;top:740px;background:#f1f0f5;color:#8d899c;box-shadow:inset 0 0 0 2px #e1dee9"><span style="width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 3px #c9c5d4"></span>En attente · Direction</span>
+          <span class="pill" id="business-ok" style="left:56px;top:740px;background:#e4f4ef;color:#0c7a57"><span class="ck" style="width:44px;height:44px;background:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c7a57" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Approuvé · Direction</span>
+        </div>
       </div>
+      <div class="pill" id="business-tag">Nouveau · Wura Business</div>
+      <div class="hl" id="business-text"><span class="ln " id="business-l1"><span class="w"><span>Vos</span></span> <span class="w"><span>fournisseurs,</span></span></span><span class="ln vio" id="business-l2"><span class="w"><span>payés</span></span> <span class="w"><span>depuis</span></span></span><span class="ln vio" id="business-l3"><span class="w"><span>le</span></span> <span class="w"><span>franc</span></span> <span class="w"><span>CFA.</span></span></span></div>
+      <div class="cw" id="business-cw"><svg class="cursor" id="business-cur" viewBox="0 0 24 24"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
   <script>
-    // G — WURA BUSINESS on sage-deep. The site's supplier payment card slides in; the double validation
-    // plays: « Préparé · Comptabilité » lands, then « Approuvé · Direction » and the badge stamps.
-    const tl = gsap.timeline({ paused: true });
-    gsap.set(["#biz-s1", "#biz-s2", "#biz-ok"], { opacity: 0 });
-    gsap.set("#biz-card", { rotation: 1.5, transformOrigin: "50% 50%" });
-    tl.fromTo(".biz-in", { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.067, immediateRender: false }, 0.05);
-    tl.fromTo("#biz-card", { x: 520 }, { x: 0, duration: 0.5, ease: "power4.out", immediateRender: false }, 0.12);
-    tl.fromTo("#biz-s1", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 1.1);
-    tl.fromTo("#biz-s2", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, 1.8);
-    tl.fromTo("#biz-ok", { opacity: 1, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 1.8);
-    tl.set({}, {}, 3.0);
-    window.__timelines["business"] = tl;
+    (() => {
+      // 9. WURA BUSINESS (23.5 - 26.5 s). Whip in from the right, a supplier payment from the CFA franc:
+      // the amount counts, « Préparé » settles, a click approves it, then a roll and the image rises (whip up).
+      const ID = "business", D = 3;   // local time: film time - 23.5
+      const SEAM_IN = { type: "whip", axis: "x", dir: -1, dur: 0.22, dist: 1170 };
+      const SEAM_OUT = { type: "whip", axis: "y", dir: -1, dur: 0.18, dist: 960 };
+      const MID = [];
+      const CAM = [[0, 960, 540, 1.0, 0], [0.4, 960, 540, 1.0, 0], [1.1, 1060, 500, 1.12, 0, "io2"], [1.2, 1060, 500, 1.12, 0],
+        [1.7, 1040, 580, 1.04, 0, "io2"], [2.05, 1040, 580, 1.04, 0], [3.0, 1050, 620, 1.08, -6, "i2"]];
+      const PUNCH = [2.0];
+      // tip on « Approuvé · Direction » (world 1066..1586 x 858..938)
+      const CUR = [[0, 1450, 1250, "s"], [1.5, 1450, 1250, "s"], [1.95, 1508, 914, "w", "o3"]];
+
+      // ---- engine (same in every scene): eases, keyed paths, lens seams, camera, cursor
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // a seam moves the whole lens: whip (x or y, directional blur), roll (rotation + scale), zoom (through a point)
+      function seam(S, u, entering) {
+        const o = { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        if (S.type === "whip") {
+          const d = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          const b = 40 * (entering ? (1 - u) ** 3 : u ** 3);
+          if (S.axis === "x") { o.x = d; o.bx = b; } else { o.y = d; o.by = b; }
+        } else if (S.type === "roll") {
+          if (entering) { const k = 1 - EZ.o3(u); o.r = -14 * k; o.s = 1 - 0.4 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.r = 16 * k; o.s = 1 + 0.2 * k; o.bu = 18 * k; }
+        } else if (S.type === "zoom") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 - 0.2 * k; o.bu = 18 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 + 3 * k; o.bu = 18 * k; o.ox = S.ox; o.oy = S.oy; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf"), cw = $("cw");
+      function lensAt(t) {
+        let o = null;
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        for (const m of MID) {
+          if (t >= m.at - m.out.dur && t < m.at) o = seam(m.out, cl((t - (m.at - m.out.dur)) / m.out.dur), false);
+          else if (t >= m.at && t < m.at + m.in.dur) o = seam(m.in, cl((t - m.at) / m.in.dur), true);
+        }
+        o = o || { x: 0, y: 0, s: 1, r: 0, bx: 0, by: 0, bu: 0, ox: 960, oy: 540 };
+        lens.style.transformOrigin = `${o.ox}px ${o.oy}px`;
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px) rotate(${o.r.toFixed(3)}deg) scale(${o.s.toFixed(4)})`;
+        if (o.bx > 0.4 || o.by > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} ${o.by.toFixed(1)}`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = o.bu > 0.4 ? `blur(${o.bu.toFixed(1)}px)` : "none";
+      }
+      // punch-in on a click: x1.06 in 0.1 s, back in 0.25 s
+      const punchAt = (t) => PUNCH.reduce((m, p) => { const d = t - p; return d < 0 ? m : d < 0.1 ? m * (1 + 0.06 * EZ.o3(d / 0.1)) : d < 0.35 ? m * (1 + 0.06 * (1 - EZ.io3((d - 0.1) / 0.25))) : m; }, 1);
+      function camAt(t) { const c = path(CAM, t, 4); c[2] *= punchAt(t); return c; }
+      function toScreen(c, x, y) {
+        const a = (c[3] * Math.PI) / 180, dx = (x - c[0]) * c[2], dy = (y - c[1]) * c[2];
+        return [960 + dx * Math.cos(a) - dy * Math.sin(a), 540 + dx * Math.sin(a) + dy * Math.cos(a)];
+      }
+      // cursor rows [t, x, y, "w" world point | "s" screen point, ease]; the tip lands on the point
+      function cursorAt(t, c) {
+        if (!CUR.length) return;
+        const pt = (k) => (k[3] === "w" ? toScreen(c, k[1], k[2]) : [k[1], k[2]]);
+        let p = pt(CUR[0]);
+        if (t > CUR[0][0]) {
+          p = pt(CUR[CUR.length - 1]);
+          for (let i = 1; i < CUR.length; i++) {
+            const a = CUR[i - 1], b = CUR[i];
+            if (t <= b[0]) { const v = EZ[b[4] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)), pa = pt(a), pb = pt(b); p = [pa[0] + (pb[0] - pa[0]) * v, pa[1] + (pb[1] - pa[1]) * v]; break; }
+          }
+        }
+        cw.style.transform = `translate(${(p[0] - 28).toFixed(2)}px,${(p[1] - 14).toFixed(2)}px)`;
+      }
+      function frame(t) {
+        const c = camAt(t);
+        world.style.transform = `translate(960px,540px) rotate(${c[3].toFixed(3)}deg) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+        cursorAt(t, c);
+        lensAt(t);
+      }
+      const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+      // ---- the scene
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(`#${ID}-lens .w > span`, { yPercent: 112 });
+      const rise = (sel, at, st = 0.045) => tl.fromTo(sel, { yPercent: 112 }, { yPercent: 0, duration: 0.32, ease: "power3.out", stagger: st, immediateRender: false }, at);
+      const leave = (sel, at) => tl.to(sel, { yPercent: -112, duration: 0.22, ease: "power2.in", stagger: 0.012 }, at);
+      const pop = (sel, at, from = 0.5) => { gsap.set(sel, { scale: from, opacity: 0 }); tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)", immediateRender: false }, at); };
+      const up = (sel, at, dy = 28) => { gsap.set(sel, { y: dy, opacity: 0 }); tl.fromTo(sel, { y: dy, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power3.out", immediateRender: false }, at); };
+      const press = (sel, at, s = 0.95) => { tl.to(sel, { scale: s, duration: 0.08, ease: "power2.in" }, at); tl.to(sel, { scale: 1, duration: 0.22, ease: "power2.out" }, at + 0.08); };
+      const click = (at) => { tl.to(`#${ID}-cur`, { scale: 0.84, duration: 0.1, ease: "power2.in", transformOrigin: "21% 10%" }, at); tl.to(`#${ID}-cur`, { scale: 1, duration: 0.22, ease: "power2.out", transformOrigin: "21% 10%" }, at + 0.1); };
+
+      up("#business-tag", 0.1, 20);
+      rise("#business-l1 .w > span", 0.2);
+      up("#business-amt", 0.45, 24);
+      rise("#business-l2 .w > span, #business-l3 .w > span", 0.8);
+      up("#business-cfa", 0.9, 16);
+      pop("#business-prep", 1.3);
+      up("#business-wait", 1.4, 20);
+      click(2.0);
+      tl.to("#business-wait", { opacity: 0, duration: 0.1, ease: "none" }, 2.0);
+      pop("#business-ok", 2.0, 0.6);
+      pop("#business-badge", 2.0, 0.5);
+      const amt = $("amt");
+      const thin = (v) => v.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+      function scene(t) { const v = (8450 * EZ.o2(cl((t - 0.5) / 0.5))).toFixed(2).split("."); put(amt, thin(v[0]) + "," + v[1] + "\u00a0€"); }
+
+      function render(t) { frame(t); scene(t); }
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+
+    })();
   </script>
 </template>

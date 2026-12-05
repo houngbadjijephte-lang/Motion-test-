@@ -1,5 +1,8 @@
 # Wura — trois films possibles (~30 s, 16:9)
 
+> Chosen: A, the one real transfer. Its look and opening were then replaced by the approved style bible
+> (no stickers, no struck obstacles): the film as built is described in SPEC.md.
+
 Assumptions: 28–32 s, 1920×1080 at 30 fps, no voiceover, French copy taken from wura-pay.com, music bed
 generated locally with MusicGen (not signed in to HeyGen, so no catalog), sound effects from the bundled
 library. The real data that travels through every storyline is the one the site and the app show:
