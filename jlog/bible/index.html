@@ -50,9 +50,11 @@ input[type=range]{flex:1 1 220px;accent-color:#dcdfe3;height:44px}
 .pairs figcaption b{display:block;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
 .bag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
-.bags{display:grid;grid-template-columns:1.15fr 1fr .8fr;gap:10px;align-items:end;background:radial-gradient(60% 70% at 50% 55%,#26282c,#000);border-radius:12px;padding:24px 16px}
+.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;background:radial-gradient(60% 70% at 50% 55%,#26282c,#000);border-radius:12px;padding:24px 16px}
 .bags figure{margin:0;text-align:center}
-.bags img{max-width:100%;display:block;margin:0 auto}
+.bags img{max-width:100%;max-height:150px;width:auto;display:block;margin:0 auto}
+.bags .hero{grid-column:1/-1}
+.bags .hero img{max-height:360px;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .bags figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 ul.rules li{padding-left:22px;position:relative}
@@ -86,7 +88,7 @@ td.bg{white-space:nowrap}
 .ask div{background:#0d0e10;border-radius:10px;padding:16px 18px;box-shadow:0 0 0 1px #2a2c31}
 .ask p{font-size:15px;margin:0}
 @media(max-width:900px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.refs{grid-template-columns:minmax(0,1fr)}.bag{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}.bags figure:first-child{grid-column:1/-1}table{font-size:13px}th,td{padding:8px 6px}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}#rules,.ask{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:6px}.bags{grid-template-columns:1fr 1fr}table{font-size:13px}th,td{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){.frame{outline:0}}
 </style>
 </head>
@@ -95,7 +97,7 @@ td.bg{white-space:nowrap}
   <div class="head">
     <div>
       <h1>JLOG FLY, Engine Bag World Tour&nbsp;: la bible de style</h1>
-      <p class="lede">Un film de 21 secondes en 16:9, noir et chrome comme jlogfly.com, avec les textes du site en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, les vêtements l'accompagnent. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
+      <p class="lede">Un film de 21 secondes en 16:9, noir et chrome comme jlogfly.com, avec les textes du site en anglais. Le logo s'anime d'après votre vidéo de logo ; l'Engine Bag mène le film, seul à l'image, détouré de vos photos. Rien n'est encore animé au-delà de ce logo : la musique puis le storyboard viennent après votre accord.</p>
     </div>
     <div class="facts">
       <div><b>16:9</b><span>1920 × 1080, 30 images/s</span></div>
@@ -123,19 +125,21 @@ td.bg{white-space:nowrap}
 
 <section class="band line"><div class="wrap bag">
   <div>
-    <h2>Le sac d'abord, les vêtements ensuite</h2>
-    <p>C'est l'Engine Bag qui est présenté à la JLOG Expo : il porte le film. Les trois vues viennent des photos de campagne du site, détourées ; aucune image du sac n'est inventée.</p>
+    <h2>Le sac seul, détouré de vos photos</h2>
+    <p>C'est l'Engine Bag qui est présenté à la JLOG Expo : il porte le film. Il est détouré de vos photos, sans la mannequin : cinq vues réelles, aucune image du sac n'est inventée.</p>
     <ul class="rules">
       <li>Le sac est dans 6 plans sur 7, toujours l'objet le plus grand de l'image (au moins 45 % de sa hauteur).</li>
       <li>Son nom, ENGINE BAG, s'affiche dans 4 plans ; aucun vêtement n'est nommé seul.</li>
-      <li>Les vêtements n'apparaissent que portés, dans les photos cadrées sur le sac, et dans une seule phrase : « with the new collection ».</li>
-      <li>La turbine de face est la vue héros. Je proposerai au storyboard de faire tourner ses pales, si le test est propre.</li>
+      <li>Aucune mannequin à l'image : le sac seul, détouré. Les vêtements ne sont cités qu'une fois, dans « with the new collection ».</li>
+      <li>Le gros plan de votre photo rapprochée est la vue héros. Je proposerai au storyboard de faire tourner les pales de la turbine, si le test est propre.</li>
     </ul>
   </div>
   <div class="bags">
-    <figure><img src="img/bag-front.webp" alt="Engine Bag, turbine de face" width="700" height="701"><figcaption>Turbine de face</figcaption></figure>
-    <figure><img src="img/bag-side.webp" alt="Engine Bag, vue de côté" width="606" height="700"><figcaption>De côté</figcaption></figure>
-    <figure><img src="img/bag-carry.webp" alt="Engine Bag porté à la main" width="363" height="451"><figcaption>Porté</figcaption></figure>
+    <figure class="hero"><img src="img/bag-close.webp" alt="Engine Bag, gros plan sur la turbine" width="760" height="575"><figcaption>Gros plan · votre photo</figcaption></figure>
+    <figure><img src="img/bag-walk.webp" alt="Engine Bag, porté en marchant" width="479" height="487"><figcaption>En marchant · votre photo</figcaption></figure>
+    <figure><img src="img/bag-front.webp" alt="Engine Bag, turbine de face" width="515" height="516"><figcaption>De face</figcaption></figure>
+    <figure><img src="img/bag-side.webp" alt="Engine Bag, vue de côté" width="500" height="700"><figcaption>De côté</figcaption></figure>
+    <figure><img src="img/bag-carry.webp" alt="Engine Bag porté à la main" width="357" height="449"><figcaption>Porté</figcaption></figure>
   </div>
 </div></section>
 
@@ -179,7 +183,7 @@ td.bg{white-space:nowrap}
   <h2>À confirmer avant le storyboard</h2>
   <div class="ask">
     <div><h3>Le logo en vectoriel</h3><p>Si vous avez l'emblème J🌍R en SVG, AI ou PDF, je remplace mon tracé par le vôtre. Sinon le tracé ci-dessus sert.</p></div>
-    <div><h3>Les photos</h3><p>J'utilise les quatre photos de campagne visibles sur jlogfly.com. Si vous avez d'autres photos du sac (fond neutre, haute définition), le sac sera encore plus net.</p></div>
+    <div><h3>Les photos</h3><p>Le sac vient de vos deux nouvelles photos et de trois photos du site, toujours sans mannequin. Si vous en avez d'autres, envoyez-les&nbsp;: je les détoure de la même façon.</p></div>
     <div><h3>Les villes</h3><p>Les 11 étapes du site, dans son ordre : Toronto, Montreal, New York, Washington DC, Atlanta, Miami, Paris, Cotonou, Abidjan, Seoul, et la conférence de presse de Cotonou. Aucune date n'est affichée.</p></div>
     <div><h3>La phrase du produit</h3><p>« Presented at JLOG EXPO with the new collection. » est la seule phrase qui n'est pas sur le site ; elle reprend ce que vous m'avez dit. Je peux la remplacer.</p></div>
   </div>
@@ -235,7 +239,7 @@ td.bg{white-space:nowrap}
     ["1 · Logo", "0 – 3,6 s", "L'emblème J🌍R se construit, comme ci-dessus, et se réduit avec JLOG FLY dessous.", "Vidéo 3", "—"],
     ["2 · Introducing", "3,6 – 5,5 s", "« Introducing » souligné, puis la turbine tombe dans l'image ; flash bleu roi sur le temps fort.", "Vidéo 1", "Entrée"],
     ["3 · Engine Bag", "5,5 – 8,5 s", "La turbine en très grand à gauche, ENGINE BAG en italique gras, les vues de côté et portée en vignettes.", "Vidéo 1", "Héros"],
-    ["4 · Dans la rue", "8,5 – 12 s", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; les quatre photos de campagne, cadrées sur le sac, défilent en flou horizontal.", "Vidéo 2", "Porté"],
+    ["4 · Cinq vues", "8,5 – 12 s", "Cadre arrondi, flèches ‹ ›, ENGINE BAG en filigrane ; les cinq vues du sac détouré se succèdent en flou horizontal : gros plan, en marchant, de face, de côté, porté.", "Vidéo 2", "Seul, détouré"],
     ["5 · La carte", "12 – 14,5 s", "Le cadre devient une carte noire au bord lumineux : le sac de côté, ENGINE BAG, « Presented at JLOG EXPO with the new collection. », CHOOSE YOUR CITY et YOUR TICKET →.", "Vidéo 2", "Fiche"],
     ["6 · World Tour", "14,5 – 18 s", "ENGINE BAG WORLD TOUR ; les 11 étapes défilent en carrousel, nom en haut, YOUR TICKET → en bas, pendant que le sac traverse l'image.", "Vidéos 1 et 2", "Voyage"],
     ["7 · Fin", "18 – 21 s", "Flash noir « CHOOSE YOUR CITY », le sac traverse une dernière fois, puis l'emblème, JLOG EXPO et jlogfly.com/jlog-expo.", "Vidéos 1 et 3", "Dernier passage"]
