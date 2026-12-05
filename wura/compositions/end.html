@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #end-lockup {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+    /* The site's mark: violet tile, gold W, ink border, gold hard shadow. */
+    #end-mark {
+      width: 170px;
+      height: 170px;
+      border-radius: 44px;
+      background: var(--violet, #6a5ac7);
+      color: var(--gold, #e3b341);
+      border: 3px solid var(--ink, #23202f);
+      box-shadow: 10px 12px 0 0 var(--gold, #e3b341), 10px 12px 0 3px var(--ink, #23202f);
+      display: grid;
+      place-items: center;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 104px;
+      line-height: 1;
+    }
+    #end-word {
+      font-size: 170px;
+      color: var(--ink, #23202f);
+    }
+    #end-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 470px;
+      text-align: center;
+      font-size: 64px;
+      color: var(--ink, #23202f);
+    }
+    #end-line .mk {
+      z-index: 0;
+    }
+    #end-cta-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 640px;
+      display: flex;
+      justify-content: center;
+    }
+    #end-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      border-radius: 999px;
+      padding: 26px 56px 30px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink, #23202f);
+      white-space: nowrap;
+      --c: var(--violet, #6a5ac7);
+    }
+    #end-cta .mk {
+      z-index: 0;
+    }
+    #end-arrow {
+      width: 52px;
+      height: 52px;
+    }
+    #end-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 134px;
+      height: 134px;
+      z-index: 20;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-lockup">
+      <div id="end-mark">W</div>
+      <div id="end-word" class="display">Wura</div>
+    </div>
+    <div id="end-line" class="display">
+      <span class="w end-w">Envoyez</span>&nbsp;<span class="w end-w">vers</span>&nbsp;<span class="w end-w">l’Europe</span>&nbsp;<span class="w end-w">avec</span>&nbsp;<span class="w end-w">votre</span>&nbsp;<span class="mk end-w"><i class="mk-band" id="end-band1"></i><span class="mk-in">Mobile Money.</span></span>
+    </div>
+    <div id="end-cta-wrap">
+      <div id="end-cta" class="stk">
+        <span>Découvrir <span class="mk"><i class="mk-band" id="end-band2"></i><span class="mk-in">wura-pay.com</span></span></span>
+        <svg id="end-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </div>
+    </div>
+    <svg id="end-cursor" viewBox="0 0 24 24" data-layout-allow-overflow data-layout-allow-overlap>
+      <path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    // H — END CARD. Enters UP (the conclusion rises): the W mark rises in, « Wura » wipes in beside it,
+    // the site's promise lands, then the button. The cursor comes in from below and clicks it: the button
+    // presses and the highlighter wipes behind « wura-pay.com ».
+    const tl = gsap.timeline({ paused: true });
+    const TIP = [28, 14];
+    gsap.set(["#end-band1", "#end-band2"], { scaleX: 0 });
+    gsap.set("#end-cursor", { x: 1160 - TIP[0], y: 1240, transformOrigin: "21% 10%" });
+    gsap.set("#end-cta", { opacity: 0 });
+    tl.fromTo("#end-mark", { y: 160 }, { y: 0, duration: 0.5, ease: "power4.out", immediateRender: false }, 0);
+    tl.fromTo("#end-word", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut", immediateRender: false }, 0.35);
+    tl.fromTo(".end-w", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.05, immediateRender: false }, 0.6);
+    tl.to("#end-band1", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 1.05);
+    tl.fromTo("#end-cta", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out", immediateRender: false }, 1.0);
+    // the cursor enters from below and its tip lands on the button
+    tl.to("#end-cursor", { x: 1160 - TIP[0], y: 708 - TIP[1], duration: 0.6, ease: "power3.out" }, 1.4);
+    const C = 2.1; // click (28.6 s on the film)
+    tl.to("#end-cursor", { scale: 0.84, duration: 0.1, ease: "power2.in" }, C);
+    tl.to("#end-cursor", { scale: 1, duration: 0.22, ease: "power2.out" }, C + 0.1);
+    tl.to("#end-cta", { x: 8, y: 10, boxShadow: "0px 0px 0px 0px rgba(106,90,199,0), 0px 0px 0px 3px #23202f", duration: 0.1, ease: "power2.in" }, C);
+    tl.to("#end-cta", { x: 0, y: 0, boxShadow: "8px 10px 0px 0px rgba(106,90,199,1), 8px 10px 0px 3px #23202f", duration: 0.3, ease: "back.out(1.6)" }, C + 0.15);
+    tl.to("#end-band2", { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, C);
+    tl.to("#end-cursor", { x: 1330, y: 850, duration: 0.5, ease: "power2.out" }, C + 0.4);
+    tl.set({}, {}, 3.5);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

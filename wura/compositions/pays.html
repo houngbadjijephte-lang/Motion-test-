@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #pays-title {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      color: var(--ink, #23202f);
+    }
+    #pays-l1 {
+      font-size: 130px;
+    }
+    #pays-l2 {
+      margin-top: 18px;
+      font-size: 64px;
+      letter-spacing: -0.015em;
+    }
+    .pays-card {
+      position: absolute;
+      width: 470px;
+      height: 170px;
+      border-radius: 26px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pays-name {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ink, #23202f);
+      white-space: nowrap;
+    }
+    .pays-ops {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--ink-soft, #4d4a5c);
+      white-space: nowrap;
+    }
+    #pays-c1 { left: 192px; top: 480px; --c: var(--violet, #6a5ac7); }
+    #pays-c2 { left: 702px; top: 480px; --c: var(--gold, #e3b341); }
+    #pays-c3 { left: 1212px; top: 480px; --c: var(--sage, #57b99c); }
+    #pays-c4 { left: 192px; top: 700px; --c: var(--gold, #e3b341); }
+    #pays-c5 { left: 702px; top: 700px; --c: var(--sage, #57b99c); }
+    #pays-c6 { left: 1212px; top: 700px; --c: var(--violet, #6a5ac7); }
+    #pays-dest {
+      position: absolute;
+      left: 192px;
+      top: 928px;
+      font-size: 40px;
+      color: var(--ink-soft, #4d4a5c);
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="pays" data-width="1920" data-height="1080">
+    <div id="pays-title" class="display">
+      <div id="pays-l1"><span class="w pays-w">Six</span>&nbsp;<span class="w pays-w">pays.</span></div>
+      <div id="pays-l2"><span class="w pays-w">Le</span>&nbsp;<span class="w pays-w">Mobile</span>&nbsp;<span class="w pays-w">Money</span>&nbsp;<span class="w pays-w">que</span>&nbsp;<span class="w pays-w">vous</span>&nbsp;<span class="w pays-w">avez</span>&nbsp;<span class="w pays-w">déjà.</span></div>
+    </div>
+    <div class="pays-card stk" id="pays-c1"><div class="pays-name">Bénin</div><div class="pays-ops">MTN · Moov · Celtiis</div></div>
+    <div class="pays-card stk" id="pays-c2"><div class="pays-name">Côte d’Ivoire</div><div class="pays-ops">MTN · Moov · Orange · Wave</div></div>
+    <div class="pays-card stk" id="pays-c3"><div class="pays-name">Sénégal</div><div class="pays-ops">Orange · Free · Wave</div></div>
+    <div class="pays-card stk" id="pays-c4"><div class="pays-name">Togo</div><div class="pays-ops">Togocom · Moov</div></div>
+    <div class="pays-card stk" id="pays-c5"><div class="pays-name">Burkina Faso</div><div class="pays-ops">Moov · Wave</div></div>
+    <div class="pays-card stk" id="pays-c6"><div class="pays-name">Mali</div><div class="pays-ops">Orange · Mobicash</div></div>
+    <div id="pays-dest" class="sub">Vers toute la zone SEPA.</div>
+  </div>
+  <script>
+    // E — SIX PAYS. The site's country stickers with their real operators cascade in from the right
+    // (waterfall entry, 0.067 s apart), then the destinations line lands.
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#pays-dest", { opacity: 0 });
+    tl.fromTo(".pays-w", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.04, immediateRender: false }, 0.05);
+    tl.fromTo(".pays-card", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out", stagger: 0.067, immediateRender: false }, 0.3);
+    tl.fromTo("#pays-dest", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, 0.45);
+    tl.set({}, {}, 3.0);
+    window.__timelines["pays"] = tl;
+  </script>
+</template>

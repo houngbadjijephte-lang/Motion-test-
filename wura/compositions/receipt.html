@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #rc-text {
+      position: absolute;
+      left: 192px;
+      top: 290px;
+      width: 720px;
+    }
+    #rc-title {
+      font-size: 130px;
+      color: #ffffff;
+    }
+    #rc-title > div {
+      position: relative;
+      z-index: 0;
+    }
+    #rc-mk-in {
+      color: var(--ink, #23202f);
+    }
+    #rc-sub {
+      margin-top: 40px;
+      max-width: 660px;
+      color: #e9e7ef;
+    }
+    /* The app's real share image (s4-recu.webp, 1290 x 2802) cropped to its white card, shown at 0.6. */
+    #rc-card {
+      position: absolute;
+      left: 964px;
+      top: 104px;
+      width: 757px;
+      height: 872px;
+      border-radius: 40px;
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image: url("assets/app/s4-recu.webp");
+      background-size: 774px 1681.2px;
+      background-position: -8.4px -348px;
+      border: 3px solid var(--ink, #23202f);
+      box-shadow: 12px 14px 0 0 var(--gold, #e3b341), 12px 14px 0 3px #000000;
+    }
+    #rc-badge-patch {
+      position: absolute;
+      left: 492px;
+      top: 58px;
+      width: 236px;
+      height: 56px;
+      background: #ffffff;
+    }
+    #rc-badge {
+      position: absolute;
+      left: 492px;
+      top: 58px;
+      width: 236px;
+      height: 56px;
+      background-image: url("assets/app/s4-recu.webp");
+      background-size: 774px 1681.2px;
+      background-position: -500.4px -406px;
+      transform-origin: 50% 50%;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="receipt" data-width="1920" data-height="1080">
+    <div id="rc-text">
+      <div id="rc-title" class="display">
+        <div><span class="w rc-in">Il</span>&nbsp;<span class="w rc-in">reçoit</span></div>
+        <div class="rc-in"><span class="mk"><i class="mk-band" id="rc-band"></i><span class="mk-in" id="rc-mk-in">des euros.</span></span></div>
+      </div>
+      <div id="rc-sub" class="sub rc-in">Sur son compte bancaire en Europe, sous 24 heures ouvrées.</div>
+    </div>
+    <div id="rc-card" role="img" aria-label="Reçu Wura : 175,95 € reçus, de Awa K. (Bénin · MTN) à Marie D. (France · banque)">
+      <div id="rc-badge-patch"></div>
+      <div id="rc-badge"></div>
+    </div>
+  </div>
+  <script>
+    // D — PAYOFF on ink. The receipt the app generates arrives (the master stamps the inverse zoom on this
+    // scene: it lands oversized and retracts). « Transfert réussi » stamps in, the line names what happened.
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#rc-band", { scaleX: 0 });
+    gsap.set("#rc-mk-in", { color: "#ffffff" });
+    tl.fromTo(".rc-in", { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out", stagger: 0.067, immediateRender: false }, 0.2);
+    tl.to("#rc-band", { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, 0.75);
+    tl.to("#rc-mk-in", { color: "#23202f", duration: 0.2, ease: "power1.inOut" }, 0.85);
+    // the badge stamps at 0.6 s (shrinks onto the card: same scale sign as the arrival)
+    tl.set("#rc-badge-patch", { opacity: 0 }, 0.6);
+    tl.fromTo("#rc-badge", { opacity: 1, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, 0.6);
+    tl.set({}, {}, 4.0);
+    window.__timelines["receipt"] = tl;
+  </script>
+</template>

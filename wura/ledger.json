@@ -1,0 +1,112 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "hook→reveal",
+      "cut": 3.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#hook",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#reveal",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "reveal→app",
+      "cut": 5.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#reveal",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#app",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "app→receipt",
+      "cut": 14.0,
+      "technique": "inverse zoom-through (arrival: the receipt lands)",
+      "exit": {
+        "selector": "#app",
+        "axis": "z",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#receipt",
+        "axis": "z",
+        "dir": -1,
+        "scanRoot": "#receipt"
+      },
+      "blur": 18
+    },
+    {
+      "id": "receipt→pays",
+      "cut": 18.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#receipt",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#pays",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "pays→carte",
+      "cut": 21.0,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#pays",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#carte",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "carte→business",
+      "cut": 23.5,
+      "technique": "cut-the-curve LEFT",
+      "exit": {
+        "selector": "#carte",
+        "axis": "x",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#business",
+        "axis": "x",
+        "dir": -1
+      }
+    },
+    {
+      "id": "business→end",
+      "cut": 26.5,
+      "technique": "cut-the-curve UP (elevation: the conclusion rises)",
+      "exit": {
+        "selector": "#business",
+        "axis": "y",
+        "dir": -1
+      },
+      "entry": {
+        "selector": "#end",
+        "axis": "y",
+        "dir": -1
+      }
+    }
+  ]
+}

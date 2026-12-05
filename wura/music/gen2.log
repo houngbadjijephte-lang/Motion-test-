@@ -1,0 +1,8 @@
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 221/611 [00:00<00:00, 2193.55it/s]Loading weights:  86%|████████▌ | 524/611 [00:00<00:00, 2683.58it/s]Loading weights: 100%|██████████| 611/611 [00:00<00:00, 3010.81it/s]
+/home/user/Motion-test-/wura/assets/bgm/musicgen-v2-seed3.wav 32000 29.94
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]Loading weights:  49%|████▊     | 297/611 [00:00<00:00, 2968.69it/s]Loading weights: 100%|██████████| 611/611 [00:00<00:00, 3681.47it/s]
+/home/user/Motion-test-/wura/assets/bgm/musicgen-v2-seed11.wav 32000 29.94

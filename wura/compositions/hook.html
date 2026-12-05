@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #hook-title {
+      position: absolute;
+      left: 192px;
+      top: 150px;
+      color: var(--ink, #23202f);
+    }
+    .hook-pill {
+      position: absolute;
+      border-radius: 999px;
+      padding: 16px 46px 20px;
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink, #23202f);
+      white-space: nowrap;
+    }
+    .hook-strike {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 50%;
+      height: 9px;
+      margin-top: -3px;
+      border-radius: 5px;
+      background: var(--ink, #23202f);
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+    }
+    #hook-p1 {
+      left: 192px;
+      top: 520px;
+      --c: var(--violet, #6a5ac7);
+    }
+    #hook-p2 {
+      left: 560px;
+      top: 680px;
+      --c: var(--gold, #e3b341);
+    }
+    #hook-p3 {
+      left: 928px;
+      top: 840px;
+      --c: var(--sage, #57b99c);
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-title" class="display">
+      <div><span class="w" id="hook-w1">Envoyer</span>&nbsp;<span class="w" id="hook-w2">de</span>&nbsp;<span class="w" id="hook-w3">l’argent</span></div>
+      <div><span class="w" id="hook-w4">vers</span>&nbsp;<span class="w" id="hook-w5">l’Europe&nbsp;?</span></div>
+    </div>
+    <div id="hook-p1" class="hook-pill stk"><span class="hook-label">Banque</span><i class="hook-strike" id="hook-s1"></i></div>
+    <div id="hook-p2" class="hook-pill stk"><span class="hook-label">Agence</span><i class="hook-strike" id="hook-s2"></i></div>
+    <div id="hook-p3" class="hook-pill stk"><span class="hook-label">Trois jours d’attente</span><i class="hook-strike" id="hook-s3"></i></div>
+  </div>
+  <script>
+    // A — HOOK. The question is already landing on frame 0; the three obstacles of the old way fall down a
+    // staircase from the right (the film's current) and are struck through on the beat: ni banque, ni agence,
+    // ni trois jours d'attente.
+    const tl = gsap.timeline({ paused: true });
+    const words = ["#hook-w1", "#hook-w2", "#hook-w3", "#hook-w4", "#hook-w5"];
+    const pills = ["#hook-p1", "#hook-p2", "#hook-p3"];
+    gsap.set(pills, { opacity: 0 });
+    words.forEach((w, i) => {
+      tl.fromTo(w, { x: 70, opacity: 1 }, { x: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, i * 0.067);
+    });
+    pills.forEach((p, i) => {
+      tl.fromTo(p, { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 0.7 + i * 0.2);
+    });
+    // Strikes on 1.9 / 2.05 / 2.2; on the same frame each sticker is pressed flat (its shadow collapses).
+    const FLAT = "0px 0px 0px 0px rgba(35,32,47,0), 0px 0px 0px 3px #23202f";
+    [1.9, 2.05, 2.2].forEach((t, i) => {
+      tl.to("#hook-s" + (i + 1), { scaleX: 1, duration: 0.15, ease: "power2.in" }, t);
+      tl.to(pills[i], { x: 8, y: 10, boxShadow: FLAT, duration: 0.12, ease: "power2.out" }, t + 0.15);
+      tl.to(pills[i] + " .hook-label", { opacity: 0.45, duration: 0.12, ease: "power2.out" }, t + 0.15);
+    });
+    tl.set({}, {}, 3);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

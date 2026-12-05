@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible de style Wura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a studio's production bible, calm and exact, the film's own frames do the talking
+   IDEA the printed bible a motion studio hands the client before animating: frames, swatches, rules, timing strip
+   PICTURE a live 16:9 frame of shot 3 (the amount screen) playing the film's grammar in a loop
+   COLOUR film ground #F5F4F8 with a dot grid, Wura ink #23202F, Wura violet #6A5AC7, app green #0C7A57
+   TYPE Inter (display optical size) 600 for the film and titles, Inter 400/500 for text
+   LAYOUT title and key figures across the top, the frame full width beneath, then bands; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14121b);--ink:light-dark(#23202f,#edebf3);--mute:light-dark(#6f6b80,#a7a3b6);--line:light-dark(#e9e7ef,#2c2938);--panel:light-dark(#f7f6fa,#1c1a25);--vio:light-dark(#6a5ac7,#9d90ec);--p:calc(100cqw / 1920)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:650;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;font-weight:650;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px;font-weight:650}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts b{display:block;font-size:26px;letter-spacing:-.02em;font-weight:650;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+/* film frame */
+.frame{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#f5f4f8;color:#23202f;box-shadow:0 0 0 1px rgba(35,32,47,.08)}
+.g{position:absolute;inset:0;background-color:#f5f4f8;background-image:radial-gradient(circle,#d8d5e1 calc(1.7*var(--p)),transparent calc(2.2*var(--p)));background-size:calc(30*var(--p)) calc(30*var(--p))}
+.hl{position:absolute;left:calc(138*var(--p));top:calc(372*var(--p));font-weight:600;font-size:calc(84*var(--p));line-height:1.1;letter-spacing:-.025em;white-space:nowrap}
+.hl.c{left:0;right:0;text-align:center}
+.ln{display:block}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.vio{color:#6a5ac7}.gry{color:#a9a6b4}
+.ph{position:absolute;left:calc(1088*var(--p));top:calc(92*var(--p));width:calc(572*var(--p));height:calc(1180*var(--p));border-radius:calc(92*var(--p));background:#fbfafd;border:calc(12*var(--p)) solid #e9e6ef;box-shadow:0 calc(30*var(--p)) calc(70*var(--p)) rgba(35,32,47,.10),0 calc(3*var(--p)) calc(10*var(--p)) rgba(35,32,47,.06)}
+.ph *{position:absolute}
+.isl{left:calc(199*var(--p));top:calc(20*var(--p));width:calc(150*var(--p));height:calc(42*var(--p));border-radius:99px;background:#15131c}
+.t{font-weight:600;white-space:nowrap}
+.s28{font-size:calc(28*var(--p));font-weight:500;color:#77738a;white-space:nowrap}
+.crd{left:calc(34*var(--p));width:calc(480*var(--p));height:calc(150*var(--p));border-radius:calc(34*var(--p));background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #ece9f2,0 calc(6*var(--p)) calc(18*var(--p)) rgba(35,32,47,.05)}
+.amt{left:calc(28*var(--p));top:calc(60*var(--p));font-size:calc(62*var(--p));font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur{right:calc(22*var(--p));top:calc(46*var(--p));height:calc(58*var(--p));padding:0 calc(18*var(--p)) 0 calc(10*var(--p));border-radius:99px;background:#f4f2f8;display:flex;align-items:center;gap:calc(10*var(--p));font-size:calc(28*var(--p));font-weight:600}
+.cur *{position:static}
+.dot{width:calc(36*var(--p));height:calc(36*var(--p));border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.chip{top:calc(716*var(--p));width:calc(150*var(--p));height:calc(76*var(--p));border-radius:99px;background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #e6e3ec;display:grid;place-items:center;font-size:calc(28*var(--p));font-weight:600}
+.btn{left:calc(34*var(--p));top:calc(878*var(--p));width:calc(480*var(--p));height:calc(100*var(--p));border-radius:99px;background:#6a5ac6;color:#fff;display:grid;place-items:center;font-size:calc(32*var(--p));font-weight:600}
+.cursor{position:absolute;left:0;top:0;width:calc(134*var(--p));height:calc(134*var(--p));transform-origin:21% 10%;will-change:transform}
+/* sections */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.sw div{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.sw i{display:block;height:86px}
+.sw p{padding:10px 12px 12px;margin:0;font-size:14px;line-height:1.4}
+.sw b{display:block;font-size:15px}
+.sw code{font-size:13px;color:var(--mute)}
+.specs{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.specs li{border-top:1px solid var(--line);padding-top:10px}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.comp>div{background:#f5f4f8;color:#23202f;border-radius:14px;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 0 0 1px rgba(35,32,47,.06)}
+.comp h3{font-size:14px;font-weight:600;color:#6f6b80;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{border-radius:99px;padding:5px 13px 6px;font-size:14px;font-weight:600;white-space:nowrap}
+.ui{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px #ece9f2,0 6px 16px rgba(35,32,47,.06)}
+.op{width:84px;padding:10px 0 8px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e6e3ec;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:600}
+.op i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.fl{display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:600;width:62px;text-align:center;line-height:1.2}
+.fl span{width:46px;height:46px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:block}
+.fl svg{width:100%;height:100%;display:block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px;margin-top:18px}
+.rule{border-top:2px solid var(--ink);padding-top:12px}
+.rule p{font-size:15px;margin:0 0 10px;color:var(--mute)}
+.tbar{position:relative;background:var(--panel);border-radius:6px;overflow:hidden}
+.tbar i{position:absolute;height:18px;border-radius:4px;background:var(--vio);color:#fff;font-size:11px;font-style:normal;font-weight:600;padding:0 5px;line-height:18px;white-space:nowrap;overflow:hidden}
+.tbar i.alt{background:color-mix(in srgb,var(--vio) 35%,var(--panel));color:var(--ink)}
+.tscale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+.scroll{overflow-x:auto}
+.tl{min-width:760px;position:relative;margin-top:18px}
+.tr{position:relative;height:40px;margin-bottom:6px}
+.tr .lab{position:absolute;left:0;top:10px;font-size:13px;font-weight:600;width:70px}
+.tr .track{position:absolute;left:76px;right:0;top:0;bottom:0;background:var(--panel);border-radius:6px}
+.track>*{position:absolute}
+.shot{top:4px;bottom:4px;border-radius:4px;background:color-mix(in srgb,var(--vio) 14%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vio) 30%,transparent);font-size:11.5px;font-weight:600;padding:0 5px;line-height:32px;white-space:nowrap;overflow:hidden}
+.tick{top:6px;bottom:6px;width:2px;background:var(--ink);border-radius:1px}
+.tick.v{background:var(--vio)}
+.cut{top:0;bottom:0;width:0;border-left:2px dashed var(--vio)}
+.cut b{position:absolute;top:-1px;left:4px;font-size:11px;color:var(--vio)}
+.beat{top:0;bottom:0;width:1px;background:var(--line)}
+.beat.bar{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.blk{top:8px;bottom:8px;border-radius:4px;background:color-mix(in srgb,#e3b341 55%,var(--bg))}
+.secs{position:relative;margin-left:76px;height:18px;font-size:11px;color:var(--mute)}
+.secs span{position:absolute;transform:translateX(-50%);white-space:nowrap}.secs span:last-child{transform:translateX(-100%)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 20px;margin-top:18px}
+.shotc .frame{border-radius:10px}
+.shotc h3{margin-top:10px;display:flex;gap:8px;align-items:baseline}
+.shotc h3 span{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.shotc p{font-size:14px;line-height:1.45;margin:0 0 6px}
+.sil{position:absolute;background:#fff;box-shadow:0 0 0 calc(2*var(--p)) #e6e3ec,0 calc(10*var(--p)) calc(30*var(--p)) rgba(35,32,47,.08)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bars .r{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.bars .r b{display:block;height:14px;border-radius:3px;background:var(--vio)}
+.bars .r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+ul.plain{padding-left:18px;margin:8px 0 0}
+ul.plain li{margin-bottom:6px}
+.note{border-left:3px solid #e3b341;padding:4px 0 4px 14px;font-size:15px;max-width:none}
+@media(max-width:760px){.head,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Wura en 30 secondes, la bible de style</h1>
+    <p class="lede">Le rythme et la grammaire de la vidéo Cue. Les couleurs, les fonctionnalités et les chiffres de Wura. Rien n'est animé tant que cette page n'est pas validée.</p>
+   </div>
+   <div class="facts">
+    <div><b>30 s</b><span>16:9, 1920 × 1080</span></div>
+    <div><b>120 BPM</b><span>1 temps = 0,5 s</span></div>
+    <div><b>10 plans</b><span>une phrase par plan</span></div>
+    <div><b>2,5–3,5 s</b><span>entre deux phrases</span></div>
+   </div>
+  </div>
+  <div class="frame" id="hero" role="img" aria-label="Plan 3 du film : à gauche « Vous envoyez 120 000 F. Marie reçoit 175,95 €. », à droite le téléphone sur l'écran Montant, le curseur clique sur 120 000.">
+   <div class="g"></div>
+   <div id="stage" style="position:absolute;inset:0">
+    <div class="hl">
+     <span class="ln" id="l1"><span class="w"><span>Vous</span></span> <span class="w"><span>envoyez</span></span> <span class="w"><span>120&#8239;000&nbsp;F.</span></span></span>
+     <span class="ln vio" id="l2"><span class="w"><span>Marie</span></span> <span class="w"><span>reçoit</span></span> <span class="w"><span>175,95&nbsp;€.</span></span></span>
+    </div>
+    <div class="ph">
+     <i class="isl"></i>
+     <span class="t" style="left:calc(46*var(--p));top:calc(22*var(--p));font-size:calc(26*var(--p))">9:41</span>
+     <span style="left:calc(34*var(--p));top:calc(100*var(--p));width:calc(66*var(--p));height:calc(66*var(--p));border-radius:50%;background:#fff;box-shadow:0 0 0 calc(1.5*var(--p)) #e6e3ec"></span>
+     <span class="t" style="left:calc(120*var(--p));top:calc(94*var(--p));font-size:calc(38*var(--p))">Envoyer</span>
+     <span class="s28" style="left:calc(120*var(--p));top:calc(142*var(--p))">Étape 1 sur 4 · Montant</span>
+     <span style="left:calc(34*var(--p));top:calc(206*var(--p));width:calc(480*var(--p));height:calc(9*var(--p));border-radius:9px;background:linear-gradient(90deg,#6a5ac6 0 23%,transparent 23% 26%,#e9e6ef 26% 48%,transparent 48% 52%,#e9e6ef 52% 74%,transparent 74% 77%,#e9e6ef 77%)"></span>
+     <span class="t" style="left:calc(34*var(--p));top:calc(246*var(--p));font-size:calc(36*var(--p))">Combien envoyez-vous ?</span>
+     <span class="crd" style="top:calc(318*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Vous envoyez</span><span class="amt" id="a1">0</span><span class="cur"><span class="dot" data-flag="bj"></span>F</span></span>
+     <span class="s28" id="rate" style="left:0;right:0;text-align:center;top:calc(488*var(--p))">Votre taux : 1 € = 682 F</span>
+     <span class="crd" id="c2" style="top:calc(540*var(--p))"><span class="s28" style="left:calc(28*var(--p));top:calc(22*var(--p))">Le bénéficiaire reçoit</span><span class="amt" id="a2" style="color:#0c7a57">0,00</span><span class="cur"><span class="dot" style="background:#1f3a93;color:#fff;font-size:calc(22*var(--p))">€</span>€</span></span>
+     <span class="chip" style="left:calc(34*var(--p))">50&#8239;000</span>
+     <span class="chip" id="ch" style="left:calc(199*var(--p))">120&#8239;000</span>
+     <span class="chip" style="left:calc(364*var(--p))">250&#8239;000</span>
+     <span class="btn">Suivant</span>
+    </div>
+   </div>
+   <svg class="cursor" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="rgba(0,0,0,.22)" transform="translate(.35 .7)"/><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+  </div>
+  <p class="cap">Plan 3, « Montant » (5,0 → 8,0 s), en boucle : la phrase monte mot par mot, le curseur clique, le montant compte, la seconde phrase arrive en violet et la première passe au gris.</p>
+ </div>
+</header>
+
+<section class="band" style="padding-top:12px">
+ <div class="wrap grid2">
+  <div>
+   <h2>Un sol clair, une encre, un violet</h2>
+   <p class="mute">Le fond ne change jamais. La couleur vient de l'interface et de la fin de chaque phrase.</p>
+   <div class="sw" id="swatches"></div>
+  </div>
+  <div>
+   <h2>Une seule famille : Inter, en demi-gras</h2>
+   <p class="mute">Une phrase coupée en deux garde ses deux tons. Deux phrases qui s'opposent : la première passe au gris quand la seconde arrive.</p>
+   <div class="frame" style="margin-top:18px"><div class="g"></div><div class="hl" style="top:calc(390*var(--p))"><span class="ln">Vous voyez tout</span><span class="ln vio">avant de payer.</span></div></div>
+   <div class="frame" style="margin-top:12px"><div class="g"></div><div class="hl" style="top:calc(390*var(--p))"><span class="ln gry">Six pays.</span><span class="ln vio">Tous vos opérateurs.</span></div></div>
+   <ul class="specs">
+    <li><b>Phrases :</b> Inter Display 600, 84 px à 1080p, interligne 1,1, approche −2,5 %, collées à gauche à x = 138 px. Centrées en haut (y ≈ 250 px) quand l'objet est dessous.</li>
+    <li><b>Interface :</b> titres d'écran 38 px 600, étiquettes 28 px 500 en #77738A, montants 62 px 600 en chiffres tabulaires. Rien sous 28 px.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>L'interface est redessinée, jamais capturée</h2>
+  <p class="mute">Cartes blanches, ombre douce, coins ronds, les vrais libellés de l'app. Chaque élément arrive seul, sur la croche.</p>
+  <div class="comp">
+   <div><h3>Pastilles d'état</h3><div class="row"><span class="pill" style="background:#e4f4ef;color:#0c7a57">Transfert réussi</span><span class="pill" style="background:#e4f4ef;color:#0c7a57">Approuvé · Direction</span><span class="pill" style="background:#efeafc;color:#6a5ac6">Carte gelée</span><span class="pill" style="background:#fbf0d2;color:#7a5a0c">Préparé · Comptabilité</span></div></div>
+   <div><h3>Carte de montant</h3><div class="ui"><div style="font-size:13px;color:#77738a;font-weight:500">Le bénéficiaire reçoit</div><div style="font-size:30px;font-weight:600;letter-spacing:-.02em;color:#0c7a57">175,95 €</div><div style="font-size:13px;color:#77738a">Votre taux : 1 € = 682 F</div></div></div>
+   <div><h3>Opérateurs (couleurs de l'app)</h3><div class="row"><span class="op" style="box-shadow:0 0 0 2px #6a5ac6"><i style="background:#ffcc00;color:#23202f">MTN</i>MTN MoMo</span><span class="op"><i style="background:#0166b3;color:#fff">moov</i>Moov Money</span><span class="op"><i style="background:#e9703b;color:#fff;font-size:15px">C</i>Celtiis Cash</span></div></div>
+   <div><h3>Six pays</h3><div class="row" id="flags"></div></div>
+   <div><h3>Curseur 134 px, repos puis clic à 0,84</h3><div class="row" style="gap:26px"><svg width="70" height="70" viewBox="0 0 24 24"><use href="#cp"/></svg><svg width="59" height="59" viewBox="0 0 24 24"><use href="#cp"/></svg></div></div>
+   <div><h3>Logo, appel à l'action, stores</h3><div class="row"><span style="width:46px;height:46px;border-radius:11px;background:#6a5ac7;color:#e7ce92;display:grid;place-items:center;font-weight:800;font-size:28px">W</span><span style="font-size:30px;font-weight:650;letter-spacing:-.02em">Wura</span></div><div class="row"><span class="pill" style="background:#6a5ac6;color:#fff;font-size:15px;padding:8px 16px">Découvrir wura-pay.com</span><span class="pill" style="background:#15131c;color:#fff">App Store</span><span class="pill" style="background:#15131c;color:#fff">Google Play</span></div></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><defs><g id="cp"><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="rgba(0,0,0,.22)" transform="translate(.35 .7)"/><path d="M5 2.5 L5 19.8 L9.4 15.7 L12.3 22.3 L15.1 21.1 L12.3 14.6 L18.3 14.6 Z" fill="#1c1c1c" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></g></defs></svg>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Huit règles de mouvement</h2>
+  <p class="mute">Chaque barre est à l'échelle : 0 à 1,2 seconde.</p>
+  <div class="rules" id="rules"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>30 secondes à 120 BPM</h2>
+  <p class="mute">Les changements de plan tombent sur un temps, les phrases toutes les 2,5 à 3,5 s, les clics sur la croche. Un seul sommet : le reçu à 14,0 s.</p>
+  <div class="scroll"><div class="tl" id="tl"></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Plan par plan</h2>
+  <p class="mute">Les phrases exactes, à l'échelle du film. Le gris clair marque la place de l'interface.</p>
+  <div class="shots" id="shots"></div>
+  <p class="note" style="margin-top:26px">Awa Konaté, Marie Dupont et leurs montants sont les exemples que l'app Wura montre sur le site. Écartée : la phrase « Pas besoin de l'IBAN du receveur », car la FAQ du site dit le contraire.</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap grid2">
+  <div>
+   <h2>Le son : une musique composée en code</h2>
+   <p class="mute">Comme pour le showreel : écrite et synthétisée ici, calée sur l'image à l'image près. Les essais MusicGen sont écartés (craquements, tempo instable).</p>
+   <ul class="plain">
+    <li>120 BPM, tonalité claire, kick à chaque temps, clap sur 2 et 4, shaker en doubles croches.</li>
+    <li>Basse ronde et marimba, une nappe douce. Intro filtrée de 0 à 2,5 s, le groove entre avec la promesse.</li>
+    <li>−14 LUFS intégrés, crête vraie ≤ −1 dBTP, fondu sous la carte de fin.</li>
+    <li>Bruitages : clic à chaque clic du curseur, pop accordé sur chaque pastille et chaque drapeau, tic des compteurs toutes les 2 images, souffle sur chaque coupe en Z (trois prises en rotation), montée de 12,5 à 14,0 s, impact grave à 14,0 s. Chaque son tombe une image après son événement.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Équilibre visé : celui de la référence</h3>
+   <p class="mute" style="font-size:15px">Part de l'énergie par bande, mesurée sur les 30 premières secondes de la vidéo Cue.</p>
+   <div class="bars" id="bars"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>Pris à la référence</h2>
+   <ul class="plain">
+    <li>Le sol clair à grille de points, qui ne change jamais.</li>
+    <li>Les phrases en deux tons, la fin en couleur, qui montent mot par mot.</li>
+    <li>La phrase passée qui grisonne au lieu de partir.</li>
+    <li>L'interface blanche construite pièce par pièce, ses pastilles d'état, la validation qui passe à « Approuvé ».</li>
+    <li>Le curseur qui clique pour lancer la suite, les zooms avec flou, peu de coupes franches.</li>
+    <li>La fin : logo, puis App Store et Google Play.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Laissé à la référence</h2>
+   <ul class="plain">
+    <li>Ses mascottes, son nom, ses textes, ses décors photo.</li>
+    <li>Du site Wura : les captures d'écran, les bordures noires épaisses, les ombres dures décalées et la police Bricolage Grotesque. Seuls ses couleurs, ses fonctionnalités et ses chiffres restent.</li>
+    <li>Fondus enchaînés, flottements, rebonds élastiques.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const star=(cx,cy,r,f)=>{let p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.382:r;p.push((cx+rr*Math.cos(a)).toFixed(3)+','+(cy+rr*Math.sin(a)).toFixed(3))}return `<polygon points="${p.join(' ')}" fill="${f}"/>`};
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const tri=(a,b,c)=>R(0,0,1,2,a)+R(1,0,1,2,b)+R(2,0,1,2,c);
+const FL={
+ bj:['Bénin','0.5 0 2 2',R(0,0,1.2,2,'#008751')+R(1.2,0,1.8,1,'#fcd116')+R(1.2,1,1.8,1,'#e8112d')],
+ ci:['Côte d’Ivoire','0.5 0 2 2',tri('#f77f00','#ffffff','#009e60')],
+ sn:['Sénégal','0.5 0 2 2',tri('#00853f','#fdef42','#e31b23')+star(1.5,1,.3,'#00853f')],
+ tg:['Togo','0 0 2 2',[0,1,2,3,4].map(i=>R(0,i*.4,3,.4,i%2?'#ffce00':'#006a4e')).join('')+R(0,0,1.2,1.2,'#d21034')+star(.6,.6,.38,'#ffffff')],
+ bf:['Burkina Faso','0.5 0 2 2',R(0,0,3,1,'#ef2b2d')+R(0,1,3,1,'#009e49')+star(1.5,1,.34,'#fcd116')],
+ ml:['Mali','0.5 0 2 2',tri('#14b53a','#fcd116','#ce1126')]};
+const flag=k=>`<svg viewBox="${FL[k][1]}" preserveAspectRatio="xMidYMid slice">${FL[k][2]}</svg>`;
+$('#flags').innerHTML=Object.keys(FL).map(k=>`<span class="fl"><span>${flag(k)}</span>${FL[k][0]}</span>`).join('');
+document.querySelectorAll('[data-flag]').forEach(e=>e.innerHTML=flag(e.dataset.flag));
+
+const SW=[['#f5f4f8','Sol','#F5F4F8 + points #D8D5E1','le fond, de la première à la dernière image'],['#23202f','Encre','#23202F','le début de chaque phrase, les montants'],['#6a5ac7','Violet Wura','#6A5AC7','la fin de chaque phrase, boutons, sélection'],['#a9a6b4','Gris passé','#A9A6B4','la phrase précédente, une fois dépassée'],['#ffffff','Carte','#FFFFFF, ombre douce','toutes les surfaces d’interface'],['#0c7a57','Vert de l’app','#0C7A57 sur #E4F4EF','ce qui est reçu ou réussi'],['#e7ce92','Or du logo','#E7CE92','le W, et rien d’autre']];
+$('#swatches').innerHTML=SW.map(s=>`<div><i style="background:${s[0]}"></i><p><b>${s[1]}</b><code>${s[2]}</code><br>${s[3]}</p></div>`).join('');
+
+const RU=[
+ ['Les mots montent','Chaque mot sort d’un masque posé sur sa ligne de base : 0,30 s, power3.out, un mot toutes les 0,07 s.',[[0,.3,'Vous'],[.07,.3,'voyez'],[.14,.3,'tout']]],
+ ['La phrase passée grisonne','Elle reste en place et passe de l’encre au gris en 0,25 s, à l’image où la suivante commence.',[[0,.25,'encre → gris'],[0,.3,'nouvelle phrase',1]]],
+ ['L’interface se construit','Un élément par croche (0,25 s) ou par temps (0,5 s) : +24 px → 0 et opacité 0 → 1 en 0,35 s.',[[0,.35,'carte'],[.25,.35,'taux'],[.5,.35,'puces'],[.75,.35,'bouton']]],
+ ['Les pastilles éclosent','Échelle 0,6 → 1 en 0,3 s, back.out(1,6). Même geste pour les drapeaux et le W.',[[0,.3,'0,6 → 1']]],
+ ['Le curseur cause la suite','134 px. Il entre par le bas en 0,6 s (power3.out). Clic : 0,84 en 0,1 s puis 1 en 0,22 s. La cible réagit à la même image.',[[0,.6,'entrée'],[.6,.1,'0,84',1],[.7,.22,'1']]],
+ ['Les compteurs tournent','Une valeur par image, du zéro au vrai chiffre : 120 000 F, 175,95 €, 125,00 $.',[[0,.5,'0 → 120 000 F']]],
+ ['On change de plan en zoom','Poussée en Z avec flou, coupée en plein mouvement : sortie ×1 → ×1,25 et flou 18 px en 0,21 s, entrée ×0,8 → ×1 et flou 18 → 0 en 0,5 s. Pour la fin seulement, on monte.',[[0,.21,'sortie',1],[.21,.5,'entrée']]],
+ ['Un silence avant le sommet','0,5 s d’image immobile avant le reçu, pendant que le son monte, puis l’impact à 14,0 s.',[[0,.5,'immobile',1],[.5,.05,'']]]];
+$('#rules').innerHTML=RU.map(r=>`<div class="rule"><h3>${r[0]}</h3><p>${r[1]}</p><div class="tbar" style="height:${r[2].length*22+6}px">${r[2].map((s,j)=>`<i class="${s[3]?'alt':''}" style="top:${4+j*22}px;left:${s[0]/1.2*100}%;width:${s[1]/1.2*100}%">${s[2]}</i>`).join('')}</div><div class="tscale"><span>0</span><span>0,6 s</span><span>1,2 s</span></div></div>`).join('');
+
+const SH=[[0,2.5,'Ouverture'],[2.5,5,'Promesse'],[5,8,'Montant'],[8,11,'Paiement'],[11,14,'Récap.'],[14,17.5,'Reçu'],[17.5,20.5,'Pays'],[20.5,23.5,'Carte'],[23.5,26.5,'Business'],[26.5,30,'Fin']];
+const LN=[[.15,0],[2.6,0],[3.3,1],[5.15,0],[6.5,1],[8.15,0],[9,1],[11.15,0],[11.8,1],[14.2,0],[14.8,1],[17.6,0],[18.3,1],[20.6,0],[21.3,1],[23.6,0],[24.3,1],[26.7,0],[27.4,1]];
+const CU=[[2.5,'Z'],[5,'Z'],[14,'Z'],[17.5,'Z'],[20.5,'Z'],[23.5,'Z'],[26.5,'↑']];
+const CL=[6,9.3,13,22.6,25.4,28.6];
+const x=t=>`left:${t/30*100}%`;
+let beats='';for(let b=0;b<=60;b++)beats+=`<i class="beat${b%4?'':' bar'}" style="${x(b/2)}"></i>`;
+const row=(l,inner)=>`<div class="tr"><span class="lab">${l}</span><div class="track">${inner}</div></div>`;
+$('#tl').innerHTML=
+ row('Plans',SH.map(s=>`<span class="shot" style="${x(s[0])};width:calc(${(s[1]-s[0])/30*100}% - 2px)">${s[2]}</span>`).join(''))+
+ row('Phrases',beats+LN.map(l=>`<i class="tick${l[1]?' v':''}" style="${x(l[0])}"></i>`).join(''))+
+ row('Coupes',CU.map(c=>`<span class="cut" style="${x(c[0])}"><b>${c[1]}</b></span>`).join(''))+
+ row('Clics',beats+CL.map(c=>`<i class="tick v" style="${x(c)}"></i>`).join(''))+
+ row('Son',beats+`<i class="blk" style="${x(12.5)};width:${1.5/30*100}%"></i><i class="tick" style="${x(14)};width:4px"></i><i class="blk" style="${x(28)};width:${2/30*100}%;opacity:.5"></i>`)+
+ `<div class="secs">${[0,5,10,14,20,25,30].map(s=>`<span style="${x(s)}">${s} s</span>`).join('')}</div>`+
+ `<p class="cap">Traits noirs : début de phrase ; traits violets : fin en couleur et clics. Bandes jaunes : montée sonore (12,5 → 14,0 s) et fondu final. Trait épais : impact.</p>`;
+
+const P=v=>`calc(${v}*var(--p))`;
+const SIL={
+ lock:`<span class="sil" style="left:${P(898)};top:${P(478)};width:${P(124)};height:${P(124)};border-radius:${P(36)};background:#6a5ac7;box-shadow:none"></span>`,
+ flags:[0,1,2,3,4,5].map(i=>`<span class="sil" style="left:${P(450+i*180)};top:${P(560)};width:${P(120)};height:${P(120)};border-radius:50%"></span>`).join(''),
+ phone:`<span class="sil" style="left:${P(1088)};top:${P(92)};width:${P(572)};height:${P(1180)};border-radius:${P(92)}"></span>`,
+ card:`<span class="sil" style="left:${P(1010)};top:${P(170)};width:${P(720)};height:${P(740)};border-radius:${P(44)}"></span>`,
+ grid:[0,1,2,3,4,5].map(i=>`<span class="sil" style="left:${P(1000+(i%2)*380)};top:${P(150+Math.floor(i/2)*270)};width:${P(350)};height:${P(240)};border-radius:${P(32)}"></span>`).join(''),
+ visa:`<span class="sil" style="left:${P(660)};top:${P(440)};width:${P(600)};height:${P(370)};border-radius:${P(40)};background:#6a5ac7;box-shadow:none"></span><span class="sil" style="left:${P(660)};top:${P(850)};width:${P(600)};height:${P(150)};border-radius:${P(32)}"></span>`,
+ biz:`<span class="sil" style="left:${P(1200)};top:${P(170)};width:${P(600)};height:${P(740)};border-radius:${P(44)}"></span>`,
+ end:`<span class="sil" style="left:${P(760)};top:${P(640)};width:${P(400)};height:${P(96)};border-radius:99px;background:#6a5ac7;box-shadow:none"></span>`};
+const ST=[
+ ['0,0 – 2,5 s','Ouverture','Voici <span style="display:inline-block;width:1.3em"></span> Wura','', 'c','lock','Le W éclôt entre les deux mots, sur le 2e temps.','Intro filtrée, pop sur le W.'],
+ ['2,5 – 5,0 s','Promesse','Envoyez de l’Afrique vers l’Europe','avec votre Mobile Money.','t','flags','Six drapeaux ronds éclosent un par un, toutes les 0,25 s, leurs noms dessous.','Le groove entre, six pops accordés.'],
+ ['5,0 – 8,0 s','Montant','<span class="gry">Vous envoyez 120 000 F.</span>','Marie reçoit 175,95 €.','l','phone','Étape 1 sur 4. Clic sur 120 000 : le montant compte, la carte « Le bénéficiaire reçoit » se remplit, taux 1 € = 682 F.','Clic, tics du compteur.'],
+ ['8,0 – 11,0 s','Paiement','Payez avec','MTN, Moov ou Celtiis.','l','phone','Étape 2 sur 4, pays d’envoi Bénin. Clic sur MTN MoMo : anneau violet, le numéro +229 01 96 22 41 03 s’écrit, coche verte.','Clic, pop sur la coche.'],
+ ['11,0 – 14,0 s','Récapitulatif','Vous voyez tout','avant de payer.','l','phone','Étape 3 sur 4, Marie Dupont, France. « Total à payer 122 900 F » et « Marie reçoit 175,95 € » s’allument, puis « Rien n’est débité tant que vous n’avez pas validé ». Clic sur Suivant à 13,0 s, puis immobile.','Montée, coupure nette à 13,95 s.'],
+ ['14,0 – 17,5 s','Reçu','Il reçoit','des euros.','l','card','Le reçu arrive en zoom : « Transfert réussi » éclôt, 175,95 € compte, De Awa K. (Bénin · MTN) à Marie D. (France · banque), 24 oct. 2026 · 14:31, WUR-7AF3E33FE0. Sous la phrase : « sous 24 heures ouvrées ».','Impact grave à 14,0 s.'],
+ ['17,5 – 20,5 s','Pays','<span class="gry">Six pays.</span>','Tous vos opérateurs.','l','grid','Six cartes pays se posent une par une, chacune avec ses opérateurs : Bénin MTN · Moov · Celtiis, Côte d’Ivoire MTN · Moov · Orange · Wave…','Six pops, un par carte.'],
+ ['20,5 – 23,5 s','Carte','Une carte Visa,','rechargée par Mobile Money.','t','visa','Phrase centrée en haut, la carte dessous. Carte virtuelle en dollars •••• 4821, le solde compte jusqu’à 125,00 $. Clic sur « Gel en un geste » : la carte se fige, pastille « Carte gelée ».','Clic, tics, pop.'],
+ ['23,5 – 26,5 s','Business','Vos fournisseurs,','payés depuis le franc CFA.','l','biz','Paiement fournisseur : Durand Matériaux SAS, 8 450,00 €, 5 542 837 F CFA au taux fixe de 655,957. « Préparé · Comptabilité » se pose, le curseur valide : « Approuvé · Direction ».','Clic, pop.'],
+ ['26,5 – 30,0 s','Fin','Découvrez','wura-pay.com','c','end','On monte. Le W et « Wura », puis le bouton « Découvrir wura-pay.com » et les pastilles App Store et Google Play. Le curseur clique le bouton à 28,6 s.','Accord final, fondu sous la carte.']];
+$('#shots').innerHTML=ST.map((s,i)=>{
+ const top=s[4]==='t'?250:s[4]==='c'?(s[5]==='end'?420:500):390, cls=s[4]==='l'?'hl':'hl c';
+ const big=s[5]==='lock'?' style="font-size:'+P(120)+';top:'+P(470)+'"':` style="top:${P(top)}${s[4]==='t'?';font-size:'+P(70):''}"`;
+ const txt=s[2]+(s[3]?`<span class="ln vio">${s[3]}</span>`:'');
+ return `<div class="shotc"><div class="frame"><div class="g"></div>${SIL[s[5]]}<div class="${cls}"${big}><span class="ln">${s[2]}</span>${s[3]?`<span class="ln vio">${s[3]}</span>`:''}</div></div><h3>${i+1}. ${s[1]} <span>${s[0]}</span></h3><p>${s[6]}</p><p class="mute">${s[7]}</p></div>`}).join('');
+
+const BA=[['20–80 Hz',29],['80–150 Hz',31],['150–400 Hz',22],['400 Hz–2 kHz',16],['2–16 kHz',2]];
+$('#bars').innerHTML=BA.map(b=>`<div class="r"><span>${b[0]}</span><span><b style="width:${b[1]/31*100}%"></b></span><em>${b[1]} %</em></div>`).join('')+`<p class="cap">Visé : 120 BPM (référence 124,9), −14 LUFS (référence −14,1).</p>`;
+
+// hero loop: 6 s of the film's grammar
+const hero=$('#hero'),cur=$('#cur'),stage=$('#stage'),a1=$('#a1'),a2=$('#a2'),c2=$('#c2'),rate=$('#rate'),ch=$('#ch');
+const W1=[...document.querySelectorAll('#l1 .w>span')],W2=[...document.querySelectorAll('#l2 .w>span')],l1=$('#l1');
+const cl=v=>Math.max(0,Math.min(1,v)),o3=v=>1-(1-v)**3,i2=v=>v*v;
+const k=(t,t0,d,e=o3)=>e(cl((t-t0)/d));
+const nb=n=>n.toLocaleString('fr-FR').replace(/\s/g,' ');
+function render(t){
+ const p=hero.clientWidth/1920;
+ W1.forEach((w,i)=>w.style.transform=`translateY(${(1-k(t,.15+i*.07,.3))*112}%)`);
+ W2.forEach((w,i)=>w.style.transform=`translateY(${(1-k(t,1.95+i*.07,.3))*112}%)`);
+ const g=k(t,1.95,.25,v=>v);
+ l1.style.color=`rgb(${35+g*134},${32+g*134},${47+g*133})`;
+ a1.textContent=nb(Math.round(120000*k(t,1.02,.45,v=>1-(1-v)**2)/1000)*1000);
+ a2.textContent=(175.95*k(t,1.45,.45,v=>1-(1-v)**2)).toFixed(2).replace('.',',');
+ for(const [el,t0] of [[c2,1.25],[rate,1.35]]){const v=k(t,t0,.35);el.style.opacity=v;el.style.transform=`translateY(${(1-v)*24*p}px)`}
+ const sel=t>=1.0;ch.style.background=sel?'#efeafc':'#fff';ch.style.color=sel?'#6a5ac6':'#23202f';ch.style.boxShadow=`0 0 0 ${(sel?3:1.5)*p}px ${sel?'#6a5ac6':'#e6e3ec'}`;
+ ch.style.transform=`scale(${t>=1&&t<1.1?.94:1})`;
+ let cx=1500,cy=1200;
+ if(t>=.4){const v=k(t,.4,.6);cx=1500+(1346-1500)*v;cy=1200+(842-1200)*v}
+ if(t>=2.5){const v=k(t,2.5,.6,i2);cx=1346+(1760-1346)*v;cy=842+(1240-842)*v}
+ const s=t<1?1:t<1.1?1-.16*k(t,1,.1,i2):1-.16*(1-k(t,1.1,.22));
+ cur.style.transform=`translate(${cx*p}px,${cy*p}px) scale(${s})`;
+ stage.style.opacity=cur.style.opacity=t>5.3?1-k(t,5.3,.4,v=>v):1;
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let on=true,t0=performance.now();
+const io=new IntersectionObserver(es=>{on=es[0].isIntersecting});io.observe(hero);
+function loop(now){if(on)render(((now-t0)/1000)%6);requestAnimationFrame(loop)}
+if(still){render(4)}else{requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(still)render(4)});ro.observe(hero);
+}
+</script>
+</body>
+</html>

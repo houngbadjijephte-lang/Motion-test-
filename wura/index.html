@@ -1,0 +1,169 @@
+<!doctype html>
+<html
+  lang="fr"
+  data-composition-variables='[
+    {"id":"paper","type":"color","label":"Fond clair","default":"#FCFCFC"},
+    {"id":"ink","type":"color","label":"Encre","default":"#23202F"},
+    {"id":"violet","type":"color","label":"Violet Wura","default":"#6A5AC7"},
+    {"id":"gold","type":"color","label":"Or","default":"#E3B341"},
+    {"id":"gold-soft","type":"color","label":"Surligneur","default":"#F6DC8B"},
+    {"id":"sage","type":"color","label":"Vert","default":"#57B99C"},
+    {"id":"sage-deep","type":"color","label":"Vert profond","default":"#26413A"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Wura — Envoyez vers l'Europe avec votre Mobile Money</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        --paper: #fcfcfc;
+        --ink: #23202f;
+        --ink-soft: #4d4a5c;
+        --line: #e9e7ef;
+        --violet: #6a5ac7;
+        --violet-deep: #3d3380;
+        --gold: #e3b341;
+        --gold-soft: #f6dc8b;
+        --sage: #57b99c;
+        --sage-deep: #26413a;
+        --font: "Bricolage Grotesque", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--paper);
+        font-family: var(--font);
+        color: var(--ink);
+      }
+      /* Shared brand pieces (the site's sticker system at film scale). */
+      .display {
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: 140px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .sub {
+        font-family: var(--font);
+        font-weight: 500;
+        font-size: 40px;
+        line-height: 1.3;
+        color: var(--ink-soft);
+      }
+      .w {
+        display: inline-block;
+      }
+      .mk {
+        position: relative;
+        display: inline-block;
+        isolation: isolate;
+      }
+      .mk-band {
+        position: absolute;
+        left: -0.1em;
+        right: -0.1em;
+        top: 0.1em;
+        bottom: 0.02em;
+        background: var(--gold-soft);
+        border-radius: 10px;
+        transform-origin: 0% 50%;
+        z-index: 0;
+      }
+      .mk-in {
+        position: relative;
+        z-index: 1;
+      }
+      .stk {
+        background: #fff;
+        border: 3px solid var(--ink);
+        box-shadow: 8px 10px 0 0 var(--c, var(--violet)), 8px 10px 0 3px var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1920" data-height="1080">
+      <div id="ground" data-composition-id="ground" data-composition-src="compositions/ground.html" data-start="0" data-duration="30" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 0"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="3" data-duration="2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="app" data-composition-id="app" data-composition-src="compositions/app.html" data-start="5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="receipt" data-composition-id="receipt" data-composition-src="compositions/receipt.html" data-start="14" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="pays" data-composition-id="pays" data-composition-src="compositions/pays.html" data-start="18" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="carte" data-composition-id="carte" data-composition-src="compositions/carte.html" data-start="21" data-duration="2.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="business" data-composition-id="business" data-composition-src="compositions/business.html" data-start="23.5" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="26.5" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#hook", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#reveal","#app","#pays","#carte","#business","#end"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#receipt", { autoAlpha: 0, scale: 1.25, filter: "blur(18px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — hook→reveal : cut-the-curve LEFT (cut @3)
+      tl.to("#hook", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 2.66);
+      tl.set("#hook", { autoAlpha: 0 }, 3);
+      tl.fromTo("#reveal", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 3);
+      
+      // SEAM — reveal→app : cut-the-curve LEFT (cut @5)
+      tl.to("#reveal", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 4.66);
+      tl.set("#reveal", { autoAlpha: 0 }, 5);
+      tl.fromTo("#app", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 5);
+      
+      // SEAM — app→receipt : inverse zoom-through (arrival: the receipt lands) (cut @14)
+      tl.to("#app", { scale: 0.8, filter: "blur(18px)", duration: 0.21, ease: "power3.in" }, 13.79);
+      tl.to("#app", { autoAlpha: 0, duration: 0.21, ease: "none" }, 13.79);
+      tl.set("#app", { autoAlpha: 0 }, 14);
+      tl.fromTo("#receipt", { autoAlpha: 0.15, scale: 1.25, filter: "blur(18px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 14);
+      
+      // SEAM — receipt→pays : cut-the-curve LEFT (cut @18)
+      tl.to("#receipt", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 17.66);
+      tl.set("#receipt", { autoAlpha: 0 }, 18);
+      tl.fromTo("#pays", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 18);
+      
+      // SEAM — pays→carte : cut-the-curve LEFT (cut @21)
+      tl.to("#pays", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 20.66);
+      tl.set("#pays", { autoAlpha: 0 }, 21);
+      tl.fromTo("#carte", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 21);
+      
+      // SEAM — carte→business : cut-the-curve LEFT (cut @23.5)
+      tl.to("#carte", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 23.16);
+      tl.set("#carte", { autoAlpha: 0 }, 23.5);
+      tl.fromTo("#business", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 23.5);
+      
+      // SEAM — business→end : cut-the-curve UP (elevation: the conclusion rises) (cut @26.5)
+      tl.to("#business", { yPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 26.16);
+      tl.set("#business", { autoAlpha: 0 }, 26.5);
+      tl.fromTo("#end", { yPercent: 10, autoAlpha: 0.35 }, { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 26.5);
+      
+      // </seams:auto>
+    </script>
+  </body>
+</html>
