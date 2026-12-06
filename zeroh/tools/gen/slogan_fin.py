@@ -127,25 +127,33 @@ slogan = (slogan.replace("@@TRIO@@", TRIO).replace("@@ECHOES@@", "\n".join(echoe
 (ROOT / "compositions" / "slogan.html").write_text(slogan)
 
 # ---------------------------------------------------------------- 9. fin
-figsrc = (ROOT / "compositions" / "figure.html").read_text()
-polys = re.findall(r'<polyline points="[^"]+" />', figsrc)
-assert len(polys) == 20, len(polys)
-POLY = "\n".join("          " + p for p in polys)
+# The client's ending: the Instagram profile's grid, full frame, @zeroh_mova above it and the site's name below it.
+GRID = ["sea-duo-site", "sea-trio", "sea-black-sleeve-front", "desert-red-sleeve-sit", "sea-pretty-red",
+        "desert-pretty-red-back", "sea-pretty-black-bow", "sea-pretty-black-durag", "sea-two-backs"]
+GALT = ["Deux modèles en Pretty Mova rouge et noire devant la mer", "Le trio en manches rouges et roses devant la mer",
+        "La manche noire, de face, devant la mer", "La manche rouge, assis dans le désert", "La Pretty Mova rouge devant la mer",
+        "La Pretty Mova rouge, de dos, dans le désert", "La Pretty Mova noire, mains ouvertes", "La Pretty Mova noire au durag",
+        "Deux dos, « Gotta be dump to not believe that »"]
+GW, GG = 356, 6                       # three columns of 3:4 tiles, 6 px orange gaps, edge to edge
+GH = GW * 4 / 3
+GTOP = (1920 - (3 * GH + 2 * GG)) / 2 + 40   # as on the frame the client chose: 281.8 to 1718.2
+ROWS = []
+for r in range(3):
+    tiles = []
+    for c in range(3):
+        i = r * 3 + c
+        tiles.append(f'            <img class="fin-tile" src="assets/src/{GRID[i]}.jpg" alt="{GALT[i]}" style="left: {c * (GW + GG)}px" />')
+    ROWS.append(f'          <div class="abs fin-row" id="fin-row{r + 1}" style="top: {GTOP + r * (GH + GG):.2f}px">\n' + "\n".join(tiles) + "\n          </div>")
 fin = """<template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #ff6a00; }
     #fin-ground { position: absolute; inset: 0; background: #ff6a00; }
-    #fin-disc { left: 310px; top: 240px; width: 460px; height: 460px; border-radius: 50%; background: #08080a; }
-    #fin-fig { left: 350px; top: 280px; width: 380px; height: 380px; }
-    .fin-w { left: 0; width: 1080px; text-align: center; font-size: 144px; }
-    #fin-tag { left: 0; top: 1040px; width: 1080px; text-align: center; font-family: Syne, sans-serif; font-weight: 500; font-size: 48px; line-height: 1.2; color: #08080a; white-space: nowrap; }
-    #fin-cta { left: 120px; top: 1124px; width: 840px; height: 116px; border-radius: 58px; background: #08080a; overflow: hidden; }
-    #fin-ctxt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: Syne, sans-serif; font-weight: 700; font-size: 41px; color: #ff6a00; white-space: nowrap; }
-    #fin-arrow { width: 46px; height: 30px; overflow: visible; }
-    #fin-arrow path { fill: none; stroke: #ff6a00; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-    #fin-shine { left: -260px; top: -20px; width: 180px; height: 156px; background: linear-gradient(90deg, rgba(255, 145, 66, 0) 0, rgba(255, 145, 66, 0.85) 50%, rgba(255, 145, 66, 0) 100%); transform: skewX(-18deg); }
-    #fin-ring { left: 120px; top: 1124px; width: 840px; height: 116px; border-radius: 58px; border: 6px solid #08080a; opacity: 0; }
-    #fin-info { left: 0; top: 1262px; width: 1080px; text-align: center; font-family: Syne, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.2; color: #08080a; white-space: nowrap; }
+    .fin-t { position: absolute; left: 0; width: 1080px; text-align: center; font-family: Syne, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; color: #08080a; white-space: nowrap; }
+    #fin-site { transform-origin: 540px 34px; }
+    #fin-line { left: 178px; top: 1812px; width: 724px; height: 6px; border-radius: 3px; background: #08080a; transform-origin: 0 50%; transform: scaleX(0); }
+    #fin-disc { border-radius: 50%; background: #08080a; }
+    .fin-row { left: 0; width: 1080px; height: @@GH@@px; }
+    .fin-tile { position: absolute; top: 0; display: block; width: @@GW@@px; height: @@GH@@px; object-fit: cover; }
   </style>
   <div id="root" data-composition-id="fin" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
     <svg class="fx" aria-hidden="true">
@@ -155,85 +163,77 @@ fin = """<template>
       <div id="fin-ground"></div>
       <div class="fill" id="fin-settle">
         <div class="world" id="fin-world">
+          <div class="fin-t" id="fin-handle" style="top: 152px">@zeroh_mova</div>
+@@ROWS@@
+          <div class="fin-t" id="fin-site" style="top: 1748px">zerohmova.com</div>
+          <div class="abs" id="fin-line"></div>
           <div class="abs" id="fin-disc"></div>
-          <svg class="fig" id="fin-fig" viewBox="0 0 500 500" role="img" aria-label="La figure du logo Zeroh, en orange">
-@@POLY@@
-          </svg>
-          <div class="w fin-w" id="fin-zeroh" style="top: 726px; color: #08080a">ZEROH</div>
-          <div class="w fin-w" id="fin-mova" style="top: 872px; color: #f5f5f5">MOVA</div>
-          <div class="abs" id="fin-tag">Zéro excuse, zéro doute.</div>
-          <div class="abs" id="fin-ring"></div>
-          <div class="abs" id="fin-cta">
-            <div class="abs" id="fin-shine"></div>
-            <div id="fin-ctxt"><span>Commande sur zerohmova.com</span><svg id="fin-arrow" viewBox="0 0 46 30" aria-hidden="true"><path d="M3 15 H41 M29 4 L42 15 L29 26" /></svg></div>
-          </div>
-          <div class="abs" id="fin-info">Timeless Store · @zeroh_mova</div>
         </div>
       </div>
     </div>
   </div>
   <script>
     (() => {
-      // 9. ZEROH MOVA (25.67 - 30 s). Out of the O: the orange is back all around and the O's black inside stays in the
-      // centre as a disc. The camera pulls back and everything settles (the arrival): a fast snap that picks up the
-      // dive's speed, then a slow landing. In the disc the logo figure draws itself again in orange, stroke by stroke.
-      // ZEROH in black on the beat, MOVA in white on the next, then « Zéro excuse, zéro doute. ». The call to action
-      // rises from below: the black button « Commande sur zerohmova.com », written in orange, Timeless Store and
-      // @zeroh_mova under it. On the 808 (28.17) the button sinks as under a finger, with the click in the music; an
-      // orange light runs through it and the arrow shoots right. The button stays to the end; a slight pull back goes on.
+      // 9. @zeroh_mova, the profile (25.67 - 30 s). Out of the O of ZEROH: its black inside becomes the o of @zeroh_mova.
+      // The camera pulls back and pans up to that o (the arrival): a fast snap that keeps the dive's speed across the
+      // cut, then a slow landing; the black disc becomes the letter, its counter opens. Then the profile's
+      // nine photos come in row by row from the right, the film's current, each row on a beat (26.50, 26.92, 27.33),
+      // like the strip of shot 5. zerohmova.com rises into the bottom band on 27.75, and on the 808 (28.17) it is
+      // clicked, with the click in the music: it sinks and springs back, and a black line draws under it, left to right,
+      // like a link. Then it holds to the end while the music fades.
       const ID = "fin", T0 = 25.6664, D = 4.3336;
       const SEAM_IN = null;
       const SEAM_OUT = null;
       const CAM = [[0, 540, 960, 0]];
 //@ENGINE
       const b = (k) => beatT(k) - T0;
-      // the pull back: world scale S about the disc's centre (540, 470). ln S = LIN - g(t): at the cut the disc is 3200
-      // px wide (the O's inside); a fast part (A, TAU1) matches the dive's speed across the cut, a slow part lands it
-      const LIN = Math.log(3200 / 460), A = 1.0766, TAU1 = 0.018, TAU2 = 0.22;
+      // the o of @zeroh_mova (Syne 800, 56 px), measured: ink 440.25 - 480 x 169.75 - 198.75, centre F
+      const F = [460.125, 184.25], OW = 39.75, OH = 29;
+      // the pull back: world scale S about the o, and the o's place on screen C. At the cut the disc is a 3200 px circle
+      // centred on QE (540, 470), where the slogan's dive leaves the O's inside; at S = 1 it is the o, on F. ln S =
+      // LIN - g(t): a fast part (A, TAU1) and a slow part (TAU2) that lands it by 26.4 s. A is set so that one frame
+      // after the cut the disc has the size the dive's mirror gives it (g = G1 at D1), as the end card's disc had.
+      // The disc stays on QE while it is wider than the frame (ln S above LW), then glides up to the o as it shrinks:
+      // the camera pulls back and pans in one move.
+      const QE = [540, 470], S0 = 3200 / OW;
+      const LIN = Math.log(S0), TAU1 = 0.018, TAU2 = 0.15, D1 = 0.0336, G1 = 1.032, LW = 2.8;
+      const k1 = 1 - Math.exp(-D1 / TAU1), k2 = 1 - Math.exp(-D1 / TAU2);
+      const A = (G1 - LIN * k2) / (k1 - k2);
       const g = (t) => A * (1 - Math.exp(-t / TAU1)) + (LIN - A) * (1 - Math.exp(-t / TAU2));
-      const ZEROH = b(81), MOVA = b(82), TAG = b(83), CTA = b(84), PRESS = b(86);
-      const settle = $("settle"), fig = $("fig");
-      const strokes = [...fig.querySelectorAll("polyline")];
-      const LEN = strokes.map((p) => {
-        const q = p.getAttribute("points").trim().split(/\\s+/).map((s) => s.split(",").map(Number));
-        let L = 0;
-        for (let i = 1; i < q.length; i++) L += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
-        return L + 0.5;
-      });
-      strokes.forEach((p, i) => p.setAttribute("stroke-dasharray", `${LEN[i].toFixed(1)} ${LEN[i].toFixed(1)}`));
-      const drawn = (t, i) => EZ.o3(seg(t, i * 0.0155, i * 0.0155 + 0.12));
-      const zeroh = $("zeroh"), mova = $("mova"), tag = $("tag"), cta = $("cta"), info = $("info"), ring = $("ring"), shine = $("shine"), arrow = $("arrow");
-      function word(el, tb, t) {
-        const fall = -90 * (1 - EZ.i2(seg(t, tb - 0.12, tb)));
-        const give = 10 * Math.sin(Math.PI * seg(t, tb, tb + 0.14));
-        el.style.opacity = seg(t, tb - 0.12, tb - 0.07).toFixed(3);
-        el.style.transform = `translateY(${(fall + give).toFixed(1)}px)`;
-      }
+      const ROW1 = b(82), SITE = b(85), PRESS = b(86);
+      const disc = $("disc"), site = $("site"), line = $("line");
+      const rows = [1, 2, 3].map((r) => $("row" + r));
 
       function scene(t) {
-        const S = Math.exp(LIN - g(t));
-        world.style.transform = `translate(540px,470px) scale(${S.toFixed(5)}) translate(-540px,-470px)`;
-        settle.style.transform = `scale(${(1 - 0.035 * seg(t, PRESS, D)).toFixed(5)})`;
-        strokes.forEach((p, i) => p.setAttribute("stroke-dashoffset", (LEN[i] * (1 - drawn(t, i))).toFixed(2)));
-        word(zeroh, ZEROH, t);
-        word(mova, MOVA, t);
-        tag.style.opacity = seg(t, TAG - 0.04, TAG + 0.08).toFixed(3);
-        tag.style.transform = `translateY(${(30 * (1 - EZ.o3(seg(t, TAG - 0.04, TAG + 0.3)))).toFixed(1)}px)`;
-        // the call to action rises from below the frame, its info line just behind it
-        const up = (t0) => 860 * (1 - EZ.o4(seg(t, t0, t0 + 0.45)));
+        const lnS = LIN - g(t), S = Math.exp(lnS);
+        const w = EZ.io2(cl(lnS / LW));
+        const cx = F[0] + (QE[0] - F[0]) * w, cy = F[1] + (QE[1] - F[1]) * w;
+        world.style.transform = `translate(${cx.toFixed(3)}px,${cy.toFixed(3)}px) scale(${S.toFixed(5)}) translate(${(-F[0]).toFixed(3)}px,${(-F[1]).toFixed(3)}px)`;
+        // the disc: a circle at the cut, the o's own ellipse as it lands; then it gives way to the letter, whose
+        // counter opens where the disc was solid
+        const m = 1 - (S - 1) / (S0 - 1);
+        const h = OW + (OH - OW) * Math.pow(cl(m, 0, 1), 6);
+        disc.style.left = (F[0] - OW / 2).toFixed(3) + "px";
+        disc.style.top = (F[1] - h / 2).toFixed(3) + "px";
+        disc.style.width = OW + "px";
+        disc.style.height = h.toFixed(3) + "px";
+        disc.style.opacity = (1 - seg(t, 0.5, 0.62)).toFixed(3);
+        // the rows come in from the right, the current, one per beat, and decelerate into place
+        rows.forEach((el, r) => {
+          const t0 = ROW1 + r * BEAT;
+          el.style.transform = `translateX(${(1080 * Math.pow(1 - seg(t, t0, t0 + 0.5), 3)).toFixed(1)}px)`;
+        });
+        // the site's name rises into the bottom band and lands on its beat, with a small give
+        const rise = 150 * (1 - EZ.i2(seg(t, SITE - 0.14, SITE)));
+        const give = -10 * Math.sin(Math.PI * seg(t, SITE, SITE + 0.14));
         const press = t < PRESS ? 0 : t < PRESS + 0.1 ? EZ.i2(seg(t, PRESS, PRESS + 0.1)) : 1 - EZ.o2(seg(t, PRESS + 0.1, PRESS + 0.32));
-        cta.style.transform = `translateY(${up(CTA).toFixed(1)}px) scale(${(1 - 0.06 * press).toFixed(4)})`;
-        info.style.transform = `translateY(${up(CTA + 0.08).toFixed(1)}px)`;
-        // the press: an orange light runs through the button, a ring leaves it, the arrow shoots right and comes back
-        const r = seg(t, PRESS, PRESS + 0.45);
-        ring.style.opacity = t >= PRESS ? (1 - EZ.o2(r)).toFixed(3) : "0";
-        ring.style.transform = `scale(${(1 + 0.14 * EZ.o3(r)).toFixed(4)})`;
-        shine.style.transform = `translateX(${(1320 * EZ.o2(seg(t, PRESS, PRESS + 0.4))).toFixed(1)}px) skewX(-18deg)`;
-        const ax = 48 * EZ.o3(seg(t, PRESS, PRESS + 0.2)) * (1 - EZ.io2(seg(t, PRESS + 0.25, PRESS + 0.8)));
-        arrow.style.transform = `translateX(${ax.toFixed(1)}px)`;
+        site.style.opacity = seg(t, SITE - 0.14, SITE - 0.08).toFixed(3);
+        site.style.transform = `translateY(${(rise + give).toFixed(1)}px) scale(${(1 - 0.06 * press).toFixed(4)})`;
+        // the click: a line draws under the name, left to right, like a link
+        line.style.transform = `scaleX(${EZ.o3(seg(t, PRESS + 0.06, PRESS + 0.4)).toFixed(4)})`;
       }
       function render(t) { scene(t); lensAt(t); }
 """ + TAIL
-fin = fin.replace("@@POLY@@", POLY)
+fin = (fin.replace("@@ROWS@@", "\n".join(ROWS)).replace("@@GH@@", f"{GH:.2f}").replace("@@GW@@", str(GW)))
 (ROOT / "compositions" / "fin.html").write_text(fin)
 print("slogan + fin written")

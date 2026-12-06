@@ -33,7 +33,7 @@ on « FINIS-LES » (La Fève, 144 BPM, from 0:15 of the song: `music/sync.py`, `
   duotones of shot 5 are pre-rendered images (`assets/duo/`). No CSS or SVG filter touches a photo.
 - The logo figure is the brand's own strokes (`assets/logo/figure-lines.json`), drawn stroke by stroke, always
   orange; the eight figures of shot 7 are the brand's drawings traced to SVG (`assets/fig8svg/`), always orange.
-- Fonts: Syne (titles, quote, end card) and Anton (the slogan, `assets/fonts/Anton-latin.woff2`, OFL).
+- Fonts: Syne (titles, quote, the handle and the site's name at the end) and Anton (the slogan, `assets/fonts/Anton-latin.woff2`, OFL).
 
 ## Seams (`ledger.json`, the current is LEFT)
 
@@ -46,7 +46,7 @@ on « FINIS-LES » (La Fève, 144 BPM, from 0:15 of the song: `music/sync.py`, `
 | 15.6668 | bande → manif | cut-the-curve LEFT: the night band crosses the cut | PASS (speed 1.38) |
 | 19.0 | manif → figures | match cut on the sea; the drop's black bands sweep it | PASS (Δx 4.1 px) |
 | 22.3332 | figures → slogan | cut-the-curve LEFT: the t-shirt leaves at speed, I FEEL comes in at the same speed | PASS (speed 0.99) |
-| 25.6664 | slogan → fin | morph, chapter turn: the dive into the O's black inside pulls back into the end card's disc | PASS (Δsize 0.6 %) |
+| 25.6664 | slogan → fin | morph, chapter turn: the dive into the O's black inside pulls back and pans up into the o of @zeroh_mova | PASS (Δpos 0.6 px, Δsize 0.6 %) |
 
 `node ../.claude/skills/motion-doctrine/scripts/seam-gate.mjs verify --ledger ledger.json --project .` passes all
 eight seams with seven `cut-grid` warnings: the cuts sit on the song's beats, not on the 30 fps grid, which is
@@ -74,19 +74,23 @@ accepted.
   colour echoes; the colours turn on every beat, all orange from 25.25. The cities row runs under them with the
   current city in orange; the trio rises with its echoes on 24.83. From 25.25 the camera dives into the O of ZEROH,
   exponentially, and the O's black inside fills the frame at the cut.
-- Shot 9: the end card is that black inside, pulled back into the logo's disc (two time constants: fast to match
-  the dive, slow to land). The figure draws itself in orange, then ZEROH (26.08), MOVA (26.50), « Zéro excuse, zéro
-  doute. » (26.92), the call to action (27.33), the press on the click in the music (28.17: the pill gives 6 %, a
-  ring leaves it, a shine crosses it, the arrow goes out and back). The card holds to 30 s while the music fades.
-  It is set high (CTA 1124 – 1240 px) so it stays out of the platforms' bottom interface.
+- Shot 9, the client's ending: the Instagram profile's grid, full frame on the orange, @zeroh_mova above it and
+  zerohmova.com below it (Syne 800, 56 px). The nine photos are the profile's, in its order, in 3:4 tiles of 356 px
+  with 6 px orange gaps, edge to edge (281.8 to 1718.2 px). The O's black inside pulls back into the o of
+  @zeroh_mova: the disc stays centred where the dive left it while it is wider than the frame, then pans up to the
+  o as it shrinks, and the camera's pull back brings the whole handle in, huge letters first; the solid o opens into
+  the letter at 26.2. The rows come in from the right, the film's current, one per beat (26.50, 26.92, 27.33), like the
+  strip of shot 5. zerohmova.com rises into the bottom band on 27.75; on the click in the music (28.17) it sinks 6 %
+  and springs back, and a black line draws under it like a link. It holds to 30 s while the music fades.
+  The film ends on the site's name, the call to action the client asked for.
 
 ## Versions
 
 - `bash tools/versions.sh` cuts the 9:16 versions from `renders/zeroh-film.mp4`, frame-accurately, with the song cut
   at the same place (8 ms fade-in) or the sounds alone:
   - `zeroh-15s-9x16.mp4`: frames 457 → 900 (15.233 → 30 s, 14.77 s), from beat 55: the last photos, the manifesto,
-    the drop, the figures, the slogan, the end card. The slogan is I FEEL THE ZEROH alone, fit for paid ads.
-  - `zeroh-6s-9x16.mp4`: frames 720 → 900 (24.0 → 30 s), from beat 76: the slogan, the dive, the end card.
+    the drop, the figures, the slogan, the grid. The slogan is I FEEL THE ZEROH alone, fit for paid ads.
+  - `zeroh-6s-9x16.mp4`: frames 720 → 900 (24.0 → 30 s), from beat 76: the slogan, the dive, the grid.
   - `zeroh-30s-9x16-sans-musique.mp4`: the film with `assets/sfx.wav` (whooshes, riser, click at their level in the
     film, written by `music/sync.py`), for adding the song in the app from 0:15.
 - The site's loop is its own project, `site/` (its `assets` is a link to the film's): `site/index.html` and
@@ -101,10 +105,11 @@ accepted.
 - `outside_safe_zone` warnings:
   - ZÉRO / EXCUSE / DOUTE: 140 px words at left 72 px, wider than the TikTok side margins.
   - The slogan lines and their echoes, and the cities row: they are meant to fill the frame edge to edge.
-  - The end card's ZEROH, MOVA, tagline and CTA text: centred, they cross TikTok's right-hand button column.
-  - The « Timeless Store · @zeroh_mova » line (1262 – 1302 px): just under the bottom margin. The CTA itself is within it.
+  - @zeroh_mova (152 – 208 px) and zerohmova.com (1748 – 1804 px): the client's layout puts them above and below the
+    grid, outside the band every platform leaves clear (288 – 1248 px). On TikTok and Reels the status bar and tabs
+    can cover the handle and the caption can cover the site's name; keep the post's caption short.
 
-  All are accepted with the storyboard; revisit them if a platform's interface hides a letter.
-- `contrast_aa_failure` on MOVA (white on orange, 2.63:1): the brand's own pairing, as validated in the bible.
+  All are accepted with the storyboard and the client's ending; revisit them if a platform's interface hides a letter.
 - The boy's echoes spread far behind him while he accelerates out (9.7 – 10.0 s): a trail, by design.
-- Shot 9 opens on two or three black frames (25.60 – 25.67): the inside of the O, the morph's carrier.
+- Shot 9 opens on two or three black frames (25.60 – 25.67): the inside of the O, the morph's carrier. For about a
+  third of a second the o of @zeroh_mova is solid black (the disc), then its counter opens.

@@ -4,8 +4,8 @@
 #   npx --yes hyperframes@0.10.15 render --quality delivery --output renders/zeroh-film.mp4
 #   bash tools/versions.sh
 # 15 s (ads):  frames 457 -> 900 (15.233 -> 30 s): the last photos, the manifesto, the drop, the figures, the slogan,
-#              the end card. It starts on beat 55 of the song, the last beat before the manifesto's bar.
-# 6 s (hook):  frames 720 -> 900 (24.0 -> 30 s): the slogan in colour, the dive into the O, the end card. Beat 76.
+#              the grid and zerohmova.com. It starts on beat 55 of the song, the last beat before the manifesto's bar.
+# 6 s (hook):  frames 720 -> 900 (24.0 -> 30 s): the slogan in colour, the dive into the O, the grid and zerohmova.com. Beat 76.
 # 30 s without the song: the same picture with the sounds alone (whooshes, riser, click), for adding the song in the app.
 set -euo pipefail
 FILM=renders/zeroh-film.mp4

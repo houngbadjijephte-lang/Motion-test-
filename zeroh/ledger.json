@@ -8,6 +8,6 @@
     {"id": "bande→manif", "cut": 15.6668, "technique": "cut-the-curve LEFT: the night band carries the photos away and crosses the cut", "exit": {"selector": "#bande-night", "axis": "x", "dir": -1}, "entry": {"selector": "#manif-night", "axis": "x", "dir": -1}},
     {"id": "manif→figures", "cut": 19.0, "type": "match-cut", "technique": "match cut on the sea: the drop's black bands sweep it", "carrier": {"out": "#manif-sea", "in": "#figures-sea"}},
     {"id": "figures→slogan", "cut": 22.3332, "technique": "cut-the-curve LEFT: the t-shirt leaves at speed, I FEEL comes in at the same speed", "exit": {"selector": "#figures-tee", "axis": "x", "dir": -1}, "entry": {"selector": "#slogan-l1", "axis": "x", "dir": -1}},
-    {"id": "slogan→fin", "cut": 25.6664, "type": "morph", "technique": "morph, chapter turn: the dive fills the frame with the O's black inside, which pulls back into the end card's disc", "carrier": {"out": "#slogan-void", "in": "#fin-disc"}}
+    {"id": "slogan→fin", "cut": 25.6664, "type": "morph", "technique": "morph, chapter turn: the dive fills the frame with the O's black inside, which pulls back and pans up into the o of @zeroh_mova", "carrier": {"out": "#slogan-void", "in": "#fin-disc"}}
   ]
 }
