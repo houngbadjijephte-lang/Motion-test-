@@ -64,7 +64,7 @@ ul.dash{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 ul.dash li{padding-left:24px;position:relative}
 ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:3px;border-radius:2px;background:var(--org)}
 ul.dash.g li::before{background:#6a6a72}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:s}
 .steps div{background:var(--panel);border-radius:10px;padding:16px;box-shadow:0 0 0 1px var(--line);counter-increment:s}
 .steps div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#26262a;font-weight:800;font-size:15px;margin-bottom:10px}
 .steps .done::before{background:#3b3b40}
@@ -191,8 +191,46 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 .ev .n.c{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px #4a4a50}
 .snd{font-size:14.5px;margin-top:14px;color:var(--mute)}
 .grid120{font-size:15px;color:#d6d6da}
+/* the music */
+.mus{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:start;margin-top:26px}
+.mfr{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:#000;aspect-ratio:9/16}
+.mfr img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.mfr img.on{opacity:1}
+.mcap{font-size:14.5px;line-height:1.5;color:#d6d6da;margin-top:10px;min-height:7.5em}
+.mcap b{color:var(--ink)}
+.mcap span{color:var(--org);font-variant-numeric:tabular-nums;font-weight:700}
+.mtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mtop button{min-width:150px}
+.pulse{width:16px;height:16px;border-radius:50%;background:var(--org);opacity:.12;flex:none}
+.mtl{position:relative;margin-top:16px;cursor:pointer;touch-action:none}
+.mseg{display:flex;height:58px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.mseg div{position:relative;min-width:0;border-right:1px solid var(--bg);background:#18181b;font-size:12px;line-height:1.25;padding:6px 6px;overflow:hidden;color:var(--mute)}
+.mseg div:last-child{border-right:0}
+.mseg div b{display:block;font-size:14px;color:var(--ink)}
+.mseg div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mseg div.on{background:#2b1606;box-shadow:inset 0 0 0 2px var(--org)}
+.mtk{position:relative;height:16px;margin-top:4px}
+.mtk i{position:absolute;top:0;width:1px;height:5px;background:#4a4a50}
+.mtk i.d{height:10px;background:#7a7a82}
+.mtk i.k{height:16px;width:2px;margin-left:-.5px;background:var(--org)}
+.mlev{height:12px;border-radius:6px;margin-top:2px}
+.mph{position:absolute;top:-5px;bottom:-5px;left:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7);pointer-events:none}
+.mlab{position:relative;height:18px;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mlab span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.mlab span:first-child{transform:none}
+.mlab span:last-child{transform:translateX(-100%)}
+.mtop input[type=range]{min-width:0}
+.rdv{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px}
+.rdv li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:14px;align-items:center;font-size:15.5px;line-height:1.45}
+.rdv button{min-height:40px;padding:0 12px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:left;width:100%}
+.mnote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin-top:30px}
+.mnote h3{margin:0 0 6px;font-size:19px}
+.mnote p{margin:0 0 10px;font-size:15.5px;color:#d6d6da}
+.mnote .chk{background:var(--panel);border-radius:12px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.mnote .chk h3{color:var(--org)}
+@media(max-width:760px){.mus,.mnote{grid-template-columns:minmax(0,1fr)}.mfr{max-width:300px;width:100%}.mseg div span{display:none}.rdv li{grid-template-columns:minmax(0,1fr);gap:4px}.rdv button{width:auto}}
 @media(max-width:760px){.sbi{grid-template-columns:minmax(0,1fr)}.sbf{max-width:360px;width:100%}.ev li{grid-template-columns:88px 24px minmax(0,1fr)}}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}.hstrip{grid-template-columns:repeat(5,minmax(0,1fr))}.hstrip figure:nth-child(n+6){display:none}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}.hstrip{grid-template-columns:repeat(5,minmax(0,1fr))}.hstrip figure:nth-child(n+6){display:none}}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.head>div:last-child{max-width:400px;width:100%;margin:0 auto}.two,.prof,.tech,.figs,.adv,.ask{grid-template-columns:minmax(0,1fr)}ol.rules{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:8px}.hstrip{grid-template-columns:repeat(4,minmax(0,1fr))}.hstrip figure:nth-child(n+5){display:none}.fmk span:nth-child(even){top:38px}.fmk{height:80px}}
 @media(max-width:520px){.steps,.cuts{grid-template-columns:minmax(0,1fr)}.facts b{font-size:26px}.pbar{grid-template-columns:64px minmax(0,1fr)}.turn,.pip,.lett,.sun,.frames{height:180px}.sw .big{grid-column:auto}}
 </style>
@@ -267,11 +305,12 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 <section class="band line" id="etapes">
  <div class="wrap">
   <h2>Étape par étape</h2>
-  <p>Comme pour JLOG, on avance en six étapes et je m'arrête à chacune pour votre accord.</p>
+  <p>Comme pour JLOG, on avance étape par étape et je m'arrête à chacune pour votre accord. La musique s'est glissée entre le storyboard et l'aperçu.</p>
   <div class="steps">
    <div class="done"><h3>Analyse</h3><p>Le site, les 27 images, les couleurs mesurées sur les photos, les 15 modèles détourés, le logo retracé trait par trait.</p><em>Fait</em></div>
    <div class="done"><h3>Bible de style</h3><p>Cette page, avec l'orange en couleur maison et beaucoup plus de couleurs.</p><em>Validée</em></div>
-   <div class="now"><h3>Storyboard</h3><p>Une vraie image par plan, faite avec vos photos, et ce qui bouge dans chaque plan.</p><em>À valider</em></div>
+   <div class="done"><h3>Storyboard</h3><p>Une vraie image par plan, faite avec vos photos, et ce qui bouge dans chaque plan.</p><em>Validé</em></div>
+   <div class="now"><h3>Musique</h3><p>FINIS-LES de La Fève, coupé sur 30 s, et le storyboard recalé sur ses temps.</p><em>À valider</em></div>
    <div><h3>Aperçu</h3><p>Une dizaine de secondes animées des passages clés : les bandes de couleur, les échos, le ciel qui tourne.</p><em>Ensuite</em></div>
    <div><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique.</p><em>Ensuite</em></div>
    <div><h3>Versions</h3><p>15 s, 6 s, 16:9 pour le site, sans musique ; puis la livraison.</p><em>Ensuite</em></div>
@@ -279,11 +318,57 @@ ol.rules li::marker{color:var(--org);font-weight:800}
  </div>
 </section>
 
+<section class="band line" id="musique">
+ <div class="wrap">
+  <h2>La musique : <span style="white-space:nowrap">FINIS-LES</span>, La Fève</h2>
+  <p class="lede">Les 30 secondes du morceau de 0:15 à 0:45. À 0:34, le beat s'ouvre : le 808 se met à jouer sur chaque mesure. Je l'ai posé à 19,0 s, juste après « échouer. ». Le film décolle là où le morceau décolle.</p>
+  <p class="mute">Écoutez-le avec le storyboard : chaque image s'affiche pendant son plan, avec ce qui s'y passe au même moment.</p>
+  <div class="mus">
+   <div>
+    <div class="mfr" id="mfr"></div>
+    <p class="mcap" id="mcap" aria-live="polite"></p>
+   </div>
+   <div>
+    <div class="mtop">
+     <button id="mbtn" type="button">▶ Écouter</button>
+     <span class="pulse" id="mpulse" aria-hidden="true"></span>
+     <input type="range" id="mrng" min="0" max="30" step="0.01" value="0" aria-label="Position dans le film">
+     <span class="tc" id="mtc">0,00 s</span>
+    </div>
+    <div class="mtl" id="mtl" aria-hidden="true">
+     <div class="mseg" id="mseg"></div>
+     <div class="mtk" id="mtk"></div>
+     <div class="mlev" id="mlev"></div>
+     <div class="mph" id="mph"></div>
+    </div>
+    <div class="mlab"><span>0 s</span><span style="left:50%">15 s</span><span style="left:100%">30 s</span></div>
+    <p class="cap">Les petits traits : les temps du morceau, à 144 BPM ; les grands, le début de chaque mesure ; en orange, les rendez-vous ci-dessous. La bande du bas, c'est le morceau : plus elle est sombre, plus il est étouffé ; noire, c'est le silence.</p>
+    <ol class="rdv" id="rdv"></ol>
+   </div>
+  </div>
+  <div class="mnote">
+   <div>
+    <h3>Ce qui a changé dans le storyboard</h3>
+    <p>Les images et l'ordre ne changent pas. Les temps bougent de 0,8 s au plus pour tomber sur les temps du morceau. Le plan 3 gagne 0,8 s, le temps que le morceau respire pendant la pipette ; la bande du plan 5 en perd autant. Les temps du storyboard, plus bas, sont à jour.</p>
+    <h3>Ce que j'ajoute au morceau</h3>
+    <p>Presque rien : un souffle sur trois raccords (le filé, la bande de nuit, la plongée dans le O), une montée discrète sous le manifeste, et le clic du bouton. Le reste, c'est le morceau tel quel, au même volume que les vidéos TikTok et Reels.</p>
+   </div>
+   <div class="chk">
+    <h3>À vérifier de votre côté</h3>
+    <p><b>Les paroles.</b> Le titre est marqué explicite et je n'ai pas pu transcrire le rap. Écoutez bien ces 30 secondes et dites-moi si un mot gêne pour la marque : je peux décaler l'extrait.</p>
+    <p><b>Le son.</b> Il vient d'un enregistrement TikTok. Pour le film final, envoyez-moi si possible le fichier d'origine (WAV ou MP3 320) : je le recale en une minute.</p>
+    <p><b>Les droits.</b> C'est un titre du commerce. Pour une publicité payante, il faut l'accord du label. Pour vos publications, on peut aussi poster la version sans musique et ajouter le son dans TikTok ou Instagram, s'il est proposé à votre compte.</p>
+   </div>
+  </div>
+  <audio id="maud" src="music.mp3" preload="metadata"></audio>
+ </div>
+</section>
+
 <section class="band line" id="storyboard">
  <div class="wrap">
   <h2>Le storyboard</h2>
   <p>Une vraie image par plan, faite avec vos photos, vos détourages et vos couleurs, au moment marqué « l'image ». À côté, ce qui bouge dans le plan, temps par temps ; les numéros renvoient aux pastilles sur l'image, le cercle vide à la caméra.</p>
-  <p class="grid120">Les temps suivent une grille à 120 BPM (un temps = 0,5 s, une mesure = 2 s). Dès que vous m'envoyez la musique, je les cale sur ses temps forts.</p>
+  <p class="grid120">Les temps sont calés sur FINIS-LES, à 144 BPM (un temps = 0,42 s, une mesure = 1,67 s) : chaque temps fort du film tombe sur un temps du morceau.</p>
   <div class="sbl" id="sb"></div>
  </div>
 </section>
@@ -449,7 +534,7 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 <section class="band line" id="film">
  <div class="wrap">
   <h2>Le film en neuf plans</h2>
-  <p>Ma proposition pour 30 secondes en 9:16. Les temps sont indicatifs : ils se caleront sur les temps forts de la musique choisie.</p>
+  <p>30 secondes en 9:16, calées sur FINIS-LES de La Fève.</p>
   <div class="scroll">
    <table>
     <thead><tr><th>Plan</th><th>Temps</th><th>Ce qu'on voit</th><th>Les couleurs</th><th>Raccord de sortie</th></tr></thead>
@@ -476,7 +561,7 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 <section class="band line" id="questions">
  <div class="wrap">
   <h2>Vos réponses</h2>
-  <p>Mes questions, avec ma proposition pour chacune. Vous les avez toutes validées ; il me manque seulement la musique.</p>
+  <p>Mes questions, avec ma proposition pour chacune. Vous les avez toutes validées, et vous avez envoyé la musique.</p>
   <div class="ask" id="ask"></div>
   <p class="end" style="margin-top:28px">Le storyboard qui en découle est plus haut, après les étapes.</p>
  </div>
@@ -486,9 +571,78 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const SB=[["f1","La figure","0 – 2,5 s · mesure 1","",[[37.04,18.23],[9.26,37.08],[16.67,32.29]],[["0 → 1,0",1,"Noir. La figure du logo se dessine en orange, trait par trait : les 20 traits de votre dessin, retracés. Elle reste orange tout le film."],["1,2 → 1,55",0,"Son sol s'étire jusqu'aux deux bords de l'image."],["1,55 → 2,0",2,"La ligne monte et se pose à la hauteur de l'horizon des photos de la mer, à 37 % de l'image."],["2,0",2,"Premier temps fort : sous la ligne, le sol s'ouvre en orange vers le bas. Au-dessus, le ciel reste noir et la figure orange s'y détache (l'image)."],["2,5",3,"Elle part en skate vers la gauche, le long de la ligne, de plus en plus vite : la coupe tombe en plein mouvement."],["2,5 → 2,9",0,"Derrière elle, l'orange monte de la ligne et remplit le ciel : le plan 2 commence sur l'orange."]],"l'intro du morceau ; le premier temps fort, à 2,0 s, ouvre le sol orange."],["f2","Zéro excuse","2,5 – 5,5 s · mesures 2-3","ZÉRO EXCUSE",[[39.81,47.92],[74.07,9.38],[19.44,53.12],[88.89,68.75]],[["2,5",1,"Dans le même mouvement vers la gauche, le modèle de dos en Pretty Mova rouge arrive par la droite sur l'orange."],["2,5 → 3,0",4,"Quatre échos la suivent : orange clair, rose vif, pêche, mauve. Ils s'étirent sur chaque temps."],["3,0 → 3,5",2,"ZÉRO tombe sur le temps, EXCUSE sur le suivant, en noir."],["3,5 → 5,0",3,"Le ciel orange glisse vers l'or du désert : les dunes de votre photo apparaissent sous l'orange et le soleil descend derrière elles (l'image, 4,2 s)."],["2,5 → 5,0",0,"La caméra avance lentement vers la gauche ; le ciel et le soleil bougent deux fois moins vite que le modèle."],["5,0 → 5,5",0,"Filé vers la gauche, de plus en plus vite ; l'horizon du désert remonte jusqu'à la ligne de la mer."]],"le beat est lancé ; ZÉRO et EXCUSE tombent sur deux temps."],["f3","Zéro doute","5,5 – 8 s · mesures 3-4","ZÉRO DOUTE",[[36.11,53.12],[74.07,9.38],[82.41,28.12],[88.89,66.15]],[["5,5",3,"Le filé continue : le ciel passe de l'or à la pêche, au mauve, puis au bleu. La mer de vos photos apparaît, son horizon sur la ligne."],["6,0",1,"Pretty Mova rouge, face caméra, entre par la droite."],["6,0 → 6,5",4,"Ses échos orange, rose vif, orange clair et rose la suivent."],["6,5 → 7,0",2,"ZÉRO, puis DOUTE, en blanc, un mot par temps."],["7,0 → 7,5",0,"La caméra ralentit, le ciel finit bleu (l'image, 7,4 s)."],["7,5 → 8,0",1,"La pipette : un disque rouge, pris sur sa veste, grandit jusqu'à remplir l'écran."]],"le beat ; ZÉRO et DOUTE sur deux temps, comme EXCUSE."],["f4","Les couleurs","8 – 11 s · mesures 5-6","",[[35.19,47.92],[48.15,10.42],[89.81,66.15]],[["8,0",2,"Temps fort : des bandes orange balaient le rouge de la pipette, de droite à gauche. Le garçon de profil, manche rose, glisse avec elles, ses échos derrière lui."],["8,5",2,"Bandes rose vif, en trois couleurs : rose, pêche, puis le rose reste."],["9,0",1,"Bandes orange ; la Pretty Mova noire, votre photo produit de face, arrive avec elles (l'image, 9,1 s)."],["9,0 → 9,5",3,"Ses échos rose vif, bleu, crème et orange clair s'étirent à chaque temps."],["9,5",2,"Bandes rouge."],["10,0",1,"Bandes orange ; la Pretty Mova noire de dos, avec la petite figure brodée entre les épaules."],["10,5",2,"Bandes bleu."],["10,75 → 11,0",0,"L'orange revient d'un coup, puis se resserre jusqu'à redevenir la ligne de l'horizon."]],"le refrain ; une couleur par temps, l'orange un temps sur deux."],["f5","La bande","11 – 16 s · mesures 6-8","",[[4.63,34.38],[27.78,23.18],[55.56,30.21]],[["11,0",0,"La ligne redevient l'horizon : la mer revient derrière elle."],["11,0 → 15,5",1,"Vos photos entières de la mer défilent vers la gauche sans jamais s'arrêter, chacune calée sur l'horizon : la ligne ne se casse pas. Elles accélèrent sur chaque temps."],["11,0 → 15,5",1,"Dans l'ordre : manche noire de face · Pretty Mova noire, mains ouvertes (l'image, 13,4 s) · les deux de dos · le duo · Pretty Mova noire, tête baissée · manche noire de profil · l'étiquette MOVA · la main levée."],["11,0 → 15,5",2,"Entre deux photos passe une bande : orange, rose vif ou pêche."],["11,0 → 15,5",3,"Une photo sur quatre passe en bichromie orange le temps d'un temps."],["15,5 → 16,0",0,"Une dernière bande, couleur nuit, traverse de droite à gauche et emporte les photos : derrière elle, la mer seule."]],"le refrain continue ; la bande accélère sur chaque temps."],["f6","Le manifeste","16 – 19 s · mesures 9-10","« Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. »",[[70.37,53.12],[77.78,75.0]],[["16,0",0,"Respiration : la mer seule glisse lentement vers la gauche. Plus de couleur qui claque."],["16,25 → 18,0",1,"Le manifeste du site s'écrit mot à mot sur les demi-temps, chaque mot d'une couleur des photos : crème, pêche, mauve, rose."],["18,0 → 18,5",0,"Silence d'un temps : rien ne bouge que la mer."],["18,5",2,"« échouer. » arrive seul, en orange, plus gras (l'image, 18,6 s)."]],"la montée : le morceau se retient, puis repart sur « échouer. »"],["f7","Les figures","19 – 22,5 s · mesures 10-12","",[[10.19,16.67],[53.7,37.5],[55.56,82.29]],[["19,0",0,"Temps fort : des bandes noires balaient la mer de droite à gauche, le plan commence sur le noir."],["19,0 → 20,75",1,"Les huit figures de votre impression tombent une par demi-temps, toutes en orange, comme sur le t-shirt, chacune avec un petit saut : soulever, photographier, skater, faire la fête, mixer, jongler, peindre, chanter (l'image, 20,9 s)."],["21,0",2,"Les sept autres reculent ; la figure du logo glisse au centre et grandit."],["21,5 → 22,5",3,"Votre t-shirt noir aux huit figures orange arrive sur la mer par la droite, entier."]],"le refrain repart ; une figure par demi-temps."],["f8","I feel the Zeroh","22,5 – 26 s · mesures 12-13","I FEEL THE ZEROH · Paris, Londres, New York, Cotonou, Pékin",[[85.19,18.75],[55.56,35.94],[39.81,58.33],[48.15,88.54]],[["22,5 → 23,5",1,"I FEEL, THE, ZEROH claquent un par temps, en très grand, chacun avec deux échos de couleur."],["23,5 → 25,0",2,"À chaque temps, les trois lignes changent de couleur : rose vif, orange, orange clair, rouge, pêche (l'image, 24,2 s)."],["23,0 → 25,0",4,"En bas, sur une ligne orange, défilent Paris, Londres, New York, Cotonou, Pékin, une ville par demi-temps ; la ville du moment est orange."],["25,0",0,"Le trio de vos photos, détouré, monte sous le slogan avec ses échos."],["25,5",1,"Dernier temps : tout passe en orange."],["25,5 → 26,0",3,"La caméra plonge dans le O de ZEROH, de plus en plus vite : l'intérieur noir du O remplit l'écran."]],"le dernier refrain ; une couleur par temps."],["f9","Zeroh Mova","26 – 30 s · mesures 14-15","ZEROH MOVA · Zéro excuse, zéro doute. · Commande sur zerohmova.com → · Timeless Store · @zeroh_mova",[[35.19,15.1],[50.0,39.58],[14.81,62.86],[6.48,71.88]],[["26,0",0,"On ressort du O : l'orange revient tout autour, et l'intérieur noir du O reste au centre, en disque. La caméra recule et tout se pose. C'est l'arrivée."],["26,0 → 26,5",1,"Dans le disque noir, la figure se redessine en orange, trait par trait."],["26,5 → 27,0",2,"ZEROH en noir, puis MOVA en blanc sur le temps suivant."],["27,0",3,"« Zéro excuse, zéro doute. »"],["27,5",4,"L'appel à l'action monte d'en bas : le bouton noir « Commande sur zerohmova.com → », écrit en orange ; dessous, Timeless Store et @zeroh_mova (l'image, 28,4 s)."],["28,5",4,"Temps fort : le bouton s'enfonce comme sous un doigt, un éclair orange en part et la flèche file vers la droite."],["28,5 → 30,0",0,"Le bouton reste à l'écran jusqu'à la fin ; léger recul continu."]],"la fin du morceau ; le dernier temps fort enfonce le bouton, puis le morceau s'éteint à 30 s."]];
+  const SB=[["f1","La figure","0 – 2,75 s","",[[37.04,18.23],[9.26,37.08],[16.67,32.29]],[["0 → 1,08",1,"Noir. La figure du logo se dessine en orange, trait par trait : les 20 traits de votre dessin, retracés. Elle reste orange tout le film."],["1,08 → 1,5",0,"Son sol s'étire jusqu'aux deux bords de l'image."],["1,5 → 1,92",2,"La ligne monte et se pose à la hauteur de l'horizon des photos de la mer, à 37 % de l'image."],["1,92 → 2,33",0,"Un temps d'arrêt : le morceau retient son 808."],["2,33",2,"Premier temps fort, sur le 808 : sous la ligne, le sol s'ouvre en orange vers le bas. Au-dessus, le ciel reste noir et la figure orange s'y détache (l'image)."],["2,33 → 2,75",3,"Elle part en skate vers la gauche, le long de la ligne, de plus en plus vite : la coupe tombe en plein mouvement, à 2,75 s."],["2,75 → 3,17",0,"Derrière elle, l'orange monte de la ligne et remplit le ciel : le plan 2 commence sur l'orange."]],"le morceau arrive étouffé, filtré, pendant que la figure se dessine ; il s'ouvre d'un coup sur le 808, à 2,33 s, avec le sol orange."],["f2","Zéro excuse","2,75 – 5,67 s","ZÉRO EXCUSE",[[39.81,47.92],[74.07,9.38],[19.44,53.12],[88.89,68.75]],[["2,75",1,"Dans le même mouvement vers la gauche, le modèle de dos en Pretty Mova rouge arrive par la droite sur l'orange."],["2,75 → 3,17",4,"Quatre échos la suivent : orange clair, rose vif, pêche, mauve. Ils s'étirent sur chaque temps."],["3,17 → 3,58",2,"ZÉRO tombe sur le temps, EXCUSE sur le suivant, avec le 808, en noir."],["3,58 → 5,25",3,"Le ciel orange glisse vers l'or du désert : les dunes de votre photo apparaissent sous l'orange et le soleil descend derrière elles (l'image, 4,4 s)."],["2,75 → 5,25",0,"La caméra avance lentement vers la gauche ; le ciel et le soleil bougent deux fois moins vite que le modèle."],["5,25 → 5,67",0,"Filé vers la gauche, de plus en plus vite ; l'horizon du désert remonte jusqu'à la ligne de la mer."]],"le beat est lancé ; ZÉRO et EXCUSE tombent sur deux temps, EXCUSE avec le 808 ; un souffle accompagne le filé."],["f3","Zéro doute","5,67 – 9,0 s","ZÉRO DOUTE",[[36.11,53.12],[74.07,9.38],[82.41,28.12],[88.89,66.15]],[["5,67",3,"Le filé continue : le ciel passe de l'or à la pêche, au mauve, puis au bleu. La mer de vos photos apparaît, son horizon sur la ligne."],["6,08",1,"Pretty Mova rouge, face caméra, entre par la droite."],["6,08 → 6,5",4,"Ses échos orange, rose vif, orange clair et rose la suivent."],["6,5 → 6,92",2,"ZÉRO, puis DOUTE, en blanc, un mot par temps ; DOUTE avec le 808."],["6,92 → 8,17",0,"La caméra ralentit, le ciel finit bleu (l'image, 7,75 s)."],["8,17 → 9,0",1,"La pipette : un disque rouge, pris sur sa veste, grandit jusqu'à remplir l'écran, pendant que le morceau retient son 808."]],"le beat ; ZÉRO et DOUTE sur deux temps, comme EXCUSE ; la pipette grandit dans la respiration du morceau."],["f4","Les couleurs","9,0 – 11,5 s","",[[35.19,47.92],[48.15,10.42],[89.81,66.15]],[["9,0",2,"Temps fort, le 808 revient : des bandes orange balaient le rouge de la pipette, de droite à gauche. Le garçon de profil, manche rose, glisse avec elles, ses échos derrière lui."],["9,42",2,"Bandes rose vif, en trois couleurs : rose, pêche, puis le rose reste."],["9,83",1,"Bandes orange ; la Pretty Mova noire, votre photo produit de face, arrive avec elles (l'image, 9,9 s)."],["9,83 → 10,25",3,"Ses échos rose vif, bleu, crème et orange clair s'étirent à chaque temps."],["10,25",2,"Bandes rouge."],["10,67",1,"Bandes orange ; la Pretty Mova noire de dos, avec la petite figure brodée entre les épaules."],["11,08",2,"Bandes bleu."],["11,29 → 11,5",0,"L'orange revient d'un coup, puis se resserre jusqu'à redevenir la ligne de l'horizon."]],"le 808 revient ; une couleur par temps, l'orange un temps sur deux."],["f5","La bande","11,5 – 15,67 s","",[[4.63,34.38],[27.78,23.18],[55.56,30.21]],[["11,5",0,"La ligne redevient l'horizon : la mer revient derrière elle."],["11,5 → 15,25",1,"Vos photos entières de la mer défilent vers la gauche sans jamais s'arrêter, chacune calée sur l'horizon : la ligne ne se casse pas. Elles accélèrent sur chaque temps."],["11,5 → 15,25",1,"Dans l'ordre : manche noire de face · Pretty Mova noire, mains ouvertes (l'image, 13,5 s) · les deux de dos · le duo · Pretty Mova noire, tête baissée · manche noire de profil · l'étiquette MOVA · la main levée."],["11,5 → 15,25",2,"Entre deux photos passe une bande : orange, rose vif ou pêche."],["11,5 → 15,25",3,"Une photo sur quatre passe en bichromie orange le temps d'un temps."],["15,25 → 15,67",0,"Une dernière bande, couleur nuit, traverse de droite à gauche et emporte les photos : derrière elle, la mer seule."]],"le morceau continue ; la bande accélère sur chaque temps ; un souffle passe avec la bande de nuit."],["f6","Le manifeste","15,67 – 19,0 s","« Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. »",[[70.37,53.12],[77.78,75.0]],[["15,67",0,"Respiration : la mer seule glisse lentement vers la gauche. Plus de couleur qui claque."],["16,08 → 18,17",1,"Le manifeste du site s'écrit mot à mot sur les demi-temps, chaque mot d'une couleur des photos : crème, pêche, mauve, rose."],["18,17 → 18,58",0,"Silence d'un temps : le morceau se tait, rien ne bouge que la mer."],["18,58",2,"« échouer. » arrive seul, en orange, plus gras, et le morceau revient avec lui (l'image, 18,7 s)."]],"la montée : le morceau se ferme peu à peu, se tait un temps, revient sur « échouer. », et le 808 retombe à 19,0 s."],["f7","Les figures","19,0 – 22,33 s","",[[10.19,16.67],[53.7,37.5],[55.56,82.29]],[["19,0",0,"Temps fort, le beat s'ouvre : des bandes noires balaient la mer de droite à gauche, le plan commence sur le noir."],["19,0 → 20,46",1,"Les huit figures de votre impression tombent une par demi-temps, toutes en orange, comme sur le t-shirt, chacune avec un petit saut : soulever, photographier, skater, faire la fête, mixer, jongler, peindre, chanter (l'image, 20,7 s)."],["20,67",2,"Les sept autres reculent ; la figure du logo glisse au centre et grandit."],["21,5 → 22,33",3,"Votre t-shirt noir aux huit figures orange arrive sur la mer par la droite, entier."]],"le beat s'ouvre : le 808 joue sur chaque mesure ; une figure par demi-temps."],["f8","I feel the Zeroh","22,33 – 25,67 s","I FEEL THE ZEROH · Paris, Londres, New York, Cotonou, Pékin",[[85.19,18.75],[55.56,35.94],[39.81,58.33],[48.15,88.54]],[["22,33 → 23,17",1,"I FEEL, THE, ZEROH claquent un par temps, en très grand, chacun avec deux échos de couleur."],["23,58 → 25,25",2,"À chaque temps, les trois lignes changent de couleur : rose vif, orange, orange clair, rouge, pêche (l'image, 24,2 s)."],["23,17 → 24,83",4,"En bas, sur une ligne orange, défilent Paris, Londres, New York, Cotonou, Pékin, une ville par temps ; la ville du moment est orange."],["24,83",0,"Le trio de vos photos, détouré, monte sous le slogan avec ses échos."],["25,25",1,"Dernier temps : tout passe en orange."],["25,25 → 25,67",3,"La caméra plonge dans le O de ZEROH, de plus en plus vite : l'intérieur noir du O remplit l'écran."]],"le beat continue ; une couleur par temps ; un souffle accompagne la plongée dans le O."],["f9","Zeroh Mova","25,67 – 30 s","ZEROH MOVA · Zéro excuse, zéro doute. · Commande sur zerohmova.com → · Timeless Store · @zeroh_mova",[[35.19,15.1],[50.0,39.58],[14.81,62.86],[6.48,71.88]],[["25,67",0,"On ressort du O : l'orange revient tout autour, et l'intérieur noir du O reste au centre, en disque. La caméra recule et tout se pose. C'est l'arrivée."],["25,67 → 26,08",1,"Dans le disque noir, la figure se redessine en orange, trait par trait."],["26,08 → 26,5",2,"ZEROH en noir, puis MOVA en blanc sur le temps suivant."],["26,92",3,"« Zéro excuse, zéro doute. »"],["27,33",4,"L'appel à l'action monte d'en bas : le bouton noir « Commande sur zerohmova.com → », écrit en orange ; dessous, Timeless Store et @zeroh_mova (l'image, 28,0 s)."],["28,17",4,"Temps fort, sur le 808 : le bouton s'enfonce comme sous un doigt, avec un clic ; un éclair orange en part et la flèche file vers la droite."],["28,17 → 30,0",0,"Le bouton reste à l'écran jusqu'à la fin ; léger recul continu."]],"le 808 enfonce le bouton, avec un clic ; puis le morceau s'éteint, de 28,6 à 30 s."]];
   const camI = "";
   $("sb").innerHTML = SB.map((s, i) => `<article class="sbi"><div class="sbf"><img src="sb/${s[0]}.webp" width="720" height="1280" loading="lazy" alt="Plan ${i + 1}, ${esc(s[1])}">${s[4].map((p, j) => `<span class="mk" style="left:${p[0]}%;top:${p[1]}%">${j + 1}</span>`).join("")}</div><div class="sbn"><h3>${i + 1}. ${esc(s[1])} <span>${esc(s[2])}</span></h3><p class="phr">${s[3] ? "À l'écran : " + esc(s[3]) : "Pas de texte : l'image seule."}</p><ol class="ev">${s[5].map(e => `<li><time>${esc(e[0])} s</time>${e[1] ? `<b class="n">${e[1]}</b>` : `<b class="n c" title="La caméra">${camI}</b>`}<span>${esc(e[2])}</span></li>`).join("")}</ol><p class="snd">Musique : ${esc(s[6])}</p></div></article>`).join("");
+
+  /* ---------- the music: the storyboard frames on FINIS-LES ---------- */
+  {
+    const B = 0.41665, bt = k => 19 + (k - 64) * B, D = 30;
+    const MS = [0, bt(25), bt(32), bt(40), bt(46), bt(56), bt(64), bt(72), bt(80), D];
+    const num = s => parseFloat(String(s).split("→")[0].trim().replace(",", "."));
+    const MEV = SB.map(s => s[5].map(e => [num(e[0]), e[0], e[2]]).sort((a, b) => a[0] - b[0]));
+    const fmt = t => t.toFixed(2).replace(".", ",");
+    const RDV = [
+      [0, bt(24), "Le morceau arrive étouffé pendant que la figure se dessine. Il s'ouvre d'un coup sur le 808, à 2,33 s, avec le sol orange."],
+      [bt(26), bt(26), "ZÉRO, EXCUSE, puis ZÉRO, DOUTE à 6,5 s : le second mot tombe chaque fois sur le 808."],
+      [bt(38), bt(40), "Le morceau retient son 808 pendant que la pipette grandit ; il revient à 9,0 s avec les bandes de couleur, une par temps."],
+      [bt(56), bt(62), "Le manifeste : le morceau se ferme peu à peu sous les mots."],
+      [bt(62), bt(64), "Un temps de silence, « échouer. » à 18,58 s, puis le beat s'ouvre à 19,0 s avec les huit figures."],
+      [bt(86), bt(86), "Le 808 enfonce le bouton « Commande sur zerohmova.com → », avec un clic."],
+      [bt(87), D, "Le morceau s'éteint."]
+    ];
+    const aud = $("maud"), btn = $("mbtn"), rng = $("mrng"), tc = $("mtc"), ph = $("mph"), tl = $("mtl"), pulse = $("mpulse");
+    $("mfr").innerHTML = SB.map((s, i) => `<img src="sb/${s[0]}.webp" width="720" height="1280" alt="Plan ${i + 1}, ${esc(s[1])}"${i ? "" : ' class="on"'}>`).join("");
+    const imgs = [...$("mfr").querySelectorAll("img")];
+    $("mseg").innerHTML = SB.map((s, i) => `<div style="flex:${(MS[i + 1] - MS[i]).toFixed(4)}"><b>${i + 1}</b><span>${esc(s[1])}</span></div>`).join("");
+    const segs = [...$("mseg").children];
+    const pct = t => (100 * t / D).toFixed(3) + "%";
+    let tk = "";
+    for (let k = 19; bt(k) < D; k++) tk += `<i class="${k % 4 ? "" : "d"}" style="left:${pct(bt(k))}"></i>`;
+    tk += RDV.map(r => `<i class="k" style="left:${pct(r[1])}"></i>`).join("");
+    $("mtk").innerHTML = tk;
+    // the song's openness: dark = low-passed, black = silence
+    const lv = [[0, "#2a1606"], [bt(24) - .001, "#9a4306"], [bt(24), "#ff6a00"], [bt(56), "#ff6a00"], [bt(62), "#4a2204"], [bt(62), "#08080a"],
+                [bt(63), "#08080a"], [bt(63), "#ff6a00"], [bt(87), "#ff6a00"], [D, "#08080a"]];
+    $("mlev").style.background = `linear-gradient(90deg,${lv.map(([t, c]) => `${c} ${pct(t)}`).join(",")})`;
+    $("rdv").innerHTML = RDV.map((r, i) => `<li><button type="button" data-t="${Math.max(0, r[0] - 1.2).toFixed(2)}">▶ ${r[0] === r[1] || i === 6 ? fmt(r[0]) : fmt(r[0]) + " → " + fmt(r[1])}\u202fs</button><span>${esc(r[2])}</span></li>`).join("");
+    let shot = -1, ev = -1, raf = 0;
+    const draw = () => {
+      const t = Math.min(D, aud.currentTime || 0);
+      let i = 0;
+      while (i < 8 && t >= MS[i + 1]) i++;
+      if (i !== shot) {
+        if (shot >= 0) { imgs[shot].classList.remove("on"); segs[shot].classList.remove("on"); }
+        imgs[i].classList.add("on"); segs[i].classList.add("on"); shot = i; ev = -1;
+      }
+      let e = 0;
+      MEV[i].forEach((x, j) => { if (x[0] <= t + 1e-3) e = j; });
+      if (e !== ev) {
+        ev = e;
+        const x = MEV[i][e];
+        $("mcap").innerHTML = `<b>${i + 1} · ${esc(SB[i][1])}</b><br><span>${esc(x[1])}\u202fs</span> ${esc(x[2])}`;
+      }
+      ph.style.left = pct(t);
+      rng.value = t.toFixed(2);
+      tc.textContent = fmt(t) + "\u202fs";
+      const k = Math.floor((t - bt(0)) / B + 1e-6), since = t - bt(k);
+      const silent = (t >= bt(62) && t < bt(63)) || t >= D - .05;
+      pulse.style.opacity = silent || aud.paused ? .12 : (.12 + .88 * Math.exp(-since / .11) * (k % 4 ? .6 : 1)).toFixed(3);
+    };
+    const loop = () => { draw(); raf = aud.paused ? 0 : requestAnimationFrame(loop); };
+    const go = t => { aud.currentTime = Math.max(0, Math.min(D - .01, t)); draw(); };
+    btn.addEventListener("click", () => { if (aud.paused) aud.play(); else aud.pause(); });
+    aud.addEventListener("play", () => { btn.textContent = "❚❚ Pause"; if (!raf) loop(); });
+    aud.addEventListener("pause", () => { btn.textContent = "▶ Écouter"; draw(); });
+    aud.addEventListener("ended", () => { btn.textContent = "▶ Réécouter"; draw(); });
+    aud.addEventListener("seeked", draw);
+    rng.addEventListener("input", () => go(+rng.value));
+    const seekAt = ev_ => { const r = tl.getBoundingClientRect(); go(D * Math.min(1, Math.max(0, (ev_.clientX - r.left) / r.width))); };
+    tl.addEventListener("pointerdown", ev_ => { seekAt(ev_); tl.setPointerCapture(ev_.pointerId); });
+    tl.addEventListener("pointermove", ev_ => { if (tl.hasPointerCapture(ev_.pointerId)) seekAt(ev_); });
+    $("rdv").addEventListener("click", ev_ => { const b = ev_.target.closest("button"); if (b) { go(+b.dataset.t); aud.play(); } });
+    draw();
+  }
 
   /* ---------- colours: the brand's orange, the rest measured on the photos ---------- */
   const C = { O: "#ff6a00", O2: "#ff9142", OD: "#cc5500", PK: "#df1c66", PS: "#d2456b", RD: "#c20308", PE: "#bf8470", MV: "#9089a3", BL: "#254e84", NT: "#1b1724", CR: "#dad4c2", BK: "#08080a" };
@@ -796,15 +950,15 @@ ol.rules li::marker{color:var(--org);font-weight:800}
   $("f8").innerHTML = F8.map(([a, b]) => `<li><i style="background:${C.O}"></i><b>${esc(a)}.</b> ${esc(b)}</li>`).join("");
 
   const SHOTS = [
-    ["1 · La figure", "0 – 2,5 s", "Noir. La figure du logo se dessine en orange, trait par trait, et reste orange. Son sol s'étire, monte et devient l'horizon ; sous la ligne, le sol s'ouvre en orange. La figure part en skate vers la gauche sur le ciel noir, puis l'orange monte remplir le ciel.", [[C.BK, "Noir"], [C.O, "puis l'orange"]], "L'orange monte depuis la ligne"],
-    ["2 · Zéro excuse", "2,5 – 5,5 s", "Le modèle de dos en Pretty Mova rouge entre sur l'orange avec ses échos de couleur. Le ciel orange glisse vers l'or du désert, le soleil descend, les dunes passent plus lentement derrière elle. ZÉRO EXCUSE, en noir.", [[C.O, "Orange"], ["#d09c64", "l'or du désert"]], "Le ciel tourne"],
-    ["3 · Zéro doute", "5,5 – 8 s", "La caméra file à gauche, le ciel passe de l'or à la pêche, au mauve, puis au bleu, et la mer apparaît. Pretty Mova rouge face caméra, échos orange et rose. ZÉRO DOUTE.", [["#cc8648", "Or"], [C.MV, "mauve"], [C.BL, "bleu"]], "La pipette"],
-    ["4 · Les couleurs", "8 – 11 s", "Une couleur par temps, et l'orange entre chacune : orange, rose vif, orange, rouge, orange, bleu. Chaque fond arrive en bandes de trois couleurs ; un modèle par deux temps, avec ses échos. En fin de plan, l'orange se resserre en ligne.", [[C.O, "Orange"], [C.PK, "rose vif"], [C.RD, "rouge"], [C.BL, "bleu"]], "Le fond devient la ligne"],
-    ["5 · La bande", "11 – 16 s", "La ligne redevient l'horizon et les photos de la mer défilent vers la gauche, alignées sur leur horizon. Entre deux photos passe une bande orange, rose ou pêche ; une photo sur quatre passe en bichromie orange le temps d'un coup.", [["#456e9d", "Le ciel des photos"], [C.O, "orange"], [C.PK, "rose"], [C.PE, "pêche"]], "Bandes de couleur"],
-    ["6 · Le manifeste", "16 – 19 s", "Respiration. La mer seule glisse lentement. « Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. » Mot à mot, chaque mot d'une couleur de la photo, le dernier en orange.", [[C.NT, "La nuit de la mer"], [C.O, "le dernier mot"]], "Bandes de couleur"],
-    ["7 · Les figures", "19 – 22,5 s", "Les huit figures tombent une par demi-temps sur le noir, toutes en orange, comme sur votre impression ; la figure du logo finit au centre. Le t-shirt aux figures orange arrive sur la mer.", [[C.BK, "Noir"], [C.O, "figures orange"]], "Les lettres en couleurs"],
-    ["8 · I feel the Zeroh", "22,5 – 26 s", "Le slogan en très grand ; ses lignes changent de couleur sur chaque temps, avec leurs échos. Paris, Londres, New York, Cotonou, Pékin défilent sur l'horizon ; puis le trio avec ses échos. Le dernier temps est orange.", [[C.BK, "Noir"], [C.O, "lettres orange"], [C.PK, "rose"], [C.RD, "rouge"]], "Zoom dans le O"],
-    ["9 · Zeroh Mova", "26 – 30 s", "La caméra traverse le O de ZEROH et ressort sur l'orange ; l'intérieur noir du O reste au centre, en disque, et la figure orange s'y dessine. ZEROH en noir, MOVA en blanc, « Zéro excuse, zéro doute. », puis l'appel à l'action : le bouton « Commande sur zerohmova.com → », enfoncé sur le dernier temps fort ; Timeless Store et @zeroh_mova dessous.", [[C.O, "Orange"], [C.BK, "le disque et le bouton"]], "Fin"]
+    ["1 · La figure", "0 – 2,75 s", "Noir. La figure du logo se dessine en orange, trait par trait, et reste orange. Son sol s'étire, monte et devient l'horizon ; sous la ligne, le sol s'ouvre en orange. La figure part en skate vers la gauche sur le ciel noir, puis l'orange monte remplir le ciel.", [[C.BK, "Noir"], [C.O, "puis l'orange"]], "L'orange monte depuis la ligne"],
+    ["2 · Zéro excuse", "2,75 – 5,67 s", "Le modèle de dos en Pretty Mova rouge entre sur l'orange avec ses échos de couleur. Le ciel orange glisse vers l'or du désert, le soleil descend, les dunes passent plus lentement derrière elle. ZÉRO EXCUSE, en noir.", [[C.O, "Orange"], ["#d09c64", "l'or du désert"]], "Le ciel tourne"],
+    ["3 · Zéro doute", "5,67 – 9 s", "La caméra file à gauche, le ciel passe de l'or à la pêche, au mauve, puis au bleu, et la mer apparaît. Pretty Mova rouge face caméra, échos orange et rose. ZÉRO DOUTE.", [["#cc8648", "Or"], [C.MV, "mauve"], [C.BL, "bleu"]], "La pipette"],
+    ["4 · Les couleurs", "9 – 11,5 s", "Une couleur par temps, et l'orange entre chacune : orange, rose vif, orange, rouge, orange, bleu. Chaque fond arrive en bandes de trois couleurs ; un modèle par deux temps, avec ses échos. En fin de plan, l'orange se resserre en ligne.", [[C.O, "Orange"], [C.PK, "rose vif"], [C.RD, "rouge"], [C.BL, "bleu"]], "Le fond devient la ligne"],
+    ["5 · La bande", "11,5 – 15,67 s", "La ligne redevient l'horizon et les photos de la mer défilent vers la gauche, alignées sur leur horizon. Entre deux photos passe une bande orange, rose ou pêche ; une photo sur quatre passe en bichromie orange le temps d'un coup.", [["#456e9d", "Le ciel des photos"], [C.O, "orange"], [C.PK, "rose"], [C.PE, "pêche"]], "Bandes de couleur"],
+    ["6 · Le manifeste", "15,67 – 19 s", "Respiration. La mer seule glisse lentement. « Il n'existe aucun monde, aucune galaxie, où tu es destiné à échouer. » Mot à mot, chaque mot d'une couleur de la photo, le dernier en orange.", [[C.NT, "La nuit de la mer"], [C.O, "le dernier mot"]], "Bandes de couleur"],
+    ["7 · Les figures", "19 – 22,33 s", "Les huit figures tombent une par demi-temps sur le noir, toutes en orange, comme sur votre impression ; la figure du logo finit au centre. Le t-shirt aux figures orange arrive sur la mer.", [[C.BK, "Noir"], [C.O, "figures orange"]], "Les lettres en couleurs"],
+    ["8 · I feel the Zeroh", "22,33 – 25,67 s", "Le slogan en très grand ; ses lignes changent de couleur sur chaque temps, avec leurs échos. Paris, Londres, New York, Cotonou, Pékin défilent sur l'horizon ; puis le trio avec ses échos. Le dernier temps est orange.", [[C.BK, "Noir"], [C.O, "lettres orange"], [C.PK, "rose"], [C.RD, "rouge"]], "Zoom dans le O"],
+    ["9 · Zeroh Mova", "25,67 – 30 s", "La caméra traverse le O de ZEROH et ressort sur l'orange ; l'intérieur noir du O reste au centre, en disque, et la figure orange s'y dessine. ZEROH en noir, MOVA en blanc, « Zéro excuse, zéro doute. », puis l'appel à l'action : le bouton « Commande sur zerohmova.com → », enfoncé sur le dernier temps fort ; Timeless Store et @zeroh_mova dessous.", [[C.O, "Orange"], [C.BK, "le disque et le bouton"]], "Fin"]
   ];
   $("shots").innerHTML = SHOTS.map(s => `<tr><td class="p">${esc(s[0])}</td><td class="n">${esc(s[1])}</td><td>${esc(s[2])}</td><td class="bg">${s[3].map(([c, n]) => `<i style="background:${c}"></i>${esc(n)}`).join("<br>")}</td><td>${esc(s[4])}</td></tr>`).join("");
 
@@ -844,7 +998,7 @@ ol.rules li::marker{color:var(--org);font-weight:800}
   const ASK = [
     ["L'orange et les couleurs", "L'orange en couleur maison, qui revient entre chaque couleur, et au plus une nouvelle couleur par temps. Si vous en voulez encore plus, on peut passer à une couleur par demi-temps sur les refrains."],
     ["Le format", "30 s en 9:16 d'abord, les autres formats ensuite."],
-    ["La musique : avez-vous un titre ?", "Un afro (amapiano ou afro-house) entre 110 et 120 BPM, avec une montée nette pour le manifeste. Envoyez le fichier ou le titre."],
+    ["La musique : avez-vous un titre ?", "Vous avez envoyé FINIS-LES de La Fève. J'en prends 30 secondes, de 0:15 à 0:45 : à 0:34, le beat s'ouvre juste après « échouer. »."],
     ["La langue", "Les phrases en français, comme sur le site ; les slogans en anglais, comme sur les vêtements."],
     ["La version publicité", "Deux versions : vos publications avec le slogan entier, la pub avec I FEEL THE ZEROH seul."],
     ["« dump » et « D'ONT » : c'est voulu ?", "On montre les vêtements tels quels, et je n'écris pas ces deux mots en grand."],
