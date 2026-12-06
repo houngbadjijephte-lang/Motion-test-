@@ -121,5 +121,6 @@ html = """<template>
   </script>
 </template>
 """
-(ROOT / "compositions" / "bande.html").write_text(html.replace("@@CARDS@@", cards).replace("@@DUO@@", str(DUO)))
-print("bande written", DUO)
+if __name__ == "__main__":  # boucle.py imports the photo list without writing
+    (ROOT / "compositions" / "bande.html").write_text(html.replace("@@CARDS@@", cards).replace("@@DUO@@", str(DUO)))
+    print("bande written", DUO)

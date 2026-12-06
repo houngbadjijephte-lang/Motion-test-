@@ -21,6 +21,7 @@ On the song, from the storyboard:
 A few sounds on the picture: whooshes on the whip pan, the night band and the dive into the O; a click on the button.
 
 Writes:  ../assets/music.wav  (48 kHz, 16-bit, -14 LUFS, true peak <= -1 dBTP)
+         ../assets/sfx.wav  (the sounds on the picture alone, at their level in the film)
          score.json  (grid, shots, cues, in film seconds)
 Run:     python3 sync.py
 """
@@ -265,18 +266,27 @@ mix *= g[:, None]
 mix = hp(mix, 25, 2)
 
 mix = np.tanh(mix * 1.1) / 1.1
+gain = 1.0  # the loudness gain the mix gets, for the sounds-only track below
 for _ in range(4):
     lufs = meter.integrated_loudness(mix)
-    mix *= 10 ** ((-14.0 - lufs) / 20)
+    gi = 10 ** ((-14.0 - lufs) / 20)
+    mix *= gi
+    gain *= gi
     mix = limit(mix, 10 ** (-1.6 / 20))
 tp = 20 * np.log10(true_peak(mix))
 if tp > -1.0:
-    mix *= 10 ** ((-1.05 - tp) / 20)
+    gi = 10 ** ((-1.05 - tp) / 20)
+    mix *= gi
+    gain *= gi
 lufs = meter.integrated_loudness(mix)
 tp = 20 * np.log10(true_peak(mix))
 
 out = os.path.join(HERE, "..", "assets", "music.wav")
 wavfile.write(out, SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
+
+# the sounds alone, at their level in the film (for the version without the song: the song is added in the app)
+sfx = limit(hp(fx * g[:, None], 25, 2) * gain, 10 ** (-1.6 / 20))
+wavfile.write(os.path.join(HERE, "..", "assets", "sfx.wav"), SR, (np.clip(sfx, -1, 1) * 32767).astype(np.int16))
 score = {
     "song": "La Fève, FINIS-LES",
     "source": "assets/song/finis-les-excerpt.wav (TikTok clip, from 0:07 of the song)",

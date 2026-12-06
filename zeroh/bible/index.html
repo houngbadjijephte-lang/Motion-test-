@@ -234,6 +234,21 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 .apl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .apl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;font-size:15.5px;line-height:1.5;color:#d6d6da}
 .apl time{font-weight:700;color:var(--org);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,34px);margin-top:26px}
+.vgr video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.vgr h3{margin:14px 0 6px}
+.vgr p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#d6d6da}
+.vgr .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start}
+.vgr .wide video{aspect-ratio:16/9}
+.vgr .wide h3{margin-top:0}
+.dl{display:flex;flex-wrap:wrap;gap:6px 16px}
+.dl button{background:none;border:0;border-radius:0;min-height:32px;padding:0;color:var(--org);font-weight:700;font-size:14.5px}
+.dl button:hover{text-decoration:underline}
+.dl button:disabled{opacity:.6;cursor:progress}
+.dls{font-size:13.5px;color:var(--mute);align-self:center}
+pre.snip{margin:10px 0 0;background:var(--panel);border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--line);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6d6da;overflow-x:auto;white-space:pre}
+@media(max-width:900px){.vgr{grid-template-columns:repeat(2,minmax(0,1fr))}.vgr .wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.vgr{grid-template-columns:minmax(0,1fr)}.vgr>div:not(.wide){max-width:340px}}
 @media(max-width:760px){.apv{grid-template-columns:minmax(0,1fr)}.apv>div:first-child{max-width:340px;width:100%}.apl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:760px){.mus,.mnote{grid-template-columns:minmax(0,1fr)}.mfr{max-width:300px;width:100%}.mseg div span{display:none}.rdv li{grid-template-columns:minmax(0,1fr);gap:4px}.rdv button{width:auto}}
 @media(max-width:760px){.sbi{grid-template-columns:minmax(0,1fr)}.sbf{max-width:360px;width:100%}.ev li{grid-template-columns:88px 24px minmax(0,1fr)}}
@@ -319,8 +334,63 @@ ol.rules li::marker{color:var(--org);font-weight:800}
    <div class="done"><h3>Storyboard</h3><p>Une vraie image par plan, faite avec vos photos, et ce qui bouge dans chaque plan.</p><em>Validé</em></div>
    <div class="done"><h3>Musique</h3><p>FINIS-LES de La Fève, coupé sur 30 s, et le storyboard recalé sur ses temps.</p><em>Validée</em></div>
    <div class="done"><h3>Aperçu</h3><p>Les plans 1 à 4 animés pour de vrai, sur la musique : la figure, les échos, le ciel, la pipette, les bandes de couleur.</p><em>Validé</em></div>
-   <div class="now"><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique : la bande de photos, le manifeste, les huit figures, le slogan, la fin et son bouton.</p><em>À valider</em></div>
-   <div><h3>Versions</h3><p>15 s, 6 s, 16:9 pour le site, sans musique ; puis la livraison.</p><em>Ensuite</em></div>
+   <div class="done"><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique : la bande de photos, le manifeste, les huit figures, le slogan, la fin et son bouton.</p><em>Validé</em></div>
+   <div class="now"><h3>Versions</h3><p>15 s pour la pub, 6 s d'accroche, le film sans musique, la boucle 16:9 du site ; puis la livraison.</p><em>À valider</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="versions">
+ <div class="wrap">
+  <h2>Les versions</h2>
+  <p class="lede">Quatre versions tirées du film validé, sans rien refaire : une pub de 15 s, une accroche de 6 s, le film sans la musique, et une boucle 16:9 pour l'accueil du site.</p>
+  <div class="vgr">
+   <div>
+    <video src="v-15s.mp4" poster="img/v-15s.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
+    <h3>15 s · la pub</h3>
+    <p>De 15,2 à 30 s du film : les dernières photos, le manifeste, le drop, les figures, le slogan et le bouton. Elle démarre sur un temps du morceau. Le slogan est « I FEEL THE ZEROH » seul, ce qui passe dans les pubs Meta et TikTok.</p>
+    <p class="dl"><button type="button" class="dlb" data-src="v-15s.mp4" data-name="zeroh-15s-9x16.mp4" hidden>Télécharger · 8 Mo</button><span class="dls" aria-live="polite"></span></p>
+   </div>
+   <div>
+    <video src="v-6s.mp4" poster="img/v-6s.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
+    <h3>6 s · l'accroche</h3>
+    <p>De 24 à 30 s : le slogan en couleurs avec les villes, la plongée dans le O, puis la fin et le bouton. Pour les pubs de 6 s de YouTube et pour les stories.</p>
+    <p class="dl"><button type="button" class="dlb" data-src="v-6s.mp4" data-name="zeroh-6s-9x16.mp4" hidden>Télécharger · 1,7 Mo</button><span class="dls" aria-live="polite"></span></p>
+   </div>
+   <div>
+    <video src="v-30s-sans-musique.mp4" poster="img/v-30s-sans-musique.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
+    <h3>30 s · sans musique</h3>
+    <p>Le film avec ses sons seuls : les souffles, la montée sous le manifeste et le clic du bouton. Dans TikTok ou Instagram, ajoutez FINIS-LES et faites démarrer l'extrait à 0:15 : le 808 tombera à 19 s, sur les figures, comme dans le film.</p>
+    <p class="dl"><button type="button" class="dlb" data-src="v-30s-sans-musique.mp4" data-name="zeroh-30s-9x16-sans-musique.mp4" hidden>Télécharger · 18 Mo</button><span class="dls" aria-live="polite"></span></p>
+   </div>
+   <div class="wide">
+    <video src="v-site-boucle.mp4" poster="img/v-site-boucle.webp" controls loop muted playsinline preload="metadata" width="1920" height="1080"></video>
+    <div>
+     <h3>16:9 · la boucle du site</h3>
+     <p>16 s sans texte ni son, en boucle parfaite : la dernière image enchaîne sur la première. C'est le cœur du film seul. Les huit photos défilent vers la gauche sur l'horizon de la mer, sous la ligne orange, avec une bande de couleur entre chacune. Toutes les 2 s, la bande avance d'un coup, puis glisse ; deux photos passent en orange au centre.</p>
+     <p>2,2 Mo en MP4, 1 Mo en WebM : assez légère pour remplacer la vidéo de banque d'images de l'accueil de zerohmova.com.</p>
+     <p class="dl"><button type="button" class="dlb" data-src="v-site-boucle.mp4" data-name="zeroh-site-16x9-boucle.mp4" hidden>MP4 · 2,2 Mo</button><button type="button" class="dlb" data-src="v-site-boucle.webm" data-name="zeroh-site-16x9-boucle.webm" hidden>WebM · 1 Mo</button><button type="button" class="dlb" data-src="img/v-site-boucle.webp" data-name="zeroh-boucle.webp" hidden>Image d'attente</button><span class="dls" aria-live="polite"></span></p>
+     <pre class="snip"><code>&lt;video autoplay muted loop playsinline poster="zeroh-boucle.webp"&gt;
+  &lt;source src="zeroh-site-16x9-boucle.webm" type="video/webm"&gt;
+  &lt;source src="zeroh-site-16x9-boucle.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+    </div>
+   </div>
+  </div>
+  <div class="mnote">
+   <div>
+    <h3>Comment je les ai faites</h3>
+    <p>Les trois versions 9:16 sont coupées dans le film validé, à l'image près, avec la musique coupée au même endroit. Rien n'a été refait, et elles finissent toutes sur le bouton.</p>
+    <p>La boucle est une scène à part, en 1920 × 1080, avec les mêmes photos, les mêmes horizons et les mêmes couleurs que le plan 5.</p>
+    <p>Le son reste au niveau du film, celui de TikTok et de Reels.</p>
+   </div>
+   <div class="chk">
+    <h3>À regarder de votre côté</h3>
+    <p><b>Le début de la pub.</b> Elle s'ouvre sur les dernières photos, puis le manifeste. Je peux la faire commencer ailleurs, par exemple sur les bandes de couleur du plan 4.</p>
+    <p><b>Le rythme de la boucle.</b> Une avancée toutes les 2 s. La voulez-vous plus calme ?</p>
+    <p><b>Les droits.</b> Pour une pub payante avec FINIS-LES, il faut l'accord du label. Sans cet accord, la version sans musique peut recevoir un son libre de droits.</p>
+    <p><b>D'autres formats.</b> Le 4:5 pour le fil Instagram, ou une fin par ville (ZEROH FOR COTONOU…), si vous les voulez.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -1100,6 +1170,37 @@ ol.rules li::marker{color:var(--org);font-weight:800}
   ];
   $("ask").innerHTML = ASK.map(([q, p]) => `<div><p><b>${esc(q)}</b></p><p><b>Proposition :</b> ${esc(p)}</p></div>`).join("");
 }
+</script>
+<script>
+/* the versions' downloads: through the viewer's downloads capability; the buttons stay hidden where it is absent */
+(async () => {
+  const btns = [...document.querySelectorAll(".dlb")];
+  let dl = null;
+  try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dl = null; }
+  if (!dl) return;
+  btns.forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", async () => {
+      const st = b.parentElement.querySelector(".dls");
+      const say = (m) => { if (st) st.textContent = m; };
+      b.disabled = true;
+      say("Préparation…");
+      try {
+        const r = await fetch(b.dataset.src);
+        if (!r.ok) throw { code: "fetch" };
+        const blob = await r.blob();
+        say("");
+        await dl.save({ filename: b.dataset.name, data: blob });
+        say("Enregistré.");
+      } catch (e) {
+        const c = e && e.code;
+        say(c === "declined" ? "" : c === "rate_limited" ? "Un autre téléchargement attend votre accord."
+          : c === "host_unavailable" ? "Ouvrez la page dans un navigateur pour enregistrer le fichier."
+          : "Le téléchargement n'a pas abouti ici.");
+      } finally { b.disabled = false; }
+    });
+  });
+})();
 </script>
 </body>
 </html>

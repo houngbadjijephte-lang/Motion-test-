@@ -80,6 +80,22 @@ accepted.
   ring leaves it, a shine crosses it, the arrow goes out and back). The card holds to 30 s while the music fades.
   It is set high (CTA 1124 – 1240 px) so it stays out of the platforms' bottom interface.
 
+## Versions
+
+- `bash tools/versions.sh` cuts the 9:16 versions from `renders/zeroh-film.mp4`, frame-accurately, with the song cut
+  at the same place (8 ms fade-in) or the sounds alone:
+  - `zeroh-15s-9x16.mp4`: frames 457 → 900 (15.233 → 30 s, 14.77 s), from beat 55: the last photos, the manifesto,
+    the drop, the figures, the slogan, the end card. The slogan is I FEEL THE ZEROH alone, fit for paid ads.
+  - `zeroh-6s-9x16.mp4`: frames 720 → 900 (24.0 → 30 s), from beat 76: the slogan, the dive, the end card.
+  - `zeroh-30s-9x16-sans-musique.mp4`: the film with `assets/sfx.wav` (whooshes, riser, click at their level in the
+    film, written by `music/sync.py`), for adding the song in the app from 0:15.
+- The site's loop is its own project, `site/` (its `assets` is a link to the film's): `site/index.html` and
+  `site/compositions/boucle.html`, written by `tools/gen/boucle.py`. 1920 × 1080, 16 s, silent, no text: the eight
+  photos of shot 5 on the sea, each on its own horizon, the orange line over them; a surge every 2 s moves the strip
+  exactly one photo, so frame 480 is frame 0. Render it from `site/`, then encode for the web (H.264 CRF 24 and VP9
+  CRF 36, no audio track, about 2.2 MB and 1 MB). Its check passes with one accepted `film_silent` warning.
+  The loop does not use the film's engine.
+
 ## Known and accepted
 
 - `outside_safe_zone` warnings:

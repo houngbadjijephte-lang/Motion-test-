@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    #boucle-sea { position: absolute; left: -240px; top: -6.3px; width: 2221.7px; height: 1240px; }
+    #boucle-dim { position: absolute; inset: 0; background: #08080a; opacity: 0.25; }
+    .boucle-card { position: absolute; left: 0; width: 480px; height: 600px; overflow: hidden; }
+    .boucle-card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .boucle-card .boucle-duo { opacity: 0; }
+    .boucle-band { position: absolute; left: 0; top: 185px; width: 54px; height: 740px; }
+    #boucle-line { position: absolute; left: 0; top: 450px; width: 1920px; height: 6px; background: #ff6a00; }
+  </style>
+  <div id="root" data-composition-id="boucle" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <img id="boucle-sea" src="assets/src/plate-sea.jpg" alt="La mer à l'heure bleue" />
+    <div id="boucle-dim"></div>
+    <div id="boucle-strip">
+      <div class="boucle-card" id="boucle-c0" style="top: 267.6px"><img src="assets/src/sea-black-sleeve-front.jpg" alt="La manche noire, de face, devant la mer" /></div>
+      <div class="boucle-band" id="boucle-b0" style="background: #ff6a00"></div>
+      <div class="boucle-card" id="boucle-c1" style="top: 229.2px"><img src="assets/src/sea-pretty-black-bow.jpg" alt="La Pretty Mova noire, mains ouvertes" /><img class="boucle-duo" id="boucle-d1" src="assets/duo/sea-pretty-black-bow.jpg" alt="" /></div>
+      <div class="boucle-band" id="boucle-b1" style="background: #df1c66"></div>
+      <div class="boucle-card" id="boucle-c2" style="top: 282.6px"><img src="assets/src/sea-two-backs.jpg" alt="Les deux de dos, face à la mer" /></div>
+      <div class="boucle-band" id="boucle-b2" style="background: #bf8470"></div>
+      <div class="boucle-card" id="boucle-c3" style="top: 267.6px"><img src="assets/src/sea-duo-site.jpg" alt="Le duo devant la mer" /></div>
+      <div class="boucle-band" id="boucle-b3" style="background: #ff6a00"></div>
+      <div class="boucle-card" id="boucle-c4" style="top: 267.6px"><img src="assets/src/sea-pretty-black-down.jpg" alt="La Pretty Mova noire, tête baissée" /></div>
+      <div class="boucle-band" id="boucle-b4" style="background: #df1c66"></div>
+      <div class="boucle-card" id="boucle-c5" style="top: 229.8px"><img src="assets/src/sea-black-sleeve-profile.jpg" alt="La manche noire, de profil" /><img class="boucle-duo" id="boucle-d5" src="assets/duo/sea-black-sleeve-profile.jpg" alt="" /></div>
+      <div class="boucle-band" id="boucle-b5" style="background: #bf8470"></div>
+      <div class="boucle-card" id="boucle-c6" style="top: 288.0px"><img src="assets/src/mock-collar-label-sea.jpg" alt="L'étiquette MOVA du col, devant la mer" /></div>
+      <div class="boucle-band" id="boucle-b6" style="background: #ff6a00"></div>
+      <div class="boucle-card" id="boucle-c7" style="top: 267.0px"><img src="assets/src/sea-pretty-black-hand-2.jpg" alt="La Pretty Mova noire, la main levée" /></div>
+      <div class="boucle-band" id="boucle-b7" style="background: #df1c66"></div>
+      <div id="boucle-line"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // LA BOUCLE (16 s, then again). The sea at the blue hour, the orange line on its horizon, and the eight photos
+      // of the shoot running LEFT along it, each on its own horizon. Every 2 s the strip surges, then drifts on: one
+      // photo per 2 s, eight photos in 16 s, so the last frame runs into the first. When a duotone photo reaches the
+      // middle, it turns orange for one second.
+      const W = 1920, P = 534, N = 8, L = 16.0, T = 2.0, CW = 480;
+      const TAU = 0.35, SHARE = 0.5; // half of each photo's travel is in the surge
+      const A = SHARE * P, B = A / (TAU * (1 - Math.exp(-T / TAU))), V0 = (P - A) / T;
+      // the strip's travel: a drift plus a surge on every T that dies in TAU; S(t + T) = S(t) + P, S(L) = N * P
+      const S = (t) => { const n = Math.floor(t / T + 1e-9), f = t - n * T; return V0 * t + n * A + B * TAU * (1 - Math.exp(-f / TAU)); };
+      // photo k is in the middle half a second after the k-th surge
+      const X0 = W / 2 - CW / 2 + S(0.5);
+      const wrap = (x) => ((((x + P) % (N * P)) + N * P) % (N * P)) - P;
+      const $ = (s) => document.getElementById("boucle-" + s);
+      const cards = [...Array(N).keys()].map((i) => $("c" + i)), bands = [...Array(N).keys()].map((i) => $("b" + i));
+      const DUO = [1, 5].map((i) => ({ el: $("d" + i), i }));
+
+      function render(t) {
+        const s = S(t);
+        cards.forEach((el, i) => {
+          const x = wrap(X0 + i * P - s);
+          el.style.transform = `translateX(${x.toFixed(1)}px)`;
+          bands[i].style.transform = `translateX(${(x + CW).toFixed(1)}px)`;
+        });
+        // a duotone photo turns orange from the surge that brings it to the middle, for one second
+        const k = Math.floor(t / T + 1e-9) % N, f = t - Math.floor(t / T + 1e-9) * T;
+        DUO.forEach((d) => { d.el.style.opacity = d.i === k && f < 1.0 ? "1" : "0"; });
+      }
+      const tl = gsap.timeline({ paused: true });
+      const PR = { t: 0 };
+      tl.to(PR, { t: L, duration: L, ease: "none", onUpdate: () => render(PR.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["boucle"] = tl;
+    })();
+  </script>
+</template>

@@ -26,6 +26,11 @@ zeroh/assets/music*.wav
 zeroh/bible/music*.mp3
 zeroh/bible/apercu*.mp4
 zeroh/bible/film*.mp4
+zeroh/bible/v-*.mp4
+zeroh/bible/v-*.webm
+zeroh/assets/sfx.wav
+zeroh/site/.hyperframes/
+zeroh/site/renders/
 zeroh/.hyperframes/
 zeroh/renders/
 zeroh/snapshots/

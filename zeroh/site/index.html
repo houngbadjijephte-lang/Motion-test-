@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>ZEROH MOVA, la boucle du site</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* The site's 16:9 loop: no text, no sound. Written by ../tools/gen/boucle.py. */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #08080a; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #08080a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="site" data-start="0" data-duration="16" data-width="1920" data-height="1080">
+      <div id="boucle" class="clip" data-composition-id="boucle" data-composition-src="compositions/boucle.html" data-start="0" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["site"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
