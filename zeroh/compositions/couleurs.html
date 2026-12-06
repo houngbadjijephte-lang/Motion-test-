@@ -64,7 +64,7 @@
       // that land one after the other: orange, then rose vif, orange, rouge, orange, bleu. The models ride the bands, one
       // every two beats, each with four echoes that stretch on the beat: the boy in profile with the pink sleeve, the
       // black Pretty Mova from the front, then from the back. On 11.29 the orange comes back in one frame and closes
-      // onto the horizon line (707 px), still closing at the cut: the next scene opens on that line.
+      // onto the horizon line (707 px) in 0.25 s, landing just after the cut: the next scene opens on that line.
       const ID = "couleurs", T0 = 9.0004, D = 2.4999;
       const SEAM_IN = null;
       const SEAM_OUT = null;
@@ -156,7 +156,7 @@
         { key: "back", tin: b(44), tout: b(45) + 0.05 },
       ].map((R) => ({ ...R, el: $(R.key), echoes: [1, 2, 3, 4].map((i) => $(`${R.key}-e${i}`)) }));
       const rideX = (R, t) => 1100 * (1 - EZ.o4(seg(t, R.tin, R.tin + 0.3))) - 40 * Math.max(0, t - R.tin) - 1300 * EZ.i3(seg(t, R.tout, R.tout + 0.35));
-      // the drain: on b45.5 the orange is back in one frame, then closes onto the line (707 px), still closing at the cut
+      // the drain: on b45.5 the orange is back in one frame, then closes onto the line (707 px), landing just after the cut
       const DR = b(45.5);
       const night = $("night"), drain = $("drain");
 
@@ -169,9 +169,10 @@
         const on = t >= DR;
         night.style.opacity = on ? "1" : "0";
         drain.style.opacity = on ? "1" : "0";
-        const k = EZ.o3(seg(t, DR, DR + 0.3));
+        // a full-frame plate squeezed about its centre: its box is the band (the carrier the next scene picks up)
+        const k = EZ.o3(seg(t, DR, DR + 0.25));
         const h = lerp(1920, 6, k), c = lerp(960, 710, k);
-        drain.style.clipPath = `inset(${(c - h / 2).toFixed(1)}px 0 ${(1920 - c - h / 2).toFixed(1)}px 0)`;
+        drain.style.transform = `translate(0px,${(c - 960).toFixed(2)}px) scale(1,${(h / 1920).toFixed(5)})`;
       }
       function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
       const tl = gsap.timeline({ paused: true });

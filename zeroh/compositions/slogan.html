@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    @font-face { font-family: Anton; src: url("assets/fonts/Anton-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+    .slogan-t { position: absolute; left: 60px; font-family: Anton, sans-serif; font-weight: 400; font-size: 370px; line-height: 330px; height: 330px; white-space: nowrap; }
+    #slogan-hz { left: 0; top: 704px; width: 1080px; height: 6px; background: #ff6a00; transform-origin: 100% 50%; }
+    #slogan-void { left: 614.5px; top: 1019px; width: 30px; height: 205px; border-radius: 15px; background: #08080a; }
+    .slogan-trio { left: 90px; top: 1260px; width: 900px; height: 1125px; }
+    .slogan-trio.echo { -webkit-mask-image: url("assets/cut/sea-trio.png"); mask-image: url("assets/cut/sea-trio.png"); }
+    #slogan-cl { left: 0; top: 1640px; width: 1080px; height: 5px; background: #ff6a00; transform-origin: 100% 50%; }
+    #slogan-cities { left: 0; top: 1568px; width: 0; height: 70px; }
+    .slogan-city { position: absolute; top: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 58px; line-height: 70px; letter-spacing: 0.02em; white-space: nowrap; color: #f5f5f5; }
+  </style>
+  <div id="root" data-composition-id="slogan" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="slogan-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="slogan-mbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="slogan-lens">
+      <div class="ground"></div>
+      <div class="world" id="slogan-world">
+        <div class="abs" id="slogan-hz"></div>
+        <div class="echo slogan-trio" id="slogan-te3" style="background: #254e84"></div>
+        <div class="echo slogan-trio" id="slogan-te2" style="background: #df1c66"></div>
+        <div class="echo slogan-trio" id="slogan-te1" style="background: #ff6a00"></div>
+        <img class="cut slogan-trio" id="slogan-trio" src="assets/cut/sea-trio.png" alt="Le trio, détouré" />
+        <div class="slogan-t" id="slogan-l1-e2" style="top: 300px; color: #254e84" aria-hidden="true">I FEEL</div>
+        <div class="slogan-t" id="slogan-l1-e1" style="top: 300px; color: #ff6a00" aria-hidden="true">I FEEL</div>
+        <div class="slogan-t" id="slogan-l2-e2" style="top: 630px; color: #9089a3" aria-hidden="true">THE</div>
+        <div class="slogan-t" id="slogan-l2-e1" style="top: 630px; color: #bf8470" aria-hidden="true">THE</div>
+        <div class="slogan-t" id="slogan-l3-e2" style="top: 960px; color: #254e84" aria-hidden="true">ZEROH</div>
+        <div class="slogan-t" id="slogan-l3-e1" style="top: 960px; color: #c20308" aria-hidden="true">ZEROH</div>
+        <div class="abs" id="slogan-void"></div>
+        <div class="slogan-t" id="slogan-l1" style="top: 300px; color: #df1c66">I FEEL</div>
+        <div class="slogan-t" id="slogan-l2" style="top: 630px; color: #ff6a00">THE</div>
+        <div class="slogan-t" id="slogan-l3" style="top: 960px; color: #ff9142">ZEROH</div>
+        <div class="abs" id="slogan-cl"></div>
+        <div class="abs" id="slogan-cities">
+          <span class="slogan-city" id="slogan-c0" style="left: 0.0px">PARIS</span>
+          <span class="slogan-city" id="slogan-c1" style="left: 362.0px">LONDRES</span>
+          <span class="slogan-city" id="slogan-c2" style="left: 920.0px">NEW YORK</span>
+          <span class="slogan-city" id="slogan-c3" style="left: 1545.0px">COTONOU</span>
+          <span class="slogan-city" id="slogan-c4" style="left: 2140.8px">PÉKIN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 8. I FEEL THE ZEROH (22.33 - 25.67 s). I FEEL, THE, ZEROH slam in from the right, one per beat, very big
+      // (Anton 370 px), each with two colour echoes that stretch on the beat. On an orange line at the bottom the cities
+      // run, one per beat, the current one in orange. From 23.58 the three lines change colour on every beat. On 24.83 the
+      // trio, cut out, rises under the slogan with its echoes. On 25.25 everything turns orange and the camera dives into
+      // the O of ZEROH, faster and faster: its black inside fills the frame at the cut. The O's inside is held by a black
+      // stadium (#slogan-void), the carrier: on the other side of the cut it is the black disc of the end card.
+      const ID = "slogan", T0 = 22.3332, D = 3.3332;
+      const SEAM_IN = null;
+      const SEAM_OUT = null;
+      const CAM = [[0, 540, 960, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, the song's beats, lens seams, camera, echoes
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the song (music/score.json): film time of beat k, and a kick that is 1 on every beat and dies in tau seconds
+      const BEAT = 0.41665;
+      const beatT = (k) => 19 + (k - 64) * BEAT;
+      function kick(tf, tau = 0.12) { const k = Math.floor((tf - beatT(0)) / BEAT + 1e-6); return Math.exp(-(tf - beatT(k)) / tau); }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 36 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(540px,960px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // a model and its echoes: flat colour silhouettes (.echo: the cutout as a mask), nearest first. Each echo replays the
+      // model's path LAG s later and sits STEP px further back; on every beat the gap stretches, then settles.
+      function trail(main, echoes, xy, t, tf, step = 26, lag = 0.04, back = 1) {
+        const [x, y] = xy(t);
+        main.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const gap = step * (1 + 1.4 * kick(tf, 0.15));
+        echoes.forEach((e, i) => {
+          const [ex, ey] = xy(t - (i + 1) * lag);
+          e.style.transform = `translate(${(ex + back * (i + 1) * gap).toFixed(1)}px,${ey.toFixed(1)}px)`;
+        });
+      }
+      // ---- end engine
+      const b = (k) => beatT(k) - T0;
+      const O = "#ff6a00";
+      // each line: in from the right on its beat (o4, 0.4 s, 700 px: the t-shirt left at that speed), echoes trailing
+      const LINES = [["l1", b(72)], ["l2", b(73)], ["l3", b(74)]].map(([k, tin]) => ({ el: $(k), echoes: [$(`${k}-e1`), $(`${k}-e2`)], tin }));
+      const lineX = (L, t) => 700 * (1 - EZ.o4(seg(t, L.tin, L.tin + 0.4)));
+      const BASE = [["#df1c66", "#ff6a00", "#254e84"], ["#ff6a00", "#bf8470", "#9089a3"], ["#ff9142", "#c20308", "#254e84"]];
+      const C = ["#df1c66", "#ff6a00", "#ff9142", "#c20308", "#bf8470"], E = ["#254e84", "#9089a3", "#dad4c2", "#d2456b", "#c20308"];
+      const COL = [b(75), b(76), b(77), b(78)], ALLO = b(79);
+      // the cities: one per beat from 23.17, nudged to the centre (o3, 0.3 s); the current one is orange
+      const CENTRES = [146.0, 606.0, 1197.5, 1807.9, 2295.7];
+      const CITY = [b(74), b(75), b(76), b(77), b(78)];
+      const cityEls = [0, 1, 2, 3, 4].map((i) => $(`c${i}`));
+      // the row comes in from the right with Paris (23.17), then holds each city until the next beat
+      const off = (i) => 540 - CENTRES[i];
+      const ROW = [[CITY[0] - 0.4, off(0) + 900], [CITY[0], off(0), "o3"]];
+      for (let i = 1; i < CITY.length; i++) ROW.push([CITY[i], off(i - 1), "lin"], [CITY[i] + 0.3, off(i), "o3"]);
+      // the trio rises on 24.83 with three echoes trailing under it
+      const TRIO = b(78);
+      const trio = $("trio"), tEchoes = [$("te1"), $("te2"), $("te3")];
+      const trioY = (t) => 760 * (1 - EZ.o4(seg(t, TRIO, TRIO + 0.42)));
+      // the dive: from 25.25 the camera brings the O's inside (629.5, 1121.5) to (540, 470) and zooms in on it, faster
+      // and faster (ln zoom = LZ * i3): at the cut the inside is 3200 px wide, the end card's disc at its first frame
+      const PO = [629.5, 1121.5], QE = [540, 470], DIVE = ALLO, LZ = Math.log(3200 / 30);
+      const hz = $("hz"), cline = $("cl"), row = $("cities");
+
+      function scene(t) {
+        const tf = T0 + t;
+        // colours: the storyboard's, then one step per beat from 23.58, then all orange from 25.25
+        const k = COL.reduce((n, c) => (t >= c ? n + 1 : n), -1), allO = t >= ALLO;
+        LINES.forEach((L, i) => {
+          trail(L.el, L.echoes, (u) => [lineX(L, u), 0], t, tf, 20, 0.035);
+          const on = t >= L.tin - 0.01;
+          [L.el, ...L.echoes].forEach((el) => { el.style.visibility = on ? "visible" : "hidden"; });
+          const cs = allO ? [O, O, O] : k < 0 ? BASE[i] : [C[(k + i) % 5], E[(k + i) % 5], E[(k + i + 2) % 5]];
+          L.el.style.color = cs[0]; L.echoes[0].style.color = cs[1]; L.echoes[1].style.color = cs[2];
+        });
+        hz.style.transform = `scaleX(${EZ.o4(seg(t, 0, 0.4)).toFixed(4)})`;
+        cline.style.transform = `scaleX(${EZ.o3(seg(t, CITY[0] - 0.3, CITY[0])).toFixed(4)})`;
+        row.style.transform = `translateX(${path(ROW, t, 1)[0].toFixed(1)}px)`;
+        const cur = CITY.reduce((n, c) => (t >= c ? n + 1 : n), -1);
+        cityEls.forEach((el, i) => { el.style.color = allO || i === cur ? O : "#f5f5f5"; });
+        const ty = trioY(t), gap = 22 * (1 + 1.4 * kick(tf, 0.15));
+        trio.style.transform = `translateY(${ty.toFixed(1)}px)`;
+        tEchoes.forEach((e, j) => { e.style.transform = `translateY(${(trioY(t - (j + 1) * 0.04) + (j + 1) * gap).toFixed(1)}px)`; });
+        // the dive
+        const u = seg(t, DIVE, D), Z = Math.exp(LZ * EZ.i3(u)), m = EZ.o3(u);
+        const qx = lerp(PO[0], QE[0], m), qy = lerp(PO[1], QE[1], m);
+        world.style.transform = `translate(${qx.toFixed(2)}px,${qy.toFixed(2)}px) scale(${Z.toFixed(4)}) translate(${-PO[0]}px,${-PO[1]}px)`;
+      }
+      function render(t) { scene(t); lensAt(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

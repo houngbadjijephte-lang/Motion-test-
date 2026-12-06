@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    #bande-sea { left: 0; top: -5px; width: 3468px; height: 1935px; }
+    #bande-dim { background: #08080a; opacity: 0.25; }
+    .bande-card { left: 0; width: 520px; height: 650px; overflow: hidden; }
+    .bande-card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bande-card .bande-duo { opacity: 0; }
+    .bande-band { left: 0; top: 420px; width: 60px; height: 800px; }
+    #bande-ctop { left: 0; top: 0; width: 1080px; height: 710px; background: #08080a; }
+    #bande-cbot { left: 0; top: 710px; width: 1080px; height: 1210px; background: #08080a; }
+    #bande-line { background: #ff6a00; }
+    #bande-night { left: 0; top: 0; width: 460px; height: 1920px; background: #1b1724; }
+  </style>
+  <div id="root" data-composition-id="bande" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="bande-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="bande-mbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="bande-lens">
+      <div class="ground"></div>
+      <div class="world" id="bande-world"></div>
+      <img class="abs" id="bande-sea" src="assets/src/plate-sea.jpg" alt="La mer à l'heure bleue" />
+      <div class="fill" id="bande-dim"></div>
+      <div class="fill" id="bande-strip">
+        <div class="abs bande-card" id="bande-c0" style="top: 509.4px"><img src="assets/src/sea-black-sleeve-front.jpg" alt="La manche noire, de face, devant la mer" /></div>
+        <div class="abs bande-band" id="bande-b0" style="background: #ff6a00"></div>
+        <div class="abs bande-card" id="bande-c1" style="top: 467.8px"><img src="assets/src/sea-pretty-black-bow.jpg" alt="La Pretty Mova noire, mains ouvertes" /><img class="bande-duo" id="bande-d1" src="assets/duo/sea-pretty-black-bow.jpg" alt="" /></div>
+        <div class="abs bande-band" id="bande-b1" style="background: #df1c66"></div>
+        <div class="abs bande-card" id="bande-c2" style="top: 525.6px"><img src="assets/src/sea-two-backs.jpg" alt="Les deux de dos, face à la mer" /></div>
+        <div class="abs bande-band" id="bande-b2" style="background: #bf8470"></div>
+        <div class="abs bande-card" id="bande-c3" style="top: 509.4px"><img src="assets/src/sea-duo-site.jpg" alt="Le duo devant la mer" /></div>
+        <div class="abs bande-band" id="bande-b3" style="background: #ff6a00"></div>
+        <div class="abs bande-card" id="bande-c4" style="top: 509.4px"><img src="assets/src/sea-pretty-black-down.jpg" alt="La Pretty Mova noire, tête baissée" /></div>
+        <div class="abs bande-band" id="bande-b4" style="background: #df1c66"></div>
+        <div class="abs bande-card" id="bande-c5" style="top: 468.5px"><img src="assets/src/sea-black-sleeve-profile.jpg" alt="La manche noire, de profil" /><img class="bande-duo" id="bande-d5" src="assets/duo/sea-black-sleeve-profile.jpg" alt="" /></div>
+        <div class="abs bande-band" id="bande-b5" style="background: #bf8470"></div>
+        <div class="abs bande-card" id="bande-c6" style="top: 531.5px"><img src="assets/src/mock-collar-label-sea.jpg" alt="L'étiquette MOVA du col, devant la mer" /></div>
+        <div class="abs bande-band" id="bande-b6" style="background: #ff6a00"></div>
+        <div class="abs bande-card" id="bande-c7" style="top: 508.8px"><img src="assets/src/sea-pretty-black-hand-2.jpg" alt="La Pretty Mova noire, la main levée" /></div>
+        <div class="abs bande-band" id="bande-b7" style="background: #df1c66"></div>
+        <div class="abs" id="bande-ctop"></div>
+        <div class="abs" id="bande-cbot"></div>
+        <div class="fill" id="bande-line"></div>
+      </div>
+      <div class="abs" id="bande-night"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 5. LA BANDE (11.5 - 15.67 s). The orange closes onto the horizon line and the night opens from it: the sea is
+      // back behind the line. Eight whole photos of the sea run LEFT without ever stopping, each on its own horizon, so
+      // the line never breaks; it runs over them. The strip surges on every beat. A colour band passes between two photos
+      // (orange, rose vif, pêche), and one photo in four turns orange duotone for one beat. On 15.25 a night band sweeps
+      // in from the right and carries the photos away: behind it, the sea alone. It is still crossing at the cut.
+      const ID = "bande", T0 = 11.5003, D = 4.1665;
+      const SEAM_IN = null;
+      const SEAM_OUT = null;
+      const CAM = [[0, 540, 960, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, the song's beats, lens seams, camera, echoes
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the song (music/score.json): film time of beat k, and a kick that is 1 on every beat and dies in tau seconds
+      const BEAT = 0.41665;
+      const beatT = (k) => 19 + (k - 64) * BEAT;
+      function kick(tf, tau = 0.12) { const k = Math.floor((tf - beatT(0)) / BEAT + 1e-6); return Math.exp(-(tf - beatT(k)) / tau); }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 36 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(540px,960px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // a model and its echoes: flat colour silhouettes (.echo: the cutout as a mask), nearest first. Each echo replays the
+      // model's path LAG s later and sits STEP px further back; on every beat the gap stretches, then settles.
+      function trail(main, echoes, xy, t, tf, step = 26, lag = 0.04, back = 1) {
+        const [x, y] = xy(t);
+        main.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const gap = step * (1 + 1.4 * kick(tf, 0.15));
+        echoes.forEach((e, i) => {
+          const [ex, ey] = xy(t - (i + 1) * lag);
+          e.style.transform = `translate(${(ex + back * (i + 1) * gap).toFixed(1)}px,${ey.toFixed(1)}px)`;
+        });
+      }
+      // ---- end engine
+      const b = (k) => beatT(k) - T0;
+      // the sea (same path in bande, manif and figures): a slow drift LEFT on the film clock
+      const seaX = (tf) => -1650 - 61 * (tf - 11.5003);
+      // the line: couleurs.html's drain, same numbers on the film clock (the seam's carrier), then the horizon
+      const DRAIN = beatT(45.5);
+      // the night band (same in manif.html): its left edge, from the right edge on 15.25, accelerating through the cut
+      const NIGHT = beatT(55);
+      const nightL = (tf) => 1080 - 1540 * EZ.i2(seg(tf, NIGHT, NIGHT + 0.7));
+      // the strip: a base speed plus a surge on every beat that dies in TAU; card 8 is centred when the night comes
+      const V0 = 700, VS = 1700, TAU = 0.15, PITCH = 580;
+      const BEATS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => b(46 + k));
+      const S = (t) => BEATS.reduce((s, tk) => s + (t > tk ? VS * TAU * (1 - Math.exp(-(t - tk) / TAU)) : 0), V0 * t);
+      const X0 = 280 - 7 * PITCH + S(b(55));
+      // the night pushes the strip out LEFT (cards, bands and line): gone by 15.60, so nothing is left to vanish at the cut
+      const carry = (tf) => 1500 * EZ.i2(seg(tf, NIGHT, T0 + D));
+      const cardX = (i, t) => X0 + i * PITCH - S(t) - carry(T0 + t);
+      const cards = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => $(`c${i}`)), bands = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => $(`b${i}`));
+      // the duotone beat of a card: the beat in which it passes the middle of the frame
+      const DUO = [1, 5].map((i) => {
+        let best = 0, bd = 1e9;
+        BEATS.forEach((tk, k) => { const dd = Math.abs(cardX(i, tk + BEAT / 2) + 260 - 540); if (dd < bd) { bd = dd; best = k; } });
+        return { el: $(`d${i}`), a: BEATS[best], z: BEATS[best] + BEAT };
+      });
+      const sea = $("sea"), strip = $("strip"), line = $("line"), ctop = $("ctop"), cbot = $("cbot"), night = $("night");
+
+      function scene(t) {
+        const tf = T0 + t;
+        sea.style.transform = `translateX(${seaX(tf).toFixed(1)}px)`;
+        cards.forEach((el, i) => {
+          const x = cardX(i, t);
+          el.style.transform = `translateX(${x.toFixed(1)}px)`;
+          bands[i].style.transform = `translateX(${(x + 520).toFixed(1)}px)`;
+        });
+        DUO.forEach((d) => { d.el.style.opacity = t >= d.a && t < d.z ? "1" : "0"; });
+        const k = EZ.o3(seg(tf, DRAIN, DRAIN + 0.25));
+        const h = lerp(1920, 6, k), c = lerp(960, 710, k);
+        line.style.transform = `translate(${(-carry(tf)).toFixed(1)}px,${(c - 960).toFixed(2)}px) scale(1,${(h / 1920).toFixed(5)})`;
+        // the night opens from the line once the line is thin
+        const op = EZ.o3(seg(t, 0.04, 0.45));
+        ctop.style.transform = `translateY(${(-712 * op).toFixed(1)}px)`;
+        cbot.style.transform = `translateY(${(1212 * op).toFixed(1)}px)`;
+        const L = nightL(tf);
+        night.style.transform = `translateX(${L.toFixed(1)}px)`;
+        strip.style.clipPath = L < 1080 ? `inset(0 ${(1080 - Math.max(L, 0)).toFixed(1)}px 0 0)` : "none";
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

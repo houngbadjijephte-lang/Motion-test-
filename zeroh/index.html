@@ -9,6 +9,7 @@
       /* ZEROH film kit: the look fixed by the style bible, at film scale (1080 x 1920, 9:16). */
       @font-face { font-family: Syne; src: url("assets/fonts/Syne-var-latin.woff2") format("woff2"); font-weight: 400 800; font-display: block;
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+      @font-face { font-family: Anton; src: url("assets/fonts/Anton-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
       @font-face { font-family: Syne; src: url("assets/fonts/Syne-var-latin-ext.woff2") format("woff2"); font-weight: 400 800; font-display: block;
         unicode-range: U+0100-024F, U+1E00-1EFF; }
       :root { --o: #ff6a00; --o2: #ff9142; --pk: #df1c66; --ps: #d2456b; --rd: #c20308; --pe: #bf8470; --mv: #9089a3; --bl: #254e84;
@@ -40,16 +41,20 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="11.5003" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
       <!-- The film is cut on « FINIS-LES » (La Fève, 144 BPM, from 0:15 of the song): music/score.json holds the grid,
-           the shots and the cues. Film time of beat k = 19 + (k - 64) * 0.41665 s. This first build is the preview:
-           shots 1 to 4, 0 to 11.5 s. -->
+           the shots and the cues. Film time of beat k = 19 + (k - 64) * 0.41665 s. Nine shots, one scene each. -->
       <div id="figure" class="clip" data-composition-id="figure" data-composition-src="compositions/figure.html" data-start="0" data-duration="2.7507" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="excuse" class="clip" data-composition-id="excuse" data-composition-src="compositions/excuse.html" data-start="2.7507" data-duration="2.9165" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="doute" class="clip" data-composition-id="doute" data-composition-src="compositions/doute.html" data-start="5.6672" data-duration="3.3332" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="couleurs" class="clip" data-composition-id="couleurs" data-composition-src="compositions/couleurs.html" data-start="9.0004" data-duration="2.4999" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="bande" class="clip" data-composition-id="bande" data-composition-src="compositions/bande.html" data-start="11.5003" data-duration="4.1665" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="manif" class="clip" data-composition-id="manif" data-composition-src="compositions/manif.html" data-start="15.6668" data-duration="3.3332" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="figures" class="clip" data-composition-id="figures" data-composition-src="compositions/figures.html" data-start="19.0" data-duration="3.3332" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="slogan" class="clip" data-composition-id="slogan" data-composition-src="compositions/slogan.html" data-start="22.3332" data-duration="3.3332" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fin" class="clip" data-composition-id="fin" data-composition-src="compositions/fin.html" data-start="25.6664" data-duration="4.3336" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <!-- The song: music/sync.py (the excerpt from 0:15, filtered intro, closing build and silence, fade), -14 LUFS. -->
-      <audio id="music" src="assets/music.wav" data-start="0" data-duration="11.5003" data-track-index="2" data-volume="1"></audio>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="30" data-track-index="2" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
