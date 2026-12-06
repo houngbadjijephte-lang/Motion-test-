@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    #doute-sea { left: 0; top: 5px; width: 3468px; height: 1935px; }
+    #doute-wash { left: -1000px; top: 0; width: 3080px; height: 800px; }
+    .doute-m { left: -20px; top: 485px; width: 1180px; height: 1475px; }
+    .doute-m.echo { -webkit-mask-image: url("assets/cut/sea-pretty-red.png"); mask-image: url("assets/cut/sea-pretty-red.png"); }
+    .doute-w { left: 72px; color: #f5f5f5; }
+    #doute-ring { left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+      background: #c20308; box-shadow: 0 0 0 9px #f5f5f5, 0 10px 30px rgba(0, 0, 0, 0.45); }
+    #doute-disc { left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #c20308; }
+  </style>
+  <div id="root" data-composition-id="doute" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="doute-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="doute-mbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="doute-lens">
+      <div class="ground"></div>
+      <div class="world" id="doute-world"></div>
+      <img class="abs" id="doute-sea" src="assets/src/plate-sea.jpg" alt="La mer au coucher du soleil" />
+      <div class="abs" id="doute-wash"></div>
+      <div class="echo doute-m" id="doute-e4" style="background: #d2456b"></div>
+      <div class="echo doute-m" id="doute-e3" style="background: #ff9142"></div>
+      <div class="echo doute-m" id="doute-e2" style="background: #df1c66"></div>
+      <div class="echo doute-m" id="doute-e1" style="background: #ff6a00"></div>
+      <img class="cut doute-m" id="doute-model" src="assets/cut/sea-pretty-red.png" alt="Le modèle face caméra, en Pretty Mova rouge, devant la mer" />
+      <div class="w doute-w" id="doute-w1" style="top: 300px">ZÉRO</div>
+      <div class="w doute-w" id="doute-w2" style="top: 426px">DOUTE</div>
+      <div class="abs" id="doute-ring"></div>
+      <div class="abs" id="doute-disc"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 3. ZÉRO DOUTE (5.67 - 9.0 s). The whip LEFT carries on into the sea: its sky goes from the desert's gold to peach,
+      // to mauve, then to its own blue, the horizon on the line. The red Pretty Mova, face to camera, comes in from the
+      // right on beat 33 with her echoes (orange, rose vif, orange clair, rose); ZÉRO on the beat, DOUTE on the 808. The
+      // camera slows. On 8.17, while the song holds its 808, the pipette takes the red of her jacket and its disc grows
+      // to fill the frame: it is still growing at the cut, and the next scene's ground is that same disc.
+      const ID = "doute", T0 = 5.6672, D = 3.3332;
+      const SEAM_IN = { type: "whip", dir: -1, dist: 700, dur: 0.4166 };
+      const SEAM_OUT = null;
+      const CAM = [[0, 540, 960, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, the song's beats, lens seams, camera, echoes
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the song (music/score.json): film time of beat k, and a kick that is 1 on every beat and dies in tau seconds
+      const BEAT = 0.41665;
+      const beatT = (k) => 19 + (k - 64) * BEAT;
+      function kick(tf, tau = 0.12) { const k = Math.floor((tf - beatT(0)) / BEAT + 1e-6); return Math.exp(-(tf - beatT(k)) / tau); }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 36 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(540px,960px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // a model and its echoes: flat colour silhouettes (.echo: the cutout as a mask), nearest first. Each echo replays the
+      // model's path LAG s later and sits STEP px further back; on every beat the gap stretches, then settles.
+      function trail(main, echoes, xy, t, tf, step = 26, lag = 0.04, back = 1) {
+        const [x, y] = xy(t);
+        main.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const gap = step * (1 + 1.4 * kick(tf, 0.15));
+        echoes.forEach((e, i) => {
+          const [ex, ey] = xy(t - (i + 1) * lag);
+          e.style.transform = `translate(${(ex + back * (i + 1) * gap).toFixed(1)}px,${ey.toFixed(1)}px)`;
+        });
+      }
+      // ---- end engine
+      const b = (k) => beatT(k) - T0;
+      const IN = b(33), W1 = b(34), W2 = b(35), PIP = b(38);
+      // the disc: born in the ring on her jacket (8.17), DISC.R * io3 over GROW (doute's clock): it covers the whole
+      // frame from 8.80 s, a red beat before the bands, and is still growing, slowly, at the cut (couleurs.html uses
+      // the same numbers, so the carrier's size and place match across the cut)
+      const DISC = { x: 560, y: 1440, R: 2000, GROW: [PIP + 0.08, 3.4832] };
+      const sea = $("sea"), wash = $("wash"), ring = $("ring"), disc = $("disc");
+      const model = $("model"), echoes = [$("e1"), $("e2"), $("e3"), $("e4")];
+      const words = [[$("w1"), W1], [$("w2"), W2]];
+      // the sea: still travelling from the whip, the camera slows to a crawl (horizon of the plate on 707 px)
+      const SEA = [[0, -880], [W2, -1135, "o2"], [PIP, -1228, "io2"], [D, -1250, "lin"]];
+      // the sky's wash over the plate: gold, peach, mauve, then gone (the photo's own blue)
+      const WASH = [[0, 208, 156, 100, 1], [IN, 191, 132, 112, 0.92, "lin"], [W1, 144, 137, 163, 0.7, "lin"], [W2, 144, 137, 163, 0, "io2"]];
+      const herX = (t) => 900 * (1 - EZ.o4(seg(t, IN, IN + 0.4))) - 55 * EZ.o2(seg(t, IN, PIP)) - 7 * seg(t, PIP, D);
+      const her = (t) => [herX(t), 0];
+      function word(el, tb, t) {
+        const fall = -90 * (1 - EZ.i2(seg(t, tb - 0.12, tb)));
+        const give = 10 * Math.sin(Math.PI * seg(t, tb, tb + 0.14));
+        el.style.opacity = seg(t, tb - 0.12, tb - 0.07).toFixed(3);
+        el.style.transform = `translateY(${(fall + give).toFixed(1)}px)`;
+      }
+
+      function scene(t) {
+        const tf = T0 + t;
+        sea.style.transform = `translateX(${path(SEA, t, 1)[0].toFixed(1)}px)`;
+        const [r, g, bl, a] = path(WASH, t, 4);
+        const c = `rgba(${r.toFixed(0)},${g.toFixed(0)},${bl.toFixed(0)},`;
+        wash.style.background = `linear-gradient(${c}${a.toFixed(3)}) 0, ${c}${(a * 0.9).toFixed(3)}) 55%, ${c}0) 100%)`;
+        trail(model, echoes, her, t, tf);
+        words.forEach(([el, tb]) => word(el, tb, t));
+        // the pipette: the ring pops onto the jacket on the beat, the disc grows out of it
+        const pop = EZ.o3(seg(t, PIP, PIP + 0.12)) * (1 - seg(t, DISC.GROW[0] + 0.25, DISC.GROW[0] + 0.35));
+        ring.style.opacity = (t >= PIP ? 1 : 0).toString();
+        ring.style.transform = `translate(${DISC.x}px,${DISC.y}px) scale(${pop.toFixed(4)})`;
+        const rad = DISC.R * EZ.io3(seg(t, DISC.GROW[0], DISC.GROW[1]));
+        disc.style.transform = `translate(${DISC.x}px,${DISC.y}px) scale(${(rad / 100).toFixed(4)})`;
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

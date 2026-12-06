@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "seams": [
+    { "id": "figure→excuse", "cut": 2.7507, "technique": "cut-the-curve LEFT (the current): the figure skates out, the model in red comes in at its speed",
+      "exit": { "selector": "#figure-fig", "axis": "x", "dir": -1 }, "entry": { "selector": "#excuse-model", "axis": "x", "dir": -1 } },
+    { "id": "excuse→doute", "cut": 5.6672, "technique": "whip LEFT (the current): the desert whips out, the sea whips in",
+      "exit": { "selector": "#excuse-lens", "axis": "x", "dir": -1 }, "entry": { "selector": "#doute-lens", "axis": "x", "dir": -1 } },
+    { "id": "doute→couleurs", "cut": 9.0004, "type": "morph", "technique": "morph: the pipette's red disc, still growing, is the next scene's ground",
+      "carrier": { "out": "#doute-disc", "in": "#couleurs-disc" } }
+  ]
+}

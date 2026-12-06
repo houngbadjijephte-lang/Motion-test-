@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    #excuse-scape { left: 0; top: 0; width: 1080px; height: 1920px; }
+    #excuse-sky { left: -200px; top: 0; width: 2600px; height: 2500px;
+      background: linear-gradient(#ff6a00 0, #ff7a1a 380px, #f08a3a 760px, #d09c64 1100px, #c99d70 2500px); }
+    #excuse-sun { left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, #fff1d6 0, #ffd09a 38%, #ffb067 52%, rgba(255, 145, 66, 0) 70%); }
+    #excuse-desert, #excuse-desert2 { left: -54px; top: 475px; width: 1188px; height: 1485px;
+      -webkit-mask-image: linear-gradient(transparent 0, #000 640px); mask-image: linear-gradient(transparent 0, #000 640px); }
+    #excuse-desert2 { left: 1134px; background: url("assets/plate/desert.jpg") 0 0 / 100% 100% no-repeat; }
+    #excuse-floor { left: -200px; top: 1940px; width: 2600px; height: 600px; background: #200a04; }
+    #excuse-veil { left: -200px; top: 0; width: 2600px; height: 2500px;
+      background: linear-gradient(rgba(255, 106, 0, 0.85) 0, rgba(255, 106, 0, 0.45) 700px, rgba(255, 106, 0, 0.12) 1300px, rgba(255, 106, 0, 0) 1920px); }
+    #excuse-night { left: -200px; top: 0; width: 2600px; height: 2500px; background: #08080a; }
+    #excuse-orange { left: -200px; top: 0; width: 2600px; height: 2500px; background: #ff6a00; }
+    .excuse-m { left: -54px; top: 475px; width: 1188px; height: 1485px; }
+    .excuse-m.echo { -webkit-mask-image: url("assets/cut/desert-pretty-red-back.png"); mask-image: url("assets/cut/desert-pretty-red-back.png"); }
+    .excuse-w { left: 72px; color: #08080a; }
+  </style>
+  <div id="root" data-composition-id="excuse" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="excuse-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="excuse-mbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="excuse-lens">
+      <div class="ground"></div>
+      <div class="world" id="excuse-world"></div>
+      <div class="abs" id="excuse-scape">
+        <div class="abs" id="excuse-sky"></div>
+        <div class="abs" id="excuse-sun"></div>
+        <img class="abs" id="excuse-desert" src="assets/plate/desert.jpg" alt="" />
+        <div class="abs" id="excuse-desert2"></div>
+        <div class="abs" id="excuse-floor"></div>
+        <div class="abs" id="excuse-veil"></div>
+        <div class="abs" id="excuse-night"></div>
+        <div class="abs" id="excuse-orange"></div>
+      </div>
+      <div class="echo excuse-m" id="excuse-e4" style="background: #9089a3"></div>
+      <div class="echo excuse-m" id="excuse-e3" style="background: #bf8470"></div>
+      <div class="echo excuse-m" id="excuse-e2" style="background: #df1c66"></div>
+      <div class="echo excuse-m" id="excuse-e1" style="background: #ff9142"></div>
+      <img class="cut excuse-m" id="excuse-model" src="assets/cut/desert-pretty-red-back.png" alt="Le modèle de dos, en Pretty Mova rouge, dans le désert" />
+      <div class="w excuse-w" id="excuse-w1" style="top: 300px">ZÉRO</div>
+      <div class="w excuse-w" id="excuse-w2" style="top: 426px">EXCUSE</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 2. ZÉRO EXCUSE (2.75 - 5.67 s). In the same move LEFT, the model in the red Pretty Mova, from the back, comes in
+      // from the right with four colour echoes (orange clair, rose vif, pêche, mauve) that stretch on every beat. Behind
+      // her the orange rises from the line and fills the sky. ZÉRO lands on the beat (3.17), EXCUSE on the 808 (3.58).
+      // Then the orange sky slides to the desert's gold, the dunes come out under it and the sun sets behind them; the
+      // dunes move with her (the plate's fill stays under her), the sky and the sun at half her speed. From 5.25 the
+      // whole frame whips LEFT and the desert's horizon climbs to the sea's line.
+      const ID = "excuse", T0 = 2.7507, D = 2.9165;
+      const SEAM_IN = null;
+      const SEAM_OUT = { type: "whip", dir: -1, dist: 700, dur: 0.4166 };
+      const CAM = [[0, 540, 960, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, the song's beats, lens seams, camera, echoes
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the song (music/score.json): film time of beat k, and a kick that is 1 on every beat and dies in tau seconds
+      const BEAT = 0.41665;
+      const beatT = (k) => 19 + (k - 64) * BEAT;
+      function kick(tf, tau = 0.12) { const k = Math.floor((tf - beatT(0)) / BEAT + 1e-6); return Math.exp(-(tf - beatT(k)) / tau); }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 36 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(540px,960px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // a model and its echoes: flat colour silhouettes (.echo: the cutout as a mask), nearest first. Each echo replays the
+      // model's path LAG s later and sits STEP px further back; on every beat the gap stretches, then settles.
+      function trail(main, echoes, xy, t, tf, step = 26, lag = 0.04, back = 1) {
+        const [x, y] = xy(t);
+        main.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const gap = step * (1 + 1.4 * kick(tf, 0.15));
+        echoes.forEach((e, i) => {
+          const [ex, ey] = xy(t - (i + 1) * lag);
+          e.style.transform = `translate(${(ex + back * (i + 1) * gap).toFixed(1)}px,${ey.toFixed(1)}px)`;
+        });
+      }
+      // ---- end engine
+      const b = (k) => beatT(k) - T0; // local time of beat k
+      const W1 = b(26), W2 = b(27), REVEAL = b(27), WHIP = b(31);
+      const scape = $("scape"), sky = $("sky"), sun = $("sun"), desert = $("desert"), desert2 = $("desert2"), night = $("night"), orange = $("orange");
+      const model = $("model"), echoes = [$("e1"), $("e2"), $("e3"), $("e4")];
+      const words = [[$("w1"), W1], [$("w2"), W2]];
+      // her path: in from +400 px at the figure's speed (3200 px/s), easing out in 0.5 s, then a slow drift left
+      const herX = (t) => 400 * (1 - EZ.o4(seg(t, 0, 0.5))) - 22 * Math.max(0, t);
+      const her = (t) => [herX(t), 0];
+      // a word falls onto its beat, then gives a little under the landing
+      function word(el, tb, t) {
+        const fall = -90 * (1 - EZ.i2(seg(t, tb - 0.12, tb)));
+        const give = 10 * Math.sin(Math.PI * seg(t, tb, tb + 0.14));
+        el.style.opacity = seg(t, tb - 0.12, tb - 0.07).toFixed(3);
+        el.style.transform = `translateY(${(fall + give).toFixed(1)}px)`;
+      }
+
+      function scene(t) {
+        const tf = T0 + t;
+        // the landscape climbs during the whip, she stays: the desert's horizon (1135 px) reaches the sea's line (707 px)
+        scape.style.transform = `translateY(${(-428 * EZ.io2(seg(t, WHIP, D))).toFixed(1)}px)`;
+        sky.style.transform = `translateX(${(-11 * t).toFixed(1)}px)`;
+        sun.style.transform = `translate(${(150 - 11 * t).toFixed(1)}px,${lerp(610, 1030, EZ.io2(seg(t, REVEAL, WHIP))).toFixed(1)}px)`;
+        desert.style.transform = `translateX(${herX(t).toFixed(1)}px)`;
+        // its mirror continues it to the right: the whip slides the frame 700 px and shows what lies past the edge
+        desert2.style.transform = `translateX(${herX(t).toFixed(1)}px) scaleX(-1)`;
+        // the orange climbs from the line to the top of the frame, then thins to the gold of the desert
+        orange.style.clipPath = `inset(${(707 * (1 - EZ.o3(seg(t, 0, 0.35)))).toFixed(1)}px 0 0 0)`;
+        orange.style.opacity = (1 - EZ.io2(seg(t, REVEAL, REVEAL + 1.2))).toFixed(3);
+        night.style.opacity = t < 0.36 ? "1" : "0";
+        trail(model, echoes, her, t, tf);
+        words.forEach(([el, tb]) => word(el, tb, t));
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -228,6 +228,13 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 .mnote p{margin:0 0 10px;font-size:15.5px;color:#d6d6da}
 .mnote .chk{background:var(--panel);border-radius:12px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
 .mnote .chk h3{color:var(--org)}
+.apv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:start;margin-top:26px}
+.apv video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.apv .cap{margin-top:10px}
+.apl{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.apl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;font-size:15.5px;line-height:1.5;color:#d6d6da}
+.apl time{font-weight:700;color:var(--org);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.apv{grid-template-columns:minmax(0,1fr)}.apv>div:first-child{max-width:340px;width:100%}.apl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:760px){.mus,.mnote{grid-template-columns:minmax(0,1fr)}.mfr{max-width:300px;width:100%}.mseg div span{display:none}.rdv li{grid-template-columns:minmax(0,1fr);gap:4px}.rdv button{width:auto}}
 @media(max-width:760px){.sbi{grid-template-columns:minmax(0,1fr)}.sbf{max-width:360px;width:100%}.ev li{grid-template-columns:88px 24px minmax(0,1fr)}}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.cuts{grid-template-columns:repeat(2,minmax(0,1fr))}.hstrip{grid-template-columns:repeat(5,minmax(0,1fr))}.hstrip figure:nth-child(n+6){display:none}}
@@ -310,10 +317,51 @@ ol.rules li::marker{color:var(--org);font-weight:800}
    <div class="done"><h3>Analyse</h3><p>Le site, les 27 images, les couleurs mesurées sur les photos, les 15 modèles détourés, le logo retracé trait par trait.</p><em>Fait</em></div>
    <div class="done"><h3>Bible de style</h3><p>Cette page, avec l'orange en couleur maison et beaucoup plus de couleurs.</p><em>Validée</em></div>
    <div class="done"><h3>Storyboard</h3><p>Une vraie image par plan, faite avec vos photos, et ce qui bouge dans chaque plan.</p><em>Validé</em></div>
-   <div class="now"><h3>Musique</h3><p>FINIS-LES de La Fève, coupé sur 30 s, et le storyboard recalé sur ses temps.</p><em>À valider</em></div>
-   <div><h3>Aperçu</h3><p>Une dizaine de secondes animées des passages clés : les bandes de couleur, les échos, le ciel qui tourne.</p><em>Ensuite</em></div>
+   <div class="done"><h3>Musique</h3><p>FINIS-LES de La Fève, coupé sur 30 s, et le storyboard recalé sur ses temps.</p><em>Validée</em></div>
+   <div class="now"><h3>Aperçu</h3><p>Les plans 1 à 4 animés pour de vrai, sur la musique : la figure, les échos, le ciel, la pipette, les bandes de couleur.</p><em>À valider</em></div>
    <div><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique.</p><em>Ensuite</em></div>
    <div><h3>Versions</h3><p>15 s, 6 s, 16:9 pour le site, sans musique ; puis la livraison.</p><em>Ensuite</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="apercu">
+ <div class="wrap">
+  <h2>L'aperçu : les plans 1 à 4</h2>
+  <p class="lede">Les 11,5 premières secondes du film, animées pour de vrai et calées sur la musique. Ce sont déjà les scènes du film : si vous les validez, je construis la suite à partir d'elles, sans rien refaire.</p>
+  <div class="apv">
+   <div>
+    <video src="apercu.mp4" poster="img/apercu-poster.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
+    <p class="cap">Avec le son. 1080 × 1920, 30 images par seconde, le format de TikTok et de Reels.</p>
+   </div>
+   <div>
+    <h3>Ce qui se passe</h3>
+    <ol class="apl">
+     <li><time>0 → 2,75 s</time><span>La figure du logo se dessine en orange, trait par trait. Sur le premier temps fort, le sol orange s'ouvre sous elle. Elle s'y pose, puis part en skate vers la gauche.</span></li>
+     <li><time>2,75 s</time><span>Le modèle en Pretty Mova rouge, de dos, arrive à la même vitesse avec quatre échos de couleur. L'orange monte de la ligne et remplit le ciel. ZÉRO tombe sur le temps, EXCUSE sur le 808.</span></li>
+     <li><time>3,6 → 5,25 s</time><span>Le ciel orange passe à l'or du désert, les dunes sortent dessous et le soleil se couche derrière elles.</span></li>
+     <li><time>5,25 s</time><span>Tout le cadre file vers la gauche : le désert part, la mer arrive. Son ciel passe de l'or à la pêche, au mauve, puis au bleu.</span></li>
+     <li><time>6,1 s</time><span>Le modèle de face arrive par la droite avec ses échos orange et rose. ZÉRO, puis DOUTE.</span></li>
+     <li><time>8,17 s</time><span>Pendant que le morceau retient son 808, la pipette prend le rouge de sa veste. Le disque rouge grandit et remplit l'écran.</span></li>
+     <li><time>9,0 → 11,3 s</time><span>Le 808 revient : une série de bandes par temps, orange, rose vif, orange, rouge, orange, bleu. Le garçon à la manche rose, puis la Pretty Mova noire de face et de dos passent avec elles. Leurs échos s'étirent sur chaque temps.</span></li>
+     <li><time>11,3 s</time><span>L'orange revient d'un coup et se resserre jusqu'à la ligne d'horizon. Le plan 5 repartira de cette ligne.</span></li>
+    </ol>
+   </div>
+  </div>
+  <div class="mnote">
+   <div>
+    <h3>Ce que j'ai ajusté par rapport au storyboard</h3>
+    <p>Les mots sont plus bas, à 300 pixels du haut au lieu de 150 : le haut de l'écran reste libre pour les menus de TikTok, de Reels et de YouTube.</p>
+    <p>La pipette se pose sur le rouge uni de la veste, sous l'inscription « Zeroh », pour ne pas cacher la broderie.</p>
+    <p>Pendant le filé vers la mer, le modèle ne bouge pas et c'est le paysage qui monte : l'horizon du désert rejoint celui de la mer.</p>
+   </div>
+   <div class="chk">
+    <h3>À regarder de votre côté</h3>
+    <p><b>Le rythme.</b> Les mots, les échos et les bandes tombent-ils bien sur la musique ?</p>
+    <p><b>Les échos.</b> Quatre couleurs derrière chaque modèle. Vous en voulez plus, ou moins ?</p>
+    <p><b>Les bandes.</b> Six séries en 2,5 secondes, c'est le passage le plus chargé du film. Je peux le calmer.</p>
+    <p><b>Les grands mots.</b> EXCUSE et DOUTE débordent un peu des marges de TikTok sur les côtés. Dites-moi si vous les voulez plus petits.</p>
+   </div>
   </div>
  </div>
 </section>

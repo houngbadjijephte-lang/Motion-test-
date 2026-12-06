@@ -24,3 +24,7 @@ zeroh/capture/
 zeroh/assets/song/
 zeroh/assets/music*.wav
 zeroh/bible/music*.mp3
+zeroh/bible/apercu*.mp4
+zeroh/.hyperframes/
+zeroh/renders/
+zeroh/snapshots/

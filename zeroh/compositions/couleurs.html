@@ -1,0 +1,185 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #08080a; }
+    #couleurs-disc { left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #c20308; }
+    .couleurs-band { clip-path: polygon(1080px 0, 1080px 0, 1080px 1920px, 1080px 1920px); }
+    .couleurs-boy { left: -20px; top: 485px; width: 1180px; height: 1475px; }
+    .couleurs-boy.echo { -webkit-mask-image: url("assets/cut/sea-pink-sleeve-profile.png"); mask-image: url("assets/cut/sea-pink-sleeve-profile.png"); }
+    .couleurs-front { left: 110px; top: 560px; width: 900px; height: 940px; }
+    .couleurs-front.echo { -webkit-mask-image: url("assets/cut/mock-pretty-black-front.png"); mask-image: url("assets/cut/mock-pretty-black-front.png"); }
+    .couleurs-back { left: 110px; top: 600px; width: 860px; height: 879px; }
+    .couleurs-back.echo { -webkit-mask-image: url("assets/cut/mock-pretty-black-back.png"); mask-image: url("assets/cut/mock-pretty-black-back.png"); }
+    #couleurs-night { background: #08080a; opacity: 0; }
+    #couleurs-drain { background: #ff6a00; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="couleurs" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg class="fx" aria-hidden="true">
+      <filter id="couleurs-mb" x="-0.2" y="-0.2" width="1.4" height="1.4" color-interpolation-filters="sRGB"><feGaussianBlur id="couleurs-mbf" stdDeviation="0 0" /></filter>
+    </svg>
+    <div class="lens" id="couleurs-lens">
+      <div class="ground"></div>
+      <div class="world" id="couleurs-world"></div>
+      <div class="abs" id="couleurs-disc"></div>
+      <div class="fill couleurs-band" id="couleurs-s0l0" style="background: #ff9142"></div>
+      <div class="fill couleurs-band" id="couleurs-s0l1" style="background: #bf8470"></div>
+      <div class="fill couleurs-band" id="couleurs-s0l2" style="background: #ff6a00"></div>
+      <div class="fill couleurs-band" id="couleurs-s1l0" style="background: #d2456b"></div>
+      <div class="fill couleurs-band" id="couleurs-s1l1" style="background: #bf8470"></div>
+      <div class="fill couleurs-band" id="couleurs-s1l2" style="background: #df1c66"></div>
+      <div class="fill couleurs-band" id="couleurs-s2l0" style="background: #df1c66"></div>
+      <div class="fill couleurs-band" id="couleurs-s2l1" style="background: #ff9142"></div>
+      <div class="fill couleurs-band" id="couleurs-s2l2" style="background: #ff6a00"></div>
+      <div class="fill couleurs-band" id="couleurs-s3l0" style="background: #ff9142"></div>
+      <div class="fill couleurs-band" id="couleurs-s3l1" style="background: #df1c66"></div>
+      <div class="fill couleurs-band" id="couleurs-s3l2" style="background: #c20308"></div>
+      <div class="fill couleurs-band" id="couleurs-s4l0" style="background: #bf8470"></div>
+      <div class="fill couleurs-band" id="couleurs-s4l1" style="background: #ff9142"></div>
+      <div class="fill couleurs-band" id="couleurs-s4l2" style="background: #ff6a00"></div>
+      <div class="fill couleurs-band" id="couleurs-s5l0" style="background: #9089a3"></div>
+      <div class="fill couleurs-band" id="couleurs-s5l1" style="background: #df1c66"></div>
+      <div class="fill couleurs-band" id="couleurs-s5l2" style="background: #254e84"></div>
+      <div class="echo couleurs-boy" id="couleurs-boy-e4" style="background: #254e84"></div>
+      <div class="echo couleurs-boy" id="couleurs-boy-e3" style="background: #ff9142"></div>
+      <div class="echo couleurs-boy" id="couleurs-boy-e2" style="background: #c20308"></div>
+      <div class="echo couleurs-boy" id="couleurs-boy-e1" style="background: #df1c66"></div>
+      <img class="cut couleurs-boy" id="couleurs-boy" src="assets/cut/sea-pink-sleeve-profile.png" alt="Le garçon de profil, manche rose" />
+      <div class="echo couleurs-front" id="couleurs-front-e4" style="background: #ff9142"></div>
+      <div class="echo couleurs-front" id="couleurs-front-e3" style="background: #dad4c2"></div>
+      <div class="echo couleurs-front" id="couleurs-front-e2" style="background: #254e84"></div>
+      <div class="echo couleurs-front" id="couleurs-front-e1" style="background: #df1c66"></div>
+      <img class="cut couleurs-front" id="couleurs-front" src="assets/cut/mock-pretty-black-front.png" alt="La Pretty Mova noire de face" />
+      <div class="echo couleurs-back" id="couleurs-back-e4" style="background: #dad4c2"></div>
+      <div class="echo couleurs-back" id="couleurs-back-e3" style="background: #254e84"></div>
+      <div class="echo couleurs-back" id="couleurs-back-e2" style="background: #c20308"></div>
+      <div class="echo couleurs-back" id="couleurs-back-e1" style="background: #df1c66"></div>
+      <img class="cut couleurs-back" id="couleurs-back" src="assets/cut/mock-pretty-black-back.png" alt="La Pretty Mova noire de dos, la petite figure brodée entre les épaules" />
+      <div class="fill" id="couleurs-night"></div>
+      <div class="fill" id="couleurs-drain"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // 4. LES COULEURS (9.0 - 11.5 s). The pipette's red disc is still growing at the cut (the same disc, same numbers as
+      // doute.html). On every beat a set of six bands sweeps it from right to left, the current, in three colour layers
+      // that land one after the other: orange, then rose vif, orange, rouge, orange, bleu. The models ride the bands, one
+      // every two beats, each with four echoes that stretch on the beat: the boy in profile with the pink sleeve, the
+      // black Pretty Mova from the front, then from the back. On 11.29 the orange comes back in one frame and closes
+      // onto the horizon line (707 px), still closing at the cut: the next scene opens on that line.
+      const ID = "couleurs", T0 = 9.0004, D = 2.4999;
+      const SEAM_IN = null;
+      const SEAM_OUT = null;
+      const CAM = [[0, 540, 960, 0]];
+      // ---- engine (same in every scene): eases, keyed paths, the song's beats, lens seams, camera, echoes
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, i4: (v) => v ** 4, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3, o4: (v) => 1 - (1 - v) ** 4,
+        io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2), io3: (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "io2"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the song (music/score.json): film time of beat k, and a kick that is 1 on every beat and dies in tau seconds
+      const BEAT = 0.41665;
+      const beatT = (k) => 19 + (k - 64) * BEAT;
+      function kick(tf, tau = 0.12) { const k = Math.floor((tf - beatT(0)) / BEAT + 1e-6); return Math.exp(-(tf - beatT(k)) / tau); }
+      // a seam moves the whole lens: whip (x, directional blur) or zout (pull back: the exit shrinks, the entry shrinks into place)
+      function seam(S, u, entering) {
+        const o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (S.type === "whip") {
+          o.x = entering ? -S.dir * S.dist * (1 - EZ.o4(u)) : S.dir * S.dist * EZ.i4(u);
+          o.bx = 36 * (entering ? (1 - u) ** 3 : u ** 3);
+        } else if (S.type === "zout") {
+          if (entering) { const k = 1 - EZ.o4(u); o.s = 1 + 0.22 * k; o.bu = 16 * k * k; }
+          else { const k = EZ.i3(u); o.s = 1 - 0.2 * k; o.bu = 16 * k; }
+        }
+        return o;
+      }
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      const lens = $("lens"), world = $("world"), mbf = $("mbf");
+      function lensAt(t, extraBlur = 0) {
+        let o = { x: 0, s: 1, bx: 0, bu: 0 };
+        if (SEAM_IN && t < SEAM_IN.dur) o = seam(SEAM_IN, cl(t / SEAM_IN.dur), true);
+        else if (SEAM_OUT && t > D - SEAM_OUT.dur) o = seam(SEAM_OUT, cl((t - (D - SEAM_OUT.dur)) / SEAM_OUT.dur), false);
+        lens.style.transform = `translate(${o.x.toFixed(2)}px,0px) scale(${o.s.toFixed(4)})`;
+        const bu = Math.max(o.bu, extraBlur);
+        if (o.bx > 0.4) { mbf.setAttribute("stdDeviation", `${o.bx.toFixed(1)} 0`); lens.style.filter = `url(#${ID}-mb)`; }
+        else lens.style.filter = bu > 0.4 ? `blur(${bu.toFixed(1)}px)` : "none";
+      }
+      // camera rows [t, cx, cy, ln(zoom), ease]: the world point (cx, cy) sits at the centre of the frame
+      function camAt(t) { const c = path(CAM, t, 3); return [c[0], c[1], Math.exp(c[2])]; }
+      function placeWorld(c) {
+        if (world) world.style.transform = `translate(540px,960px) scale(${c[2].toFixed(4)}) translate(${(-c[0]).toFixed(2)}px,${(-c[1]).toFixed(2)}px)`;
+      }
+      // a model and its echoes: flat colour silhouettes (.echo: the cutout as a mask), nearest first. Each echo replays the
+      // model's path LAG s later and sits STEP px further back; on every beat the gap stretches, then settles.
+      function trail(main, echoes, xy, t, tf, step = 26, lag = 0.04, back = 1) {
+        const [x, y] = xy(t);
+        main.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        const gap = step * (1 + 1.4 * kick(tf, 0.15));
+        echoes.forEach((e, i) => {
+          const [ex, ey] = xy(t - (i + 1) * lag);
+          e.style.transform = `translate(${(ex + back * (i + 1) * gap).toFixed(1)}px,${ey.toFixed(1)}px)`;
+        });
+      }
+      // ---- end engine
+      const b = (k) => beatT(k) - T0;
+      // the disc, carried over from doute.html: its clock is doute's (T0 5.6672), so it keeps growing through the cut
+      const DOUTE_T0 = 5.6672, PIP = beatT(38) - DOUTE_T0;
+      const DISC = { x: 560, y: 1440, R: 2000, GROW: [PIP + 0.08, 3.4832] };
+      const disc = $("disc");
+      // the band sets, one per beat (b40 to b45): six bands of 320 px, three layers each, 0.28 s o4 sweeps,
+      // 0.025 s between bands (top first on even sets, bottom first on odd ones), 0.04 s between layers
+      const SETS = [0, 1, 2, 3, 4, 5].map((s) => ({ t: b(40 + s), layers: [0, 1, 2].map((l) => $(`s${s}l${l}`)) }));
+      function bands(t) {
+        SETS.forEach((S, s) => S.layers.forEach((el, l) => {
+          const pts = ["1080px 0"];
+          for (let k = 0; k < 6; k++) {
+            const order = s % 2 ? 5 - k : k;
+            const a = S.t + order * 0.025 + l * 0.04;
+            const x = 1080 * (1 - EZ.o4(seg(t, a, a + 0.28)));
+            pts.push(`${x.toFixed(1)}px ${k * 320}px`, `${x.toFixed(1)}px ${(k + 1) * 320}px`);
+          }
+          pts.push("1080px 1920px");
+          el.style.clipPath = `polygon(${pts.join(",")})`;
+        }));
+      }
+      // the models: in from the right on their beat (o4, 0.3 s), a slow drift, out to the left (i3) as the next comes in
+      const RIDERS = [
+        { key: "boy", tin: b(40), tout: b(42) - 0.15 },
+        { key: "front", tin: b(42), tout: b(44) - 0.15 },
+        { key: "back", tin: b(44), tout: b(45) + 0.05 },
+      ].map((R) => ({ ...R, el: $(R.key), echoes: [1, 2, 3, 4].map((i) => $(`${R.key}-e${i}`)) }));
+      const rideX = (R, t) => 1100 * (1 - EZ.o4(seg(t, R.tin, R.tin + 0.3))) - 40 * Math.max(0, t - R.tin) - 1300 * EZ.i3(seg(t, R.tout, R.tout + 0.35));
+      // the drain: on b45.5 the orange is back in one frame, then closes onto the line (707 px), still closing at the cut
+      const DR = b(45.5);
+      const night = $("night"), drain = $("drain");
+
+      function scene(t) {
+        const tf = T0 + t;
+        const rad = DISC.R * EZ.io3(seg(t + T0 - DOUTE_T0, DISC.GROW[0], DISC.GROW[1]));
+        disc.style.transform = `translate(${DISC.x}px,${DISC.y}px) scale(${(rad / 100).toFixed(4)})`;
+        bands(t);
+        RIDERS.forEach((R) => trail(R.el, R.echoes, (u) => [rideX(R, u), 0], t, tf, 30));
+        const on = t >= DR;
+        night.style.opacity = on ? "1" : "0";
+        drain.style.opacity = on ? "1" : "0";
+        const k = EZ.o3(seg(t, DR, DR + 0.3));
+        const h = lerp(1920, 6, k), c = lerp(960, 710, k);
+        drain.style.clipPath = `inset(${(c - h / 2).toFixed(1)}px 0 ${(1920 - c - h / 2).toFixed(1)}px 0)`;
+      }
+      function render(t) { placeWorld(camAt(t)); scene(t); lensAt(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
