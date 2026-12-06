@@ -64,7 +64,7 @@ ul.dash{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 ul.dash li{padding-left:24px;position:relative}
 ul.dash li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:3px;border-radius:2px;background:var(--org)}
 ul.dash.g li::before{background:#6a6a72}
-.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:s}
 .steps div{background:var(--panel);border-radius:10px;padding:16px;box-shadow:0 0 0 1px var(--line);counter-increment:s}
 .steps div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#26262a;font-weight:800;font-size:15px;margin-bottom:10px}
 .steps .done::before{background:#3b3b40}
@@ -241,6 +241,9 @@ ol.rules li::marker{color:var(--org);font-weight:800}
 .vgr .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start}
 .vgr .wide video{aspect-ratio:16/9}
 .vgr .wide h3{margin-top:0}
+.vgr img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.vgr time{display:inline-block;font-weight:800;color:var(--org);margin:14px 0 2px;font-size:15px}
+.opt{display:flex;align-items:baseline;gap:14px;margin-top:44px}.opt h3{margin:0;font-size:24px}.opt em{font-style:normal;font-size:13px;font-weight:700;color:#08080a;background:var(--org);border-radius:999px;padding:3px 11px}.opt em.g{background:#3b3b40;color:#d6d6da}
 .dl{display:flex;flex-wrap:wrap;gap:6px 16px}
 .dl button{background:none;border:0;border-radius:0;min-height:32px;padding:0;color:var(--org);font-weight:700;font-size:14.5px}
 .dl button:hover{text-decoration:underline}
@@ -335,7 +338,69 @@ pre.snip{margin:10px 0 0;background:var(--panel);border-radius:10px;padding:12px
    <div class="done"><h3>Musique</h3><p>FINIS-LES de La Fève, coupé sur 30 s, et le storyboard recalé sur ses temps.</p><em>Validée</em></div>
    <div class="done"><h3>Aperçu</h3><p>Les plans 1 à 4 animés pour de vrai, sur la musique : la figure, les échos, le ciel, la pipette, les bandes de couleur.</p><em>Validé</em></div>
    <div class="done"><h3>Film</h3><p>Les 30 secondes complètes, calées sur la musique : la bande de photos, le manifeste, les huit figures, le slogan, la fin et son bouton.</p><em>Validé</em></div>
-   <div class="now"><h3>Versions</h3><p>15 s pour la pub, 6 s d'accroche, le film sans musique, la boucle 16:9 du site ; puis la livraison.</p><em>À valider</em></div>
+   <div><h3>Versions</h3><p>15 s pour la pub, 6 s d'accroche, le film sans musique, la boucle 16:9 du site ; puis la livraison.</p><em>Recoupées après la retouche</em></div>
+   <div class="now"><h3>Retouche de la fin</h3><p>Les photos rangées comme sur votre Instagram, à la fin du film, à la demande de votre client.</p><em>À valider</em></div>
+  </div>
+ </div>
+</section>
+
+<section class="band line" id="grille">
+ <div class="wrap">
+  <h2>La fin en grille, comme votre Instagram</h2>
+  <p class="lede">Votre client veut voir les photos rangées comme sur le profil Instagram, à la fin du film. Voici deux façons de le faire, en images. Je recommande la A.</p>
+  <p>Dans les deux cas, ce sont les neuf photos de votre profil, dans le même ordre, en trois colonnes. Les cases sont en 3:4, comme la grille d'Instagram aujourd'hui : vos photos, en 4:5, sont à peine recoupées sur les côtés. Entre les cases, un filet orange.</p>
+
+  <div class="opt"><h3>A · Le profil</h3><em>Recommandée</em></div>
+  <div class="vgr">
+   <div>
+    <img src="img/fin-a1.webp" alt="Le disque noir du logo en haut à gauche avec la figure orange, ZEROH en noir et MOVA en blanc à côté, sur l'orange." width="720" height="1280" loading="lazy">
+    <time>25,67 → 26,9 s</time>
+    <p>Le raccord ne change pas : on plonge dans le O de ZEROH, et son intérieur noir recule pour devenir le disque du logo. Il se pose en haut à gauche, plus petit, comme la photo d'un profil, et la figure s'y dessine en orange. ZEROH tombe sur 26,08 s, MOVA sur 26,50 s, à côté du disque.</p>
+   </div>
+   <div>
+    <img src="img/fin-a2.webp" alt="Les rangées de la grille montent du bas de l'écran, l'une après l'autre, sous le nom." width="720" height="1280" loading="lazy">
+    <time>26,92 s</time>
+    <p>La grille des neuf photos monte du bas, une rangée après l'autre, comme quand on fait défiler un profil. « Zéro excuse, zéro doute. » arrive en même temps, sous le nom.</p>
+   </div>
+   <div>
+    <img src="img/fin-a3.webp" alt="L'image finale : le logo, ZEROH MOVA, la phrase, le bouton Commande sur zerohmova.com et, en dessous, les neuf photos en trois colonnes." width="720" height="1280" loading="lazy">
+    <time>27,33 → 30 s</time>
+    <p>Le bouton « Commande sur zerohmova.com » arrive sur 27,33 s, et le clic tombe toujours sur 28,17 s, avec le son. Le film finit sur le bouton, au-dessus des photos, qui restent trois secondes à l'écran.</p>
+   </div>
+  </div>
+
+  <div class="opt"><h3>B · La grille, puis la carte</h3><em class="g">Possible</em></div>
+  <div class="vgr">
+   <div>
+    <img src="img/fin-b1.webp" alt="Les neuf photos en trois colonnes, plein cadre, sous @zeroh_mova." width="720" height="1280" loading="lazy">
+    <time>25,67 → 27,0 s</time>
+    <p>La grille seule, plein cadre, sous @zeroh_mova, comme un écran de téléphone.</p>
+   </div>
+   <div>
+    <img src="img/fin-b2.webp" alt="La carte de fin actuelle : le disque et la figure orange, ZEROH MOVA, la phrase et le bouton." width="720" height="1280" loading="lazy">
+    <time>27,0 → 30 s</time>
+    <p>Puis la carte de fin d'aujourd'hui. Le clic reste sur 28,17 s.</p>
+   </div>
+   <div>
+    <h3>Pourquoi je préfère la A</h3>
+    <p>Dans la B, la grille ne reste que 1,3 s : trop peu pour regarder neuf photos. Et la carte de fin doit arriver d'un bloc, le logo, le nom et le bouton presque ensemble, alors qu'aujourd'hui chacun a son temps. Il faudrait aussi refaire le passage par le O.</p>
+    <p>La A garde tout ce qui a été validé : le raccord, les temps, le bouton et son clic. Les photos restent trois secondes, sous le bouton, et l'écran ressemble à un vrai profil.</p>
+   </div>
+  </div>
+
+  <div class="mnote">
+   <div>
+    <h3>Ce qui change, ce qui ne change pas</h3>
+    <p>Seul le plan 9 change (25,67 → 30 s). Les plans 1 à 8 et la musique restent tels qu'ils sont.</p>
+    <p>Les versions 15 s, 6 s et sans musique finissent sur cette fin : je les recoupe dans le nouveau film. La boucle 16:9 du site ne change pas.</p>
+    <p>Le logo et la figure restent orange, dans le disque noir.</p>
+   </div>
+   <div class="chk">
+    <h3>À regarder de votre côté</h3>
+    <p><b>La dernière rangée.</b> Dans la A, elle passe sous le bas de l'écran, comme sur un téléphone ; sur TikTok et Reels, ce bas est de toute façon couvert par la légende. Je peux aussi réduire les cases pour montrer les neuf photos en entier, mais le nom et le bouton deviennent plus petits.</p>
+    <p><b>Les photos.</b> Ce sont les neuf de la capture, dans son ordre. Si le profil change d'ici la sortie, je peux en mettre d'autres.</p>
+    <p><b>Le filet entre les cases.</b> Orange, pour rester dans la marque. Il peut être noir, comme dans l'application en mode sombre.</p>
+   </div>
   </div>
  </div>
 </section>
