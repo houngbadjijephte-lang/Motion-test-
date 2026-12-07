@@ -9,6 +9,7 @@ Mise à jour : 7 décembre 2026. Une fiche par projet dans `.claude/memory/` : n
 | `zeroh/` | Film de marque Zeroh Mova, sur « FINIS-LES » | 30 s 9:16 et versions | Fin refaite en grille Instagram : à valider, puis livraison | `zeroh.md` |
 | `jlog/` | JLOG FLY, Engine Bag World Tour, sur « Lonely at the Top » | 35 s 16:9 et versions | Rendu en 3 versions le 5 déc. ; retour client non noté | `jlog.md` |
 | `wura/` | Promo de l'appli Wura (wura-pay.com), musique composée en code | 30 s 16:9 | Rendu le 5 déc. ; retour client non noté | `wura.md` |
+| `fiverr/` | Lancement sur Fiverr : images du gig, vidéo du gig, démarchage | 16:9 | Images faites, storyboard de la vidéo à valider | `fiverr.md` |
 | `showreel/`, `my-video/`, démos | Showreel 15 s, pub Fitness Park 20 s, essais | divers | Terminés | `autres.md` |
 
 ## Préférences durables de l'utilisateur
