@@ -6,7 +6,7 @@ Mise à jour : 15 décembre 2026. Une fiche par projet dans `.claude/memory/` : 
 
 | Dossier | Sujet | Format | État | Fiche |
 | --- | --- | --- | --- | --- |
-| `gobot/` | GoBot × WeLovEya : le bracelet livré, son WeLovEya puis son tendance | 60 s 9:16 | Bible publiée, à valider ; son tendance à recevoir | `gobot.md` |
+| `gobot/` | GoBot × WeLovEya : le bracelet livré, son WeLovEya puis son tendance | 60 s 9:16 | Bible à valider ; dossier prêt, visuels artistes reçus ; son tendance à recevoir | `gobot.md` |
 | `zeroh/` | Film de marque Zeroh Mova, sur « FINIS-LES » | 30 s 9:16 et versions | Fin refaite en grille Instagram : à valider, puis livraison | `zeroh.md` |
 | `jlog/` | JLOG FLY, Engine Bag World Tour, sur « Lonely at the Top » | 35 s 16:9 et versions | Rendu en 3 versions le 5 déc. ; retour client non noté | `jlog.md` |
 | `wura/` | Promo de l'appli Wura (wura-pay.com), musique composée en code | 30 s 16:9 | Rendu le 5 déc. ; retour client non noté | `wura.md` |

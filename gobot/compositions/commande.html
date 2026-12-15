@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+  </style>
+  <div id="root" data-composition-id="commande" data-width="1080" data-height="1920">
+    <div class="ground" id="commande-ground" style="background: #FFFFFF"></div>
+    <!-- 4. Commande: nothing yet, the storyboard comes after the bible is approved -->
+  </div>
+  <script>
+    (() => {
+      // 4. COMMANDE (19 - 27 s). Voice and text: « Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »
+      const ID = "commande", T0 = 19, D = 8;
+      // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the two sounds' grids
+      const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
+        o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
+      const cl = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => cl((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      // rows [t, ...n values, ease of the segment that ends on this row]
+      function path(K, t, n) {
+        if (t <= K[0][0]) return K[0].slice(1, n + 1);
+        for (let i = 1; i < K.length; i++) {
+          const a = K[i - 1], b = K[i];
+          if (t <= b[0]) { const v = EZ[b[n + 1] || "o3"]((t - a[0]) / (b[0] - a[0] || 1)); return a.slice(1, n + 1).map((x, j) => x + (b[j + 1] - x) * v); }
+        }
+        return K[K.length - 1].slice(1, n + 1);
+      }
+      // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
+      const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // the WeLovEya sound (scenes 1 and 2), music/score.json: film time of beat k after its strong beat
+      const beatO = (k) => 3.897 + k * 0.51716;
+      // the trending sound (scenes 3 to 8), music/score.json: not received yet, no grid
+      const beatT = null;
+      const $ = (s) => document.getElementById(ID + "-" + s);
+      // ---- end engine
+      function scene(t) {}
+      function render(t) { scene(t); }
+      const tl = gsap.timeline({ paused: true });
+      const P = { t: 0 };
+      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

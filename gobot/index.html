@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>GoBot × WeLovEya, ton bracelet livré</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* GoBot film kit: the look fixed by the style bible, at film scale (1080 x 1920, 9:16). Written by tools/gen/film.py. */
+      @font-face { font-family: Poppins; src: url("assets/fonts/Poppins-500-latin.woff2") format("woff2"); font-weight: 500; font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: Poppins; src: url("assets/fonts/Poppins-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      :root { --nuit: #1B2A5C; --blanc: #FFFFFF; --rouge: #D9363E; --bleu: #1B85C7; --cyan: #3FD0F0; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1B2A5C; }
+      body { color: #FFFFFF; font-family: Poppins, sans-serif; font-weight: 500; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #1B2A5C; }
+
+      /* every scene: an opaque flat ground (bleu nuit or blanc), never a gradient */
+      .ground { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      /* the words: Poppins only, centred, two sizes per screen at most, 7 words per screen at most */
+      .titre { position: absolute; font-weight: 700; font-size: 110px; line-height: 1.05; text-align: center; }
+      .texte { position: absolute; font-weight: 500; font-size: 52px; line-height: 1.25; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920">
+      <!-- Eight scenes, one per file, cut on the two sounds: music/score.json holds the grids and the scene times.
+           1 et 2 calées sur le son WeLovEya ; 3 à 8 provisoires (réparties selon la voix), à recaler sur le son tendance -->
+      <div id="ouverture" class="clip" data-composition-id="ouverture" data-composition-src="compositions/ouverture.html" data-start="0" data-duration="3.897" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="artistes" class="clip" data-composition-id="artistes" data-composition-src="compositions/artistes.html" data-start="3.897" data-duration="10.343" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="whatsapp" class="clip" data-composition-id="whatsapp" data-composition-src="compositions/whatsapp.html" data-start="14.24" data-duration="4.76" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="commande" class="clip" data-composition-id="commande" data-composition-src="compositions/commande.html" data-start="19" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="bracelet" class="clip" data-composition-id="bracelet" data-composition-src="compositions/bracelet.html" data-start="27" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="bip" class="clip" data-composition-id="bip" data-composition-src="compositions/bip.html" data-start="35" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="pass" class="clip" data-composition-id="pass" data-composition-src="compositions/pass.html" data-start="42" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="fin" class="clip" data-composition-id="fin" data-composition-src="compositions/fin.html" data-start="48" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <!-- Scenes 1 and 2: the WeLovEya sound as it is, no loop; its last hit is the cut of scene 3. -->
+      <audio id="son-ouverture" src="assets/son/GoBot_WeLovEya_son_ouverture.wav" data-start="0" data-duration="14.84" data-track-index="2" data-volume="1"></audio>
+      <!-- Scenes 3 to 8: the trending sound, still to come from the client (music/score.json). -->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

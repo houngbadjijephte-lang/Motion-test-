@@ -9,9 +9,11 @@
 
 ## État · 15 déc. 2026
 
-- Fait : analyse (dans le brief), bible de style publiée.
+- Fait : analyse (dans le brief), bible de style publiée, dossier `gobot/` préparé comme `zeroh/` (rien d'animé,
+  voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film).
 - En attente : validation de la bible par le client ; son tendance des scènes 3 à 8 (envoyé par l'utilisateur).
-- Ensuite : storyboard, une vraie image par scène (8 images).
+- Ensuite : à réception du son, recaler les scènes 3 à 8 sur sa grille (« Ton bracelet, livré. » et le bip sur
+  ses relances, fin vers 60 s), puis storyboard, une vraie image par scène (8 images).
 
 ## Décisions
 
@@ -28,10 +30,20 @@
 
 ## À recevoir du client
 
-- Son tendance, photo HD du vrai bracelet 2026, visuels officiels des 6 artistes, logos HD (le logo de
-  `gobot/assets/` vient de la V13), mascotte tenant le bracelet si elle existe.
+- Son tendance, photo HD du vrai bracelet 2026, logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
+  tenant le bracelet si elle existe. Visuels d'Offset et Rick Ross plus nets (captures deux fois moins détaillées).
 - Confirmations : numéro, « Mobile Money » ou « Moov Money », zones et date limite de livraison.
+
+## Construire
+
+- Les temps vivent dans `gobot/music/score.json` (bloc `scenes`) ; `python3 tools/gen/film.py` réécrit
+  `index.html` et les 8 scènes. Modifier `tools/gen/`, jamais `compositions/*.html` à la main.
+- Grille d'un son : `python3 music/grille.py son.wav` (tempo lu en mesure, délai d'analyse corrigé). Le son tendance
+  va dans `gobot/assets/song/`, ignoré par git.
+- Storyboard : `python3 storyboard/build.py`, images prises dans les compositions, vers `bible/sb/`.
 
 ## Pièges
 
 - Le dépôt est public : le PDF de stratégie du client (confidentiel), la V13 et le teaser source restent hors de git.
+- Les visuels artistes sont des captures Instagram : icônes de l'interface en bas, sur la bande des sponsors.
+  Recadrer au-dessus. Celui de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : tel quel.

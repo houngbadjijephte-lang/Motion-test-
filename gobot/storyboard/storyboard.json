@@ -1,0 +1,85 @@
+{
+  "note": "Une vraie image du film par scène, 1080 x 1920, prise dans les compositions à l'instant « at » (secondes du film) par build.py. Les temps des scènes sont dans ../music/score.json. image : ce que montre la scène (brief) ; phrase : le texte à l'écran ; at, marks et events se remplissent à l'étape du storyboard, après la validation de la bible.",
+  "shots": [
+    {
+      "f": "f1",
+      "scene": "ouverture",
+      "title": "WeLovEya revient",
+      "phrase": "WeLovEya revient, les 26 et 27 décembre.",
+      "image": "Fond bleu nuit, sous la montée du son WeLovEya. Logo WeLovEya blanc au centre, puis dessous « 26 & 27 déc. · Place de l'Amazone ».",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f2",
+      "scene": "artistes",
+      "title": "Les artistes",
+      "phrase": "Et ce n'est pas fini.",
+      "image": "Fond blanc. Les visuels officiels des 6 artistes, un seul à la fois, même cadrage, coupe sèche tous les 3 temps à partir du temps fort : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska. Dernier écran : le texte seul.",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f3",
+      "scene": "whatsapp",
+      "title": "Sur WhatsApp",
+      "phrase": "Ton pass, tu le prends sur WhatsApp, avec GoBot.",
+      "image": "Fond bleu nuit. Petit logo WhatsApp blanc au-dessus du texte. Le son tendance démarre sur cette coupe.",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f4",
+      "scene": "commande",
+      "title": "La commande",
+      "phrase": "Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait.",
+      "image": "Fond blanc. Un téléphone en simple contour bleu nuit, sans interface. Trois bulles l'une après l'autre, en gros : « J'écris à GoBot », « Je choisis mon pass », « Je paie par Mobile Money ». Puis une coche rouge.",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f5",
+      "scene": "bracelet",
+      "title": "Ton bracelet, livré",
+      "phrase": "Pas un ticket. · Ton bracelet, livré.",
+      "image": "Fond blanc. « Pas un ticket. » seul, puis remplacé par « Ton bracelet, livré. » sur une relance du son tendance. La mascotte entre par la droite et tend le vrai bracelet.",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f6",
+      "scene": "bip",
+      "title": "Le bip",
+      "phrase": "Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket.",
+      "image": "Fond bleu nuit. Le bracelet (photo réelle) s'approche d'une borne dessinée en un seul trait blanc. Au contact, sur une relance du son tendance, une seule onde cyan.",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f7",
+      "scene": "pass",
+      "title": "Les pass",
+      "phrase": "Standard, Premium ou VIP : à toi de choisir.",
+      "image": "Fond blanc. Trois lignes de pass, gabarit du post « La billetterie officielle est ouverte » : Standard, Premium, VIP, avec leurs prix (à confirmer par le client).",
+      "at": null,
+      "marks": [],
+      "events": []
+    },
+    {
+      "f": "f8",
+      "scene": "fin",
+      "title": "Entre direct",
+      "phrase": "Commande. Reçois. Entre direct. · Écris à GoBot sur WhatsApp · 01 97 97 03 70",
+      "image": "Fond bleu nuit. « Commande. » « Reçois. » « Entre direct. » mot par mot, sur les temps. Écran final tenu environ 4 s : « Écris à GoBot sur WhatsApp », « 01 97 97 03 70 » en très grand, mascotte pouce levé en bas, bandeau « WeLovEya × GoBot · 26 & 27 déc. ». Le film finit sur un temps fort, vers 60 s.",
+      "at": null,
+      "marks": [],
+      "events": []
+    }
+  ]
+}
