@@ -1,0 +1,210 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Outfit";
+      font-weight: 500;
+      src: url("assets/fonts/Outfit-500.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Outfit";
+      font-weight: 800;
+      src: url("assets/fonts/Outfit-800.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Outfit", sans-serif;
+      color: var(--ink, #13233a);
+      pointer-events: none;
+    }
+    /* 9:16: everything readable sits in the band TikTok leaves clear
+       (y 288-1248, x 120-888, and x 120-780 below y 840) */
+    /* ---- opening stat: top of the frame, over the snow, centred on the clear band ---- */
+    #stat {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 768px;
+      height: 330px;
+      text-align: center;
+    }
+    #stat-num {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 108px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .col {
+      display: block;
+      width: 0.6em;
+      height: 1.04em;
+      overflow: hidden;
+      text-align: center;
+    }
+    .strip {
+      display: block;
+    }
+    .strip span {
+      display: block;
+      height: 1.04em;
+      line-height: 1.04em;
+    }
+    .gap {
+      display: block;
+      width: 0.24em;
+    }
+    .mask {
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+    }
+    #stat-unit-mask {
+      top: 124px;
+      height: 62px;
+    }
+    #stat-unit {
+      display: block;
+      font-weight: 500;
+      font-size: 52px;
+      line-height: 62px;
+      letter-spacing: 0.01em;
+    }
+    #stat-night-mask {
+      top: 196px;
+      height: 116px;
+    }
+    #stat-night {
+      display: block;
+      font-weight: 800;
+      font-size: 100px;
+      line-height: 116px;
+      letter-spacing: -0.02em;
+    }
+    /* ---- end card: the gift above (drawn by the stage at x 450, y 600), the name below ---- */
+    #end {
+      position: absolute;
+      left: 120px;
+      top: 840px;
+      width: 660px;
+      height: 380px;
+      text-align: center;
+    }
+    .wm-mask {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      overflow: hidden;
+    }
+    #wm-1-mask {
+      top: 0;
+      height: 138px;
+    }
+    #wm-2-mask {
+      top: 128px;
+      height: 138px;
+    }
+    .wm {
+      display: block;
+      font-weight: 800;
+      font-size: 124px;
+      line-height: 138px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .wm .amp {
+      color: var(--red, #d7263d);
+    }
+    #tagline-mask {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      top: 284px;
+      height: 62px;
+      overflow: hidden;
+    }
+    #tagline {
+      display: block;
+      font-weight: 500;
+      font-size: 50px;
+      line-height: 62px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+    <div id="stat" class="clip" data-start="4.0" data-duration="4.9" data-layout-allow-overflow>
+      <div id="stat-num"></div>
+      <div id="stat-unit-mask" class="mask"><span id="stat-unit" data-var-text="stat-unit">colis à livrer</span></div>
+      <div id="stat-night-mask" class="mask"><span id="stat-night" data-var-text="stat-night">en 1 nuit</span></div>
+    </div>
+    <div id="end" class="clip" data-start="37.2" data-duration="3.3" data-layout-allow-overflow>
+      <div id="wm-1-mask" class="wm-mask"><span id="wm-1" class="wm">Père Noël</span></div>
+      <div id="wm-2-mask" class="wm-mask"><span id="wm-2" class="wm"><span class="amp">&amp;</span> Cie</span></div>
+      <div id="tagline-mask"><span id="tagline" data-var-text="tagline">Livré avant le matin.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // slot-machine digits: each column rolls up through a strip and lands on its digit
+      const NUM = "2 000 000 000";
+      const SIZE = 108;
+      const host = document.getElementById("stat-num");
+      const strips = [];
+      let ci = 0;
+      for (const ch of NUM) {
+        if (ch === " ") {
+          const g = document.createElement("span");
+          g.className = "gap";
+          host.appendChild(g);
+          continue;
+        }
+        const col = document.createElement("span");
+        col.className = "col";
+        const strip = document.createElement("span");
+        strip.className = "strip";
+        strip.id = "stat-strip-" + ci;
+        const d = Number(ch);
+        const cells = [""];
+        const spins = 9 + ci; // later columns travel further, so they land later
+        for (let k = spins; k >= 0; k--) cells.push(String((d + k * 7) % 10));
+        cells[cells.length - 1] = ch;
+        for (const c of cells) {
+          const s = document.createElement("span");
+          s.textContent = c || " ";
+          strip.appendChild(s);
+        }
+        col.appendChild(strip);
+        host.appendChild(col);
+        strips.push({ strip, n: cells.length - 1, i: ci });
+        ci++;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      // 2 000 000 000 rolls in from 4.0, columns 0.05 s apart, decelerating like a reel
+      strips.forEach(({ strip, n, i }) => {
+        tl.fromTo(strip, { y: 0 }, { y: -n * 1.04 * SIZE, duration: 0.75 + i * 0.03, ease: "power3.out" }, 4.0 + i * 0.05);
+      });
+      // the unit line rises out of its mask once the reels settle
+      tl.fromTo("#stat-unit", { yPercent: 105 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, 4.85);
+      // "en 1 nuit" lands on the word "nuit"
+      tl.fromTo("#stat-night", { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 7.35);
+      // exit with the camera as it glides on toward the HQ
+      tl.to("#stat-num, #stat-unit-mask, #stat-night-mask", { x: 150, y: 70, opacity: 0, duration: 0.45, ease: "power2.in", stagger: 0.04 }, 8.4);
+
+      // end card: the name drops out from under the gift as it lands, line by line, then the promise
+      tl.fromTo("#wm-1", { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "power4.out" }, 37.22);
+      tl.fromTo("#wm-2", { yPercent: -100 }, { yPercent: 0, duration: 0.6, ease: "power4.out" }, 37.34);
+      tl.fromTo("#tagline", { yPercent: 105 }, { yPercent: 0, duration: 0.5, ease: "power3.out" }, 38.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>
