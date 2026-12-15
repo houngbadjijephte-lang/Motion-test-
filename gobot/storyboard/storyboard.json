@@ -46,7 +46,7 @@
       "scene": "bracelet",
       "title": "Ton bracelet, livré",
       "phrase": "Pas un ticket. · Ton bracelet, livré.",
-      "image": "Fond blanc. « Pas un ticket. » seul, puis remplacé par « Ton bracelet, livré. » sur une relance du son tendance. La mascotte entre par la droite et tend le vrai bracelet.",
+      "image": "Fond blanc. « Pas un ticket. » seul, puis remplacé par « Ton bracelet, livré. » sur une relance du son tendance. La mascotte entre par la droite et tend le bracelet, dessiné et marqué WeLovEya (jamais le vrai bracelet ni ses couleurs ; piste à choisir).",
       "at": null,
       "marks": [],
       "events": []
@@ -56,7 +56,7 @@
       "scene": "bip",
       "title": "Le bip",
       "phrase": "Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket.",
-      "image": "Fond bleu nuit. Le bracelet (photo réelle) s'approche d'une borne dessinée en un seul trait blanc. Au contact, sur une relance du son tendance, une seule onde cyan.",
+      "image": "Fond bleu nuit. Le bracelet dessiné, marqué WeLovEya, s'approche d'une borne dessinée en un seul trait blanc. Au contact, sur une relance du son tendance, une seule onde cyan.",
       "at": null,
       "marks": [],
       "events": []

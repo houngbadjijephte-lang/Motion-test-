@@ -27,11 +27,15 @@
 - On utilise le son du teaser, jamais ses images (annonce d'un autre partenaire, filigrane TikTok).
 - Le son WeLovEya est versionné dans git : l'utilisateur l'a décidé (GoBot est partenaire officiel).
 - Numéro WhatsApp au format 10 chiffres (Bénin, depuis nov. 2024), à confirmer.
+- Bracelet (15 déc., demande du client) : jamais les vrais bracelets, ni photo ni couleurs (risque de contrefaçon).
+  Le film montre un bracelet dessiné, marqué WeLovEya, aux couleurs du film. Pistes montrées : A trait (recommandée),
+  B aplat, C colis ; choix en attente. Les modèles 3D aux couleurs GoBot ont été refusés (jugés laids).
 
 ## À recevoir du client
 
-- Son tendance, photo HD du vrai bracelet 2026, logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
-  tenant le bracelet si elle existe. Visuels d'Offset et Rick Ross plus nets (captures deux fois moins détaillées).
+- Son tendance, logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
+  tenant un bracelet si elle existe (le bracelet du film reste dessiné). Visuels d'Offset et Rick Ross plus nets
+  (captures deux fois moins détaillées).
 - Confirmations : numéro, « Mobile Money » ou « Moov Money », zones et date limite de livraison.
 
 ## Construire
@@ -47,3 +51,4 @@
 - Le dépôt est public : le PDF de stratégie du client (confidentiel), la V13 et le teaser source restent hors de git.
 - Les visuels artistes sont des captures Instagram : icônes de l'interface en bas, sur la bande des sponsors.
   Recadrer au-dessus. Celui de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : tel quel.
+- Ne jamais écrire ni montrer les couleurs des vrais bracelets : ni dans le dépôt (public), ni dans la bible.
