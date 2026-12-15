@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible de style GoBot</title>
+<meta name="claude:search" content="Bible de style d'une vidéo publicitaire de 60 secondes en 9:16 pour GoBot et le festival WeLovEya. On y valide les couleurs, la police, le cadre, la mascotte, les mouvements, la musique et le découpage en huit scènes. Page de studio de motion design, en bleu nuit, blanc et rouge, avec des images de style et des petites animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA the production bible a motion studio hands GoBot before animating, set in GoBot's own navy, white and red
+   PICTURE four live style frames of the film across the navy head band; TYPE Poppins, the brand's face */
+:root{color-scheme:light dark;--navy:#1B2A5C;--red:#D9363E;--blue:#1B85C7;--cyan:#3FD0F0;--bg:light-dark(#fff,#0c1330);--alt:light-dark(#F1F5FB,#111a3d);--ink:light-dark(#1B2A5C,#eef2fa);--mute:light-dark(#5b6680,#a7b1c9);--line:light-dark(#d9e0ec,#25305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.alt{background:var(--alt)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:700;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(24px,2.8vw,34px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;font-weight:600;margin:0 0 4px}p{margin:0 0 12px;max-width:68ch}img{max-width:100%;height:auto}.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:var(--navy);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.pill{display:inline-block;background:#fff;border-radius:12px;padding:8px 14px;margin-bottom:18px}.pill img{display:block;height:30px;width:auto}
+.lede{font-size:17px;color:#dbe3f3;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts div{border-top:1px solid #5d6c99;padding-top:8px}.facts b{display:block;font-size:26px;font-weight:600;white-space:nowrap}.facts span{font-size:14px;color:#b9c4de}
+.facts .now{border-top:2px solid var(--red)}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.reel figure{margin:0;scroll-snap-align:start}.reel figcaption{font-size:14px;color:#c6d0e6;margin-top:8px}
+.f{container-type:inline-size;position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;font-family:Poppins,sans-serif}
+.f.w{background:#fff;color:var(--navy)}.f.n{background:var(--navy);color:#fff;box-shadow:0 0 0 1px #3a4a7d}
+.f .t{position:absolute;left:9cqw;right:12cqw;font-weight:700;line-height:1.05;text-align:center}
+.f .m{font-weight:500}
+.ph{position:absolute;left:21cqw;width:58cqw;top:14%;height:62%;border:.9cqw solid var(--navy);border-radius:7cqw;padding:12cqw 4cqw 0;display:flex;flex-direction:column;gap:3.5cqw;align-items:flex-end}
+.bu{background:var(--navy);color:#fff;font-size:4.4cqw;font-weight:500;line-height:1.25;padding:2.4cqw 3.4cqw;border-radius:3.5cqw 3.5cqw .8cqw 3.5cqw;max-width:50cqw;text-align:right}
+.ok{width:11cqw;height:11cqw;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-top:2cqw;align-self:center}
+.ok svg{width:6cqw}
+.mas{position:absolute;bottom:22%;height:46%;right:12cqw}
+.ring{position:absolute;left:14cqw;top:47%;width:34cqw;height:15cqw;border:2.4cqw solid #fff;border-radius:50%;transform:rotate(-12deg)}
+.borne{position:absolute;left:56cqw;top:36%;width:20cqw;height:38%;border:.9cqw solid #fff;border-radius:5cqw}
+.wave{position:absolute;left:41cqw;top:43%;width:26cqw;height:26cqw;border:.9cqw solid var(--cyan);border-radius:50%}
+.num{position:absolute;left:0;right:0;top:31%;text-align:center;font-weight:700;font-size:9cqw;letter-spacing:.02em}
+.num::after{content:"";display:block;width:22cqw;height:.9cqw;background:var(--red);margin:3cqw auto 0}
+.ban{position:absolute;left:9cqw;right:12cqw;top:73%;text-align:center;font-size:3.6cqw;font-weight:500;color:#c6d0e6}
+audio{width:100%;max-width:520px;margin-top:6px}
+.lis{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px;color:#dbe3f3;font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav a{color:#fff}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band head"><div class="wrap">
+  <div class="top">
+    <div>
+      <span class="pill"><img src="logo-gobot.png" alt="GoBot"></span>
+      <h1>GoBot × WeLovEya&nbsp;: la bible de style</h1>
+      <p class="lede">La vidéo de 60 secondes qui remplace la V13. Elle tient en trois temps : les artistes, l'achat sur WhatsApp, puis le bracelet livré et le bip à l'entrée. Tout est en bleu nuit, blanc et rouge, avec une seule idée par écran.</p>
+    </div>
+    <div class="facts">
+      <div><b>≈ 60 s</b><span>9:16, 1080 × 1920</span></div>
+      <div><b>8 scènes</b><span>une idée par écran</span></div>
+      <div><b>2 musiques</b><span>WeLovEya, puis un son tendance</span></div>
+      <div class="now"><b>Étape 2 / 8</b><span>la bible, à valider</span></div>
+    </div>
+  </div>
+  <div class="reel" aria-label="Images de style">
+    <figure><div class="f w">
+      <div class="ph"><div class="bu">J'écris à GoBot</div><div class="bu">Je choisis mon pass</div><div class="bu">Je paie par Mobile Money</div>
+      <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div><figcaption>Scène 4 · l'achat sur WhatsApp</figcaption></figure>
+    <figure><div class="f w">
+      <div class="t" style="top:16%;font-size:10cqw">Ton bracelet, <span style="color:var(--red)">livré.</span></div>
+      <img class="mas" src="mascotte.webp" alt="">
+    </div><figcaption>Scène 5 · l'avantage GoBot</figcaption></figure>
+    <figure><div class="f n">
+      <div class="t" style="top:16%;font-size:8.6cqw">Le jour J, tu&nbsp;bipes,</div>
+      <div class="borne"></div><div class="wave"></div><div class="ring"></div>
+    </div><figcaption>Scène 6 · le bip (bracelet : vraie photo à venir)</figcaption></figure>
+    <figure><div class="f n">
+      <div class="t m" style="top:21%;font-size:5cqw">Écris à GoBot sur WhatsApp</div>
+      <div class="num">01 97 97 03 70</div>
+      <img class="mas" src="mascotte.webp" alt="" style="height:28%;right:36cqw;bottom:29%">
+      <div class="ban">WeLovEya × GoBot · 26 &amp; 27 déc.</div>
+    </div><figcaption>Scène 8 · l'écran final</figcaption></figure>
+  </div>
+  <div class="lis"><span>Le son WeLovEya des artistes, 14,8 s :</span><audio controls preload="none" src="son-ouverture.mp3"></audio></div>
+  <nav class="scroll"><a href="#etapes">Étapes</a><a href="#v13">V13</a><a href="#couleurs">Couleurs</a><a href="#lettres">Lettres</a><a href="#cadre">Cadre</a><a href="#mascotte">Mascotte</a><a href="#mouvement">Mouvement</a><a href="#film">Le film</a><a href="#son">Son et voix</a><a href="#valider">À valider</a></nav>
+</div></header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.st b{display:block;font-size:15px}.st span{font-size:14px;color:var(--mute)}
+.st.done{background:var(--navy);border-color:var(--navy);color:#fff}.st.done span{color:#c6d0e6}
+.st.cur{border:2px solid var(--red)}.st.cur span{color:var(--red);font-weight:600}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="etapes"><div class="wrap">
+  <h2>Étape par étape : on valide chaque étape avant la suivante</h2>
+  <p class="mute">Même méthode que pour Zeroh Mova et JLOG FLY. Rien n'est animé avant l'accord du client sur cette bible et sur le storyboard.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two ul{margin:0;padding-left:20px}.two li{margin-bottom:8px}
+.k{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}.k.r{color:var(--red)}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="v13"><div class="wrap">
+  <h2>Ce que je reprends de la V13, et ce que je fais mieux</h2>
+  <p>La V13 avait le bon déroulé. Elle perdait le client sur la couleur, la densité, la voix et le son.</p>
+  <div class="two">
+    <div><div class="k">Je reprends</div><ul>
+      <li>Le déroulé demandé : les artistes, l'achat, puis l'avantage GoBot.</li>
+      <li>La démonstration de l'achat sur WhatsApp.</li>
+      <li>Le moment du bip à l'entrée, le jour J.</li>
+      <li>Les trois pass à la fin, avant le numéro.</li>
+    </ul></div>
+    <div><div class="k r">Je fais mieux</div><ul>
+      <li>Les couleurs de GoBot à la place du vert WeLovEya.</li>
+      <li>8 scènes au lieu d'environ 25 écrans : plus de carte, de chrono, de textes barrés ni de QR code.</li>
+      <li>Un seul bracelet, le vrai, au lieu de trois rendus différents.</li>
+      <li>Un ton chaleureux mais corporate, et une voix ElevenLabs plus naturelle.</li>
+      <li>Pas de bruitage, un son à −14 LUFS au lieu de −11.</li>
+      <li>Le numéro au format à 10 chiffres, en vigueur au Bénin depuis novembre 2024.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.prop{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:18px 0 8px;box-shadow:0 0 0 1px var(--line)}
+.prop div{height:100%}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px}
+.sw i{display:block;height:56px;border-radius:10px;box-shadow:0 0 0 1px var(--line)}.sw b{display:block;font-size:15px;margin-top:8px}.sw span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="couleurs"><div class="wrap">
+  <h2>Le bleu nuit d'abord, le rouge pour un seul détail</h2>
+  <p>Deux fonds en aplat, bleu nuit et blanc, qui alternent d'une scène à l'autre. Le rouge marque un seul élément par écran : un mot, une coche, un trait. Le cyan ne sert qu'au bip. Aucun dégradé, aucune ombre, aucun vert. Les codes viennent du document de stratégie GoBot.</p>
+  <div class="prop" id="prop" aria-label="Part de chaque couleur dans le film"></div>
+  <p class="mute" style="font-size:14px">Part de l'écran dans le film, en moyenne : bleu nuit 50 %, blanc 42 %, rouge 4 %, bleu 2 %, cyan 2 %.</p>
+  <div class="sw" id="sw"></div>
+</div></section>
+
+<style>
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sp{border-radius:14px;padding:26px 24px}.sp.n{background:var(--navy);color:#fff}.sp.w{background:#fff;color:var(--navy);box-shadow:0 0 0 1px var(--line)}
+.sp .b{font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.05;margin-bottom:10px}.sp .md{font-weight:500;font-size:20px}
+.sp small{display:block;margin-top:14px;font-size:13px;opacity:.75}
+@media(max-width:700px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="lettres"><div class="wrap">
+  <h2>Poppins, la police de GoBot, en deux tailles</h2>
+  <p>Poppins Bold pour les titres (96 à 120 px sur 1080), Poppins Medium pour le reste (48 à 56 px). Texte centré, 7 mots au plus à l'écran : une phrase plus longue s'affiche en deux morceaux, au rythme de la voix.</p>
+  <div class="spec">
+    <div class="sp n"><div class="b">Commande. Reçois. Entre direct.</div><div class="md">Écris à GoBot sur WhatsApp</div><small>Bold 110 px · Medium 52 px · sur bleu nuit</small></div>
+    <div class="sp w"><div class="b">Ton bracelet, <span style="color:var(--red)">livré.</span></div><div class="md">Standard, Premium ou VIP</div><small>Bold 110 px, un mot en rouge · Medium 52 px · sur blanc</small></div>
+  </div>
+</div></section>
+
+<style>
+.cad{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:center}
+.safe{position:relative;aspect-ratio:9/16;background:var(--navy);border-radius:14px;overflow:hidden}
+.safe i{position:absolute;background:repeating-linear-gradient(45deg,rgba(217,54,62,.55) 0 6px,rgba(217,54,62,.2) 6px 12px)}
+.safe .ok2{position:absolute;left:0;right:11.1%;top:13%;bottom:21.9%;border:2px dashed #fff;display:grid;place-items:center;color:#fff;font-size:14px;text-align:center}
+.cad ul{margin:0;padding-left:20px}.cad li{margin-bottom:8px}
+@media(max-width:700px){.cad{grid-template-columns:minmax(0,1fr)}.safe{max-width:240px}}
+</style>
+<section class="band" id="cadre"><div class="wrap">
+  <h2>Le cadre 9:16 et ses zones libres</h2>
+  <div class="cad">
+    <div class="safe" aria-label="Cadre 1080 par 1920 avec les zones à laisser libres">
+      <i style="left:0;right:0;top:0;height:13%"></i><i style="left:0;right:0;bottom:0;height:21.9%"></i><i style="right:0;top:13%;bottom:21.9%;width:11.1%"></i>
+      <div class="ok2">zone du texte<br>et du logo</div>
+    </div>
+    <div><ul>
+      <li>Haut : 250 px libres, sous la barre d'état et le nom du compte.</li>
+      <li>Bas : 420 px libres, sous la légende et les boutons d'Instagram et de TikTok.</li>
+      <li>Droite : 120 px libres, à cause de la colonne de boutons de TikTok.</li>
+      <li>Le contrôle du dépôt (verif.sh) signale tout élément hors zone : chaque exception est notée dans REVIEW.md.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.mascot{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:center}
+.mascot img{display:block;max-height:300px;margin:auto}
+@media(max-width:700px){.mascot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="mascotte"><div class="wrap">
+  <h2>La mascotte, deux fois seulement</h2>
+  <div class="mascot">
+    <img src="mascotte.webp" alt="La mascotte GoBot, un robot bleu et rouge, pouce levé">
+    <div>
+      <p>Le robot GoBot garde l'image du bot, comme le client l'a demandé, sans envahir le film.</p>
+      <ul>
+        <li><b>Scène 5 :</b> il entre par la droite et tend le vrai bracelet, sur « Ton bracelet, livré. ».</li>
+        <li><b>Scène 8 :</b> pouce levé, sous le numéro WhatsApp.</li>
+        <li>Toujours le rendu officiel, jamais déformé, recoloré ni redessiné.</li>
+        <li>Pour le geste de la scène 5, il faut une version de la mascotte qui tient le bracelet. Si GoBot ne l'a pas, je la propose en options dans le storyboard.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.mv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mv figure{margin:0}.mv figcaption{font-size:14px;margin-top:8px}.mv figcaption b{display:block;font-size:15px}
+.tile{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--navy);container-type:inline-size}
+.tile .x{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14cqw}
+.a1 .x{animation:fade 2.4s ease-out infinite}
+.a2 .x{animation:slide 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.a3 .x{animation:zoom 2.4s cubic-bezier(.2,.8,.2,1) infinite}
+.a4{animation:cut 2.08s steps(1) infinite}.a4 .x{animation:cutc 2.08s steps(1) infinite}
+.a5 .d{position:absolute;left:50%;top:50%;width:30cqw;height:30cqw;margin:-15cqw;border-radius:50%;background:#fff;animation:morph 2.4s cubic-bezier(.6,0,.2,1) infinite}
+.a6 .p{position:absolute;top:44%;left:20cqw;width:60cqw;height:12%;border-radius:4cqw;background:#fff}
+.a6 .p1{animation:out 2.4s infinite}.a6 .p2{background:var(--red);animation:in 2.4s infinite}
+@keyframes fade{0%{opacity:0}30%,85%{opacity:1}100%{opacity:0}}
+@keyframes slide{0%{opacity:0;transform:translateY(12cqw)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes zoom{0%{opacity:0;transform:scale(.96)}30%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes cut{0%{background:var(--navy)}50%{background:#fff}}
+@keyframes cutc{0%{color:#fff}50%{color:var(--navy)}}
+@keyframes morph{0%{transform:scale(0)}55%,100%{transform:scale(7)}}
+@keyframes out{0%,20%{transform:none;animation-timing-function:cubic-bezier(.6,0,1,1)}45%,100%{transform:translateX(-140cqw)}}
+@keyframes in{0%,45%{transform:translateX(140cqw);animation-timing-function:cubic-bezier(0,0,.4,1)}70%,100%{transform:none}}
+@media(max-width:900px){.mv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band" id="mouvement"><div class="wrap">
+  <h2>Trois mouvements, trois raccords, rien d'autre</h2>
+  <p>Chaque entrée dure 0,3 à 0,4 s, avec une courbe douce. Chaque raccord tombe sur un temps de la musique ; il est noté dans <code>ledger.json</code> et vérifié par le seam gate, comme pour Zeroh. Pas de whip, pas de flou, pas d'effet 3D.</p>
+  <div class="mv">
+    <figure><div class="tile a1"><div class="x">Aa</div></div><figcaption><b>Fondu</b>le texte apparaît</figcaption></figure>
+    <figure><div class="tile a2"><div class="x">Aa</div></div><figcaption><b>Glissement</b>40 px vers le haut</figcaption></figure>
+    <figure><div class="tile a3"><div class="x">Aa</div></div><figcaption><b>Zoom léger</b>de 96 à 100 %</figcaption></figure>
+    <figure><div class="tile a4"><div class="x">Aa</div></div><figcaption><b>Coupe franche</b>sur le temps</figcaption></figure>
+    <figure><div class="tile a5"><div class="d"></div></div><figcaption><b>Morph d'aplat</b>la forme devient le fond suivant</figcaption></figure>
+    <figure><div class="tile a6"><div class="p p1"></div><div class="p p2"></div></div><figcaption><b>Cut-the-curve</b>sortie et entrée à la même vitesse</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.tl{position:relative;display:flex;height:58px;border-radius:10px;overflow:hidden;margin:22px 0 34px;box-shadow:0 0 0 1px var(--line)}
+.tl div{display:grid;place-items:center;font-weight:600;font-size:15px;border-right:1px solid var(--line)}
+.tl .n{background:var(--navy);color:#fff}.tl .p{opacity:.55}.tl .w{background:#fff;color:var(--navy)}
+.mk{position:relative;height:0}.mk span{position:absolute;top:-30px;transform:translateX(-50%);font-size:13px;color:var(--red);font-weight:600;white-space:nowrap}
+.mk span::before{content:"";position:absolute;left:50%;top:-30px;width:2px;height:28px;background:var(--red)}
+.sc{width:100%;border-collapse:collapse;font-size:15px}.sc td,.sc th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.sc th{font-size:13px;color:var(--mute);font-weight:600}
+.sc td:first-child{font-weight:700;width:2.5em}.sc td:nth-child(2){white-space:nowrap;color:var(--mute)}
+</style>
+<section class="band alt" id="film"><div class="wrap">
+  <h2>Le film en 8 scènes, calé sur la musique</h2>
+  <p>Scènes 1 et 2 sur le son WeLovEya : sa montée sous le titre, son temps fort sur le premier artiste à 3,90 s, sa dernière frappe sur la coupe de la scène 3 à 14,24 s. Les scènes 3 à 8 passent sur le son tendance et se recaleront sur ses temps dès qu'il sera choisi : leurs durées sont provisoires.</p>
+  <div class="tl" id="tl" aria-label="Frise des 8 scènes sur 60,6 secondes"></div>
+  <div class="mk" id="mk"></div>
+  <div class="scroll"><table class="sc stack"><thead><tr><th>#</th><th>Temps</th><th>Voix off</th></tr></thead><tbody id="sc"></tbody></table></div>
+</div></section>
+
+<style>
+.vo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.vo ul{margin:0;padding-left:20px}.vo li{margin-bottom:8px}
+@media(max-width:700px){.vo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="son"><div class="wrap">
+  <h2>Le son : WeLovEya pour les artistes, un son tendance ensuite</h2>
+  <div class="vo">
+    <div><h3>La musique</h3><ul>
+      <li>Scènes 1 et 2 : le son du teaser WeLovEya, tel quel, sans boucle et sans le jingle TikTok de fin, 14,84 s.</li>
+      <li>Sa montée passe sous le titre, son temps fort tombe sur le premier artiste à 3,90 s, sa dernière frappe sur la scène 3 à 14,24 s.</li>
+      <li>Scènes 3 à 8 : un son tendance choisi par le client. Il démarre sur la coupe de la scène 3, et les coupes suivantes se calent sur ses temps.</li>
+      <li>Aucun bruitage : le bip se voit (onde cyan) et se dit, il ne s'entend pas.</li>
+      <li>Les deux musiques au même niveau, 18 à 20 dB sous la voix ; film fini à −14 LUFS.</li>
+    </ul></div>
+    <div><h3>La voix</h3><ul>
+      <li>ElevenLabs, accent français standard, chaleureuse et souriante, comme un ami qui recommande un bon plan.</li>
+      <li>Voix à écouter d'abord : Hugo – Punchy French Creator et Léo – Energetic &amp; Engaging (hommes), Sophie – Publicité et Réseaux sociaux et Agathe (femmes).</li>
+      <li>Réglages de départ : Stability 45 à 55 %, Similarity 75 %, Style 0 à 15 %, Speed 0,95 à 1.</li>
+      <li>Le numéro ne se dit pas : il s'affiche.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q div{background:var(--bg);border-radius:12px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.q p{margin:0;font-size:15px}.q .rec{margin-top:8px;color:var(--red);font-weight:500}
+.need{margin:22px 0 0;padding-left:20px}.need li{margin-bottom:6px}
+.foot{font-size:14px;color:var(--mute);margin-top:24px}.foot a{color:inherit}
+@media(max-width:700px){.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="valider"><div class="wrap">
+  <h2>À valider avant le storyboard</h2>
+  <p>Validez-vous cette bible ? Pour une remarque, donnez le nom de la partie. Rien n'est animé avant votre accord.</p>
+  <div class="q" id="q"></div>
+  <h3 style="margin-top:28px">Ce qu'il me faut pour le storyboard</h3>
+  <ul class="need">
+    <li>Le son tendance choisi par le client.</li>
+    <li>La photo HD du vrai bracelet WeLovEya 2026.</li>
+    <li>Les visuels officiels WeLovEya des 6 artistes : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.</li>
+    <li>Les logos GoBot et WeLovEya en haute définition (le logo GoBot de cette page est repris de la V13).</li>
+    <li>La confirmation du numéro 01 97 97 03 70, du mot à dire (« Mobile Money » ou « Moov Money ») et des zones de livraison.</li>
+  </ul>
+  <p class="foot">Brief complet pour le motion designer : <a href="https://claude.ai/artifact/SdydqTwxbkGTJkKKxJbcfM">Brief motion design — Vidéo GoBot × WeLovEya (V14)</a>.</p>
+</div></section>
+
+<script>
+{
+const S=[["Analyse","faite, dans le brief","done"],["Bible de style","à valider","cur"],["Storyboard","8 vraies images",""],["Musique et voix","son WeLovEya prêt, son tendance à recevoir",""],["Aperçu","scènes 1 à 3",""],["Film","8 scènes, environ 60 s",""],["Versions","60 s, 15 s, 6 s",""],["Livraison","fichiers finaux",""]];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="st ${s[2]}"><b>${i+1}. ${s[0]}</b><span>${s[1]}</span></div>`).join('');
+const C=[["#1B2A5C","Bleu nuit","fond principal",50],["#FFFFFF","Blanc","second fond, texte",42],["#D9363E","Rouge","un accent par écran",4],["#1B85C7","Bleu","usage rare",2],["#3FD0F0","Cyan","le bip seulement",2]];
+document.getElementById('prop').innerHTML=C.map(c=>`<div style="width:${c[3]}%;background:${c[0]}"></div>`).join('');
+document.getElementById('sw').innerHTML=C.map(c=>`<div><i style="background:${c[0]}"></i><b>${c[1]}</b><span>${c[0]} · ${c[2]}</span></div>`).join('');
+const F=[[0,3.90,"n","« WeLovEya revient, les 26 et 27 décembre. »"],[3.90,14.24,"w","« L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini. »"],[14.24,18.54,"n p","« Ton pass, tu le prends sur WhatsApp, avec GoBot. »"],[18.54,27.13,"w p","« Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »"],[27.13,35.73,"w p","« Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet. »"],[35.73,44.32,"n p","« Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket. »"],[44.32,50.77,"w p","« Standard, Premium ou VIP : à toi de choisir. »"],[50.77,60,"n p","« Commande. Reçois. Entre direct. Écris à GoBot sur WhatsApp. »"]];
+const T=60,fx=v=>v.toFixed(2).replace('.',',');
+document.getElementById('tl').innerHTML=F.map((f,i)=>`<div class="${f[2]}" style="width:${(f[1]-f[0])/T*100}%">${i+1}</div>`).join('');
+document.getElementById('mk').innerHTML=[[14.24,"son tendance"]].map(m=>`<span style="left:${m[0]/T*100}%">${m[1]} · ${fx(m[0])} s</span>`).join('');
+document.getElementById('sc').innerHTML=F.map((f,i)=>`<tr><td>${i+1}</td><td>${i<2?fx(f[0])+" – "+fx(f[1])+" s":i==2?"dès 14,24 s":"à recaler"}</td><td>${f[3]}</td></tr>`).join('');
+const Q=[["Les couleurs","Bleu nuit et blanc en fonds, le rouge pour un seul détail par écran.","Je recommande de garder le rouge rare : c'est lui qui guide l'œil."],["Les lettres","Poppins Bold et Medium, 7 mots au plus à l'écran.","Je recommande ces deux tailles seulement, pour un rendu net et corporate."],["Le mouvement","Trois mouvements et trois raccords, pas de whip ni de flou.","Je recommande le morph d'aplat pour passer du bleu nuit au blanc."],["La musique","Le son WeLovEya pour les artistes, puis un son tendance, sans bruitage.","Je recommande un son tendance entre 100 et 120 BPM, pour garder l'élan des artistes."],["La voix","Une voix ElevenLabs à choisir parmi deux essais.","Je recommande d'écouter une voix d'homme et une voix de femme, sur les scènes 1 et 5."],["La mascotte","Deux apparitions, scènes 5 et 8.","Je recommande une version qui tient le bracelet, si GoBot l'a."]];
+document.getElementById('q').innerHTML=Q.map(q=>`<div><h3>${q[0]}</h3><p>${q[1]}</p><p class="rec">${q[2]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

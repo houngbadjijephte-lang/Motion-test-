@@ -1,0 +1,20 @@
+{
+  "ouverture": {
+    "fichier": "assets/son/GoBot_WeLovEya_son_ouverture.wav",
+    "source": "son du teaser WeLovEya (TikTok, 18 s), tel quel, sans boucle, jingle TikTok de fin retiré",
+    "duree_s": 14.84,
+    "bpm": 116.0,
+    "temps_s": 0.51716,
+    "temps_fort_s": 3.897,
+    "formule": "t(k) = 3.897 + k * 0.51716 s, k compté depuis le temps fort",
+    "artistes_s": [3.897, 5.448, 7.0, 8.551, 10.103, 11.654],
+    "pas_fini_s": 13.206,
+    "derniere_frappe_s": 14.24,
+    "niveau": "-14 LUFS sur la partie pleine"
+  },
+  "son_tendance": {
+    "fichier": null,
+    "debut_s": 14.24,
+    "etat": "à recevoir du client ; scènes 3 à 8 à recaler sur sa grille, fin vers 60 s"
+  }
+}
