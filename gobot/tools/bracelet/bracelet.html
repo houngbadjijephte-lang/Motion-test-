@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>WeLovEya, les trois bracelets du film</title>
+<!-- The three bracelets of the film, in the style of the festival's bracelets (thick matte silicone, the WeLovEya
+     mark and « 2026 » printed on the front, small GoBot marks on the sides). Palette « original »: the festival's own
+     colours, public on the WeLovEya site (client's go-ahead, 15 Dec.); soleil and pop: colours made up earlier.
+     render.cjs renders them on a transparent ground.
+     URL: bracelet.html#palette=original&set=trois|standard|premium|vip&w=2400&h=1100 -->
+<style>
+  @font-face { font-family: Poppins; src: url("../../assets/fonts/Poppins-800-latin.woff2") format("woff2"); font-weight: 800; }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js",
+  "three/addons/": "../../node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const Q = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const SET = Q.set || "trois", W = +Q.w || 2400, H = +Q.h || 1100;
+// palettes: band colour, print colour, for Standard, Premium, VIP
+const PALETTES = {
+  original: { standard: ["#2F4236", "#ECEDE8"], premium: ["#272D45", "#ECEDE8"], vip: ["#CFC49C", "#3F4C3E"] },
+  soleil: { standard: ["#EE7A2F", "#FFFFFF"], premium: ["#7B45C4", "#FFFFFF"], vip: ["#151518", "#D9B45E"] },
+  pop: { standard: ["#F2B705", "#FFFFFF"], premium: ["#D93A8C", "#FFFFFF"], vip: ["#151518", "#C9CDD4"] },
+};
+const PAL = PALETTES[Q.palette || "original"];
+// a wide silicone band, in scene units: outer radius, wall thickness, width along the axis
+const RO = 1.0, T = 0.13, WB = 0.64, FACE = WB - T;
+
+async function load(src, tint) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  const c = document.createElement("canvas");
+  c.width = img.width; c.height = img.height;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0);
+  g.globalCompositeOperation = "source-in";
+  g.fillStyle = tint; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+// the outer face, front centred on u = 0: [GoBot] · [WeLovEya mark] [2026] · [GoBot], the back left plain
+async function faceTexture(band, ink) {
+  const cw = 4096, ch = Math.round(cw * FACE / (2 * Math.PI * RO));
+  const c = document.createElement("canvas");
+  c.width = cw; c.height = ch;
+  const g = c.getContext("2d");
+  g.fillStyle = band; g.fillRect(0, 0, cw, ch);
+  const mark = await load("../../assets/weloveya-marque.png", ink);
+  const gobot = await load("../../assets/logo-gobot.png", ink);
+  const mh = ch * 0.78, mw = mh * mark.width / mark.height;
+  // « 2026 » heavy and a little condensed, as on the festival's bands
+  g.font = `800 ${Math.round(ch * 0.66)}px Poppins`;
+  g.letterSpacing = `${Math.round(-ch * 0.02)}px`;
+  g.textBaseline = "middle"; g.fillStyle = ink;
+  const SQ = 0.9, yw = g.measureText("2026").width * SQ, gap = ch * 0.1;
+  const gh = ch * 0.2, gw = gh * gobot.width / gobot.height;
+  const total = mw + gap + yw;
+  const items = [];  // [x, draw]
+  let x = -total / 2;
+  items.push([x, (X) => g.drawImage(mark, X, (ch - mh) / 2, mw, mh)]);
+  x += mw + gap;
+  items.push([x, (X) => { g.save(); g.translate(X, 0); g.scale(SQ, 1); g.fillText("2026", 0, ch * 0.54); g.restore(); }]);
+  // the small partner marks on either side, as on a festival band
+  for (const s of [-1, 1]) {
+    const cx = s * (total / 2 + ch * 0.55 + gw / 2);
+    items.push([cx - gw / 2, (X) => g.drawImage(gobot, X, (ch - gh) / 2, gw, gh)]);
+    const dx = s * (total / 2 + ch * 0.25);
+    items.push([dx, (X) => { g.beginPath(); g.arc(X, ch / 2, ch * 0.035, 0, 2 * Math.PI); g.fill(); }]);
+  }
+  for (const [x0, draw] of items) for (const dx of [0, cw]) draw(x0 + dx);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+
+const silicone = (o) => new THREE.MeshPhysicalMaterial({ roughness: 0.62, sheen: 0.35, sheenRoughness: 0.6,
+  sheenColor: new THREE.Color("#ffffff"), clearcoat: 0.05, ...o });
+
+async function bracelet(pass) {
+  const [band, ink] = PAL[pass];
+  const g = new THREE.Group();
+  const col = new THREE.Color(band);
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(RO, RO, FACE, 256, 1, true), silicone({ map: await faceTexture(band, ink) })));
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(RO - T, RO - T, FACE, 256, 1, true), silicone({ color: col, side: THREE.BackSide })));
+  for (const y of [FACE / 2, -FACE / 2]) {
+    const e = new THREE.Mesh(new THREE.TorusGeometry(RO - T / 2, T / 2, 24, 256), silicone({ color: col }));
+    e.rotation.x = Math.PI / 2;
+    e.position.y = y;
+    g.add(e);
+  }
+  return g;
+}
+
+await document.fonts.load("800 80px Poppins");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.95;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+const key = new THREE.DirectionalLight("#ffffff", 1.5);
+key.position.set(-1.5, 6, 5);
+const rim = new THREE.DirectionalLight("#ffffff", 0.8);
+rim.position.set(2, 3, -5);
+scene.add(key, rim);
+
+const names = SET === "trois" ? ["standard", "premium", "vip"] : [SET];
+for (const [i, n] of names.entries()) {
+  const b = await bracelet(n);
+  const mid = names.length > 1 && i === 1;
+  b.rotation.set(0.46, mid ? 0 : (i === 0 ? 0.32 : -0.32), 0);
+  b.position.set((i - (names.length - 1) / 2) * 2.15, mid ? -0.08 : 0, mid ? 0.45 : 0);
+  b.scale.setScalar(mid ? 1.08 : 1);
+  scene.add(b);
+}
+const camera = new THREE.PerspectiveCamera(names.length > 1 ? 20 : 24, W / H, 0.1, 100);
+camera.position.set(0, 0.9, names.length > 1 ? 10.5 : 5.6);
+camera.lookAt(0, 0.0, 0);
+renderer.render(scene, camera);
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

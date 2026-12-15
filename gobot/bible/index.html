@@ -43,7 +43,7 @@ h3{font-size:17px;font-weight:600;margin:0 0 4px}p{margin:0 0 12px;max-width:68c
 .ok{width:11cqw;height:11cqw;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-top:2cqw;align-self:center}
 .ok svg{width:6cqw}
 .mas{position:absolute;bottom:22%;height:46%;right:12cqw}
-.ring{position:absolute;left:14cqw;top:47%;width:34cqw;height:15cqw;border:2.4cqw solid #fff;border-radius:50%;transform:rotate(-12deg)}
+.brs{position:absolute;left:9cqw;top:46%;width:42cqw;transform:rotate(-10deg)}
 .borne{position:absolute;left:56cqw;top:36%;width:20cqw;height:38%;border:.9cqw solid #fff;border-radius:5cqw}
 .wave{position:absolute;left:41cqw;top:43%;width:26cqw;height:26cqw;border:.9cqw solid var(--cyan);border-radius:50%}
 .num{position:absolute;left:0;right:0;top:31%;text-align:center;font-weight:700;font-size:9cqw;letter-spacing:.02em}
@@ -79,8 +79,8 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
     </div><figcaption>Scène 5 · l'avantage GoBot</figcaption></figure>
     <figure><div class="f n">
       <div class="t" style="top:16%;font-size:8.6cqw">Le jour J, tu&nbsp;bipes,</div>
-      <div class="borne"></div><div class="wave"></div><div class="ring"></div>
-    </div><figcaption>Scène 6 · le bip (bracelet : vraie photo à venir)</figcaption></figure>
+      <div class="borne"></div><div class="wave"></div><img class="brs" src="bracelet-standard.webp" alt="">
+    </div><figcaption>Scène 6 · le bip</figcaption></figure>
     <figure><div class="f n">
       <div class="t m" style="top:21%;font-size:5cqw">Écris à GoBot sur WhatsApp</div>
       <div class="num">01 97 97 03 70</div>
@@ -89,7 +89,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
     </div><figcaption>Scène 8 · l'écran final</figcaption></figure>
   </div>
   <div class="lis"><span>Le son WeLovEya des artistes, 14,8 s :</span><audio controls preload="none" src="son-ouverture.mp3"></audio></div>
-  <nav class="scroll"><a href="#etapes">Étapes</a><a href="#v13">V13</a><a href="#couleurs">Couleurs</a><a href="#lettres">Lettres</a><a href="#cadre">Cadre</a><a href="#mascotte">Mascotte</a><a href="#mouvement">Mouvement</a><a href="#film">Le film</a><a href="#son">Son et voix</a><a href="#valider">À valider</a></nav>
+  <nav class="scroll"><a href="#etapes">Étapes</a><a href="#v13">V13</a><a href="#couleurs">Couleurs</a><a href="#lettres">Lettres</a><a href="#cadre">Cadre</a><a href="#mascotte">Mascotte</a><a href="#bracelet">Bracelets</a><a href="#mouvement">Mouvement</a><a href="#film">Le film</a><a href="#son">Son et voix</a><a href="#valider">À valider</a></nav>
 </div></header>
 
 <style>
@@ -124,7 +124,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
     <div><div class="k r">Je fais mieux</div><ul>
       <li>Les couleurs de GoBot à la place du vert WeLovEya.</li>
       <li>8 scènes au lieu d'environ 25 écrans : plus de carte, de chrono, de textes barrés ni de QR code.</li>
-      <li>Un seul bracelet, le vrai, au lieu de trois rendus différents.</li>
+      <li>Les trois bracelets sur un même modèle 3D, aux couleurs d'origine, au lieu de rendus qui changent d'un écran à l'autre.</li>
       <li>Un ton chaleureux mais corporate, et une voix ElevenLabs plus naturelle.</li>
       <li>Pas de bruitage, un son à −14 LUFS au lieu de −11.</li>
       <li>Le numéro au format à 10 chiffres, en vigueur au Bénin depuis novembre 2024.</li>
@@ -199,13 +199,40 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
     <div>
       <p>Le robot GoBot garde l'image du bot, comme le client l'a demandé, sans envahir le film.</p>
       <ul>
-        <li><b>Scène 5 :</b> il entre par la droite et tend le vrai bracelet, sur « Ton bracelet, livré. ».</li>
+        <li><b>Scène 5 :</b> il entre par la droite et tend le bracelet, sur « Ton bracelet, livré. ».</li>
         <li><b>Scène 8 :</b> pouce levé, sous le numéro WhatsApp.</li>
         <li>Toujours le rendu officiel, jamais déformé, recoloré ni redessiné.</li>
         <li>Pour le geste de la scène 5, il faut une version de la mascotte qui tient le bracelet. Si GoBot ne l'a pas, je la propose en options dans le storyboard.</li>
       </ul>
     </div>
   </div>
+</div></section>
+
+<style>
+.brc{background:#fff;border-radius:16px;padding:18px 18px 8px;box-shadow:0 0 0 1px var(--line);margin:18px 0 20px}
+.brc img{display:block;width:100%}
+.bpal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bpal i{display:grid;place-items:center;height:72px;border-radius:10px;font-weight:700;font-size:24px;font-style:normal;box-shadow:0 0 0 1px var(--line)}
+.bpal b{display:block;font-size:15px;margin-top:8px}.bpal span{font-size:14px;color:var(--mute)}
+.bul{margin:22px 0 0;padding-left:20px}.bul li{margin-bottom:8px}
+@media(max-width:700px){.bpal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bracelet"><div class="wrap">
+  <h2>Les trois bracelets, aux couleurs du festival</h2>
+  <p>Un seul modèle 3D pour les trois pass, aux couleurs d'origine des bracelets WeLovEya 2026 : silicone large et mat, la marque WeLovEya et « 2026 » au centre, le logo GoBot sur les côtés. Il reste net à toutes les tailles et peut tourner dans le film.</p>
+  <div class="brc"><img src="bracelets.webp" alt="Les trois bracelets WeLovEya 2026 : Standard vert jungle, Premium bleu nuit, VIP crème amazone"></div>
+  <div class="bpal">
+    <div><i style="background:#2F4236;color:#ECEDE8">2026</i><b>Standard · Vert jungle</b><span>#2F4236 · marquage #ECEDE8</span></div>
+    <div><i style="background:#272D45;color:#ECEDE8">2026</i><b>Premium · Bleu nuit</b><span>#272D45 · marquage #ECEDE8</span></div>
+    <div><i style="background:#CFC49C;color:#3F4C3E">2026</i><b>VIP · Crème amazone</b><span>#CFC49C · marquage #3F4C3E</span></div>
+  </div>
+  <ul class="bul">
+    <li><b>Scène 5 :</b> la mascotte tend le bracelet, sur fond blanc.</li>
+    <li><b>Scène 6 :</b> le bip, avec le Standard vert, qui reste lisible sur le bleu nuit.</li>
+    <li><b>Scène 7 :</b> les trois côte à côte sur fond blanc, sur « Standard, Premium ou VIP ».</li>
+    <li>Le Premium ne va jamais sur le fond bleu nuit : il s'y perd.</li>
+    <li>Les logos des partenaires du festival, présents sur les vrais bracelets, sont remplacés par le logo GoBot. S'ils doivent y être, il me faut leurs fichiers.</li>
+  </ul>
 </div></section>
 
 <style>
@@ -230,7 +257,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 @keyframes in{0%,45%{transform:translateX(140cqw);animation-timing-function:cubic-bezier(0,0,.4,1)}70%,100%{transform:none}}
 @media(max-width:900px){.mv{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<section class="band" id="mouvement"><div class="wrap">
+<section class="band alt" id="mouvement"><div class="wrap">
   <h2>Trois mouvements, trois raccords, rien d'autre</h2>
   <p>Chaque entrée dure 0,3 à 0,4 s, avec une courbe douce. Chaque raccord tombe sur un temps de la musique ; il est noté dans <code>ledger.json</code> et vérifié par le seam gate, comme pour Zeroh. Pas de whip, pas de flou, pas d'effet 3D.</p>
   <div class="mv">
@@ -252,7 +279,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 .sc{width:100%;border-collapse:collapse;font-size:15px}.sc td,.sc th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.sc th{font-size:13px;color:var(--mute);font-weight:600}
 .sc td:first-child{font-weight:700;width:2.5em}.sc td:nth-child(2){white-space:nowrap;color:var(--mute)}
 </style>
-<section class="band alt" id="film"><div class="wrap">
+<section class="band" id="film"><div class="wrap">
   <h2>Le film en 8 scènes, calé sur la musique</h2>
   <p>Scènes 1 et 2 sur le son WeLovEya : sa montée sous le titre, son temps fort sur le premier artiste à 3,90 s, sa dernière frappe sur la coupe de la scène 3 à 14,24 s. Les scènes 3 à 8 passent sur le son tendance et se recaleront sur ses temps dès qu'il sera choisi : leurs durées sont provisoires.</p>
   <div class="tl" id="tl" aria-label="Frise des 8 scènes sur 60,6 secondes"></div>
@@ -265,7 +292,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 .vo ul{margin:0;padding-left:20px}.vo li{margin-bottom:8px}
 @media(max-width:700px){.vo{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="son"><div class="wrap">
+<section class="band alt" id="son"><div class="wrap">
   <h2>Le son : WeLovEya pour les artistes, un son tendance ensuite</h2>
   <div class="vo">
     <div><h3>La musique</h3><ul>
@@ -292,15 +319,14 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 .foot{font-size:14px;color:var(--mute);margin-top:24px}.foot a{color:inherit}
 @media(max-width:700px){.q{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band alt" id="valider"><div class="wrap">
+<section class="band" id="valider"><div class="wrap">
   <h2>À valider avant le storyboard</h2>
   <p>Validez-vous cette bible ? Pour une remarque, donnez le nom de la partie. Rien n'est animé avant votre accord.</p>
   <div class="q" id="q"></div>
   <h3 style="margin-top:28px">Ce qu'il me faut pour le storyboard</h3>
   <ul class="need">
     <li>Le son tendance choisi par le client.</li>
-    <li>La photo HD du vrai bracelet WeLovEya 2026.</li>
-    <li>Les visuels officiels WeLovEya des 6 artistes : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.</li>
+    <li>Des visuels plus nets pour Offset et Rick Ross (les 6 visuels des artistes sont reçus, ces deux-là sont un peu flous).</li>
     <li>Les logos GoBot et WeLovEya en haute définition (le logo GoBot de cette page est repris de la V13).</li>
     <li>La confirmation du numéro 01 97 97 03 70, du mot à dire (« Mobile Money » ou « Moov Money ») et des zones de livraison.</li>
   </ul>
@@ -319,7 +345,7 @@ const T=60,fx=v=>v.toFixed(2).replace('.',',');
 document.getElementById('tl').innerHTML=F.map((f,i)=>`<div class="${f[2]}" style="width:${(f[1]-f[0])/T*100}%">${i+1}</div>`).join('');
 document.getElementById('mk').innerHTML=[[14.24,"son tendance"]].map(m=>`<span style="left:${m[0]/T*100}%">${m[1]} · ${fx(m[0])} s</span>`).join('');
 document.getElementById('sc').innerHTML=F.map((f,i)=>`<tr><td>${i+1}</td><td>${i<2?fx(f[0])+" – "+fx(f[1])+" s":i==2?"dès 14,24 s":"à recaler"}</td><td>${f[3]}</td></tr>`).join('');
-const Q=[["Les couleurs","Bleu nuit et blanc en fonds, le rouge pour un seul détail par écran.","Je recommande de garder le rouge rare : c'est lui qui guide l'œil."],["Les lettres","Poppins Bold et Medium, 7 mots au plus à l'écran.","Je recommande ces deux tailles seulement, pour un rendu net et corporate."],["Le mouvement","Trois mouvements et trois raccords, pas de whip ni de flou.","Je recommande le morph d'aplat pour passer du bleu nuit au blanc."],["La musique","Le son WeLovEya pour les artistes, puis un son tendance, sans bruitage.","Je recommande un son tendance entre 100 et 120 BPM, pour garder l'élan des artistes."],["La voix","Une voix ElevenLabs à choisir parmi deux essais.","Je recommande d'écouter une voix d'homme et une voix de femme, sur les scènes 1 et 5."],["La mascotte","Deux apparitions, scènes 5 et 8.","Je recommande une version qui tient le bracelet, si GoBot l'a."]];
+const Q=[["Les couleurs","Bleu nuit et blanc en fonds, le rouge pour un seul détail par écran.","Je recommande de garder le rouge rare : c'est lui qui guide l'œil."],["Les lettres","Poppins Bold et Medium, 7 mots au plus à l'écran.","Je recommande ces deux tailles seulement, pour un rendu net et corporate."],["Le mouvement","Trois mouvements et trois raccords, pas de whip ni de flou.","Je recommande le morph d'aplat pour passer du bleu nuit au blanc."],["La musique","Le son WeLovEya pour les artistes, puis un son tendance, sans bruitage.","Je recommande un son tendance entre 100 et 120 BPM, pour garder l'élan des artistes."],["La voix","Une voix ElevenLabs à choisir parmi deux essais.","Je recommande d'écouter une voix d'homme et une voix de femme, sur les scènes 1 et 5."],["La mascotte","Deux apparitions, scènes 5 et 8.","Je recommande une version qui tient le bracelet, si GoBot l'a."],["Les bracelets","Un modèle 3D aux couleurs d'origine des trois pass, avec le logo GoBot.","Je recommande de les montrer sur fond blanc : le Premium se perd sur le bleu nuit."]];
 document.getElementById('q').innerHTML=Q.map(q=>`<div><h3>${q[0]}</h3><p>${q[1]}</p><p class="rec">${q[2]}</p></div>`).join('');
 }
 </script>

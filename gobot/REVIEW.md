@@ -28,6 +28,8 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 - `python3 music/grille.py son.wav` : tempo, temps (frappes et kick), mesures, relances et pauses d'un son.
   Vérifié sur le son WeLovEya (116,02 BPM, temps sur 3,895 et 14,238 s, pause sur 13,204 s) et sur une piste de
   clics (kick retrouvé sur 1,000 s).
+- `npm install` puis `node tools/bracelet/render.cjs [palette…]` : les bracelets en 3D (`tools/bracelet/bracelet.html`,
+  three.js dans Chromium) vers `assets/bracelet/<palette>-<trois|standard|premium|vip>.png`, fond transparent.
 
 ## Raccords
 
@@ -44,3 +46,7 @@ cut-the-curve), contrôlé par le seam gate.
 - Poppins Medium et Bold (licence OFL), jeu latin, dans `assets/fonts/`.
 - Visuels officiels des 6 artistes dans `assets/artistes/`, numérotés dans l'ordre du film (captures Instagram
   reçues le 15 déc.).
+- Poppins ExtraBold (800) pour le « 2026 » des bracelets seulement.
+- Bracelets : un seul modèle 3D, palette `original` (couleurs d'origine, validées le 15 déc.). Marque WeLovEya
+  détourée de l'affiche du festival dans `assets/weloveya-marque.png`. Les palettes `soleil` et `pop` restent dans
+  le code, sans rendus versionnés.

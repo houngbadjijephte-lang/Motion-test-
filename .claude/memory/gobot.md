@@ -10,7 +10,8 @@
 ## État · 15 déc. 2026
 
 - Fait : analyse (dans le brief), bible de style publiée, dossier `gobot/` préparé comme `zeroh/` (rien d'animé,
-  voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film).
+  voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
+  les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »).
 - En attente : validation de la bible par le client ; son tendance des scènes 3 à 8 (envoyé par l'utilisateur).
 - Ensuite : à réception du son, recaler les scènes 3 à 8 sur sa grille (« Ton bracelet, livré. » et le bip sur
   ses relances, fin vers 60 s), puis storyboard, une vraie image par scène (8 images).
@@ -27,15 +28,19 @@
 - On utilise le son du teaser, jamais ses images (annonce d'un autre partenaire, filigrane TikTok).
 - Le son WeLovEya est versionné dans git : l'utilisateur l'a décidé (GoBot est partenaire officiel).
 - Numéro WhatsApp au format 10 chiffres (Bénin, depuis nov. 2024), à confirmer.
-- Bracelet (15 déc., demande du client) : jamais les vrais bracelets, ni photo ni couleurs (risque de contrefaçon).
-  Le film montre un bracelet dessiné, marqué WeLovEya, aux couleurs du film. Pistes montrées : A trait (recommandée),
-  B aplat, C colis ; choix en attente. Les modèles 3D aux couleurs GoBot ont été refusés (jugés laids).
+- Bracelets (15 déc., validé) : 3 bracelets, un modèle 3D aux couleurs d'origine (le client les autorise : elles
+  sont publiques sur le site WeLovEya). Standard vert jungle #2F4236, Premium bleu nuit #272D45 (marquage #ECEDE8),
+  VIP crème amazone #CFC49C (marquage #3F4C3E). Marque WeLovEya et « 2026 » au centre, logo GoBot sur les côtés à
+  la place des logos partenaires. Rendus : `gobot/assets/bracelet/original-*.png`.
+  Le Premium jamais sur fond bleu nuit (il s'y perd) : scènes 5 et 7 sur blanc, scène 6 avec le Standard.
+  Refusés avant : couleurs GoBot (laides), pictogrammes dessinés, palettes inventées Soleil et Pop
+  (gardées dans `tools/bracelet/bracelet.html`).
 
 ## À recevoir du client
 
 - Son tendance, logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
-  tenant un bracelet si elle existe (le bracelet du film reste dessiné). Visuels d'Offset et Rick Ross plus nets
-  (captures deux fois moins détaillées).
+  tenant un bracelet si elle existe. Visuels d'Offset et Rick Ross plus nets (captures deux fois moins détaillées).
+  Les logos partenaires des bracelets, seulement si le client veut les y voir.
 - Confirmations : numéro, « Mobile Money » ou « Moov Money », zones et date limite de livraison.
 
 ## Construire
@@ -45,10 +50,11 @@
 - Grille d'un son : `python3 music/grille.py son.wav` (tempo lu en mesure, délai d'analyse corrigé). Le son tendance
   va dans `gobot/assets/song/`, ignoré par git.
 - Storyboard : `python3 storyboard/build.py`, images prises dans les compositions, vers `bible/sb/`.
+- Bracelets : `npm install` puis `node tools/bracelet/render.cjs [palette…]` (three.js dans Chromium, PNG transparents).
 
 ## Pièges
 
 - Le dépôt est public : le PDF de stratégie du client (confidentiel), la V13 et le teaser source restent hors de git.
 - Les visuels artistes sont des captures Instagram : icônes de l'interface en bas, sur la bande des sponsors.
   Recadrer au-dessus. Celui de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : tel quel.
-- Ne jamais écrire ni montrer les couleurs des vrais bracelets : ni dans le dépôt (public), ni dans la bible.
+- L'affiche GoBot des bracelets (photo reçue le 15 déc.) reste hors de git : elle porte le numéro WhatsApp.
