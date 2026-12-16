@@ -53,7 +53,7 @@
   },
   "voix": {
     "fichier": "assets/voix/GoBot_voix.wav",
-    "prise": "ElevenLabs, voix « Hugo – Punchy French Creator », modèle Flash v2.5, une seule prise (16 déc.) ; coupée réplique par réplique avec les temps des mots, chaque réplique posée sur son temps ; la première commence à 0,3 s pour finir avant le premier nom ; −14,5 LUFS, crête −2 dBFS",
+    "prise": "ElevenLabs, voix « Kev – Young, Dynamic and Bright », modèle v4, 2e prise (16 déc.) ; la voix Hugo (Flash v2.5) a été refusée : « fait trop IA ». Coupée réplique par réplique dans les vrais silences (music/voix-temps.py), chaque réplique posée sur son temps ; la première commence à 0,64 s et finit avant L2B (4,19 s) ; « L2B » est écrit tel quel dans le texte, piste à -14,5 LUFS",
     "niveau": "-14 LUFS",
     "note": "la voix off de la pub, faite avec ElevenLabs (accent français standard) : elle passe devant, la musique reste en fond",
     "repliques_note": "chaque réplique commence sur son temps (secondes du film) ; les 6 artistes se disent, un nom par affiche, sur le temps où l'affiche arrive (16 déc., l'utilisateur)",

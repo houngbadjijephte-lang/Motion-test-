@@ -6,7 +6,8 @@ iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEy
 studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Scène 5 : option a
 (la mascotte tient le bracelet), choisie le 16 déc. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
 retirée, 60 s pile. Aperçu des 60 s validé le 16 déc. Film final rendu le 16 déc. avec la voix off ElevenLabs
-(`renders/film-master.mp4`, hors de git), publié dans la bible : à écouter par l'utilisateur. La voix dit le nom de
+(`renders/film-master.mp4`, hors de git) : la voix Hugo a été refusée (« fait trop IA »), le film est refait avec Kev
+(« voix 2 » des essais), publié dans la bible : à écouter par l'utilisateur. La voix dit le nom de
 chaque artiste sur son affiche. Licence : prise faite sur l'offre gratuite d'ElevenLabs, sans usage commercial ;
 à refaire sur un abonnement payant avant diffusion.
 
@@ -94,9 +95,11 @@ le monte à -14,1 LUFS, crête -1,4 dBTP, sans toucher l'image.
 - `python3 music/montage.py assets/song/moyo-piano-beat.wav` : la bande son selon le bloc `bande_son` de
   `music/score.json` : le beat tel quel de 0 à `fin_s`, mis à -14 LUFS (limiteur suréchantillonné, crête sous
   -1 dBTP, sans décalage) vers `assets/song/GoBot_bande_son.wav`. Ces fichiers restent hors de git.
-- `python3 music/voix.py prise.mp3` : la voix off depuis une prise ElevenLabs, coupée selon `music/voix-prise.json`
-  (début et fin de chaque réplique, pris dans les temps des mots qu'ElevenLabs rend), posée sur les temps du film,
-  à -14,5 LUFS, vers `assets/voix/GoBot_voix.wav` (hors de git). Une nouvelle prise demande un nouveau tableau.
+- `python3 music/voix-temps.py prise.mp3` : début et fin réels de chaque réplique, pris dans les vrais silences de la
+  prise, juste avant le premier mot de chaque ligne selon ElevenLabs (`debuts_mots` de `music/voix-prise.json`). Les
+  temps des mots du modèle v4 ont jusqu'à 0,4 s d'écart avec le son : ne pas couper sur eux seuls.
+- `python3 music/voix.py prise.mp3` : la voix off coupée selon `music/voix-prise.json`, posée sur les temps du film,
+  à -14,5 LUFS, vers `assets/voix/GoBot_voix.wav` (hors de git).
 - Film : `python3 tools/gen/film.py`, `render . -o renders/film.mp4`, puis
   `music/master.sh renders/film.mp4 renders/film-master.mp4`, copié dans `bible/film.mp4` (ignoré par git).
 - `python3 music/grille.py son.wav` : tempo, temps (frappes et kick), mesures, relances et pauses d'un son.
@@ -133,13 +136,14 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
 
 ## Film (16 déc.)
 
-- Voix : ElevenLabs, « Hugo – Punchy French Creator », Flash v2.5, une seule prise de 36 s (crédits de l'offre
-  gratuite : il en restait 371, la prise en a pris 263). « L2B » écrit « Elle deux Bé », « WeLovEya » « We Love Eya ».
-  24 répliques, toutes sur leur temps ; la première part à 0,30 s pour finir à 4,05 s, avant « L2B ».
-- Rendu puis master : 60,000 s, 1 800 images, AAC 192 kb/s, -14,1 LUFS, crête -1,4 dBTP. Image identique au film
+- Voix : ElevenLabs, « Kev – Young, Dynamic and Bright », modèle v4, 2e de deux prises (33,6 s, la moins pressée),
+  balises [warmly] et [excited]. « L2B » écrit tel quel (l'utilisateur), « WeLovEya » « We Love Eya ». La 1re voix,
+  Hugo (Flash v2.5), a été refusée : « fait trop IA ». 24 répliques, toutes sur leur temps, chacune commence net
+  (silence avant le temps, voix juste après) ; la première part à 0,64 s pour finir à 4,00 s, avant « L2B ».
+- Rendu -16,3 LUFS, puis master (+3,6 dB, limiteur) : 60,000 s, 1 800 images, AAC 192 kb/s, -14,3 LUFS, crête -1,4 dBTP. Image identique au film
   sans voix (fond continu). Images vérifiées sur les noms, le bip, les pass et la fin. Son mesuré, pas écouté.
 - `verif.sh` : ok=true, les mêmes 46 avertissements qu'avant (écran du téléphone, widgets de la scène 1).
-- À écouter : la prononciation de « Elle deux Bé » et « We Love Eya » ; le silence de 2,9 s entre « tu bipes, » et
+- À écouter : la prononciation de « L2B » et « We Love Eya » ; le silence de 3,2 s entre « tu bipes, » et
   « et tu entres. » (le bip se voit pendant ce temps).
 
 ## Choix

@@ -12,8 +12,8 @@
 - Fait : analyse, bible, bracelets 3D (15 déc.), son (16 déc.). Direction (16 déc.) : 3 vidéos de référence (UI produit,
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
-- Film rendu le 16 déc. avec la voix ElevenLabs : refusée le jour même (« fait trop IA »). Voulu : voix naturelle, HeyGen,
-  « L2B » s'écrit tel quel, jamais « Elle deux Bé » (l'utilisateur). Connexion HeyGen par code faite (offre Free) ; la clé API HeyGen des Network secrets (portefeuille vide, 402) la masque : à retirer.
+- Voix off (16 déc.) : Hugo refusée (« fait trop IA ») ; HeyGen sans crédits API ; refaite sur ElevenLabs avec Kev (« voix 2 »
+  des essais, choisie par l'utilisateur). « L2B » s'écrit tel quel, jamais « Elle deux Bé ». Film rendu : à écouter.
 
 ## Décisions
 
@@ -23,7 +23,7 @@
 - Bande son (16 déc., l'utilisateur) : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée à tout prix
   (Demucs), tel quel de 0 s, coupé à 60 s pile sans bruit à la fin. Coupes franches sur le beat ; aucun bruitage.
 - Mélange (16 déc., l'utilisateur) : musique en fond à -12 dB (`volume_film` 0,25) sous la voix off. Voix (16 déc.,
-  « utilise une voix off dans Eleven Labs ») : Hugo – Punchy French Creator, Flash v2.5 ; master à -14 LUFS.
+  « Utilise la voix 2 ») : Kev – Young, Dynamic and Bright, ElevenLabs v4, 2e prise ; master à -14 LUFS.
 - Temps (113 BPM, mesure 2,124 s, mesure 0 sur 2,067) : coupes 4,191 · 14,81 · 19,057 · 27,552 · 33,923 · 42,418 ·
   48,79 ; « Ton bracelet, livré. » sur 31,803, le bip sur 36,047, le numéro sur 53,037 ; dernière frappe 59,409.
 - Artistes, un tous les 3 temps : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska (2 temps, pour tenir
@@ -44,14 +44,14 @@
 - `python3 tools/gen/film.py` réécrit `index.html` et les 8 scènes depuis `music/score.json` ; un générateur par
   scène dans `tools/gen/`, jamais `compositions/*.html` à la main. Mise en page dans la zone sûre : voir `REVIEW.md`.
 - Storyboard : `storyboard/build.py` ; direction : `storyboard/direction.py` ; démo : `tools/whatsapp.py`. Bande son :
-  `music/montage.py` (hors git) ; voix : `music/voix.py` ; master : `music/master.sh` ; bracelets :
+  `music/montage.py` (hors git) ; voix : `music/voix-temps.py` puis `music/voix.py` ; master : `music/master.sh` ; bracelets :
   `tools/bracelet/render.cjs` ; détails dans `REVIEW.md`.
 
 ## Pièges
 
 - Droits de « Moyo Piano » pour une pub : à vérifier par l'utilisateur. ElevenLabs en offre gratuite : pas d'usage
-  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~108 crédits jusqu'au 31 déc. (jamais
-  relancer une génération pour réessayer). Plus de Magnific ; Higgsfield presque vide (Seedream 5.5 accepté).
+  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~8 000 crédits jusqu'au 15 janv. (jamais
+  relancer une génération pour réessayer). HeyGen : la clé API des Network secrets (vide) masque la connexion par code. Plus de Magnific ; Higgsfield presque vide (Seedream 5.5 accepté).
 - Le dépôt est public : le PDF de stratégie du client, la V13, le teaser source, l'affiche GoBot des bracelets (elle
   porte le numéro), la capture WhatsApp d'origine (prix d'un autre événement : `gobot/sources/`) et toute musique
   restent hors de git.
