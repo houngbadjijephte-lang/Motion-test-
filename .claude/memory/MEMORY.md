@@ -26,4 +26,6 @@ Mise à jour : 16 décembre 2026. Une fiche par projet dans `.claude/memory/` : 
 
 - Rendus : `<projet>/renders/`, ignorés par git. Les vidéos avec une musique sous label ne vont jamais dans git,
   même copiées dans `<projet>/bible/`.
+- CLI HyperFrames et HeyGen derrière le proxy : `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`,
+  sinon « could not reach the authorization server ». Connexion HeyGen : `auth login --device`.
 - Doctrine du mouvement et seam gate : `.claude/skills/motion-doctrine/`. CLI HyperFrames : `npx --yes hyperframes@0.10.15`.
