@@ -3,7 +3,7 @@ carousel in the studio, the current one large and sharp, its neighbours smaller 
 every 3 beats, an iOS page control under it. Then the six cards fly into a grid of six tiles under « Et ce n'est pas
 fini. » (brief, scene 2). Each visual is cropped above its sponsor band (and the TikTok watermark in it)."""
 from kit import CX, NUIT, ROUGE
-from look import CARD_SHADOW, accent, ground_css, tiles, title, title_css
+from look import CARD_SHADOW, accent, ground_css, title, title_css
 
 ARTISTES = [("1-l2b", "L2B"), ("2-triangle-des-bermudes", "Triangle des Bermudes"), ("3-offset", "Offset"),
             ("4-rick-ross", "Rick Ross"), ("5-tiakola", "Tiakola"), ("6-niska", "Niska")]
@@ -20,13 +20,7 @@ def build(s):
     sid = s["id"]
     n = len(ARTISTES)
     pill_w = n * DOT + (n - 1) * GAP + 44
-    tcss, tbody = tiles(sid, [
-        ("k1", -170, 300, 250, False, 7, ""),
-        ("k2", 930, 250, 220, True, 6, ""),
-        ("k3", -120, 1320, 280, True, 9, ""),
-        ("k4", 880, 1300, 300, False, 9, ""),
-    ])
-    css = ground_css(sid) + tcss + title_css(sid) + f"""    .{sid}-card {{ position: absolute; left: {CARD_L}px; top: {CARD_T}px; width: {CARD_W}px; height: {CARD_H}px;
+    css = ground_css(sid) + title_css(sid) + f"""    .{sid}-card {{ position: absolute; left: {CARD_L}px; top: {CARD_T}px; width: {CARD_W}px; height: {CARD_H}px;
       overflow: hidden; border-radius: 54px; transform-origin: 0 0; box-shadow: {CARD_SHADOW}; background: #fff; }}
     .{sid}-card img {{ position: absolute; left: 0; top: 0; width: {CARD_W}px; display: block; }}
     #{sid}-pill {{ position: absolute; left: {CX - pill_w // 2}px; top: {CARD_T + CARD_H + 44}px; width: {pill_w}px; height: 44px;
@@ -34,7 +28,7 @@ def build(s):
     #{sid}-fini {{ z-index: 30; }}
     .{sid}-dot {{ position: absolute; top: 15px; width: {DOT}px; height: {DOT}px; border-radius: 50%; background: {NUIT}; }}
 """
-    body = [tbody]
+    body = []
     body += [f'    <div class="{sid}-card" id="{sid}-a{i}"><img src="assets/artistes/{f}.jpg" alt="{name}" /></div>'
              for i, (f, name) in enumerate(ARTISTES)]
     dots = "".join(f'<div class="{sid}-dot" id="{sid}-d{i}" style="left: {22 + i * (DOT + GAP)}px"></div>' for i in range(n))
@@ -69,10 +63,5 @@ def build(s):
         }}
         $("pill").style.opacity = t < END ? enter : 1 - EZ.o3(seg(t, END, END + 0.25));
         show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. »
-        const push = EZ.io2(seg(t, 0, D));               // the tiles drift slowly: depth
-        $("k1").style.transform = `translateY(${{-30 * push}}px)`;
-        $("k2").style.transform = `translateY(${{-20 * push}}px)`;
-        $("k3").style.transform = `translateY(${{-40 * push}}px)`;
-        $("k4").style.transform = `translateY(${{-26 * push}}px)`;
       }}"""
     return css, "\n".join(body), js

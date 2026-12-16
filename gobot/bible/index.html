@@ -439,7 +439,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 </style>
 <section class="band" id="apercu"><div class="wrap">
   <h2>L'aperçu : les 60 secondes animées</h2>
-  <p>Le film entier, animé pour de vrai dans le studio clair et calé sur le beat de « Moyo Piano ». Rendu le 16 décembre, à valider avant le film final.</p>
+  <p>Le film entier, animé pour de vrai dans le studio clair et calé sur le beat de « Moyo Piano ». Validé le 16 décembre. Depuis, le fond du studio est continu : ses tuiles montent doucement pendant tout le film et ne sautent plus aux coupes.</p>
   <div class="apv">
    <div>
     <video src="apercu.mp4" poster="apercu-poster.webp" controls playsinline preload="metadata" width="1080" height="1920"></video>
@@ -490,7 +490,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 
 <script>
 {
-const S=[["Analyse","faite, dans le brief","done"],["Bible de style","à valider","cur"],["Storyboard","fait en studio clair, scène 5 : a","done"],["Musique et voix","son validé (« Moyo Piano »), voix off à recevoir",""],["Aperçu","les 60 s animées, à valider","cur"],["Film","8 scènes, 60 s",""],["Versions","60 s, 15 s, 6 s",""],["Livraison","fichiers finaux",""]];
+const S=[["Analyse","faite, dans le brief","done"],["Bible de style","à valider","cur"],["Storyboard","fait en studio clair, scène 5 : a","done"],["Musique et voix","son validé (« Moyo Piano »), voix off à recevoir",""],["Aperçu","les 60 s animées, validé","done"],["Film","fond continu fait ; attend la voix off","cur"],["Versions","60 s, 15 s, 6 s",""],["Livraison","fichiers finaux",""]];
 document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="st ${s[2]}"><b>${i+1}. ${s[0]}</b><span>${s[1]}</span></div>`).join('');
 const C=[["#1B2A5C","Bleu nuit","fond principal",50],["#FFFFFF","Blanc","second fond, texte",42],["#D9363E","Rouge","un accent par écran",4],["#1B85C7","Bleu","usage rare",2],["#3FD0F0","Cyan","le bip seulement",2]];
 document.getElementById('prop').innerHTML=C.map(c=>`<div style="width:${c[3]}%;background:${c[0]}"></div>`).join('');

@@ -7,7 +7,7 @@ Mobile Money. C'est fait. » Look: tools/gen/look.py. Prices stay out of the car
 The screen is built at the screenshot's own scale (1320 px wide, 3x of a 440 pt iPhone) and scaled down at once into the
 phone's 393 pt page. The keyboard stays open, so the newest message always sits above 1248 px, TikTok's safe zone."""
 from kit import CX
-from look import PT_W, accent, ground_css, iphone, iphone_css, tiles, title_css
+from look import PT_W, accent, ground_css, iphone, iphone_css, title_css
 
 PHONE_W, PHONE_TOP = 740, 425
 SW, SH = 1320, 2868          # the screenshot, in its pixels
@@ -88,18 +88,8 @@ def page(sid):
 def build(s):
     sid = s["id"]
     k, ph, phone_css = iphone_css(sid, PHONE_W)
-    tcss, tbody = tiles(sid, [
-        ("k1", -150, 560, 260, False, 6, ""),
-        ("k2", -110, 860, 230, True, 5, '<img src="assets/weloveya-marque.png" alt="" style="position:absolute;left:45px;top:40px;width:140px" />'),
-        ("k3", -170, 1150, 290, False, 9, ""),
-        ("k4", 905, 500, 250, True, 6, ""),
-        ("k5", 915, 800, 240, False, 5, '<img src="assets/bracelet/original-premium.png" alt="" style="position:absolute;left:-40px;top:20px;width:320px" />'),
-        ("k6", 890, 1130, 290, False, 9, ""),
-        ("k7", 30, 30, (300, 190), False, 10, ""),
-        ("k8", 740, 10, (330, 210), True, 10, ""),
-    ])
     p = f"#{sid}-page"
-    css = ground_css(sid) + tcss + title_css(sid) + phone_css + f"""    #{sid}-phone {{ left: {CX - PHONE_W // 2}px; top: {PHONE_TOP}px; }}
+    css = ground_css(sid) + title_css(sid) + phone_css + f"""    #{sid}-phone {{ left: {CX - PHONE_W // 2}px; top: {PHONE_TOP}px; }}
     {p} .wa {{ position: absolute; left: 0; top: 0; width: {SW}px; height: {SH}px; transform: scale({S:.6f}); transform-origin: 0 0;
       background: #0A0A0A; font-size: 50px; line-height: 70px; color: #FAFAFA; }}
     {p} .fond {{ position: absolute; left: 0; top: {VP_TOP}px; width: {SW}px; height: {2619 - VP_TOP}px; }}
@@ -149,7 +139,7 @@ def build(s):
     {p} .kr b.spc {{ flex: 1; font-size: 16px; }}
     {p} .hm {{ position: absolute; left: 130px; top: 838px; width: 134px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.7); }}
 """
-    body = "\n".join([tbody] + [f'    <div class="{sid}-t" id="{sid}-{key}" style="top: 320px">{html}</div>' for key, html in TITRES]
+    body = "\n".join([f'    <div class="{sid}-t" id="{sid}-{key}" style="top: 320px">{html}</div>' for key, html in TITRES]
                      + [iphone(sid, page(sid), ph)])
     steps = ", ".join(f'["{m}", {t}, {SCROLL[m]}]' for m, t in [
         ("m1", "SEND"), ("m2", "tb(35)"), ("m3", "tm(9)"), ("m4", "tb(37)"), ("m5", "tb(39)"), ("m6", "tm(10)"), ("m7", "tm(11)")])
@@ -195,8 +185,5 @@ def build(s):
           tap.style.transform = `scale(${{lerp(0.2, 1.3, EZ.o3(w))}})`;
           b.style.background = t >= t0 && t < t0 + 0.6 ? "rgba(255, 255, 255, 0.07)" : "none";
         }}
-        $("k2").style.transform = `translateY(${{-24 * push}}px)`;  // the tiles drift, slower than the phone: depth
-        $("k5").style.transform = `translateY(${{-30 * push}}px)`;
-        $("k4").style.transform = `translateY(${{-18 * push}}px)`;
       }}"""
     return css, body, js

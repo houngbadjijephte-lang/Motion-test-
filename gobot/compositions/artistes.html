@@ -1,13 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
-    #root { color: #1B2A5C; }
-    #artistes-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .artistes-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #artistes-k1 { left: -170px; top: 300px; width: 250px; height: 250px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(7px); }
-    #artistes-k2 { left: 930px; top: 250px; width: 220px; height: 220px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
-    #artistes-k3 { left: -120px; top: 1320px; width: 280px; height: 280px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(9px); }
-    #artistes-k4 { left: 880px; top: 1300px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #artistes-ground { background: transparent !important; }
     .artistes-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     .artistes-card { position: absolute; left: 174px; top: 397px; width: 660px; height: 742px;
       overflow: hidden; border-radius: 54px; transform-origin: 0 0; box-shadow: 0 60px 110px rgba(27, 42, 92, 0.26), 0 18px 34px rgba(27, 42, 92, 0.14); background: #fff; }
@@ -19,10 +14,6 @@
   </style>
   <div id="root" data-composition-id="artistes" data-width="1080" data-height="1920">
     <div class="ground" id="artistes-ground" style="background: #FFFFFF"></div>
-    <div class="artistes-tile" id="artistes-k1" data-layout-allow-overflow></div>
-    <div class="artistes-tile" id="artistes-k2" data-layout-allow-overflow></div>
-    <div class="artistes-tile" id="artistes-k3" data-layout-allow-overflow></div>
-    <div class="artistes-tile" id="artistes-k4" data-layout-allow-overflow></div>
     <div class="artistes-card" id="artistes-a0"><img src="assets/artistes/1-l2b.jpg" alt="L2B" /></div>
     <div class="artistes-card" id="artistes-a1"><img src="assets/artistes/2-triangle-des-bermudes.jpg" alt="Triangle des Bermudes" /></div>
     <div class="artistes-card" id="artistes-a2"><img src="assets/artistes/3-offset.jpg" alt="Offset" /></div>
@@ -99,11 +90,6 @@
         }
         $("pill").style.opacity = t < END ? enter : 1 - EZ.o3(seg(t, END, END + 0.25));
         show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. »
-        const push = EZ.io2(seg(t, 0, D));               // the tiles drift slowly: depth
-        $("k1").style.transform = `translateY(${-30 * push}px)`;
-        $("k2").style.transform = `translateY(${-20 * push}px)`;
-        $("k3").style.transform = `translateY(${-40 * push}px)`;
-        $("k4").style.transform = `translateY(${-26 * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

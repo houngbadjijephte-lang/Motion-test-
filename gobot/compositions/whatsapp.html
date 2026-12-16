@@ -1,15 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
-    #root { color: #1B2A5C; }
-    #whatsapp-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .whatsapp-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #whatsapp-k1 { left: -140px; top: 520px; width: 270px; height: 270px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
-    #whatsapp-k2 { left: 900px; top: 430px; width: 240px; height: 240px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
-    #whatsapp-k3 { left: -160px; top: 900px; width: 250px; height: 250px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(8px); }
-    #whatsapp-k4 { left: 890px; top: 820px; width: 280px; height: 280px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(8px); }
-    #whatsapp-k5 { left: 60px; top: 1350px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(11px); }
-    #whatsapp-k6 { left: 700px; top: 1400px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(11px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #whatsapp-ground { background: transparent !important; }
     .whatsapp-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     #whatsapp-icon { position: absolute; left: 339px; top: 560px; width: 330px; height: 330px;
       border-radius: 74px; background: linear-gradient(180deg, #5FFC7B 0%, #28D146 100%);
@@ -22,12 +15,6 @@
   </style>
   <div id="root" data-composition-id="whatsapp" data-width="1080" data-height="1920">
     <div class="ground" id="whatsapp-ground" style="background: #1B2A5C"></div>
-    <div class="whatsapp-tile" id="whatsapp-k1" data-layout-allow-overflow></div>
-    <div class="whatsapp-tile" id="whatsapp-k2" data-layout-allow-overflow></div>
-    <div class="whatsapp-tile" id="whatsapp-k3" data-layout-allow-overflow></div>
-    <div class="whatsapp-tile" id="whatsapp-k4" data-layout-allow-overflow></div>
-    <div class="whatsapp-tile" id="whatsapp-k5" data-layout-allow-overflow></div>
-    <div class="whatsapp-tile" id="whatsapp-k6" data-layout-allow-overflow></div>
     <div class="abs" id="whatsapp-ombre" style="left: 354px; top: 932px; width: 300px; height: 56px; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 92, 0.30), transparent);"></div>
     <div id="whatsapp-icon"><svg viewBox="0 0 24 24" aria-label="WhatsApp"><path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg></div>
     <div class="whatsapp-t" id="whatsapp-titre" style="top: 330px">Ton pass, sur<br /><span style="color: #D9363E">WhatsApp.</span></div>
@@ -79,8 +66,6 @@
         $("ombre").style.opacity = e * (1 - bob / 30);
         show($("titre"), t, tb(25), Infinity, "slide"); // one beat later, with the voice
         show($("card"), t, tm(7), Infinity, "slide");   // bar 7: « avec GoBot »
-        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -26], ["k5", -50], ["k6", -44]])
-          $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

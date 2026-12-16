@@ -1,13 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
-    #root { color: #1B2A5C; }
-    #bip-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .bip-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #bip-k1 { left: -150px; top: 520px; width: 250px; height: 250px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(7px); }
-    #bip-k2 { left: 920px; top: 360px; width: 220px; height: 220px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
-    #bip-k3 { left: -160px; top: 1290px; width: 290px; height: 290px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(10px); }
-    #bip-k4 { left: 860px; top: 1480px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(11px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #bip-ground { background: transparent !important; }
     .bip-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     #bip-borne { left: 605px; top: 691px; width: 216px; height: 730px; border-radius: 54px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
     #bip-ecran { position: absolute; left: 28px; top: 34px; width: 160px; height: 210px; border-radius: 30px;
@@ -21,10 +16,6 @@
   </style>
   <div id="root" data-composition-id="bip" data-width="1080" data-height="1920">
     <div class="ground" id="bip-ground" style="background: #1B2A5C"></div>
-    <div class="bip-tile" id="bip-k1" data-layout-allow-overflow></div>
-    <div class="bip-tile" id="bip-k2" data-layout-allow-overflow></div>
-    <div class="bip-tile" id="bip-k3" data-layout-allow-overflow></div>
-    <div class="bip-tile" id="bip-k4" data-layout-allow-overflow></div>
     <div class="bip-t" id="bip-t1" style="top: 330px">Le jour J,<br />tu <span style="color: #D9363E">bipes,</span></div>
     <div class="bip-t" id="bip-t2" style="top: 360px">et tu <span style="color: #D9363E">entres.</span></div>
     <div class="bip-t" id="bip-t3" style="top: 360px">Pas de <span style="color: #D9363E">queue.</span></div>
@@ -89,7 +80,6 @@
         const on = t >= BIP ? 1 - 0.6 * EZ.o2(seg(t, BIP + 0.4, BIP + 1.4)) : 0;
         $("glow").style.opacity = on;
         $("ecran").style.color = t >= BIP ? "#3FD0F0" : "rgba(255, 255, 255, 0.35)";
-        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -30]]) $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

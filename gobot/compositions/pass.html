@@ -1,14 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
-    #root { color: #1B2A5C; }
-    #pass-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .pass-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #pass-k1 { left: -150px; top: 330px; width: 240px; height: 240px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(7px); }
-    #pass-k2 { left: 920px; top: 300px; width: 220px; height: 220px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
-    #pass-k3 { left: -140px; top: 1080px; width: 280px; height: 280px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
-    #pass-k4 { left: 880px; top: 1040px; width: 290px; height: 290px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(9px); }
-    #pass-k5 { left: 260px; top: 1380px; width: 320px; height: 320px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(12px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #pass-ground { background: transparent !important; }
     .pass-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     .pass-card { position: absolute; top: 560px; width: 236px; height: 340px; border-radius: 48px;
       background: linear-gradient(160deg, #FFFFFF, #F1F3F8); box-shadow: 0 60px 110px rgba(27, 42, 92, 0.26), 0 18px 34px rgba(27, 42, 92, 0.14); }
@@ -18,11 +12,6 @@
   </style>
   <div id="root" data-composition-id="pass" data-width="1080" data-height="1920">
     <div class="ground" id="pass-ground" style="background: #FFFFFF"></div>
-    <div class="pass-tile" id="pass-k1" data-layout-allow-overflow></div>
-    <div class="pass-tile" id="pass-k2" data-layout-allow-overflow></div>
-    <div class="pass-tile" id="pass-k3" data-layout-allow-overflow></div>
-    <div class="pass-tile" id="pass-k4" data-layout-allow-overflow></div>
-    <div class="pass-tile" id="pass-k5" data-layout-allow-overflow></div>
     <div class="pass-card" id="pass-c0" style="left: 120px"><div class="pass-nom">Standard</div><div class="pass-br"><img src="assets/bracelet/original-standard.png" alt="Le bracelet Standard" /></div></div>
     <div class="pass-card" id="pass-c1" style="left: 386px"><div class="pass-nom">Premium</div><div class="pass-br"><img src="assets/bracelet/original-premium.png" alt="Le bracelet Premium" /></div></div>
     <div class="pass-card" id="pass-c2" style="left: 652px"><div class="pass-nom">VIP</div><div class="pass-br"><img src="assets/bracelet/original-vip.png" alt="Le bracelet VIP" /></div></div>
@@ -74,7 +63,6 @@
           c.style.transform += ` translateY(${Math.sin(t * 1.9 + i * 2.1) * 8}px) scale(${lerp(0.98, 1.04, push)})`;
         }
         show($("titre"), t, tm(20), Infinity, "slide");   // bar 20: « à toi de choisir »
-        for (const [k, v] of [["k1", -30], ["k2", -24], ["k3", -42], ["k4", -30], ["k5", -50]]) $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

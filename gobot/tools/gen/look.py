@@ -34,8 +34,15 @@ else:
 
 
 def ground_css(sid):
-    """The scene's studio ground, over the plain ground of the shell, and the look's ink for the words."""
-    return f"    #root {{ color: {INK}; }}\n    #{sid}-ground {{ background: {GROUND} !important; }}\n"
+    """A scene sees through to the studio: the decor (tools/gen/decor.py) holds the ground and the floating tiles for
+    the whole film, under the eight scenes, so nothing behind jumps at a cut. Also the look's ink for the words."""
+    return (f"    #root {{ color: {INK}; background: transparent; }}\n"
+            f"    #{sid}-ground {{ background: transparent !important; }}\n")
+
+
+def studio_css(sid):
+    """The studio ground itself, for the decor."""
+    return f"    #{sid}-ground {{ background: {GROUND} !important; }}\n"
 
 
 SUB = "#5F6B82" if LOOK == "a" else "rgba(255, 255, 255, 0.62)"   # secondary text

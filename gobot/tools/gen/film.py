@@ -91,7 +91,15 @@ def main():
             mod = None
         html = kit.shell(s, *mod.build(s)) if mod else kit.shell(s)
         (kit.ROOT / "compositions" / f"{s['id']}.html").write_text(html, encoding="utf-8")
-    hosts = "\n".join(
+    # the decor: the studio ground and its tiles, under the scenes for the whole film (tools/gen/decor.py)
+    end = S[-1]["end"]
+    deco = {"n": 0, "id": "decor", "title": "décor", "ground": kit.BLANC, "voice": "(none: the studio under the scenes)",
+            "start": 0, "end": end, "dur": end}
+    (kit.ROOT / "compositions" / "decor.html").write_text(kit.shell(deco, *importlib.import_module("decor").build(deco)), encoding="utf-8")
+    hosts = (f'      <div id="decor" class="clip" data-composition-id="decor" data-composition-src="compositions/decor.html" '
+             f'data-start="0" data-duration="{kit.num(end)}" data-track-index="0" data-track-kind="graphics" '
+             f'data-width="1080" data-height="1920"></div>\n')
+    hosts += "\n".join(
         f'      <div id="{s["id"]}" class="clip" data-composition-id="{s["id"]}" data-composition-src="compositions/{s["id"]}.html" '
         f'data-start="{kit.num(s["start"])}" data-duration="{kit.num(s["dur"])}" data-track-index="1" data-track-kind="graphics" '
         f'data-width="1080" data-height="1920"></div>' for s in S)

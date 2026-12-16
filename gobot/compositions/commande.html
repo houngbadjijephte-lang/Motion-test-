@@ -1,17 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
-    #root { color: #1B2A5C; }
-    #commande-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .commande-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #commande-k1 { left: -150px; top: 560px; width: 260px; height: 260px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
-    #commande-k2 { left: -110px; top: 860px; width: 230px; height: 230px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(5px); }
-    #commande-k3 { left: -170px; top: 1150px; width: 290px; height: 290px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
-    #commande-k4 { left: 905px; top: 500px; width: 250px; height: 250px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
-    #commande-k5 { left: 915px; top: 800px; width: 240px; height: 240px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(5px); }
-    #commande-k6 { left: 890px; top: 1130px; width: 290px; height: 290px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
-    #commande-k7 { left: 30px; top: 30px; width: 300px; height: 190px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(10px); }
-    #commande-k8 { left: 740px; top: 10px; width: 330px; height: 210px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(10px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #commande-ground { background: transparent !important; }
     .commande-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     #commande-phone { position: absolute; width: 740px; height: 1548px; border-radius: 110px;
       background: linear-gradient(135deg, #9A9DA6 0%, #43464E 22%, #7C7F88 48%, #2E3036 74%, #8C8F98 100%);
@@ -74,14 +65,6 @@
   </style>
   <div id="root" data-composition-id="commande" data-width="1080" data-height="1920">
     <div class="ground" id="commande-ground" style="background: #FFFFFF"></div>
-    <div class="commande-tile" id="commande-k1" data-layout-allow-overflow></div>
-    <div class="commande-tile" id="commande-k2" data-layout-allow-overflow><img src="assets/weloveya-marque.png" alt="" style="position:absolute;left:45px;top:40px;width:140px" /></div>
-    <div class="commande-tile" id="commande-k3" data-layout-allow-overflow></div>
-    <div class="commande-tile" id="commande-k4" data-layout-allow-overflow></div>
-    <div class="commande-tile" id="commande-k5" data-layout-allow-overflow><img src="assets/bracelet/original-premium.png" alt="" style="position:absolute;left:-40px;top:20px;width:320px" /></div>
-    <div class="commande-tile" id="commande-k6" data-layout-allow-overflow></div>
-    <div class="commande-tile" id="commande-k7" data-layout-allow-overflow></div>
-    <div class="commande-tile" id="commande-k8" data-layout-allow-overflow></div>
     <div class="commande-t" id="commande-t1" style="top: 320px">J'écris à <span style="color: #D9363E">GoBot.</span></div>
     <div class="commande-t" id="commande-t2" style="top: 320px">Je choisis mon <span style="color: #D9363E">pass.</span></div>
     <div class="commande-t" id="commande-t3" style="top: 320px">Je <span style="color: #D9363E">paie.</span></div>
@@ -209,9 +192,6 @@
           tap.style.transform = `scale(${lerp(0.2, 1.3, EZ.o3(w))})`;
           b.style.background = t >= t0 && t < t0 + 0.6 ? "rgba(255, 255, 255, 0.07)" : "none";
         }
-        $("k2").style.transform = `translateY(${-24 * push}px)`;  // the tiles drift, slower than the phone: depth
-        $("k5").style.transform = `translateY(${-30 * push}px)`;
-        $("k4").style.transform = `translateY(${-18 * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

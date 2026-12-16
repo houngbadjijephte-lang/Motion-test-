@@ -1,13 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
-    #root { color: #1B2A5C; }
-    #fin-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
-    .fin-tile { position: absolute; border-radius: 54px; overflow: hidden; }
-    #fin-k1 { left: -150px; top: 470px; width: 250px; height: 250px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(7px); }
-    #fin-k2 { left: 920px; top: 420px; width: 220px; height: 220px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
-    #fin-k3 { left: -170px; top: 1100px; width: 290px; height: 290px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
-    #fin-k4 { left: 880px; top: 1060px; width: 290px; height: 290px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(9px); }
+    #root { color: #1B2A5C; background: transparent; }
+    #fin-ground { background: transparent !important; }
     .fin-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
     .fin-w { font-size: 96px; }
     #fin-carte { left: 84px; top: 330px; width: 840px; height: 400px; border-radius: 60px;
@@ -20,10 +15,6 @@
   </style>
   <div id="root" data-composition-id="fin" data-width="1080" data-height="1920">
     <div class="ground" id="fin-ground" style="background: #1B2A5C"></div>
-    <div class="fin-tile" id="fin-k1" data-layout-allow-overflow></div>
-    <div class="fin-tile" id="fin-k2" data-layout-allow-overflow></div>
-    <div class="fin-tile" id="fin-k3" data-layout-allow-overflow></div>
-    <div class="fin-tile" id="fin-k4" data-layout-allow-overflow></div>
     <div class="fin-t fin-w" id="fin-w0" style="top: 470px">Commande.</div>
     <div class="fin-t fin-w" id="fin-w1" style="top: 580px">Reçois.</div>
     <div class="fin-t fin-w" id="fin-w2" style="top: 690px">Entre <span style="color: #D9363E">direct.</span></div>
@@ -88,8 +79,6 @@
         show($("ban"), t, tb(98), Infinity, "fade");
         show($("mas"), t, tb(97), Infinity, "slide");
         show($("ombre"), t, tb(97), Infinity, "fade");
-        const push = EZ.io2(seg(t, 0, D));
-        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -30]]) $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

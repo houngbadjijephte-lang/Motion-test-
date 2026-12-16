@@ -3,7 +3,7 @@ standing in the studio, a bleu nuit pillar with a dark screen and the contactles
 of bar 16, the sign lights up and one cyan wave goes out, and nothing else (brief, scene 6). The Standard stays
 readable on the studio; the Premium never goes on bleu nuit."""
 from kit import CYAN
-from look import TILE_DARK, accent, floor, ground_css, tiles, title, title_css
+from look import TILE_DARK, accent, floor, ground_css, title, title_css
 
 BR_W, BR_H, BR_BOX = 1400, 1000, (269, 194, 1130, 879)  # assets/bracelet/original-standard.png and its ring
 RING_W, RING_CX, RING_CY = 440, 330, 1060
@@ -19,13 +19,7 @@ def build(s):
     k = RING_W / (BR_BOX[2] - BR_BOX[0])
     w, h = round(BR_W * k), round(BR_H * k)
     rx, ry = (BR_BOX[0] + BR_BOX[2]) / 2 * k, (BR_BOX[1] + BR_BOX[3]) / 2 * k
-    tcss, tbody = tiles(sid, [
-        ("k1", -150, 520, 250, False, 7, ""),
-        ("k2", 920, 360, 220, True, 6, ""),
-        ("k3", -160, 1290, 290, True, 10, ""),
-        ("k4", 860, 1480, 300, False, 11, ""),
-    ])
-    css = ground_css(sid) + tcss + title_css(sid) + f"""    #{sid}-borne {{ left: {GATE_L}px; top: {GATE_T}px; width: {GATE_W}px; height: {GATE_H}px; border-radius: 54px; {TILE_DARK} }}
+    css = ground_css(sid) + title_css(sid) + f"""    #{sid}-borne {{ left: {GATE_L}px; top: {GATE_T}px; width: {GATE_W}px; height: {GATE_H}px; border-radius: 54px; {TILE_DARK} }}
     #{sid}-ecran {{ position: absolute; left: 28px; top: 34px; width: {GATE_W - 56}px; height: 210px; border-radius: 30px;
       background: #0E1736; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.35); }}
     #{sid}-ecran svg {{ position: absolute; left: 38px; top: 50px; width: 84px; height: 110px; }}
@@ -36,7 +30,6 @@ def build(s):
     #{sid}-br img {{ width: 100%; height: 100%; display: block; transform: rotate(-10deg); transform-origin: {rx:.0f}px {ry:.0f}px; }}
 """
     body = "\n".join([
-        tbody,
         title(sid, "t1", f"Le jour J,<br />tu {accent('bipes,')}", 330),
         title(sid, "t2", f"et tu {accent('entres.')}", 360),
         title(sid, "t3", f"Pas de {accent('queue.')}", 360),
@@ -64,6 +57,5 @@ def build(s):
         const on = t >= BIP ? 1 - 0.6 * EZ.o2(seg(t, BIP + 0.4, BIP + 1.4)) : 0;
         $("glow").style.opacity = on;
         $("ecran").style.color = t >= BIP ? "{CYAN}" : "rgba(255, 255, 255, 0.35)";
-        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -30]]) $(k).style.transform = `translateY(${{v * push}}px)`;
       }}"""
     return css, body, js

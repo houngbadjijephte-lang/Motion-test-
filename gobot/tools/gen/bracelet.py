@@ -11,7 +11,7 @@ it the bracelet, chosen with GOBOT_F5 (a, b or c) for the storyboard options; a 
 import os
 
 from kit import CX, NUIT, ROUGE
-from look import SUB, accent, floor, ground_css, tiles, title, title_css
+from look import SUB, accent, floor, ground_css, title, title_css
 
 VARIANT = os.environ.get("GOBOT_F5", "a")
 MAS_W, MAS_H = 670, 1026  # assets/mascotte.png
@@ -43,13 +43,7 @@ def build(s):
         mh = ml = mt = 0
         css_b = bracelet_css(f"#{sid}-br", 620, 504, 1010, -8)
     mw = round(MAS_W * mh / MAS_H) if mh else 0
-    tcss, tbody = tiles(sid, [
-        ("k1", -150, 520, 260, True, 7, ""),
-        ("k2", 910, 470, 230, False, 6, ""),
-        ("k3", -170, 1150, 280, False, 9, ""),
-        ("k4", 900, 1080, 290, True, 9, ""),
-    ])
-    css = ground_css(sid) + tcss + title_css(sid) + f"""    #{sid}-ticket {{ left: {CX - 280}px; top: 700px; width: 560px; height: 304px;
+    css = ground_css(sid) + title_css(sid) + f"""    #{sid}-ticket {{ left: {CX - 280}px; top: 700px; width: 560px; height: 304px;
       filter: drop-shadow(0 40px 50px rgba(27, 42, 92, 0.22)) drop-shadow(0 10px 14px rgba(27, 42, 92, 0.10)); }}
     #{sid}-strike {{ left: {CX - 300}px; top: 846px; width: 600px; height: 14px; background: {ROUGE}; border-radius: 7px; transform-origin: 0 50%; }}
     #{sid}-mas {{ left: {ml}px; top: {mt}px; width: {mw}px; height: {mh}px; }}
@@ -62,7 +56,7 @@ def build(s):
               f'<rect x="60" y="62" width="150" height="20" rx="10" fill="{NUIT}" /><rect x="60" y="104" width="220" height="14" rx="7" fill="{SUB}" opacity="0.45" />'
               f'<rect x="60" y="134" width="180" height="14" rx="7" fill="{SUB}" opacity="0.45" /><rect x="60" y="176" width="110" height="14" rx="7" fill="{SUB}" opacity="0.3" />'
               f'<rect x="362" y="86" width="64" height="78" rx="8" fill="none" stroke="{NUIT}" stroke-width="6" opacity="0.8" /></svg>')
-    body = [tbody, title(sid, "pas", f"Pas un {accent('ticket.')}", 360), ticket, f'    <div class="abs" id="{sid}-strike"></div>',
+    body = [title(sid, "pas", f"Pas un {accent('ticket.')}", 360), ticket, f'    <div class="abs" id="{sid}-strike"></div>',
             title(sid, "titre", f"Ton bracelet,<br />{accent('livré.')}", 330)]
     if mh:
         body.append(floor(sid, "ombre", ml + mw / 2, 1488, round(mw * 0.8), 64))
@@ -80,8 +74,6 @@ def build(s):
         show($("titre"), t, R, Infinity, "zoom");       // « Ton bracelet, livré. » on the relaunch
         {'show($("mas"), t, R, Infinity, "droite");' if mh else ''}
         show($("ombre"), t, R, Infinity, "fade");
-        const push = EZ.io2(seg(t, 0, D));               // the tiles drift slowly: depth
-        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -28]]) $(k).style.transform = `translateY(${{v * push}}px)`;
         show($("br"), t, R + {0 if VARIANT == "a" else 0.27}, Infinity, "{'droite' if VARIANT == 'a' else 'slide'}");
       }}"""
     return css, "\n".join(body), js

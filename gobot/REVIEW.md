@@ -13,6 +13,8 @@ valider. La voix off manque encore : elle dit le nom de chaque artiste sur son a
 
 Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` les recopie dans `index.html`.
 
+Sous les scènes, de 0 à 60 s : `decor` (le studio et ses tuiles, voir « Raccords »).
+
 | # | Scène | Fond | Temps (s) | État |
 | --- | --- | --- | --- | --- |
 | 1 | `ouverture` | studio | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
@@ -98,9 +100,11 @@ elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-
 
 ## Raccords
 
-Aperçu : coupes franches sur les mesures ; le studio reste le même d'une scène à l'autre, seules les tuiles changent de
-place. Pas encore de `ledger.json` : il arrive avec le film, si des raccords (cut-the-curve, morph) remplacent des
-coupes, et passe alors le seam gate.
+Coupes franches sur les mesures, sur un décor continu (16 déc., aperçu validé) : `compositions/decor.html`
+(`tools/gen/decor.py`), monté par `film.py` sous les huit scènes de 0 à 60 s, porte le fond du studio et ses tuiles.
+Elles montent lentement tout le film, chacune à sa vitesse (6 à 12 px/s sur les bords, 3 à 4 au loin) : une seule
+caméra, rien ne saute à une coupe. Les scènes ont un fond transparent (`look.ground_css`) et plus de tuiles à elles.
+Pas de `ledger.json` : aucune coupe n'a d'objet qui la traverse.
 
 ## Contrôle
 
