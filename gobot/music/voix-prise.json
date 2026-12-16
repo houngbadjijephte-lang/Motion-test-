@@ -1,5 +1,5 @@
 {
- "note": "La prise ElevenLabs du 16 déc. (Kev – Young, Dynamic and Bright, modèle v4, 2e prise), réplique par réplique : [temps du film, début, fin dans la prise (s), texte dit]. `debuts_mots` : le premier mot de chaque ligne selon ElevenLabs ; music/voix-temps.py en tire début et fin réels. Si la prise est refaite, remplacer `debuts_mots` et relancer.",
+ "note": "La prise ElevenLabs du 16 déc. (Kev – Young, Dynamic and Bright, modèle v4, 2e prise), réplique par réplique : [temps du film, début, fin dans la prise (s), texte dit]. `debuts_mots` : le premier mot de chaque ligne selon ElevenLabs ; music/voix-temps.py en tire début et fin réels. Si la prise est refaite, remplacer `debuts_mots` et relancer. Répliques 19 et 20 refaites le 16 déc. (prise vip-1.mp3, Kev v4, texte « Standard, Premium ou Vi-Aïe-Pi : à toi de choisir. ») : « VIP » se dit à l'anglaise (l'utilisateur).",
  "debuts_mots": [0.08, 3.76, 4.64, 6.0, 6.8, 7.6, 8.4, 9.08, 10.537, 13.24, 14.48, 15.76, 17.093, 17.8, 20.053, 22.2, 23.64, 24.52, 26.16, 28.267, 29.56, 30.16, 30.96, 32.137],
  "repliques": [
   [2.07, 0.03, 3.388, "We Love Eya revient, les 26 et 27 décembre."],
@@ -20,8 +20,8 @@
   [33.92, 22.186, 23.289, "Le jour J, tu bipes,"],
   [38.17, 23.635, 24.159, "et tu entres."],
   [40.29, 24.493, 25.778, "Pas de queue pour échanger un ticket."],
-  [42.42, 26.09, 27.959, "Standard, Premium ou VIP :"],
-  [44.54, 28.166, 29.019, "à toi de choisir."],
+  [42.42, 0.202, 2.175, "Standard, Premium ou VIP :", "vip-1.mp3"],
+  [44.54, 2.508, 3.342, "à toi de choisir.", "vip-1.mp3"],
   [48.79, 29.373, 29.835, "Commande."],
   [49.85, 30.019, 30.525, "Reçois."],
   [50.91, 30.79, 31.571, "Entre direct."],

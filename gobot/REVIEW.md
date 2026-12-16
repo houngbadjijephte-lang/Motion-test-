@@ -140,7 +140,10 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
   balises [warmly] et [excited]. « L2B » écrit tel quel (l'utilisateur), « WeLovEya » « We Love Eya ». La 1re voix,
   Hugo (Flash v2.5), a été refusée : « fait trop IA ». 24 répliques, toutes sur leur temps, chacune commence net
   (silence avant le temps, voix juste après) ; la première part à 0,64 s pour finir à 4,00 s, avant « L2B ».
-- Rendu -16,3 LUFS, puis master (+3,6 dB, limiteur) : 60,000 s, 1 800 images, AAC 192 kb/s, -14,3 LUFS, crête -1,4 dBTP. Image identique au film
+- « Standard, Premium ou VIP : à toi de choisir. » refaite à part (prise `vip-1.mp3`, texte « Vi-Aïe-Pi ») : « VIP »
+  doit se dire à l'anglaise (l'utilisateur). Vérifié au premier formant : la voyelle ouverte de « aïe » (F1 ~650 Hz)
+  y est, absente de l'ancienne prise (« vé-i-pé », F1 sous 480 Hz). Même niveau que la prise principale (0,3 dB).
+- Rendu -16,3 LUFS, puis master (+3,6 dB, limiteur) : 60,000 s, 1 800 images, AAC 192 kb/s, -14,2 LUFS, crête -1,5 dBTP. Image identique au film
   sans voix (fond continu). Images vérifiées sur les noms, le bip, les pass et la fin. Son mesuré, pas écouté.
 - `verif.sh` : ok=true, les mêmes 46 avertissements qu'avant (écran du téléphone, widgets de la scène 1).
 - À écouter : la prononciation de « L2B » et « We Love Eya » ; le silence de 3,2 s entre « tu bipes, » et

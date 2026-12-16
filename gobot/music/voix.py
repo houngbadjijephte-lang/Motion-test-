@@ -4,7 +4,8 @@
 
 Coupe la prise réplique par réplique (tableau de music/voix-prise.json), pose chaque réplique sur son temps du film,
 puis met la piste à -14,5 LUFS (loudnorm en deux passes, linéaire). Une réplique qui déborderait sur la suivante est
-avancée ; la première finit avant le premier nom (4,19 s). Le fichier reste hors de git (assets/voix/).
+avancée ; la première finit avant le premier nom (4,19 s). Une réplique refaite à part porte en 5e case le nom de sa
+prise, rangée à côté de la prise principale. Le fichier reste hors de git (assets/voix/).
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -15,16 +16,26 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "assets", "
 SR, FILM = 48000, 60.0
 CH = json.load(open(os.path.join(HERE, "voix-prise.json"), encoding="utf-8"))["repliques"]
 
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
-                     check=True, capture_output=True).stdout
-take = np.frombuffer(raw, dtype=np.float32).copy()
-tlen = len(take) / SR
+def load(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+TAKES = {None: load(SRC)}
+for r in CH[:]:
+    if len(r) > 4 and r[4] not in TAKES:
+        TAKES[r[4]] = load(os.path.join(os.path.dirname(SRC), r[4]))
+src = lambda r: r[4] if len(r) > 4 else None
 
 out = np.zeros(int(FILM * SR), dtype=np.float32)
 prev_end = 0.0
-for i, (cue, s, e, txt) in enumerate(CH):
-    lo = (CH[i - 1][2] + s) / 2 if i else 0.0                      # milieu du silence d'avant
-    hi = (e + CH[i + 1][1]) / 2 if i + 1 < len(CH) else tlen        # et d'après
+for i, row in enumerate(CH):
+    cue, s, e, txt = row[:4]
+    take = TAKES[src(row)]
+    tlen = len(take) / SR
+    same = lambda j: 0 <= j < len(CH) and src(CH[j]) == src(row)  # voisine dans la même prise
+    lo = (CH[i - 1][2] + s) / 2 if same(i - 1) else max(0.0, s - 0.05)   # milieu du silence d'avant
+    hi = (e + CH[i + 1][1]) / 2 if same(i + 1) else tlen                # et d'après
     a, b = max(lo, s - 0.10), min(hi, e + 0.15)
     seg = take[int(a * SR):int(b * SR)].copy()
     fi, fo = int(0.008 * SR), int(0.030 * SR)

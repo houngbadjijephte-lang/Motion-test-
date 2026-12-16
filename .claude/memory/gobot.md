@@ -13,7 +13,7 @@
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
 - Voix off (16 déc.) : Hugo refusée (« fait trop IA ») ; HeyGen sans crédits API ; refaite sur ElevenLabs avec Kev (« voix 2 »
-  des essais, choisie par l'utilisateur). « L2B » s'écrit tel quel, jamais « Elle deux Bé ». Film rendu : à écouter.
+  des essais, choisie par l'utilisateur). « L2B » tel quel ; « VIP » à l'anglaise, écrit « Vi-Aïe-Pi » (l'utilisateur). Film rendu : à écouter.
 
 ## Décisions
 
@@ -50,7 +50,7 @@
 ## Pièges
 
 - Droits de « Moyo Piano » pour une pub : à vérifier par l'utilisateur. ElevenLabs en offre gratuite : pas d'usage
-  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~8 000 crédits jusqu'au 15 janv. (jamais
+  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~7 900 crédits jusqu'au 15 janv. (jamais
   relancer une génération pour réessayer). HeyGen : la clé API des Network secrets (vide) masque la connexion par code. Plus de Magnific ; Higgsfield presque vide (Seedream 5.5 accepté).
 - Le dépôt est public : le PDF de stratégie du client, la V13, le teaser source, l'affiche GoBot des bracelets (elle
   porte le numéro), la capture WhatsApp d'origine (prix d'un autre événement : `gobot/sources/`) et toute musique
