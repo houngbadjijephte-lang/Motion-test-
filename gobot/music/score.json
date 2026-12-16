@@ -52,9 +52,10 @@
     "etat": "validé à l'écoute par l'utilisateur (16 déc.), dans la bible"
   },
   "voix": {
-    "fichier": null,
+    "fichier": "assets/voix/GoBot_voix.wav",
+    "prise": "ElevenLabs, voix « Hugo – Punchy French Creator », modèle Flash v2.5, une seule prise (16 déc.) ; coupée réplique par réplique avec les temps des mots, chaque réplique posée sur son temps ; la première commence à 0,3 s pour finir avant le premier nom ; −14,5 LUFS, crête −2 dBFS",
     "niveau": "-14 LUFS",
-    "note": "la voix off de la pub, faite par l'utilisateur (ElevenLabs, accent français standard) : elle passe devant, la musique reste en fond",
+    "note": "la voix off de la pub, faite avec ElevenLabs (accent français standard) : elle passe devant, la musique reste en fond",
     "repliques_note": "chaque réplique commence sur son temps (secondes du film) ; les 6 artistes se disent, un nom par affiche, sur le temps où l'affiche arrive (16 déc., l'utilisateur)",
     "repliques": [
       [

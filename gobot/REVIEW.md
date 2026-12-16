@@ -5,9 +5,10 @@
 iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEya). Ambiance choisie le 16 déc. : a,
 studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Scène 5 : option a
 (la mascotte tient le bracelet), choisie le 16 déc. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
-retirée, 60 s pile. Aperçu des 60 s rendu et publié dans la bible le 16 déc. (`renders/apercu.mp4`, hors de git) : à
-valider. La voix off manque encore : elle dit le nom de chaque artiste sur son affiche (`voix.repliques` de
-`music/score.json`).
+retirée, 60 s pile. Aperçu des 60 s validé le 16 déc. Film final rendu le 16 déc. avec la voix off ElevenLabs
+(`renders/film-master.mp4`, hors de git), publié dans la bible : à écouter par l'utilisateur. La voix dit le nom de
+chaque artiste sur son affiche. Licence : prise faite sur l'offre gratuite d'ElevenLabs, sans usage commercial ;
+à refaire sur un abonnement payant avant diffusion.
 
 ## Scènes et temps
 
@@ -33,8 +34,9 @@ la mesure -1). Film coupé à 60 s pile (décision de l’utilisateur : pas de b
 laissés dehors (`fin` « frappe » dans `music/score.json`).
 Coupes sur les mesures. Le son WeLovEya (`assets/son/`) n'est plus utilisé.
 La musique est en fond, sous la voix off : `data-volume` 0,25 (-12 dB), soit le beat vers -26 LUFS sous une voix à
--14 LUFS, au même niveau tout du long. La voix off (bloc `voix` de `music/score.json`) passe devant, sur la piste 3 ;
-elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-14 LUFS, crête sous -1 dBTP).
+-14,5 LUFS, au même niveau tout du long. La voix off (bloc `voix` de `music/score.json`, `assets/voix/GoBot_voix.wav`)
+passe devant, sur la piste 3. Le mélange rendu fait -15,9 LUFS (les passages sans voix comptent) : `music/master.sh`
+le monte à -14,1 LUFS, crête -1,4 dBTP, sans toucher l'image.
 
 ## Mise en page
 
@@ -92,6 +94,11 @@ elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-
 - `python3 music/montage.py assets/song/moyo-piano-beat.wav` : la bande son selon le bloc `bande_son` de
   `music/score.json` : le beat tel quel de 0 à `fin_s`, mis à -14 LUFS (limiteur suréchantillonné, crête sous
   -1 dBTP, sans décalage) vers `assets/song/GoBot_bande_son.wav`. Ces fichiers restent hors de git.
+- `python3 music/voix.py prise.mp3` : la voix off depuis une prise ElevenLabs, coupée selon `music/voix-prise.json`
+  (début et fin de chaque réplique, pris dans les temps des mots qu'ElevenLabs rend), posée sur les temps du film,
+  à -14,5 LUFS, vers `assets/voix/GoBot_voix.wav` (hors de git). Une nouvelle prise demande un nouveau tableau.
+- Film : `python3 tools/gen/film.py`, `render . -o renders/film.mp4`, puis
+  `music/master.sh renders/film.mp4 renders/film-master.mp4`, copié dans `bible/film.mp4` (ignoré par git).
 - `python3 music/grille.py son.wav` : tempo, temps (frappes et kick), mesures, relances et pauses d'un son.
   Vérifié sur le son WeLovEya (116,02 BPM, temps sur 3,895 et 14,238 s, pause sur 13,204 s) et sur une piste de
   clics (kick retrouvé sur 1,000 s).
@@ -123,6 +130,17 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
   tuiles en place. Le fil WhatsApp reste petit sur un téléphone (texte d'écran réel, accepté).
 - Voix off : 26 répliques calées sur le beat dans `music/score.json` (`voix.repliques`), reprises dans la bible
   (« Son et voix ») ; les 6 artistes, un nom par affiche, toutes les 1,6 s (demande de l'utilisateur, 16 déc.).
+
+## Film (16 déc.)
+
+- Voix : ElevenLabs, « Hugo – Punchy French Creator », Flash v2.5, une seule prise de 36 s (crédits de l'offre
+  gratuite : il en restait 371, la prise en a pris 263). « L2B » écrit « Elle deux Bé », « WeLovEya » « We Love Eya ».
+  24 répliques, toutes sur leur temps ; la première part à 0,30 s pour finir à 4,05 s, avant « L2B ».
+- Rendu puis master : 60,000 s, 1 800 images, AAC 192 kb/s, -14,1 LUFS, crête -1,4 dBTP. Image identique au film
+  sans voix (fond continu). Images vérifiées sur les noms, le bip, les pass et la fin. Son mesuré, pas écouté.
+- `verif.sh` : ok=true, les mêmes 46 avertissements qu'avant (écran du téléphone, widgets de la scène 1).
+- À écouter : la prononciation de « Elle deux Bé » et « We Love Eya » ; le silence de 2,9 s entre « tu bipes, » et
+  « et tu entres. » (le bip se voit pendant ce temps).
 
 ## Choix
 

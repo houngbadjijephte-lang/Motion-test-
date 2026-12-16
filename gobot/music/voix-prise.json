@@ -1,0 +1,29 @@
+{
+ "note": "La prise ElevenLabs du 16 déc. (Hugo – Punchy French Creator, Flash v2.5), réplique par réplique : [temps du film, début, fin dans la prise (s), texte dit]. Début et fin viennent des temps des mots que rend ElevenLabs. Si la prise est refaite, refaire ce tableau avec les nouveaux temps.",
+ "repliques": [
+  [2.07, 0.0, 3.75, "We Love Eya revient, les 26 et 27 décembre."],
+  [4.19, 4.075, 4.969, "Elle deux Bé."],
+  [5.78, 5.178, 6.398, "Triangle des Bermudes."],
+  [7.38, 6.549, 7.292, "Offset."],
+  [8.97, 7.466, 8.244, "Rick Ross."],
+  [10.56, 8.418, 9.161, "Tiakola."],
+  [12.15, 9.335, 9.985, "Niska."],
+  [13.22, 10.159, 11.39, "Et ce n'est pas fini."],
+  [15.34, 11.541, 14.083, "Ton pass, tu le prends sur WhatsApp, avec GoBot."],
+  [19.59, 14.234, 15.442, "Tu écris à GoBot."],
+  [21.18, 15.558, 16.719, "Tu choisis ton pass."],
+  [23.3, 16.87, 18.391, "Tu paies par Mobile Money."],
+  [25.43, 18.565, 19.064, "C'est fait."],
+  [28.08, 19.273, 21.583, "Et avec GoBot, on ne te livre pas un ticket :"],
+  [31.8, 21.734, 23.522, "on te livre directement ton bracelet."],
+  [33.92, 23.801, 25.159, "Le jour J, tu bipes,"],
+  [38.17, 25.252, 26.006, "et tu entres."],
+  [40.29, 26.181, 27.69, "Pas de queue pour échanger un ticket."],
+  [42.42, 27.934, 29.907, "Standard, Premium ou VIP :"],
+  [44.54, 30.314, 31.254, "à toi de choisir."],
+  [48.79, 31.428, 32.02, "Commande."],
+  [49.85, 32.195, 32.833, "Reçois."],
+  [50.91, 32.961, 33.785, "Entre direct."],
+  [53.04, 33.936, 35.991, "Écris à GoBot sur WhatsApp."]
+ ]
+}
