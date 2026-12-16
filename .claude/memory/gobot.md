@@ -12,8 +12,9 @@
 - Fait : analyse, bible, bracelets 3D (15 déc.), son (16 déc.). Direction (16 déc.) : 3 vidéos de référence (UI produit,
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
-- Voix : Hugo refusée (« fait trop IA »), puis Kev (« voix 2 »). Retour du client (16 déc.) : « plus fluide », 40-45 s,
-  « pas de blancs », « tac, tac, tac » ; l'utilisateur : « pas de stop entre les artistes ». Film court : à valider.
+- Voix : Hugo refusée (« fait trop IA »), puis Kev. Retour du client (16 déc.) : « plus fluide », 40-45 s,
+  « pas de blancs », « tac, tac, tac » ; « pas de stop entre les artistes ». Film court validé par le client
+  (« Parfait », 16 déc.). Devis fait (`gobot/devis/`, hors git) : en attente de paiement ; puis voix refaite sous licence.
 
 ## Décisions
 
@@ -55,6 +56,5 @@
 - Le dépôt est public : le PDF de stratégie du client, la V13, le teaser source, l'affiche GoBot des bracelets (elle
   porte le numéro), la capture WhatsApp d'origine (prix d'un autre événement : `gobot/sources/`) et toute musique
   restent hors de git.
-- Jamais les images du teaser WeLovEya (annonce d'un autre partenaire, filigrane TikTok).
-- L'affiche de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : telle quelle.
+- Jamais les images du teaser WeLovEya (autre partenaire, filigrane TikTok). Affiche de Rick Ross : « 26 DEC 2026 » seul, telle quelle.
 - Poppins dans Playwright : en data URL. HyperFrames remplace « Inter » par la sienne : la nôtre est `GoInter`.
