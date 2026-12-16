@@ -46,7 +46,7 @@ def build(s):
              ("w10", 3, 2, 1, True, ""),
              ("w11", 0, 3, 1, False, ""), ("w12", 1, 3, 1, True, ""), ("w13", 2, 3, 1, False, ""), ("w14", 3, 3, 1, False, "")]
     css = ground_css(sid) + title_css(sid) + f"""    #{sid}-plane {{ position: absolute; left: {CX - FOCUS - 24}px; top: 500px; width: {PLANE_W}px; height: {PLANE_H}px;
-      transform-origin: {FOCUS}px 32%; font-family: Inter, GoEmoji, sans-serif; }}
+      transform-origin: {FOCUS}px 32%; font-family: GoInter, GoEmoji, sans-serif; }}
     .{sid}-w {{ position: absolute; border-radius: 64px; overflow: hidden; }}
     #{sid}-plane .cal {{ position: absolute; inset: 0; padding: 34px 38px; color: {INK}; }}
     #{sid}-plane .cal b {{ display: block; color: {ROUGE if LOOK == 'a' else '#FF6B72'}; font-size: 30px; font-weight: 600; letter-spacing: 1px; }}

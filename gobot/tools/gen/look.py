@@ -78,7 +78,7 @@ def iphone_css(sid, width):
     #{sid}-screen {{ position: absolute; left: {RIM + BEZEL}px; top: {RIM + BEZEL}px; width: {sw}px; height: {sh}px;
       border-radius: {r - RIM - BEZEL}px; overflow: hidden; background: #0B141A; }}
     #{sid}-page {{ position: absolute; left: 0; top: 0; width: {PT_W}px; height: {PT_H}px; transform: scale({k:.5f});
-      transform-origin: 0 0; font-family: Inter, GoEmoji, sans-serif; color: #E9EDEF; }}
+      transform-origin: 0 0; font-family: GoInter, GoEmoji, sans-serif; color: #E9EDEF; }}
 """
 
 

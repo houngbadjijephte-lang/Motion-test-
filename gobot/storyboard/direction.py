@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "bible" / "sb"
 CLI = ["npx", "--yes", "hyperframes@0.10.15"]
 LOOKS = {"a": [("look-a-1", 3.3), ("look-a-4", 22.5)], "b": [("look-b-1", 3.3), ("look-b-4", 22.5)]}
-DEMO = [("demo-1", 19.45), ("demo-2", 21.0), ("demo-3", 22.5), ("demo-4", 24.7), ("demo-5", 26.9)]
+DEMO = [("demo-1", 19.7), ("demo-2", 21.0), ("demo-3", 22.5), ("demo-4", 24.0), ("demo-5", 26.2)]
 
 
 def film(look):

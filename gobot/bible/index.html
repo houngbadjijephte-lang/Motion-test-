@@ -323,12 +323,14 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 .dmo figcaption b{display:block;color:var(--ink);font-size:14px}
 .drr{margin:16px 0 0;color:var(--red);font-weight:500}
 .drn{margin:14px 0 0;padding-left:20px;font-size:15px}.drn li{margin-bottom:6px}
+.wac{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:30px;align-items:start;margin-top:18px}.wac img{display:block;width:100%;height:auto;border-radius:22px}.wac h3{margin-top:0}
+@media (max-width:700px){.wac{grid-template-columns:1fr}.wac figure{max-width:320px}}
 @media(max-width:760px){.drl{grid-template-columns:minmax(0,1fr)}.dmo{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:6px}}
 </style>
 <section class="band" id="direction"><div class="wrap">
   <h2>Nouvelle direction : le style de vos vidéos de référence</h2>
   <p>Ce que je reprends de vos trois vidéos : un fond de studio avec de la profondeur, des widgets et des tuiles qui flottent, flous au loin, un vrai iPhone dont l'écran vit, des titres courts avec un seul mot en couleur, et une caméra qui avance doucement. Les couleurs restent celles de GoBot.</p>
-  <p>Et comme GoBot fonctionne sur WhatsApp, la scène 4 devient une démo : un iPhone ouvert sur la vraie conversation GoBot, celle de votre capture, ici pour WeLovEya.</p>
+  <p>Et comme GoBot fonctionne sur WhatsApp, la scène 4 devient une démo : un iPhone ouvert sur WhatsApp, avec votre propre capture de la conversation GoBot. Sa fiche d'événement a été retouchée par IA pour devenir celle de WeLovEya.</p>
   <h3 style="margin-top:26px">Deux ambiances, au choix</h3>
   <div class="drl">
     <div class="on"><h3>a. Studio clair</h3><p>Un studio gris clair, des tuiles blanches et bleu nuit, les titres en bleu nuit et le mot fort en rouge. Proche de la vidéo du restaurant.</p>
@@ -340,17 +342,21 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
   </div>
   <p class="drr">Je recommande a : c'est la plus proche de la vidéo verticale que vous m'avez montrée, l'iPhone sombre de WhatsApp ressort sur le studio clair, le rouge reste le vrai rouge GoBot, et le bracelet Premium (bleu nuit) reste visible.</p>
   <h3 style="margin-top:30px">La démo WhatsApp, étape par étape (scène 4, 19,06 – 27,55 s)</h3>
-  <p>Un titre court par étape, sur la voix. Le clavier est ouvert, comme quand on écrit ; un rond clair montre chaque appui.</p>
+  <div class="wac"><figure><img src="sb/whatsapp-weloveya.webp" width="720" height="1564" loading="lazy" alt="Votre capture WhatsApp, retouchée pour WeLovEya"></figure>
+    <div><h3>Votre capture, retouchée par IA</h3>
+    <p>La fiche de l'autre événement est devenue celle de WeLovEya : « WELOVEYA 2026 », la Place de l'Amazone à Cotonou, les 26 et 27 décembre 2026, et les pass Standard, Premium et VIP. Aucun prix. Tout le reste est votre vraie capture : le compte « Digital Sales », le message de Meta, « Coucou », l'accueil de GoBot et la réponse « GoBot Event ».</p>
+    <p>Dans le film, ces vrais messages arrivent un par un dans l'iPhone, comme dans WhatsApp. Ensuite, trois messages dessinés dans le même style : le pass Premium, le paiement Mobile Money, la confirmation.</p></div></div>
+  <p style="margin-top:22px">Un titre court par étape, sur la voix. Le clavier est ouvert, comme quand on écrit, pour que les messages restent dans la partie visible sur TikTok ; un rond clair montre chaque appui.</p>
   <div class="dmo">
-    <figure><img src="sb/demo-1.webp" width="720" height="1280" loading="lazy" alt="On tape Coucou"><figcaption><b>On tape « Coucou »</b>19,45 s</figcaption></figure>
+    <figure><img src="sb/demo-1.webp" width="720" height="1280" loading="lazy" alt="On tape Coucou"><figcaption><b>On tape « Coucou »</b>19,70 s</figcaption></figure>
     <figure><img src="sb/demo-2.webp" width="720" height="1280" loading="lazy" alt="GoBot répond"><figcaption><b>« J'écris à GoBot. » GoBot répond</b>21,00 s</figcaption></figure>
     <figure><img src="sb/demo-3.webp" width="720" height="1280" loading="lazy" alt="La fiche WeLovEya et les pass"><figcaption><b>« Je choisis mon pass. » Appui sur Premium</b>22,50 s</figcaption></figure>
-    <figure><img src="sb/demo-4.webp" width="720" height="1280" loading="lazy" alt="Le paiement Mobile Money"><figcaption><b>« Je paie. » Mobile Money</b>24,70 s</figcaption></figure>
-    <figure><img src="sb/demo-5.webp" width="720" height="1280" loading="lazy" alt="Paiement reçu"><figcaption><b>« C'est fait. » Le bracelet arrive</b>26,90 s</figcaption></figure>
+    <figure><img src="sb/demo-4.webp" width="720" height="1280" loading="lazy" alt="Le paiement Mobile Money"><figcaption><b>« Je paie. » Mobile Money</b>24,00 s</figcaption></figure>
+    <figure><img src="sb/demo-5.webp" width="720" height="1280" loading="lazy" alt="Paiement reçu"><figcaption><b>« C'est fait. » Le bracelet arrive</b>26,20 s</figcaption></figure>
   </div>
   <ul class="drn">
-    <li>La conversation suit votre capture : le compte « Digital Sales » certifié, le message de Meta, « Coucou », l'accueil de GoBot et son bouton « Services », la réponse « GoBot Event ». Ensuite, la fiche WeLovEya, le choix du pass, le paiement et la confirmation : ces messages-là sont à confirmer avec le client.</li>
-    <li>Pas de prix dans la fiche tant que le client ne les a pas confirmés.</li>
+    <li>Jusqu'à la fiche WeLovEya, ce sont les vrais messages de votre capture. Les trois suivants (le pass Premium, le paiement Mobile Money, la confirmation) sont à confirmer avec le client : vrais textes de GoBot, « Mobile Money » ou le nom exact du service.</li>
+    <li>Pas de prix ni d'heures dans la fiche tant que le client ne les a pas confirmés.</li>
     <li>Une fois l'ambiance choisie, je refais les autres scènes et le storyboard ci-dessous dans ce style.</li>
   </ul>
 </div></section>

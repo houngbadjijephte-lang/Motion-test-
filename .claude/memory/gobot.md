@@ -12,34 +12,32 @@
 - Fait : analyse, bible, bracelets 3D (validés le 15 déc.), son (validé le 16 déc.), 8 scènes posées.
 - Storyboard fait le 16 déc. (premier style), puis nouvelle direction demandée le même jour : style de 3 vidéos de
   référence (UI produit, widgets, vrai iPhone) et démo iPhone WhatsApp en scène 4. Scènes 1 et 4 refaites, en deux
-  ambiances dans la bible (`GOBOT_LOOK` a studio clair, recommandée ; b nuit bleue). À choisir, avec la scène 5
-  (a, b ou c) ; puis refaire les autres scènes et le storyboard dans l'ambiance choisie.
+  ambiances dans la bible (`GOBOT_LOOK` a studio clair, recommandée ; b nuit bleue). Scène 4 sur la vraie capture
+  WhatsApp de l'utilisateur, fiche retouchée par IA pour WeLovEya (`tools/whatsapp.py`). À choisir : l'ambiance et la
+  scène 5 (a, b ou c) ; puis refaire les autres scènes et le storyboard dans l'ambiance choisie.
 - En attente : la voix off de l'utilisateur (pour le mélange) ; validation de la bible par le client.
 
 ## Décisions
 
-- Une idée par écran, titres courts à un mot en rouge #D9363E (#FF525B sur bleu nuit), bleu nuit #1B2A5C, cyan
-  #3FD0F0 pour le bip seulement, Poppins. Démo : conversation réelle (compte « Digital Sales »), sans prix.
+- Titres courts à un mot en rouge #D9363E (#FF525B sur bleu nuit), bleu nuit #1B2A5C, cyan #3FD0F0 (bip), Poppins.
+  Démo : la capture WhatsApp de l'utilisateur (« Digital Sales »), fiche WeLovEya sans prix ni heures.
 - Raccords : coupe franche, morph d'aplat ou cut-the-curve ; flou de profondeur admis. Aucun bruitage.
 - Bande son (16 déc., l'utilisateur) : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée à tout prix
   (Demucs), tel quel de 0 s, coupé à 60 s pile sans bruit à la fin. Plus de son WeLovEya ni de son généré.
-- Mélange (16 déc., l'utilisateur) : la musique en fond, la voix off devant ; beat à -12 dB (`volume_film` 0,25).
-  Voix off : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
+- Mélange (16 déc., l'utilisateur) : musique en fond à -12 dB (`volume_film` 0,25) sous la voix off (ElevenLabs,
+  accent français standard, faite par l'utilisateur).
 - Temps (113 BPM, mesure 2,124 s, mesure 0 sur 2,067) : coupes 4,191 · 14,81 · 19,057 · 27,552 · 33,923 · 42,418 ·
   48,79 ; « Ton bracelet, livré. » sur 31,803, le bip sur 36,047, le numéro sur 53,037 ; dernière frappe 59,409.
-- Artistes, dans cet ordre, un tous les 3 temps : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska
-  (2 temps, pour tenir « Et ce n'est pas fini. » 3 temps). Affiches téléchargées reçues le 16 déc. (plus des
-  captures), 1600 × 2000, carte recadrée au-dessus du bandeau des sponsors.
+- Artistes, un tous les 3 temps : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska (2 temps, pour tenir
+  « Et ce n'est pas fini. » 3 temps). Affiches téléchargées (16 déc.), carte recadrée au-dessus des sponsors.
 - Bracelets : un modèle 3D, Standard vert jungle #2F4236, Premium bleu nuit #272D45, VIP crème #CFC49C ; marque
   WeLovEya et « 2026 » au centre, logo GoBot sur les côtés. Premium jamais sur bleu nuit (scènes 5 et 7 sur blanc,
   scène 6 avec le Standard). Refusés : couleurs GoBot, pictogrammes, palettes Soleil et Pop.
-- Scène 5 : la mascotte n'a pas de pose qui tient un bracelet. Options (`GOBOT_F5`) : a bracelet à la main baissée
-  (recommandée), b bracelet devant et mascotte derrière, c bracelet seul.
+- Scène 5 (`GOBOT_F5`), la mascotte n'ayant pas de pose au bracelet : a main baissée (recommandée), b devant, c seul.
 
 ## À recevoir du client
 
-- Logos HD (le logo de `gobot/assets/` vient de la V13), mascotte tenant un bracelet si elle existe. Les logos
-  partenaires des bracelets, seulement si le client veut les y voir.
+- Logos HD (celui d'`assets/` vient de la V13), mascotte au bracelet si elle existe, logos partenaires si voulus.
 - Confirmations : numéro (10 chiffres, format du Bénin depuis nov. 2024), « Mobile Money » ou « Moov Money »,
   zones et date limite de livraison.
 
@@ -47,14 +45,16 @@
 
 - `python3 tools/gen/film.py` réécrit `index.html` et les 8 scènes depuis `music/score.json` ; un générateur par
   scène dans `tools/gen/`, jamais `compositions/*.html` à la main. Mise en page dans la zone sûre : voir `REVIEW.md`.
-- Storyboard : `storyboard/build.py` (images, `const SB` de la bible) ; nouvelle direction : `storyboard/direction.py`.
-- Bande son : `music/montage.py` (hors git) ; bracelets : `tools/bracelet/render.cjs` ; détails dans `REVIEW.md`.
+- Storyboard : `storyboard/build.py` ; direction : `storyboard/direction.py` ; démo : `tools/whatsapp.py`. Bande son :
+  `music/montage.py` (hors git) ; bracelets : `tools/bracelet/render.cjs` ; détails dans `REVIEW.md`.
 
 ## Pièges
 
-- Droits de « Moyo Piano » pour une pub : à vérifier par l'utilisateur. Plus de crédits ElevenLabs ni Magnific.
+- Droits de « Moyo Piano » pour une pub : à vérifier par l'utilisateur. Plus de crédits ElevenLabs ni Magnific ;
+  Higgsfield presque vide (offre gratuite : GPT Image refusé, Seedream 5.5 accepté).
 - Le dépôt est public : le PDF de stratégie du client, la V13, le teaser source, l'affiche GoBot des bracelets (elle
-  porte le numéro) et toute musique restent hors de git.
+  porte le numéro), la capture WhatsApp d'origine (prix d'un autre événement : `gobot/sources/`) et toute musique
+  restent hors de git.
 - Jamais les images du teaser WeLovEya (annonce d'un autre partenaire, filigrane TikTok).
 - L'affiche de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : telle quelle.
-- Mesurer du Poppins dans Playwright : police en data URL (un `file://` dans `setContent` est ignoré).
+- Poppins dans Playwright : en data URL. HyperFrames remplace « Inter » par la sienne : la nôtre est `GoInter`.
