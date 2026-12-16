@@ -1,21 +1,39 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
+    #root { color: #1B2A5C; }
+    #fin-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
+    .fin-tile { position: absolute; border-radius: 54px; overflow: hidden; }
+    #fin-k1 { left: -150px; top: 470px; width: 250px; height: 250px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(7px); }
+    #fin-k2 { left: 920px; top: 420px; width: 220px; height: 220px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
+    #fin-k3 { left: -170px; top: 1100px; width: 290px; height: 290px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
+    #fin-k4 { left: 880px; top: 1060px; width: 290px; height: 290px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(9px); }
+    .fin-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
+    .fin-w { font-size: 96px; }
+    #fin-carte { left: 84px; top: 330px; width: 840px; height: 400px; border-radius: 60px;
+      background: linear-gradient(160deg, #FFFFFF, #F1F3F8); box-shadow: 0 60px 110px rgba(27, 42, 92, 0.26), 0 18px 34px rgba(27, 42, 92, 0.14); }
+    #fin-ecris { font-size: 48px; }
     #fin-num { font-size: 96px; letter-spacing: 0.02em; }
-    #fin-rule { left: 385px; top: 606px; width: 238px; height: 10px; background: #D9363E; }
-    #fin-mas { left: 321px; top: 750px; width: 366px; height: 560px; }
-    #fin-ban { color: #c6d0e6; font-size: 39px; }
+    #fin-rule { left: 385px; top: 606px; width: 238px; height: 10px; border-radius: 5px; background: #D9363E; }
+    #fin-mas { left: 321px; top: 770px; width: 366px; height: 560px; }
+    #fin-ban { color: #5F6B82; font-size: 39px; }
   </style>
   <div id="root" data-composition-id="fin" data-width="1080" data-height="1920">
     <div class="ground" id="fin-ground" style="background: #1B2A5C"></div>
-    <div class="titre" id="fin-w0" style="left: 120px; width: 768px; top: 560px;">Commande.</div>
-    <div class="titre" id="fin-w1" style="left: 120px; width: 768px; top: 560px;">Reçois.</div>
-    <div class="titre" id="fin-w2" style="left: 120px; width: 768px; top: 560px;">Entre direct.</div>
+    <div class="fin-tile" id="fin-k1" data-layout-allow-overflow></div>
+    <div class="fin-tile" id="fin-k2" data-layout-allow-overflow></div>
+    <div class="fin-tile" id="fin-k3" data-layout-allow-overflow></div>
+    <div class="fin-tile" id="fin-k4" data-layout-allow-overflow></div>
+    <div class="fin-t fin-w" id="fin-w0" style="top: 470px">Commande.</div>
+    <div class="fin-t fin-w" id="fin-w1" style="top: 580px">Reçois.</div>
+    <div class="fin-t fin-w" id="fin-w2" style="top: 690px">Entre <span style="color: #D9363E">direct.</span></div>
+    <div class="abs" id="fin-carte"></div>
     <div class="texte" id="fin-ecris" style="left: 120px; width: 768px; top: 380px;">Écris à GoBot sur WhatsApp</div>
-    <div class="titre" id="fin-num" style="left: 120px; width: 768px; top: 470px;">01 97 97 03 70</div>
+    <div class="titre" id="fin-num" style="left: 120px; width: 768px; top: 460px;">01 97 97 03 70</div>
     <div class="abs" id="fin-rule"></div>
+    <div class="texte" id="fin-ban" style="left: 120px; width: 768px; top: 640px;">WeLovEya × GoBot · 26 &amp; 27 déc.</div>
+    <div class="abs" id="fin-ombre" style="left: 314px; top: 1290px; width: 380px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 92, 0.30), transparent);"></div>
     <img class="abs" id="fin-mas" src="assets/mascotte.png" alt="La mascotte GoBot, pouce levé" />
-    <div class="texte" id="fin-ban" style="left: 120px; width: 768px; top: 650px;">WeLovEya × GoBot · 26 &amp; 27 déc.</div>
   </div>
   <script>
     (() => {
@@ -57,14 +75,21 @@
       // ---- end engine
       const R = tm(24);  // the relaunch of bar 24, 53.04 s
       function scene(t) {
-        show($("w0"), t, 0, tb(90), "cut");                // bar 22
-        show($("w1"), t, tb(90), tm(23), "cut");           // two beats later
-        show($("w2"), t, tm(23), R, "cut");                // bar 23, the bass drops out
-        show($("ecris"), t, R, Infinity, "slide");          // the end screen, on the relaunch
+        // the three words stack up on the beats; the earlier ones step back
+        const W = [[0, tb(90)], [tb(90), tm(23)], [tm(23), R]];
+        W.forEach(([t0, t1], i) => {
+          show($("w" + i), t, t0, R, i ? "slide" : "cut");
+          if (t >= t1 && t < R) $("w" + i).style.opacity = 0.25;
+        });
+        show($("carte"), t, R, Infinity, "zoom");           // the end screen, on the relaunch
+        show($("ecris"), t, R, Infinity, "slide");
         show($("num"), t, R, Infinity, "zoom");
         show($("rule"), t, R + 0.18);
-        show($("mas"), t, tb(97), Infinity, "slide");
         show($("ban"), t, tb(98), Infinity, "fade");
+        show($("mas"), t, tb(97), Infinity, "slide");
+        show($("ombre"), t, tb(97), Infinity, "fade");
+        const push = EZ.io2(seg(t, 0, D));
+        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -30]]) $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

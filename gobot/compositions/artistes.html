@@ -1,25 +1,36 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
-    .artistes-card { left: 104px; top: 320px; width: 800px; height: 900px; overflow: hidden; border-radius: 24px; }
-    .artistes-card img { position: absolute; left: 0; top: 0; width: 800px; display: block; }
-    .artistes-dot { top: 1268px; width: 18px; height: 18px; border-radius: 50%; background: #1B2A5C; }
+    #root { color: #1B2A5C; }
+    #artistes-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
+    .artistes-tile { position: absolute; border-radius: 54px; overflow: hidden; }
+    #artistes-k1 { left: -170px; top: 300px; width: 250px; height: 250px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(7px); }
+    #artistes-k2 { left: 930px; top: 250px; width: 220px; height: 220px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
+    #artistes-k3 { left: -120px; top: 1320px; width: 280px; height: 280px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(9px); }
+    #artistes-k4 { left: 880px; top: 1300px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(9px); }
+    .artistes-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
+    .artistes-card { position: absolute; left: 174px; top: 397px; width: 660px; height: 742px;
+      overflow: hidden; border-radius: 54px; transform-origin: 0 0; box-shadow: 0 60px 110px rgba(27, 42, 92, 0.26), 0 18px 34px rgba(27, 42, 92, 0.14); background: #fff; }
+    .artistes-card img { position: absolute; left: 0; top: 0; width: 660px; display: block; }
+    #artistes-pill { position: absolute; left: 395px; top: 1183px; width: 218px; height: 44px;
+      border-radius: 22px; background: rgba(27, 42, 92, 0.08); }
+    #artistes-fini { z-index: 30; }
+    .artistes-dot { position: absolute; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: #1B2A5C; }
   </style>
   <div id="root" data-composition-id="artistes" data-width="1080" data-height="1920">
     <div class="ground" id="artistes-ground" style="background: #FFFFFF"></div>
-    <div class="abs artistes-card" id="artistes-a0"><img src="assets/artistes/1-l2b.jpg" alt="L2B" /></div>
-    <div class="abs artistes-card" id="artistes-a1"><img src="assets/artistes/2-triangle-des-bermudes.jpg" alt="Triangle des Bermudes" /></div>
-    <div class="abs artistes-card" id="artistes-a2"><img src="assets/artistes/3-offset.jpg" alt="Offset" /></div>
-    <div class="abs artistes-card" id="artistes-a3"><img src="assets/artistes/4-rick-ross.jpg" alt="Rick Ross" /></div>
-    <div class="abs artistes-card" id="artistes-a4"><img src="assets/artistes/5-tiakola.jpg" alt="Tiakola" /></div>
-    <div class="abs artistes-card" id="artistes-a5"><img src="assets/artistes/6-niska.jpg" alt="Niska" /></div>
-    <div class="abs artistes-dot" id="artistes-d0" style="left: 395px"></div>
-    <div class="abs artistes-dot" id="artistes-d1" style="left: 435px"></div>
-    <div class="abs artistes-dot" id="artistes-d2" style="left: 475px"></div>
-    <div class="abs artistes-dot" id="artistes-d3" style="left: 515px"></div>
-    <div class="abs artistes-dot" id="artistes-d4" style="left: 555px"></div>
-    <div class="abs artistes-dot" id="artistes-d5" style="left: 595px"></div>
-    <div class="titre" id="artistes-fini" style="left: 120px; width: 768px; top: 560px;">Et ce n'est<br />pas <span style="color: #D9363E">fini.</span></div>
+    <div class="artistes-tile" id="artistes-k1" data-layout-allow-overflow></div>
+    <div class="artistes-tile" id="artistes-k2" data-layout-allow-overflow></div>
+    <div class="artistes-tile" id="artistes-k3" data-layout-allow-overflow></div>
+    <div class="artistes-tile" id="artistes-k4" data-layout-allow-overflow></div>
+    <div class="artistes-card" id="artistes-a0"><img src="assets/artistes/1-l2b.jpg" alt="L2B" /></div>
+    <div class="artistes-card" id="artistes-a1"><img src="assets/artistes/2-triangle-des-bermudes.jpg" alt="Triangle des Bermudes" /></div>
+    <div class="artistes-card" id="artistes-a2"><img src="assets/artistes/3-offset.jpg" alt="Offset" /></div>
+    <div class="artistes-card" id="artistes-a3"><img src="assets/artistes/4-rick-ross.jpg" alt="Rick Ross" /></div>
+    <div class="artistes-card" id="artistes-a4"><img src="assets/artistes/5-tiakola.jpg" alt="Tiakola" /></div>
+    <div class="artistes-card" id="artistes-a5"><img src="assets/artistes/6-niska.jpg" alt="Niska" /></div>
+    <div id="artistes-pill"><div class="artistes-dot" id="artistes-d0" style="left: 22px"></div><div class="artistes-dot" id="artistes-d1" style="left: 54px"></div><div class="artistes-dot" id="artistes-d2" style="left: 86px"></div><div class="artistes-dot" id="artistes-d3" style="left: 118px"></div><div class="artistes-dot" id="artistes-d4" style="left: 150px"></div><div class="artistes-dot" id="artistes-d5" style="left: 182px"></div></div>
+    <div class="artistes-t" id="artistes-fini" style="top: 330px">Et ce n'est<br />pas <span style="color: #D9363E">fini.</span></div>
   </div>
   <script>
     (() => {
@@ -60,14 +71,39 @@
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
       const N = 6, A = (i) => tb(4 + 3 * i), END = tb(21);  // beat 4 = 4.191 s, then every 3 beats; Niska 2 beats
+      const CL = 174, CT = 397, CW = 660, CH = 742;
+      // where card i sits on the carousel when card c is in front (c may be between two cards, during a slide)
+      function onCarousel(i, c) {
+        const d = i - c, a = Math.min(1, Math.abs(d)), s = 1 - (1 - 0.78) * a;
+        const x = Math.sign(d) * (a * 627 + Math.max(0, Math.abs(d) - 1) * 520);
+        return [CL + CW / 2 + x - CW * s / 2, CT + CH / 2 - CH * s / 2, s, 10 * a];
+      }
       function scene(t) {
+        let c = 0;                                       // a slide of 0.32 s on each artist's beat
+        for (let i = 1; i < N; i++) c += EZ.o3(seg(t, A(i), A(i) + 0.32));
+        const enter = EZ.o3(seg(t, 0, MOVE));            // the first card zooms in on the cut
         for (let i = 0; i < N; i++) {
-          show($("a" + i), t, A(i), i < N - 1 ? A(i + 1) : END, i ? "cut" : "zoom");
-          const d = $("d" + i);                       // the six dots: the current one in red
-          d.style.opacity = t < END ? (t >= A(i) && (i === N - 1 || t < A(i + 1)) ? 1 : 0.15) : 0;
-          d.style.background = d.style.opacity === "1" ? "#D9363E" : "#1B2A5C";
+          const [x, y, s, b] = onCarousel(i, c);
+          // after the last artist, every card flies to its tile of the grid, the one in front first
+          const g = EZ.o3(seg(t, END + 0.05 * (N - 1 - i), END + 0.05 * (N - 1 - i) + 0.6));
+          const gx = 150 + (i % 3) * (220 + 24), gy = 560 + Math.floor(i / 3) * (247 + 24);
+          const k = lerp(s, 0.33333, g) * (i === 0 ? lerp(0.96, 1, enter) : 1);
+          const el = $("a" + i);
+          el.style.transform = `translate(${lerp(x, gx, g) - CL}px, ${lerp(y, gy, g) - CT}px) scale(${k})`;
+          el.style.filter = b * (1 - g) > 0.05 ? `blur(${b * (1 - g)}px)` : "none";
+          el.style.opacity = i === 0 ? enter : 1;
+          el.style.zIndex = String(20 - Math.round(Math.abs(i - c)));
+          const d = $("d" + i), on = Math.abs(i - c) < 0.5;
+          d.style.background = on ? "#D9363E" : "#1B2A5C";
+          d.style.opacity = on ? 1 : 0.25;
         }
-        show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. » alone
+        $("pill").style.opacity = t < END ? enter : 1 - EZ.o3(seg(t, END, END + 0.25));
+        show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. »
+        const push = EZ.io2(seg(t, 0, D));               // the tiles drift slowly: depth
+        $("k1").style.transform = `translateY(${-30 * push}px)`;
+        $("k2").style.transform = `translateY(${-20 * push}px)`;
+        $("k3").style.transform = `translateY(${-40 * push}px)`;
+        $("k4").style.transform = `translateY(${-26 * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

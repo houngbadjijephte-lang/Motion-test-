@@ -34,8 +34,25 @@ else:
 
 
 def ground_css(sid):
-    """The scene's studio ground, over the plain ground of the shell."""
-    return f"    #{sid}-ground {{ background: {GROUND} !important; }}\n"
+    """The scene's studio ground, over the plain ground of the shell, and the look's ink for the words."""
+    return f"    #root {{ color: {INK}; }}\n    #{sid}-ground {{ background: {GROUND} !important; }}\n"
+
+
+SUB = "#5F6B82" if LOOK == "a" else "rgba(255, 255, 255, 0.62)"   # secondary text
+FLOOR = "rgba(27, 42, 92, 0.30)" if LOOK == "a" else "rgba(0, 0, 0, 0.45)"  # the soft shadow under what stands
+CARD_SHADOW = ("0 60px 110px rgba(27, 42, 92, 0.26), 0 18px 34px rgba(27, 42, 92, 0.14)" if LOOK == "a"
+               else "0 60px 120px rgba(3, 8, 26, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08)")
+
+
+def title(sid, key, html, top):
+    """A short title of the look (title_css), across the words box."""
+    return f'    <div class="{sid}-t" id="{sid}-{key}" style="top: {top}px">{html}</div>'
+
+
+def floor(sid, key, cx, y, w, h=60):
+    """A soft elliptic shadow on the studio floor, centred on (cx, y)."""
+    return (f'    <div class="abs" id="{sid}-{key}" style="left: {round(cx - w / 2)}px; top: {round(y - h / 2)}px; width: {w}px; '
+            f'height: {h}px; border-radius: 50%; background: radial-gradient(closest-side, {FLOOR}, transparent);"></div>')
 
 
 def accent(word):
@@ -55,7 +72,7 @@ def tiles(sid, rows):
         w, h = size if isinstance(size, tuple) else (size, size)
         css += (f"    #{sid}-{key} {{ left: {x}px; top: {y}px; width: {w}px; height: {h}px; {TILE_DARK if dark else TILE}"
                 f"{f' filter: blur({blur}px);' if blur else ''} }}\n")
-        body.append(f'    <div class="{sid}-tile" id="{sid}-{key}">{inner}</div>')
+        body.append(f'    <div class="{sid}-tile" id="{sid}-{key}" data-layout-allow-overflow>{inner}</div>')
     return css, "\n".join(body)
 
 

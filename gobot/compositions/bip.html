@@ -1,19 +1,35 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
-    #bip-borne { left: 605px; top: 691px; width: 216px; height: 730px; border: 10px solid #FFFFFF; border-radius: 54px; }
-    #bip-ecran { left: 655px; top: 760px; width: 116px; height: 10px; border-radius: 5px; background: #FFFFFF; }
+    #root { color: #1B2A5C; }
+    #bip-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
+    .bip-tile { position: absolute; border-radius: 54px; overflow: hidden; }
+    #bip-k1 { left: -150px; top: 520px; width: 250px; height: 250px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(7px); }
+    #bip-k2 { left: 920px; top: 360px; width: 220px; height: 220px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(6px); }
+    #bip-k3 { left: -160px; top: 1290px; width: 290px; height: 290px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); filter: blur(10px); }
+    #bip-k4 { left: 860px; top: 1480px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(11px); }
+    .bip-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
+    #bip-borne { left: 605px; top: 691px; width: 216px; height: 730px; border-radius: 54px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #bip-ecran { position: absolute; left: 28px; top: 34px; width: 160px; height: 210px; border-radius: 30px;
+      background: #0E1736; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.35); }
+    #bip-ecran svg { position: absolute; left: 38px; top: 50px; width: 84px; height: 110px; }
+    #bip-glow { position: absolute; inset: 0; border-radius: 30px; background: radial-gradient(circle at 50% 50%, rgba(63, 208, 240, 0.55), rgba(63, 208, 240, 0.08) 70%); opacity: 0; }
+    #bip-fente { position: absolute; left: 60px; top: 300px; width: 96px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.18); }
     #bip-onde { left: 450px; top: 826px; width: 290px; height: 290px; border: 10px solid #3FD0F0; border-radius: 50%; }
     #bip-br { left: -27px; top: 786px; width: 715px; height: 511px; }
     #bip-br img { width: 100%; height: 100%; display: block; transform: rotate(-10deg); transform-origin: 357px 274px; }
   </style>
   <div id="root" data-composition-id="bip" data-width="1080" data-height="1920">
     <div class="ground" id="bip-ground" style="background: #1B2A5C"></div>
-    <div class="titre" id="bip-t1" style="left: 120px; width: 768px; top: 320px;">Le jour J,<br />tu bipes,</div>
-    <div class="titre" id="bip-t2" style="left: 120px; width: 768px; top: 360px;">et tu entres.</div>
-    <div class="titre" id="bip-t3" style="left: 120px; width: 768px; top: 360px;">Pas de queue.</div>
-    <div class="abs" id="bip-borne"></div>
-    <div class="abs" id="bip-ecran"></div>
+    <div class="bip-tile" id="bip-k1" data-layout-allow-overflow></div>
+    <div class="bip-tile" id="bip-k2" data-layout-allow-overflow></div>
+    <div class="bip-tile" id="bip-k3" data-layout-allow-overflow></div>
+    <div class="bip-tile" id="bip-k4" data-layout-allow-overflow></div>
+    <div class="bip-t" id="bip-t1" style="top: 330px">Le jour J,<br />tu <span style="color: #D9363E">bipes,</span></div>
+    <div class="bip-t" id="bip-t2" style="top: 360px">et tu <span style="color: #D9363E">entres.</span></div>
+    <div class="bip-t" id="bip-t3" style="top: 360px">Pas de <span style="color: #D9363E">queue.</span></div>
+    <div class="abs" id="bip-ombre" style="left: 523px; top: 1394px; width: 380px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 92, 0.30), transparent);"></div>
+    <div class="abs" id="bip-borne"><div id="bip-ecran"><div id="bip-glow"></div><svg viewBox="0 0 60 60"><circle cx="14" cy="30" r="5" fill="currentColor" /><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M24 18a17 17 0 0 1 0 24" /><path d="M33 11a27 27 0 0 1 0 38" /><path d="M42 4a37 37 0 0 1 0 52" /></g></svg></div><div id="bip-fente"></div></div>
     <div class="abs" id="bip-onde"></div>
     <div class="abs" id="bip-br"><img src="assets/bracelet/original-standard.png" alt="Le bracelet Standard" /></div>
   </div>
@@ -60,14 +76,20 @@
         show($("t1"), t, 0, tm(17), "slide");            // bar 15, the bass drops out
         show($("t2"), t, tm(17), tm(18), "cut");
         show($("t3"), t, tm(18), Infinity, "cut");
-        show($("borne"), t, 0);
-        show($("ecran"), t, 0);
+        const push = EZ.io2(seg(t, 0, D));
+        show($("borne"), t, 0, Infinity, "zoom");
+        $("borne").style.transform += ` scale(${lerp(1, 1.03, push)})`;
+        show($("ombre"), t, 0);
         const k = EZ.io2(seg(t, 0, BIP));                 // the bracelet travels to the gate, and touches it on the beat
         $("br").style.opacity = EZ.o3(seg(t, 0, MOVE));
         $("br").style.transform = `translateX(${lerp(-180, 0, k)}px)`;
-        const w = seg(t, BIP, BIP + 0.7);                  // one cyan wave
+        const w = seg(t, BIP, BIP + 0.7);                  // one cyan wave, and the sign lights up
         $("onde").style.opacity = t >= BIP ? 1 - w * w : 0;
         $("onde").style.transform = `scale(${lerp(0.7, 1.2, EZ.o3(w))})`;
+        const on = t >= BIP ? 1 - 0.6 * EZ.o2(seg(t, BIP + 0.4, BIP + 1.4)) : 0;
+        $("glow").style.opacity = on;
+        $("ecran").style.color = t >= BIP ? "#3FD0F0" : "rgba(255, 255, 255, 0.35)";
+        for (const [k, v] of [["k1", -30], ["k2", -22], ["k3", -40], ["k4", -30]]) $(k).style.transform = `translateY(${v * push}px)`;
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

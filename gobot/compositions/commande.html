@@ -1,6 +1,7 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
+    #root { color: #1B2A5C; }
     #commande-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
     .commande-tile { position: absolute; border-radius: 54px; overflow: hidden; }
     #commande-k1 { left: -150px; top: 560px; width: 260px; height: 260px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); filter: blur(6px); }
@@ -73,14 +74,14 @@
   </style>
   <div id="root" data-composition-id="commande" data-width="1080" data-height="1920">
     <div class="ground" id="commande-ground" style="background: #FFFFFF"></div>
-    <div class="commande-tile" id="commande-k1"></div>
-    <div class="commande-tile" id="commande-k2"><img src="assets/weloveya-marque.png" alt="" style="position:absolute;left:45px;top:40px;width:140px" /></div>
-    <div class="commande-tile" id="commande-k3"></div>
-    <div class="commande-tile" id="commande-k4"></div>
-    <div class="commande-tile" id="commande-k5"><img src="assets/bracelet/original-premium.png" alt="" style="position:absolute;left:-40px;top:20px;width:320px" /></div>
-    <div class="commande-tile" id="commande-k6"></div>
-    <div class="commande-tile" id="commande-k7"></div>
-    <div class="commande-tile" id="commande-k8"></div>
+    <div class="commande-tile" id="commande-k1" data-layout-allow-overflow></div>
+    <div class="commande-tile" id="commande-k2" data-layout-allow-overflow><img src="assets/weloveya-marque.png" alt="" style="position:absolute;left:45px;top:40px;width:140px" /></div>
+    <div class="commande-tile" id="commande-k3" data-layout-allow-overflow></div>
+    <div class="commande-tile" id="commande-k4" data-layout-allow-overflow></div>
+    <div class="commande-tile" id="commande-k5" data-layout-allow-overflow><img src="assets/bracelet/original-premium.png" alt="" style="position:absolute;left:-40px;top:20px;width:320px" /></div>
+    <div class="commande-tile" id="commande-k6" data-layout-allow-overflow></div>
+    <div class="commande-tile" id="commande-k7" data-layout-allow-overflow></div>
+    <div class="commande-tile" id="commande-k8" data-layout-allow-overflow></div>
     <div class="commande-t" id="commande-t1" style="top: 320px">J'écris à <span style="color: #D9363E">GoBot.</span></div>
     <div class="commande-t" id="commande-t2" style="top: 320px">Je choisis mon <span style="color: #D9363E">pass.</span></div>
     <div class="commande-t" id="commande-t3" style="top: 320px">Je <span style="color: #D9363E">paie.</span></div>

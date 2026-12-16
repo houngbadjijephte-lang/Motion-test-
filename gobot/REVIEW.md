@@ -1,12 +1,11 @@
 # GoBot × WeLovEya · revue
 
 État au 16 déc. 2026 : nouvelle direction demandée par l'utilisateur, d'après trois vidéos de référence (style
-« UI produit » : studio avec profondeur, widgets, vrai iPhone, titres courts à un mot en couleur), avec une démo
-iPhone sur WhatsApp. Scènes 1 (widgets) et 4 (la démo) refaites dans ce style, en deux ambiances (`GOBOT_LOOK` a studio
-clair, recommandée, ou b nuit bleue), dans la bible (partie « Nouvelle direction »). Le 16 déc., à sa demande, la démo
-montre sa propre capture WhatsApp, dont la fiche d'événement a été retouchée par IA pour WeLovEya. À choisir ; ensuite les autres
-scènes et le storyboard seront refaits dans l'ambiance choisie. Les scènes 2, 3, 5 à 8 et le storyboard de la bible
-sont encore dans le premier style. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix retirée, 60 s pile.
+« UI produit » : studio avec profondeur, widgets, vrai iPhone, titres courts avec un mot en couleur), avec une démo
+iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEya). Ambiance choisie le 16 déc. : a,
+studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Reste à choisir
+l'option de la scène 5 (`GOBOT_F5`, a recommandée). Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
+retirée, 60 s pile.
 
 ## Scènes et temps
 
@@ -14,14 +13,14 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 
 | # | Scène | Fond | Temps (s) | État |
 | --- | --- | --- | --- | --- |
-| 1 | `ouverture` | ambiance | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
-| 2 | `artistes` | blanc | 4,191 – 14,81 | un artiste tous les 3 temps dès 4,191 ; Niska 2 temps, puis « Et ce n'est pas fini. » à 13,217, tenu 3 temps ; 5 mesures |
-| 3 | `whatsapp` | bleu nuit | 14,81 – 19,057 | 2 mesures |
-| 4 | `commande` | ambiance | 19,057 – 27,552 | démo iPhone WhatsApp sur la vraie capture : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (temps 37), Premium (39), paiement (mesure 10), confirmation (11) ; 4 mesures |
-| 5 | `bracelet` | blanc | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; `GOBOT_F5=a|b|c` |
-| 6 | `bip` | bleu nuit | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 ; 4 mesures |
-| 7 | `pass` | blanc | 42,418 – 48,79 | un bracelet par temps (76 à 78), le titre sur la mesure 20 ; 3 mesures |
-| 8 | `fin` | bleu nuit | 48,79 – 60,0 | mesure sans basses, puis le numéro sur la relance de 53,037 ; le beat s’arrête sur sa dernière grosse frappe (59,409), silence dès 59,93 |
+| 1 | `ouverture` | studio | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
+| 2 | `artistes` | studio | 4,191 – 14,81 | carrousel des affiches, un glissement tous les 3 temps dès 4,191 ; Niska 2 temps, puis les six en grille sous « Et ce n'est pas fini. » à 13,217, tenu 3 temps ; 5 mesures |
+| 3 | `whatsapp` | studio | 14,81 – 19,057 | l'icône WhatsApp qui flotte, le titre un temps après, la carte « avec GoBot » sur la mesure 7 ; 2 mesures |
+| 4 | `commande` | studio | 19,057 – 27,552 | démo iPhone WhatsApp sur la vraie capture : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (temps 37), Premium (39), paiement (mesure 10), confirmation (11) ; 4 mesures |
+| 5 | `bracelet` | studio | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; `GOBOT_F5=a|b|c` |
+| 6 | `bip` | studio | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 (borne bleu nuit, signe sans contact et onde cyan) ; 4 mesures |
+| 7 | `pass` | studio | 42,418 – 48,79 | une carte blanche par pass, une par temps (76 à 78), qui flottent ; le titre sur la mesure 20 ; 3 mesures |
+| 8 | `fin` | studio | 48,79 – 60,0 | les trois mots s'empilent, mesure sans basses, puis la carte du numéro sur la relance de 53,037 ; le beat s’arrête sur sa dernière grosse frappe (59,409), silence dès 59,93 |
 
 Son du film : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée, de 0 s à sa fin, sans montage : 113 BPM, un
 temps toutes les 0,53094 s, une mesure toutes les 2,12376 s, la mesure 0 sur 2,067 s (la musique démarre dès 0 dans
@@ -39,6 +38,9 @@ elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-
   (780 px sous y 840), de 288 à 1248 px en hauteur. `kit.BOX_L`, `BOX_R`, `CX` (504 px, le centre de la boîte et non
   de l'image) ; `kit.words()` centre une ligne dans la boîte.
 - Deux tailles de texte : `titre` (Bold 110) et `texte` (Medium 52). Couleur du texte selon le fond, dans `kit.shell`.
+- Le style vient de `tools/gen/look.py` : le fond de studio (`ground_css`, qui donne aussi l'encre des mots), les
+  titres courts (`title`, Poppins Bold 72, un mot en rouge avec `accent`), les tuiles floues (`tiles`), l'ombre au sol
+  (`floor`) et l'iPhone (`iphone`). Chaque scène dérive ses tuiles avec la poussée de caméra : profondeur.
 - Les apparitions passent par `show(el, t, t0, t1, kind)` de `tools/engine.js` (fade, slide, zoom, droite, gauche,
   cut) ; les instants par `tb(k)` (temps k du beat) et `tm(m)` (mesure m), en temps de scène.
 
@@ -99,9 +101,9 @@ cut-the-curve), contrôlé par le seam gate.
 
 ## Contrôle
 
-`verif.sh gobot`, 16 déc. (ambiance a, démo sur la vraie capture) : ok=true, aucune erreur. Avertissements : ceux de l'écran du téléphone (voir la
-démo), quelques textes des widgets de la scène 1 près des bords, et `dead_stretch` 45,00 – 48,75 s (scène 7) ; à
-l'animation, un lent zoom avant jusqu'à la coupe.
+`verif.sh gobot`, 16 déc. (studio clair, 8 scènes) : ok=true, aucune erreur. Avertissements : ceux de l'écran du
+téléphone (voir la démo) et quelques textes des widgets de la scène 1 près des bords. Les tuiles décoratives sortent du
+cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les cartes de la scène 7 flottent.
 
 ## Choix
 

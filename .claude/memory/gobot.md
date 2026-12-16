@@ -10,16 +10,16 @@
 ## État · 16 déc. 2026
 
 - Fait : analyse, bible, bracelets 3D (validés le 15 déc.), son (validé le 16 déc.), 8 scènes posées.
-- Storyboard fait le 16 déc. (premier style), puis nouvelle direction demandée le même jour : style de 3 vidéos de
-  référence (UI produit, widgets, vrai iPhone) et démo iPhone WhatsApp en scène 4. Scènes 1 et 4 refaites, en deux
-  ambiances dans la bible (`GOBOT_LOOK` a studio clair, recommandée ; b nuit bleue). Scène 4 sur la vraie capture
-  WhatsApp de l'utilisateur, fiche retouchée par IA pour WeLovEya (`tools/whatsapp.py`). À choisir : l'ambiance et la
-  scène 5 (a, b ou c) ; puis refaire les autres scènes et le storyboard dans l'ambiance choisie.
+- Nouvelle direction (16 déc.) : style de 3 vidéos de référence (UI produit, widgets, vrai iPhone), démo iPhone sur
+  la vraie capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée par IA pour WeLovEya, `tools/whatsapp.py`).
+  Ambiance choisie le 16 déc. : a, studio clair (`GOBOT_LOOK=a`). Les 8 scènes et le storyboard de la bible refaits
+  dans ce style le même jour. À choisir : la scène 5 (a, b ou c) ; puis validation du storyboard, aperçu animé.
 - En attente : la voix off de l'utilisateur (pour le mélange) ; validation de la bible par le client.
 
 ## Décisions
 
-- Titres courts à un mot en rouge #D9363E (#FF525B sur bleu nuit), bleu nuit #1B2A5C, cyan #3FD0F0 (bip), Poppins.
+- Studio clair (16 déc., l'utilisateur ; remplace les fonds bleu nuit et blanc) : titres courts en bleu nuit #1B2A5C
+  avec un mot en rouge #D9363E, tuiles blanches et bleu nuit, cyan #3FD0F0 (bip) ; Poppins ; style dans `tools/gen/look.py`.
   Démo : la capture WhatsApp de l'utilisateur (« Digital Sales »), fiche WeLovEya sans prix ni heures.
 - Raccords : coupe franche, morph d'aplat ou cut-the-curve ; flou de profondeur admis. Aucun bruitage.
 - Bande son (16 déc., l'utilisateur) : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée à tout prix
