@@ -12,8 +12,8 @@
 - Fait : analyse, bible, bracelets 3D (15 déc.), son (16 déc.). Direction (16 déc.) : 3 vidéos de référence (UI produit,
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
-- Film final rendu le 16 déc. avec la voix off ElevenLabs (dit chaque artiste sur son affiche), publié dans la bible :
-  à écouter par l'utilisateur. Puis validation du client, versions 15 s et 6 s, livraison.
+- Film rendu le 16 déc. avec la voix ElevenLabs : refusée le jour même (« fait trop IA »). Voulu : voix naturelle, HeyGen,
+  3 voix françaises à comparer. Clé API HeyGen enregistrée (proxy, api.heygen.com) mais sans crédits API (402).
 
 ## Décisions
 
