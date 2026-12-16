@@ -13,7 +13,7 @@
 - Nouvelle direction (16 déc.) : style de 3 vidéos de référence (UI produit, widgets, vrai iPhone), démo iPhone sur
   la vraie capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée par IA pour WeLovEya, `tools/whatsapp.py`).
   Ambiance choisie le 16 déc. : a, studio clair (`GOBOT_LOOK=a`). Les 8 scènes et le storyboard de la bible refaits
-  dans ce style le même jour. À choisir : la scène 5 (a, b ou c) ; puis validation du storyboard, aperçu animé.
+  dans ce style le même jour. Scène 5 : option a choisie le 16 déc. Prochaine étape : l'aperçu animé.
 - En attente : la voix off de l'utilisateur (pour le mélange) ; validation de la bible par le client.
 
 ## Décisions
@@ -33,7 +33,7 @@
 - Bracelets : un modèle 3D, Standard vert jungle #2F4236, Premium bleu nuit #272D45, VIP crème #CFC49C ; marque
   WeLovEya et « 2026 » au centre, logo GoBot sur les côtés. Premium jamais sur bleu nuit (scènes 5 et 7 sur blanc,
   scène 6 avec le Standard). Refusés : couleurs GoBot, pictogrammes, palettes Soleil et Pop.
-- Scène 5 (`GOBOT_F5`), la mascotte n'ayant pas de pose au bracelet : a main baissée (recommandée), b devant, c seul.
+- Scène 5 (`GOBOT_F5`), la mascotte n'ayant pas de pose au bracelet : a main baissée (choisie le 16 déc.), b devant, c seul.
 
 ## À recevoir du client
 

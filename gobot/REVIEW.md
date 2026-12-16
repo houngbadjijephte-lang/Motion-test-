@@ -3,8 +3,8 @@
 État au 16 déc. 2026 : nouvelle direction demandée par l'utilisateur, d'après trois vidéos de référence (style
 « UI produit » : studio avec profondeur, widgets, vrai iPhone, titres courts avec un mot en couleur), avec une démo
 iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEya). Ambiance choisie le 16 déc. : a,
-studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Reste à choisir
-l'option de la scène 5 (`GOBOT_F5`, a recommandée). Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
+studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Scène 5 : option a
+(la mascotte tient le bracelet), choisie le 16 déc. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
 retirée, 60 s pile.
 
 ## Scènes et temps
@@ -17,7 +17,7 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 | 2 | `artistes` | studio | 4,191 – 14,81 | carrousel des affiches, un glissement tous les 3 temps dès 4,191 ; Niska 2 temps, puis les six en grille sous « Et ce n'est pas fini. » à 13,217, tenu 3 temps ; 5 mesures |
 | 3 | `whatsapp` | studio | 14,81 – 19,057 | l'icône WhatsApp qui flotte, le titre un temps après, la carte « avec GoBot » sur la mesure 7 ; 2 mesures |
 | 4 | `commande` | studio | 19,057 – 27,552 | démo iPhone WhatsApp sur la vraie capture : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (temps 37), Premium (39), paiement (mesure 10), confirmation (11) ; 4 mesures |
-| 5 | `bracelet` | studio | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; `GOBOT_F5=a|b|c` |
+| 5 | `bracelet` | studio | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; option a, la mascotte tient le bracelet (choisie le 16 déc. ; `GOBOT_F5=b|c` restent pour mémoire) |
 | 6 | `bip` | studio | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 (borne bleu nuit, signe sans contact et onde cyan) ; 4 mesures |
 | 7 | `pass` | studio | 42,418 – 48,79 | une carte blanche par pass, une par temps (76 à 78), qui flottent ; le titre sur la mesure 20 ; 3 mesures |
 | 8 | `fin` | studio | 48,79 – 60,0 | les trois mots s'empilent, mesure sans basses, puis la carte du numéro sur la relance de 53,037 ; le beat s’arrête sur sa dernière grosse frappe (59,409), silence dès 59,93 |
@@ -115,7 +115,7 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
 - Écran du téléphone : Inter (OFL) en woff2 latin, `assets/fonts/Inter-*-latin.woff2`, déclarée `GoInter` ; émojis Noto Color Emoji (OFL)
   réduits à ceux du fil, `assets/fonts/NotoColorEmoji-gobot.ttf` (refaire le sous-ensemble avec `pyftsubset` si un
   émoji s'ajoute). Avatar : la tête de la mascotte, `assets/gobot-avatar.png`.
-- Scène 5 : la mascotte n'a pas de pose qui tient un bracelet. Options a (bracelet à la main baissée, recommandée),
+- Scène 5 : la mascotte n'a pas de pose qui tient un bracelet. Options a (bracelet à la main baissée, choisie le 16 déc.),
   b (bracelet devant, mascotte derrière), c (bracelet seul).
 - Poppins ExtraBold (800) pour le « 2026 » des bracelets seulement.
 - Bracelets : un seul modèle 3D, palette `original` (couleurs d'origine, validées le 15 déc.). Marque WeLovEya
