@@ -13,7 +13,7 @@
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
 - Film rendu le 16 déc. avec la voix ElevenLabs : refusée le jour même (« fait trop IA »). Voulu : voix naturelle, HeyGen,
-  3 voix françaises à comparer. Clé API HeyGen enregistrée (proxy, api.heygen.com) mais sans crédits API (402).
+  « L2B » s'écrit tel quel, jamais « Elle deux Bé » (l'utilisateur). Clé API HeyGen enregistrée (proxy, api.heygen.com) mais sans crédits API (402).
 
 ## Décisions
 
