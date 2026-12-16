@@ -35,17 +35,30 @@ def num(v):
     return f"{round(v, 4):.4f}".rstrip("0").rstrip(".")
 
 
+MONTAGE = SCORE.get("montage", {}).get("scenes")  # the short cut led by the voice (music/court.py), if made
+
+
 def scenes():
-    """The eight scenes with their times from music/score.json; checks that they follow each other."""
+    """The eight scenes with their times from music/score.json; checks that they follow each other.
+    start, end, dur: in the film as cut (montage); t0, d0: in the 60 s timing the scenes are written in;
+    wk: [time in the cut scene, written time in the scene] rows, straight between them."""
     rows = SCORE["scenes"]
     if len(rows) != len(PLAN):
         raise SystemExit(f"score.json has {len(rows)} scenes, the plan {len(PLAN)}")
     out = []
     for n, ((sid, ground, voice), (title, start, end)) in enumerate(zip(PLAN, rows), 1):
-        if out and abs(out[-1]["end"] - start) > 1e-6:
-            raise SystemExit(f"scene {n} starts at {start}, the previous one ends at {out[-1]['end']}")
+        if out and abs(out[-1]["t0"] + out[-1]["d0"] - start) > 1e-6:
+            raise SystemExit(f"scene {n} starts at {start}, the previous one ends at {out[-1]['t0'] + out[-1]['d0']}")
+        if MONTAGE:
+            m = MONTAGE[n - 1]
+            if out and abs(out[-1]["end"] - m["debut"]) > 1e-6:
+                raise SystemExit(f"cut scene {n} starts at {m['debut']}, the previous one ends at {out[-1]['end']}")
+            ns, ne, wk = m["debut"], m["fin"], m["cles"]
+        else:
+            ns, ne, wk = start, end, [[0, 0], [round(end - start, 4), round(end - start, 4)]]
         out.append({"n": n, "id": sid, "title": title.split(" ", 1)[1], "ground": ground, "voice": voice,
-                    "start": start, "end": end, "dur": round(end - start, 4)})
+                    "start": ns, "end": ne, "dur": round(ne - ns, 4), "t0": start, "d0": round(end - start, 4),
+                    "wk": wk})
     return out
 
 
@@ -84,13 +97,16 @@ def shell(s, css="", body="", js=""):
   <script>
     (() => {{
       // {s['n']}. {s['title'].upper()} ({num(s['start'])} - {num(s['end'])} s). Voice and text: « {s['voice']} »
-      const ID = "{s['id']}", T0 = {num(s['start'])}, D = {num(s['dur'])};
+      // T0, D: the scene in the 60 s timing it is written in; DN: its length in the film as cut; WK: [cut time, written time]
+      const ID = "{s['id']}", T0 = {num(s.get('t0', s['start']))}, D = {num(s.get('d0', s['dur']))}, DN = {num(s['dur'])};
+      const WK = {json.dumps(s.get('wk', [[0, 0], [s['dur'], s['dur']]]))};
+      const warp = (t) => {{ for (let i = 1; i < WK.length; i++) if (t <= WK[i][0]) return WK[i - 1][1] + (t - WK[i - 1][0]) * (WK[i][1] - WK[i - 1][1]) / (WK[i][0] - WK[i - 1][0]); return WK[WK.length - 1][1]; }};
 {engine()}
 {js}
-      function render(t) {{ scene(t); }}
+      function render(t) {{ scene(warp(t)); }}
       const tl = gsap.timeline({{ paused: true }});
       const P = {{ t: 0 }};
-      tl.to(P, {{ t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }}, 0);
+      tl.to(P, {{ t: DN, duration: DN, ease: "none", onUpdate: () => render(P.t) }}, 0);
       render(0);
       window.__timelines = window.__timelines || {{}};
       window.__timelines[ID] = tl;

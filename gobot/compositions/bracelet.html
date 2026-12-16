@@ -23,8 +23,11 @@
   </div>
   <script>
     (() => {
-      // 5. BRACELET (27.552 - 33.923 s). Voice and text: « Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet. »
-      const ID = "bracelet", T0 = 27.552, D = 6.371;
+      // 5. BRACELET (17.9952 - 21.7118 s). Voice and text: « Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet. »
+      // T0, D: the scene in the 60 s timing it is written in; DN: its length in the film as cut; WK: [cut time, written time]
+      const ID = "bracelet", T0 = 27.552, D = 6.371, DN = 3.7166;
+      const WK = [[0.0, 0.0001], [0.2423, 0.2424], [0.3, 0.5311], [0.65, 0.8811], [1.3448, 2.6548], [1.6448, 2.9548], [1.9448, 4.2476], [3.7166, 6.0194]];
+      const warp = (t) => { for (let i = 1; i < WK.length; i++) if (t <= WK[i][0]) return WK[i - 1][1] + (t - WK[i - 1][0]) * (WK[i][1] - WK[i - 1][1]) / (WK[i][0] - WK[i - 1][0]); return WK[WK.length - 1][1]; };
       // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
@@ -71,10 +74,10 @@
         show($("ombre"), t, R, Infinity, "fade");
         show($("br"), t, R + 0, Infinity, "droite");
       }
-      function render(t) { scene(t); }
+      function render(t) { scene(warp(t)); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };
-      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      tl.to(P, { t: DN, duration: DN, ease: "none", onUpdate: () => render(P.t) }, 0);
       render(0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;

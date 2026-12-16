@@ -1,14 +1,14 @@
 {
-  "note": "Une vraie image du film par scène, 1080 x 1920, prise dans les compositions à l'instant « at » (secondes du film) par build.py, qui réécrit aussi le storyboard de la bible (const SB). phrase : la voix off ; ecran : le texte à l'écran ; marks : les pastilles numérotées sur l'image, [x %, y %] ; events : [temps du film, pastille (0 = la caméra, ou ce qui n'est pas sur l'image), ce qui se passe]. options : d'autres versions du même instant, rendues avec leur environnement. Temps sur la grille du beat de « Moyo Piano » : 113,01 BPM, temps k à 2,067 + k × 0,53094 s, mesure m au temps 4m (../music/score.json).",
+  "note": "Une vraie image du film par scène, 1080 x 1920, prise dans les compositions à l'instant « at » (secondes du film) par build.py, qui réécrit aussi le storyboard de la bible (const SB). phrase : la voix off ; ecran : le texte à l'écran ; marks : les pastilles numérotées sur l'image, [x %, y %] ; events : [temps du film, pastille (0 = la caméra, ou ce qui n'est pas sur l'image), ce qui se passe]. options : d'autres versions du même instant, rendues avec leur environnement. Temps du film court (16 déc.), piloté par la voix : chaque événement sur le mot qui le dit (music/montage.py) ; les coupes sur un temps du beat de « Moyo Piano » quand il y en a un entre deux phrases (113,01 BPM, temps k à 2,067 + k × 0,53094 s, la même grille après les mesures retirées).",
   "shots": [
     {
       "f": "f1",
       "scene": "ouverture",
       "title": "WeLovEya revient",
-      "phrase": "WeLovEya revient, les 26 et 27 décembre.",
+      "phrase": "We Love Eya revient, les 26 et 27 décembre !",
       "ecran": "WeLovEya revient.",
       "image": "Studio clair. Des widgets de téléphone sur un plan incliné, comme un écran d'accueil : le message des potes « On va à WeLovEya ? 🔥 », la tuile WeLovEya, les deux jours du festival en calendriers (samedi 26, dimanche 27), la carte de la Place de l'Amazone. En haut, « WeLovEya revient. », « revient. » en rouge.",
-      "at": 3.3,
+      "at": 3.39,
       "marks": [
         [
           8,
@@ -25,29 +25,29 @@
       ],
       "events": [
         [
-          "0 → 4,19",
+          "0 → 4,72",
           0,
-          "Le plan de widgets est là dès la première image. La caméra avance doucement et le redresse jusqu'à la coupe."
+          "Le plan de widgets est là dès la première image. La caméra avance et le redresse jusqu'à la coupe."
         ],
         [
-          "1,01",
+          "0,47",
           2,
-          "Dans le widget « Les potes », les trois points laissent place au message « On va à WeLovEya ? 🔥 »."
+          "Sur un temps, dans le widget « Les potes », les trois points laissent place au message « On va à WeLovEya ? 🔥 »."
         ],
         [
-          "2,07",
+          "0,97",
           1,
-          "Mesure 0 : « WeLovEya revient. », « revient. » en rouge, glisse en place."
+          "Dès le premier mot de la voix : « WeLovEya revient. », « revient. » en rouge, glisse en place."
         ],
         [
-          "2,60",
+          "2,51",
           3,
-          "Avec « les 26 et 27 décembre », les deux calendriers s'entourent de rouge."
+          "Sur « les 26 et 27 décembre », les deux calendriers s'entourent de rouge."
         ],
         [
-          "4,19",
+          "4,72",
           0,
-          "Coupe sèche sur la mesure 1, vers les artistes."
+          "Coupe sèche sur un temps, juste avant « L2B »."
         ]
       ]
     },
@@ -55,10 +55,10 @@
       "f": "f2",
       "scene": "artistes",
       "title": "Les artistes",
-      "phrase": "L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini.",
+      "phrase": "L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska — et ce n'est pas fini !",
       "ecran": "Et ce n'est pas fini.",
       "image": "Studio clair. Les affiches des 6 artistes en carrousel, sans le bandeau des sponsors : celle en cours en grand au centre, ses voisines plus petites et floues sur les bords. Dessous, les points de page comme sur iPhone, celui de l'artiste en cours en rouge.",
-      "at": 6.3,
+      "at": 6.53,
       "marks": [
         [
           15,
@@ -75,34 +75,34 @@
       ],
       "events": [
         [
-          "4,19",
+          "4,72",
           1,
-          "L'affiche de L2B arrive en léger zoom au centre ; la suivante attend, floue, sur le bord droit."
+          "L'affiche de L2B arrive en léger zoom au centre, sur son nom ; la suivante attend, floue, sur le bord droit."
         ],
         [
-          "5,25 → 9,50",
+          "5,43 → 8,27",
           1,
-          "Tous les 2 temps, le carrousel glisse d'une affiche : Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska."
+          "Sur chaque nom, sans attendre, le carrousel glisse d'une affiche : Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska."
         ],
         [
-          "5,25 → 9,50",
+          "5,43 → 8,27",
           3,
           "Les voisines restent floues sur les bords, comme au loin."
         ],
         [
-          "4,19 → 10,56",
+          "4,72 → 9,07",
           2,
           "Les points de page suivent : celui de l'artiste en cours est rouge."
         ],
         [
-          "10,56",
+          "9,07",
           0,
-          "Puis les six affiches s'envolent en une grille de six tuiles, sous « Et ce n'est pas fini. », « fini. » en rouge, tenu 8 temps jusqu'à la coupe."
+          "Sur « et ce n'est pas fini », les six affiches s'envolent en une grille de six tuiles, « fini. » en rouge."
         ],
         [
-          "14,81",
+          "10,22",
           0,
-          "Coupe sur la mesure 6."
+          "Coupe dès la fin de « fini »."
         ]
       ]
     },
@@ -113,7 +113,7 @@
       "phrase": "Ton pass, tu le prends sur WhatsApp, avec GoBot.",
       "ecran": "Ton pass, sur WhatsApp. · avec GoBot",
       "image": "Studio clair. L'icône de l'appli WhatsApp en grand, qui flotte au centre avec son ombre au sol, des tuiles floues autour. Au-dessus, « Ton pass, sur WhatsApp. », « WhatsApp. » en rouge ; dessous, une carte blanche « avec GoBot » et la tête de la mascotte.",
-      "at": 18.0,
+      "at": 12.9,
       "marks": [
         [
           8,
@@ -130,24 +130,24 @@
       ],
       "events": [
         [
-          "14,81",
+          "10,22",
           2,
           "L'icône WhatsApp monte en place, inclinée, puis flotte ; la caméra avance doucement."
         ],
         [
-          "15,34",
+          "10,60",
           1,
-          "Un temps plus tard, avec la voix : « Ton pass, sur WhatsApp. »"
+          "Avec la voix : « Ton pass, sur WhatsApp. »"
         ],
         [
-          "16,93",
+          "12,41",
           3,
-          "Mesure 7 : la carte « avec GoBot » glisse en place."
+          "Sur « avec GoBot », la carte « avec GoBot » glisse en place."
         ],
         [
-          "19,06",
+          "13,22",
           0,
-          "Coupe sur la relance de la mesure 8, vers la démo."
+          "Coupe sur un temps, vers la démo."
         ]
       ]
     },
@@ -155,10 +155,10 @@
       "f": "f4",
       "scene": "commande",
       "title": "La commande",
-      "phrase": "Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait.",
+      "phrase": "Tu écris à GoBot, tu choisis ton pass, tu paies par Mobile Money. C'est fait !",
       "ecran": "J'écris à GoBot. · Je choisis mon pass. · Je paie. · C'est fait.",
       "image": "Studio clair. Un iPhone ouvert sur WhatsApp, sur votre conversation avec GoBot (votre capture, la fiche devenue WeLovEya), clavier ouvert. Des tuiles flottent autour, floues. Au-dessus, le titre de l'étape, un mot en rouge.",
-      "at": 26.6,
+      "at": 17.8,
       "marks": [
         [
           8,
@@ -175,49 +175,49 @@
       ],
       "events": [
         [
-          "19,06",
+          "13,22",
           2,
-          "L'iPhone monte en place, ouvert sur la conversation ; « Coucou » se tape lettre par lettre."
+          "L'iPhone monte en place, ouvert sur la conversation ; « Coucou » se tape d'un trait."
         ],
         [
-          "19,59",
+          "13,44",
           1,
-          "Temps 33 : « Coucou » part. « J'écris à GoBot. »"
+          "Sur « Tu écris à GoBot », « Coucou » part. « J'écris à GoBot. »"
         ],
         [
-          "20,65",
+          "14,20",
           2,
           "GoBot répond, comme dans votre capture."
         ],
         [
-          "21,18",
+          "14,50",
           1,
-          "Mesure 9 : un appui sur « Services ». « Je choisis mon pass. »"
+          "Sur « tu choisis ton pass » : un appui sur « Services ». « Je choisis mon pass. »"
         ],
         [
-          "21,71",
+          "14,95",
           2,
           "La fiche WeLovEya arrive : Standard, Premium, VIP, sans prix."
         ],
         [
-          "22,77",
+          "15,38",
           2,
-          "Temps 39 : un appui sur Premium ; « 🎟️ PREMIUM » part."
+          "Un appui sur Premium ; « 🎟️ PREMIUM » part."
         ],
         [
-          "23,31",
+          "15,61",
           1,
-          "Mesure 10 : GoBot envoie le bouton « Payer par Mobile Money ». « Je paie. »"
+          "Sur « tu paies » : GoBot envoie le bouton « Payer par Mobile Money ». « Je paie. »"
         ],
         [
-          "25,43",
+          "16,95",
           3,
-          "Mesure 11 : un appui sur le bouton, puis « ✅ Paiement reçu ! » arrive. « C'est fait. »"
+          "Sur « C'est fait » : un appui sur le bouton, puis « ✅ Paiement reçu ! » arrive."
         ],
         [
-          "27,55",
+          "18,00",
           0,
-          "Coupe sur la mesure 12."
+          "Coupe sur un temps."
         ]
       ]
     },
@@ -228,7 +228,7 @@
       "phrase": "Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet.",
       "ecran": "Pas un ticket. · Ton bracelet, livré.",
       "image": "Studio clair. « Ton bracelet, livré. », « livré. » en rouge. La mascotte GoBot debout sur le sol du studio, pouce levé, le bracelet Premium à la main. Avant, « Pas un ticket. » au-dessus d'un ticket en papier blanc, barré de rouge.",
-      "at": 32.7,
+      "at": 20.84,
       "marks": [
         [
           5.5,
@@ -245,39 +245,39 @@
       ],
       "events": [
         [
-          "27,55",
+          "18,00",
           0,
           "Dès la coupe, un ticket en papier blanc flotte dans le studio."
         ],
         [
-          "28,08",
+          "18,30",
           0,
-          "Avec la voix : « Pas un ticket. », « ticket. » en rouge."
+          "Pendant « Et avec GoBot » : « Pas un ticket. », « ticket. » en rouge."
         ],
         [
-          "30,21",
+          "19,34",
           0,
-          "Sur le temps fort, un trait rouge barre le ticket."
+          "Sur le mot « ticket », un trait rouge barre le ticket."
         ],
         [
-          "31,80",
+          "19,94",
           1,
-          "Sur la relance de la mesure 14 : « Ton bracelet, livré. », « livré. » en rouge, en léger zoom."
+          "Sur « on te livre directement ton bracelet » : « Ton bracelet, livré. », « livré. » en rouge, en léger zoom."
         ],
         [
-          "31,80",
+          "19,94",
           2,
           "La mascotte GoBot entre par la droite, pouce levé, son ombre sur le sol."
         ],
         [
-          "31,80",
+          "19,94",
           3,
           "Le bracelet Premium arrive avec elle, à sa main."
         ],
         [
-          "33,92",
+          "21,71",
           0,
-          "Coupe sur la mesure 15."
+          "Coupe sur un temps."
         ]
       ],
       "options": [
@@ -312,7 +312,7 @@
       "phrase": "Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket.",
       "ecran": "Le jour J, tu bipes, · et tu entres. · Pas de queue.",
       "image": "Studio clair. Une borne d'entrée bleu nuit debout dans le studio, son écran marqué du signe sans contact. Le bracelet Standard la touche : le signe s'allume en cyan et une onde cyan part. En haut, « Le jour J, tu bipes, », « bipes, » en rouge.",
-      "at": 36.3,
+      "at": 23.03,
       "marks": [
         [
           5.5,
@@ -333,39 +333,39 @@
       ],
       "events": [
         [
-          "33,92",
+          "21,71",
           1,
-          "La basse se retire : « Le jour J, tu bipes, »."
+          "« Le jour J, tu bipes, »."
         ],
         [
-          "33,92",
+          "21,71",
           3,
           "La borne est en place, son écran sombre."
         ],
         [
-          "33,92 → 36,05",
+          "21,71 → 22,78",
           2,
           "Le bracelet Standard avance vers la borne."
         ],
         [
-          "36,05",
+          "22,78",
           4,
-          "Sur la relance de la mesure 16 : le bip. Le signe s'allume en cyan et une onde cyan part, sans aucun bruit."
+          "Sur « tu bipes », sur un temps : le bip. Le signe s'allume en cyan et une onde cyan part, sans aucun bruit."
         ],
         [
-          "38,17",
+          "23,43",
           1,
-          "Mesure 17 : « et tu entres. »"
+          "« et tu entres. »"
         ],
         [
-          "40,30",
+          "24,33",
           1,
-          "Mesure 18 : « Pas de queue. »"
+          "« Pas de queue. »"
         ],
         [
-          "42,42",
+          "25,96",
           0,
-          "Coupe sur la mesure 19."
+          "Coupe sur un temps, sur « Standard »."
         ]
       ]
     },
@@ -376,7 +376,7 @@
       "phrase": "Standard, Premium ou VIP : à toi de choisir.",
       "ecran": "Standard · Premium · VIP · À toi de choisir.",
       "image": "Studio clair. Trois cartes blanches qui flottent, comme des produits dans une appli : Standard, Premium, VIP, chacune avec son bracelet et son nom en haut. Au-dessus, « À toi de choisir. », « choisir. » en rouge. Aucun prix.",
-      "at": 46.6,
+      "at": 28.9,
       "marks": [
         [
           5,
@@ -389,34 +389,34 @@
       ],
       "events": [
         [
-          "42,42",
+          "25,96",
           1,
-          "La carte du Standard glisse en place."
+          "Sur « Standard », la carte du Standard glisse en place."
         ],
         [
-          "42,95",
+          "26,65",
           1,
-          "Un temps plus tard, le Premium."
+          "Sur « Premium », le Premium."
         ],
         [
-          "43,48",
+          "27,18",
           1,
-          "Encore un temps, le VIP."
+          "Sur « VIP », le VIP."
         ],
         [
-          "44,54",
+          "28,08",
           2,
-          "Mesure 20 : « À toi de choisir. »"
+          "« À toi de choisir. »"
         ],
         [
-          "42,42 → 48,79",
+          "25,96 → 29,15",
           0,
           "Les cartes flottent doucement, chacune à son rythme, et la caméra avance jusqu'à la coupe."
         ],
         [
-          "48,79",
+          "29,15",
           0,
-          "Coupe sur la mesure 22."
+          "Coupe sur un temps, sur « Commande »."
         ]
       ]
     },
@@ -424,10 +424,10 @@
       "f": "f8",
       "scene": "fin",
       "title": "Entre direct",
-      "phrase": "Commande. Reçois. Entre direct. Écris à GoBot sur WhatsApp.",
+      "phrase": "Commande, reçois, entre direct ! Écris à GoBot sur WhatsApp.",
       "ecran": "Commande. · Reçois. · Entre direct. · Écris à GoBot sur WhatsApp · 01 97 97 03 70 · WeLovEya × GoBot · 26 & 27 déc.",
       "image": "Studio clair. Une carte blanche : « Écris à GoBot sur WhatsApp », le numéro en grand, un trait rouge et le bandeau « WeLovEya × GoBot · 26 & 27 déc. ». Dessous, la mascotte GoBot debout, pouce levé.",
-      "at": 56.5,
+      "at": 35.26,
       "marks": [
         [
           6,
@@ -448,44 +448,44 @@
       ],
       "events": [
         [
-          "48,79",
+          "29,15",
           0,
           "« Commande. »"
         ],
         [
-          "49,85",
+          "29,78",
           0,
-          "Deux temps plus tard, « Reçois. » se pose dessous ; « Commande. » passe au second plan."
+          "Sur « reçois », « Reçois. » se pose dessous ; « Commande. » passe au second plan."
         ],
         [
-          "50,91",
+          "30,55",
           0,
-          "Mesure 23, la basse se retire : « Entre direct. », « direct. » en rouge."
+          "Sur « entre direct », la basse de la musique s'est retirée : « Entre direct. », « direct. » en rouge."
         ],
         [
-          "53,04",
+          "31,80",
           1,
-          "Sur la relance de la mesure 24, l'écran de fin : la carte blanche, « Écris à GoBot sur WhatsApp »."
+          "Sur « Écris à GoBot » et la relance de la musique : l'écran de fin, la carte blanche, « Écris à GoBot sur WhatsApp »."
         ],
         [
-          "53,04",
+          "31,80",
           2,
           "Le numéro en grand, en léger zoom ; le trait rouge un instant après."
         ],
         [
-          "53,57",
+          "32,33",
           3,
           "Un temps plus tard, la mascotte GoBot, pouce levé."
         ],
         [
-          "54,10",
+          "32,86",
           4,
           "Puis le bandeau « WeLovEya × GoBot · 26 & 27 déc. »."
         ],
         [
-          "59,41 → 60",
+          "36,05 → 36,64",
           0,
-          "Le beat s'arrête sur sa dernière grosse frappe ; l'image reste jusqu'à 60 s pile."
+          "La dernière frappe du beat ; l'image reste jusqu'à la fin, 36,64 s."
         ]
       ]
     }

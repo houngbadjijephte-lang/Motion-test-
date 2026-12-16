@@ -3,41 +3,53 @@
 État au 16 déc. 2026 : nouvelle direction demandée par l'utilisateur, d'après trois vidéos de référence (style
 « UI produit » : studio avec profondeur, widgets, vrai iPhone, titres courts avec un mot en couleur), avec une démo
 iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEya). Ambiance choisie le 16 déc. : a,
-studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Scène 5 : option a
-(la mascotte tient le bracelet), choisie le 16 déc. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
-retirée, 60 s pile. Aperçu des 60 s validé le 16 déc. Film final rendu le 16 déc. avec la voix off ElevenLabs
-(`renders/film-master.mp4`, hors de git) : la voix Hugo a été refusée (« fait trop IA »), le film est refait avec Kev
-(« voix 2 » des essais), publié dans la bible : à écouter par l'utilisateur. La voix dit le nom de
-chaque artiste sur son affiche. Licence : prise faite sur l'offre gratuite d'ElevenLabs, sans usage commercial ;
-à refaire sur un abonnement payant avant diffusion.
+studio clair (`GOBOT_LOOK=a`, le défaut). Scène 5 : option a (la mascotte tient le bracelet), choisie le 16 déc. Son
+validé le 16 déc. : le beat de « Moyo Piano », voix retirée. Aperçu des 60 s validé le 16 déc. Film rendu le 16 déc.
+avec la voix off ElevenLabs Kev (Hugo refusé : « fait trop IA »). Puis le retour du client (16 déc.) : « plus
+fluide », 40 à 45 s possible, « pas de blancs, pas de trous », la voix « tac, tac, tac » ; et l'utilisateur : la voix
+« plus vivace et plus naturelle », « pas de stop entre les artistes ». D'où le film court de 36,64 s : la voix d'une
+seule traite (prise `nat-a`), l'image qui suit la voix (`music/court.py`), la musique moins 11 mesures
+(`music/raccourcir.py`). `renders/film-master.mp4` (hors de git), publié dans la bible : à valider. Licence : prises
+faites sur l'offre gratuite d'ElevenLabs, sans usage commercial ; à refaire sur un abonnement payant avant diffusion.
 
 ## Scènes et temps
 
-Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` les recopie dans `index.html`.
+Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` les recopie dans `index.html`. Les
+scènes restent écrites dans les temps du film de 60 s (`scenes`, colonne « Écrite ») ; le film court les joue selon
+`montage.scenes` (`music/court.py`) : des clés [temps dans la scène coupée, temps écrit], droites entre deux clés,
+que la coquille de `kit.py` applique (`warp`). Chaque événement tombe sur le mot qui le dit ; juste après, l'animation
+joue à vitesse normale, puis l'attente se resserre (5 fois au plus) ; après la dernière ancre, la scène joue à vitesse
+normale jusqu'à la coupe, la fin de l'attente n'est pas montrée.
 
-Sous les scènes, de 0 à 60 s : `decor` (le studio et ses tuiles, voir « Raccords »).
+Sous les scènes, de 0 à la fin : `decor` (le studio et ses tuiles, voir « Raccords »).
 
-| # | Scène | Fond | Temps (s) | État |
+| # | Scène | Film court (s) | Écrite (s) | Sur la voix |
 | --- | --- | --- | --- | --- |
-| 1 | `ouverture` | studio | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
-| 2 | `artistes` | studio | 4,191 – 14,81 | carrousel des affiches, un glissement tous les 2 temps dès 4,191 (avant : 3 temps, jugé trop lent le 16 déc.), puis les six en grille sous « Et ce n'est pas fini. » dès 10,56, tenue 8 temps à 13,217, tenu 3 temps ; 5 mesures |
-| 3 | `whatsapp` | studio | 14,81 – 19,057 | l'icône WhatsApp qui flotte, le titre un temps après, la carte « avec GoBot » sur la mesure 7 ; 2 mesures |
-| 4 | `commande` | studio | 19,057 – 27,552 | démo iPhone WhatsApp sur la vraie capture : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (temps 37), Premium (39), paiement (mesure 10), confirmation (11) ; 4 mesures |
-| 5 | `bracelet` | studio | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; option a, la mascotte tient le bracelet (choisie le 16 déc. ; `GOBOT_F5=b|c` restent pour mémoire) |
-| 6 | `bip` | studio | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 (borne bleu nuit, signe sans contact et onde cyan) ; 4 mesures |
-| 7 | `pass` | studio | 42,418 – 48,79 | une carte blanche par pass, une par temps (76 à 78), qui flottent ; le titre sur la mesure 20 ; 3 mesures |
-| 8 | `fin` | studio | 48,79 – 60,0 | les trois mots s'empilent, mesure sans basses, puis la carte du numéro sur la relance de 53,037 ; le beat s’arrête sur sa dernière grosse frappe (59,409), silence dès 59,93 |
+| 1 | `ouverture` | 0 – 4,722 | 0,53 – 4,19 | le message des potes sur un temps (0,47), « WeLovEya revient. » au premier mot (0,97), les calendriers sur « les 26 et 27 » (2,51) ; coupe sur un temps |
+| 2 | `artistes` | 4,722 – 10,22 | 4,19 – 11,71 | une affiche sur chaque nom : L2B 4,72 (temps), Triangle 5,43, Offset 6,55, Rick Ross 7,04, Tiakola 7,75, Niska 8,27 ; la grille sur « et ce n'est pas fini » (9,07) |
+| 3 | `whatsapp` | 10,22 – 13,217 | 14,81 – 17,74 | l'icône, « Ton pass, sur WhatsApp. » sur « Ton » (10,60), la carte sur « avec GoBot » (12,41) |
+| 4 | `commande` | 13,217 – 17,995 | 19,06 – 26,47 | la démo : « Coucou » sur « Tu écris » (13,44), Services sur « tu choisis » (14,50), le paiement sur « tu paies » (15,60), la confirmation sur « C'est fait » (16,95) |
+| 5 | `bracelet` | 17,995 – 21,712 | 27,55 – 33,57 | « Pas un ticket. » (18,30), barré sur le mot « ticket » (19,34), « Ton bracelet, livré. » et la mascotte sur « on te livre » (19,94) ; option a |
+| 6 | `bip` | 21,712 – 25,959 | 33,92 – 41,92 | le bip sur « tu bipes », sur un temps (22,77) ; « et tu entres. » (23,43), « Pas de queue. » (24,33) |
+| 7 | `pass` | 25,959 – 29,145 | 42,42 – 45,61 | chaque carte sur son nom : Standard 25,96, Premium 26,65, VIP 27,18 ; « À toi de choisir. » (28,08) |
+| 8 | `fin` | 29,145 – 36,639 | 48,79 – 57,88 | « Commande. » 29,15, « Reçois. » 29,78, « Entre direct. » 30,55 (mesure sans basses), l'écran de fin sur « Écris à GoBot » et la relance (31,80) ; dernière frappe 36,05 |
 
-Son du film : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée, de 0 s à sa fin, sans montage : 113 BPM, un
-temps toutes les 0,53094 s, une mesure toutes les 2,12376 s, la mesure 0 sur 2,067 s (la musique démarre dès 0 dans
-la mesure -1). Film coupé à 60 s pile (décision de l’utilisateur : pas de bruit à la fin) : la dernière grosse frappe
-(59,409) s’éteint vite, silence dès 59,93 ; la basse seule (59,94) et le dernier accord (60,35) de la source sont
-laissés dehors (`fin` « frappe » dans `music/score.json`).
-Coupes sur les mesures. Le son WeLovEya (`assets/son/`) n'est plus utilisé.
+Coupes sur un temps du beat (4,72 · 13,22 · 18,00 · 21,71 · 25,96 · 29,15), sauf 10,22 : entre « fini » et « Ton »,
+aucun temps ne laisse monter l'icône. La voix : la prise posée entière à 0,94 s ; « Écris » (30,86 s de la prise)
+tombe sur la relance à 31,80 s.
+
+Son du film : le beat de « Moyo Piano » (Moyo SWRLD), voix retirée, dès 0 s : 113 BPM, un temps toutes les
+0,53094 s, une mesure toutes les 2,12376 s, la mesure 0 sur 2,067 s (la musique démarre dès 0 dans la mesure -1).
+Film court : `music/raccourcir.py` retire 11 mesures entières de `GoBot_bande_son.wav` (le son de 60 s) : 6 à 15
+(14,81 → 36,05 s de la source), puis la 24 (la jonction 23 → 25 est la plus douce de la fin), fondu de 20 ms qui finit
+sur le premier temps. La grille reste la même dans le film ; la mesure sans basses (23) tombe sous « Commande, reçois,
+entre direct », la relance sur l'écran de fin (31,80), la dernière frappe à 36,05, silence dès 36,50, fin à 36,64.
+Choix des raccords : `écart` et `raccord` des spectres par mesure (6 → 16 : 0,74 / 0,87 ; 24 → 25 : 0,89 / 0,59).
+Le son WeLovEya (`assets/son/`) n'est plus utilisé.
 La musique est en fond, sous la voix off : `data-volume` 0,25 (-12 dB), soit le beat vers -26 LUFS sous une voix à
 -14,5 LUFS, au même niveau tout du long. La voix off (bloc `voix` de `music/score.json`, `assets/voix/GoBot_voix.wav`)
-passe devant, sur la piste 3. Le mélange rendu fait -15,9 LUFS (les passages sans voix comptent) : `music/master.sh`
-le monte à -14,1 LUFS, crête -1,4 dBTP, sans toucher l'image.
+passe devant, sur la piste 3. `music/master.sh` mesure le rendu et le met à -14 LUFS sous un limiteur, sans toucher
+l'image : film court, -14,6 → -14,3 LUFS, crête -1,6 dBTP.
 
 ## Mise en page
 
@@ -95,11 +107,15 @@ le monte à -14,1 LUFS, crête -1,4 dBTP, sans toucher l'image.
 - `python3 music/montage.py assets/song/moyo-piano-beat.wav` : la bande son selon le bloc `bande_son` de
   `music/score.json` : le beat tel quel de 0 à `fin_s`, mis à -14 LUFS (limiteur suréchantillonné, crête sous
   -1 dBTP, sans décalage) vers `assets/song/GoBot_bande_son.wav`. Ces fichiers restent hors de git.
-- `python3 music/voix-temps.py prise.mp3` : début et fin réels de chaque réplique, pris dans les vrais silences de la
+- `python3 music/court.py` : le montage court, piloté par la voix (ancres, coupes sur les temps, musique) vers
+  `montage` de `music/score.json`. Les débuts de mots viennent de `music/voix-prise.json` (`mots`, mesurés dans le
+  son : creux d'énergie avant le mot, trames de 10 ms ; la transcription ElevenLabs renvoie les temps du modèle,
+  pas mieux). Puis `python3 music/raccourcir.py` : `assets/song/GoBot_bande_son-court.wav` (hors de git).
+- (Ancienne méthode, phrase par phrase, jusqu'à la prise dyn-a) `python3 music/voix-temps.py prise.mp3` : début et fin réels de chaque réplique, pris dans les vrais silences de la
   prise, juste avant le premier mot de chaque ligne selon ElevenLabs (`debuts_mots` de `music/voix-prise.json`). Les
   temps des mots du modèle v4 ont jusqu'à 0,4 s d'écart avec le son : ne pas couper sur eux seuls.
-- `python3 music/voix.py prise.mp3` : la voix off coupée selon `music/voix-prise.json`, posée sur les temps du film,
-  à -14,5 LUFS, vers `assets/voix/GoBot_voix.wav` (hors de git).
+- `python3 music/voix.py` : la prise de `music/voix-prise.json` posée entière à `decalage_s`, sans coupe, à
+  -14,5 LUFS, vers `assets/voix/GoBot_voix.wav` (hors de git). Le découpage phrase par phrase est dans l'historique git.
 - Film : `python3 tools/gen/film.py`, `render . -o renders/film.mp4`, puis
   `music/master.sh renders/film.mp4 renders/film-master.mp4`, copié dans `bible/film.mp4` (ignoré par git).
 - `python3 music/grille.py son.wav` : tempo, temps (frappes et kick), mesures, relances et pauses d'un son.
@@ -111,7 +127,7 @@ le monte à -14,1 LUFS, crête -1,4 dBTP, sans toucher l'image.
 ## Raccords
 
 Coupes franches sur les mesures, sur un décor continu (16 déc., aperçu validé) : `compositions/decor.html`
-(`tools/gen/decor.py`), monté par `film.py` sous les huit scènes de 0 à 60 s, porte le fond du studio et ses tuiles.
+(`tools/gen/decor.py`), monté par `film.py` sous les huit scènes du début à la fin, porte le fond du studio et ses tuiles.
 Elles montent lentement tout le film, chacune à sa vitesse (6 à 12 px/s sur les bords, 3 à 4 au loin) : une seule
 caméra, rien ne saute à une coupe. Les scènes ont un fond transparent (`look.ground_css`) et plus de tuiles à elles.
 Pas de `ledger.json` : aucune coupe n'a d'objet qui la traverse.
@@ -149,6 +165,19 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
 - `verif.sh` : ok=true, les mêmes 46 avertissements qu'avant (écran du téléphone, widgets de la scène 1).
 - À écouter : la prononciation de « L2B » et « We Love Eya » ; le silence de 3,2 s entre « tu bipes, » et
   « et tu entres. » (le bip se voit pendant ce temps).
+
+## Film court (16 déc.)
+
+- Prise `nat-a.mp3` (Kev, v4, tout le texte d'une traite, [excited] une fois, noms séparés par des virgules) contre
+  `nat-b` : hauteur 211 Hz / 208, étendue 12,6 / 11,7 demi-tons ; « VIP » à l'anglaise dans les deux (F1 503 / 534 Hz
+  puis « pi » ~250 Hz). 32,2 s de parole ; pauses de 0,18 à 0,42 s, aucune entre les artistes.
+- Pauses de la voix dans le film (≥ 0,3 s) : 0,32 à 0,38 s, puis l'écran de fin (3,6 s). Avant : jusqu'à 5,5 s.
+- Rendu 36,67 s (1 100 images), master -14,3 LUFS, crête -1,6 dBTP. Images vérifiées : chaque affiche sur son nom,
+  le trait sur « ticket », le bip, les trois pass, l'écran de fin. Son mesuré, pas écouté.
+- `verif.sh` : ok=true ; 8 `line_unread` (avant : 1) : des textes restent moins longtemps que le plancher de lecture,
+  la voix les dit en même temps (« Et ce n'est pas fini. » 1,07 s, les bulles de la démo). Choix du client : le rythme.
+- Vitesses (`court.py`) : la plupart des attentes à 1,5 à 2,5 fois ; 5 fois pour la frappe de « Coucou », l'arrivée
+  du ticket et la fin de l'onde du bip ; le titre de la scène 1 tient au ralenti avant « les 26 et 27 ».
 
 ## Choix
 

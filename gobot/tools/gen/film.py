@@ -65,11 +65,12 @@ INDEX = """<!doctype html>
 
 
 def audio():
-    b, v = kit.SCORE["bande_son"], kit.SCORE.get("voix", {})
-    end = kit.SCORE["scenes"][-1][2]
-    out = ["      <!-- The soundtrack: the whole beat of « Moyo Piano » (voice removed), from 0 s, as it is, no loop,",
-           "           in the background under the voice-over (music/score.json: bande_son.role). -->",
-           f'      <audio id="bande-son" src="{b["fichier"]}" data-start="0" data-duration="{kit.num(end)}" '
+    b, v, m = kit.SCORE["bande_son"], kit.SCORE.get("voix", {}), kit.SCORE.get("montage", {})
+    end = kit.scenes()[-1]["end"]
+    song = m.get("musique", {}).get("fichier", b["fichier"])
+    out = ["      <!-- The soundtrack: the beat of « Moyo Piano » (voice removed), from 0 s, whole bars taken out for the",
+           "           short cut (music/raccourcir.py), in the background under the voice-over (score.json: bande_son.role). -->",
+           f'      <audio id="bande-son" src="{song}" data-start="0" data-duration="{kit.num(end)}" '
            f'data-media-start="{kit.num(b.get("debut_source_s", 0))}" data-track-index="2" data-volume="{b.get("volume_film", 1)}"></audio>']
     if v.get("fichier"):
         out += ["      <!-- The voice-over, in front of the music. -->",

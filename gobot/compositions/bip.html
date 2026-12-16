@@ -26,8 +26,11 @@
   </div>
   <script>
     (() => {
-      // 6. BIP (33.923 - 42.418 s). Voice and text: « Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket. »
-      const ID = "bip", T0 = 33.923, D = 8.495;
+      // 6. BIP (21.7118 - 25.9593 s). Voice and text: « Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket. »
+      // T0, D: the scene in the 60 s timing it is written in; DN: its length in the film as cut; WK: [cut time, written time]
+      const ID = "bip", T0 = 33.923, D = 8.495, DN = 4.2475;
+      const WK = [[0.0, 0.0004], [0.35, 0.3504], [1.0619, 2.1242], [1.3513, 2.4136], [1.7182, 4.2479], [2.0682, 4.5979], [2.6182, 6.3717], [4.2475, 8.001]];
+      const warp = (t) => { for (let i = 1; i < WK.length; i++) if (t <= WK[i][0]) return WK[i - 1][1] + (t - WK[i - 1][0]) * (WK[i][1] - WK[i - 1][1]) / (WK[i][0] - WK[i - 1][0]); return WK[WK.length - 1][1]; };
       // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
@@ -81,10 +84,10 @@
         $("glow").style.opacity = on;
         $("ecran").style.color = t >= BIP ? "#3FD0F0" : "rgba(255, 255, 255, 0.35)";
       }
-      function render(t) { scene(t); }
+      function render(t) { scene(warp(t)); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };
-      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      tl.to(P, { t: DN, duration: DN, ease: "none", onUpdate: () => render(P.t) }, 0);
       render(0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;

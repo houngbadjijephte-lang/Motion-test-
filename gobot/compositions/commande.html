@@ -114,8 +114,11 @@
   </div>
   <script>
     (() => {
-      // 4. COMMANDE (19.057 - 27.552 s). Voice and text: « Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »
-      const ID = "commande", T0 = 19.057, D = 8.495;
+      // 4. COMMANDE (13.2167 - 17.9952 s). Voice and text: « Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »
+      // T0, D: the scene in the 60 s timing it is written in; DN: its length in the film as cut; WK: [cut time, written time]
+      const ID = "commande", T0 = 19.057, D = 8.495, DN = 4.7785;
+      const WK = [[0.0, 0.0001], [0.1464, 0.1465], [0.2233, 0.531], [0.5733, 0.881], [1.2833, 2.1238], [1.6833, 2.5238], [2.3833, 4.2476], [2.7833, 4.6476], [3.7333, 6.3714], [4.7785, 7.4166]];
+      const warp = (t) => { for (let i = 1; i < WK.length; i++) if (t <= WK[i][0]) return WK[i - 1][1] + (t - WK[i - 1][0]) * (WK[i][1] - WK[i - 1][1]) / (WK[i][0] - WK[i - 1][0]); return WK[WK.length - 1][1]; };
       // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
@@ -193,10 +196,10 @@
           b.style.background = t >= t0 && t < t0 + 0.6 ? "rgba(255, 255, 255, 0.07)" : "none";
         }
       }
-      function render(t) { scene(t); }
+      function render(t) { scene(warp(t)); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };
-      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      tl.to(P, { t: DN, duration: DN, ease: "none", onUpdate: () => render(P.t) }, 0);
       render(0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;

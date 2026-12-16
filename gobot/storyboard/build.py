@@ -28,7 +28,10 @@ ap.add_argument("--out", default=str(ROOT / "bible" / "sb"), help="folder of the
 args = ap.parse_args()
 
 shots = json.loads((HERE / "storyboard.json").read_text(encoding="utf-8"))["shots"]
-scenes = json.loads((ROOT / "music" / "score.json").read_text(encoding="utf-8"))["scenes"]
+score = json.loads((ROOT / "music" / "score.json").read_text(encoding="utf-8"))
+scenes = score["scenes"]
+if score.get("montage", {}).get("scenes"):  # the short cut led by the voice: scene times in the film as cut
+    scenes = [[t, m["debut"], m["fin"]] for (t, _, _), m in zip(scenes, score["montage"]["scenes"])]
 if len(shots) != len(scenes):
     raise SystemExit(f"{len(shots)} shots for {len(scenes)} scenes")
 times = []

@@ -25,8 +25,11 @@
   </div>
   <script>
     (() => {
-      // 2. ARTISTES (4.191 - 14.81 s). Voice and text: « L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini. »
-      const ID = "artistes", T0 = 4.191, D = 10.619;
+      // 2. ARTISTES (4.7217 - 10.22 s). Voice and text: « L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini. »
+      // T0, D: the scene in the 60 s timing it is written in; DN: its length in the film as cut; WK: [cut time, written time]
+      const ID = "artistes", T0 = 4.191, D = 10.619, DN = 5.4983;
+      const WK = [[0.0, -0.0002], [0.32, 0.3198], [0.7083, 1.0616], [1.0283, 1.3816], [1.8283, 2.1235], [2.1483, 2.4435], [2.3183, 3.1854], [2.6383, 3.5054], [3.0283, 4.2473], [3.3483, 4.5673], [3.5483, 5.3092], [3.8683, 5.6292], [4.3483, 6.371], [5.4983, 7.521]];
+      const warp = (t) => { for (let i = 1; i < WK.length; i++) if (t <= WK[i][0]) return WK[i - 1][1] + (t - WK[i - 1][0]) * (WK[i][1] - WK[i - 1][1]) / (WK[i][0] - WK[i - 1][0]); return WK[WK.length - 1][1]; };
       // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
@@ -91,10 +94,10 @@
         $("pill").style.opacity = t < END ? enter : 1 - EZ.o3(seg(t, END, END + 0.25));
         show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. »
       }
-      function render(t) { scene(t); }
+      function render(t) { scene(warp(t)); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };
-      tl.to(P, { t: D, duration: D, ease: "none", onUpdate: () => render(P.t) }, 0);
+      tl.to(P, { t: DN, duration: DN, ease: "none", onUpdate: () => render(P.t) }, 0);
       render(0);
       window.__timelines = window.__timelines || {};
       window.__timelines[ID] = tl;
