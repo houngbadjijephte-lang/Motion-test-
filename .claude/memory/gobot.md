@@ -13,10 +13,11 @@
   voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
   les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
   son des scènes 3 à 8 fait (16 déc.) et scènes 3 à 8 calées sur ses mesures (`music/score.json`).
-- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 60 s envoyée le 16 déc.) ; validation de la
-  bible par le client.
-- Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
-  image par scène (8 images).
+- En attente : le fichier de « Moyo Piano » (envoyé par l'utilisateur) et le choix de l'outil qui retire la voix ;
+  validation de la bible par le client.
+- Ensuite : retirer la voix et vérifier qu'il n'en reste rien, recaler les scènes 3 à 8 sur sa grille
+  (`music/grille.py`, `music/montage.py`), le mettre dans la bible (partie Son, étapes, temps des scènes), puis
+  storyboard, une vraie image par scène (8 images).
 
 ## Décisions
 
@@ -29,6 +30,11 @@
   parole ». Morceau de 46 s généré avec ElevenLabs Music v2.5 via Higgsfield (120 BPM, un seul groove sans relance),
   monté par `music/montage.py` : relance « filtre » à 28,24 (« Ton bracelet, livré. »), relance « arrêt » à 38,24
   (le bip), dernière frappe à 58,24, film à 60,0. Coupes : 14,24 · 18,24 · 28,24 · 36,24 · 44,24 · 50,24.
+  Abandonnée le même jour : les coupes actuelles de `score.json` sont encore les siennes, à refaire.
+- Son officiel des scènes 3 à 8 (16 déc., décision de l'utilisateur) : « Moyo Piano » de Moyo SWRLD, en instrumental
+  seulement (« just the type beat ») : la voix doit disparaître à tout prix. Musique sous label : hors de git.
+  L'utilisateur voulait retirer la voix avec ElevenLabs, mais le compte n'a plus de crédits et l'espace ElevenLabs
+  n'a qu'un isolateur de voix (il garde la voix), pas de séparation de pistes. Proposé : Demucs en local.
 - Artistes, dans cet ordre : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.
 - Voix : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
 - On utilise le son du teaser, jamais ses images (annonce d'un autre partenaire, filigrane TikTok).
