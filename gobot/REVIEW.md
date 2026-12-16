@@ -20,7 +20,7 @@ Sous les scènes, de 0 à 60 s : `decor` (le studio et ses tuiles, voir « Racco
 | # | Scène | Fond | Temps (s) | État |
 | --- | --- | --- | --- | --- |
 | 1 | `ouverture` | studio | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
-| 2 | `artistes` | studio | 4,191 – 14,81 | carrousel des affiches, un glissement tous les 3 temps dès 4,191 ; Niska 2 temps, puis les six en grille sous « Et ce n'est pas fini. » à 13,217, tenu 3 temps ; 5 mesures |
+| 2 | `artistes` | studio | 4,191 – 14,81 | carrousel des affiches, un glissement tous les 2 temps dès 4,191 (avant : 3 temps, jugé trop lent le 16 déc.), puis les six en grille sous « Et ce n'est pas fini. » dès 10,56, tenue 8 temps à 13,217, tenu 3 temps ; 5 mesures |
 | 3 | `whatsapp` | studio | 14,81 – 19,057 | l'icône WhatsApp qui flotte, le titre un temps après, la carte « avec GoBot » sur la mesure 7 ; 2 mesures |
 | 4 | `commande` | studio | 19,057 – 27,552 | démo iPhone WhatsApp sur la vraie capture : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (temps 37), Premium (39), paiement (mesure 10), confirmation (11) ; 4 mesures |
 | 5 | `bracelet` | studio | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; option a, la mascotte tient le bracelet (choisie le 16 déc. ; `GOBOT_F5=b|c` restent pour mémoire) |
@@ -132,18 +132,19 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
 - Point faible : les coupes entre scènes font sauter les tuiles du fond ; pour le film, des raccords qui gardent les
   tuiles en place. Le fil WhatsApp reste petit sur un téléphone (texte d'écran réel, accepté).
 - Voix off : 26 répliques calées sur le beat dans `music/score.json` (`voix.repliques`), reprises dans la bible
-  (« Son et voix ») ; les 6 artistes, un nom par affiche, toutes les 1,6 s (demande de l'utilisateur, 16 déc.).
+  (« Son et voix ») ; les 6 artistes, un nom par affiche, tous les 2 temps (1,06 s) : « trop d'espaces entre les artistes » avec 3 temps
+  (l'utilisateur, 16 déc.). Entre deux noms : 0,1 à 0,5 s ; puis 3,8 s sans voix sur la grille, avant WhatsApp.
 
 ## Film (16 déc.)
 
-- Voix : ElevenLabs, « Kev – Young, Dynamic and Bright », modèle v4, 2e de deux prises (33,6 s, la moins pressée),
-  balises [warmly] et [excited]. « L2B » écrit tel quel (l'utilisateur), « WeLovEya » « We Love Eya ». La 1re voix,
-  Hugo (Flash v2.5), a été refusée : « fait trop IA ». 24 répliques, toutes sur leur temps, chacune commence net
-  (silence avant le temps, voix juste après) ; la première part à 0,64 s pour finir à 4,00 s, avant « L2B ».
-- « Standard, Premium ou VIP : à toi de choisir. » refaite à part (prise `vip-1.mp3`, texte « Vi-Aïe-Pi ») : « VIP »
-  doit se dire à l'anglaise (l'utilisateur). Vérifié au premier formant : la voyelle ouverte de « aïe » (F1 ~650 Hz)
-  y est, absente de l'ancienne prise (« vé-i-pé », F1 sous 480 Hz). Même niveau que la prise principale (0,3 dB).
-- Rendu -16,3 LUFS, puis master (+3,6 dB, limiteur) : 60,000 s, 1 800 images, AAC 192 kb/s, -14,2 LUFS, crête -1,5 dBTP. Image identique au film
+- Voix : ElevenLabs, « Kev – Young, Dynamic and Bright », modèle v4. La 1re voix, Hugo (Flash v2.5), a été refusée :
+  « fait trop IA ». 1re prise Kev (`kev-b.mp3`, [warmly] et [excited]) jugée bonne mais pas assez dynamique : prise
+  actuelle `dyn-a.mp3`, tout en [excited], points d'exclamation, « PAS fini », « DIRECTEMENT ». Hauteur médiane
+  211 Hz contre 186, étendue 13,4 demi-tons contre 12,7 (`dyn-b` : 225 Hz, 12,3). « L2B » écrit tel quel, « WeLovEya »
+  « We Love Eya », « VIP » écrit « Vi-Aïe-Pi » pour l'anglais (l'utilisateur) : au premier formant, voyelle ouverte
+  au milieu (~500 Hz) puis « pi » fermé (~250 Hz), alors que « vé-i-pé » finit sur un « é » (~450 Hz).
+  24 répliques, toutes sur leur temps ; la première part à 0,70 s pour finir à 4,00 s, avant « L2B ».
+- Rendu -16,3 LUFS, puis master (+3,6 dB, limiteur) : 60,000 s, 1 800 images, AAC 192 kb/s, -14,1 LUFS, crête -1,4 dBTP. Image identique au film
   sans voix (fond continu). Images vérifiées sur les noms, le bip, les pass et la fin. Son mesuré, pas écouté.
 - `verif.sh` : ok=true, les mêmes 46 avertissements qu'avant (écran du téléphone, widgets de la scène 1).
 - À écouter : la prononciation de « L2B » et « We Love Eya » ; le silence de 3,2 s entre « tu bipes, » et

@@ -11,14 +11,14 @@
     "formule": "temps k : t = 2.067 + k * 0.53094 s ; mesure m : t = 2.067 + m * 2.12376 s ; la musique démarre dès 0 s, dans la mesure -1",
     "artistes_s": [
       4.191,
-      5.784,
+      5.253,
+      6.315,
       7.376,
-      8.969,
-      10.562,
-      12.155
+      8.438,
+      9.5
     ],
-    "pas_fini_s": 13.217,
-    "artistes_note": "un artiste tous les 3 temps dès la mesure 1 ; Niska 2 temps seulement, pour que « Et ce n'est pas fini. » tienne 3 temps (1,6 s) avant la coupe de la mesure 6",
+    "pas_fini_s": 10.562,
+    "artistes_note": "un artiste tous les 2 temps dès la mesure 1 (16 déc., l'utilisateur : « trop d'espaces entre les artistes ») ; puis la grille sous « Et ce n'est pas fini. » dès 10,56 s, tenue 8 temps jusqu'à la coupe de 14,81 s",
     "relances": [
       {
         "t": 19.057,
@@ -53,7 +53,7 @@
   },
   "voix": {
     "fichier": "assets/voix/GoBot_voix.wav",
-    "prise": "ElevenLabs, voix « Kev – Young, Dynamic and Bright », modèle v4, 2e prise (16 déc.) ; la voix Hugo (Flash v2.5) a été refusée : « fait trop IA ». Coupée réplique par réplique dans les vrais silences (music/voix-temps.py), chaque réplique posée sur son temps ; la première commence à 0,64 s et finit avant L2B (4,19 s) ; « L2B » est écrit tel quel dans le texte, piste à -14,5 LUFS",
+    "prise": "ElevenLabs, voix « Kev – Young, Dynamic and Bright », modèle v4, prise dyn-a (16 déc.), plus dynamique à la demande de l'utilisateur ; la voix Hugo (Flash v2.5) a été refusée : « fait trop IA ». Coupée réplique par réplique dans les vrais silences (music/voix-temps.py), chaque réplique posée sur son temps ; la première commence à 0,70 s et finit avant L2B (4,19 s) ; « L2B » écrit tel quel, « VIP » écrit « Vi-Aïe-Pi » pour l'anglais ; piste à -14,5 LUFS",
     "niveau": "-14 LUFS",
     "note": "la voix off de la pub, faite avec ElevenLabs (accent français standard) : elle passe devant, la musique reste en fond",
     "repliques_note": "chaque réplique commence sur son temps (secondes du film) ; les 6 artistes se disent, un nom par affiche, sur le temps où l'affiche arrive (16 déc., l'utilisateur)",
@@ -71,27 +71,27 @@
         "L2B."
       ],
       [
-        5.78,
+        5.25,
         "Triangle des Bermudes."
       ],
       [
-        7.38,
+        6.32,
         "Offset."
       ],
       [
-        8.97,
+        7.38,
         "Rick Ross."
       ],
       [
-        10.56,
+        8.44,
         "Tiakola."
       ],
       [
-        12.15,
+        9.5,
         "Niska."
       ],
       [
-        13.22,
+        10.56,
         "Et ce n'est pas fini."
       ],
       [

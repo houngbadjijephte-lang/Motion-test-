@@ -61,7 +61,7 @@
       const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      const N = 6, A = (i) => tb(4 + 3 * i), END = tb(21);  // beat 4 = 4.191 s, then every 3 beats; Niska 2 beats
+      const N = 6, A = (i) => tb(4 + 2 * i), END = tb(16);  // beat 4 = 4.191 s, then every 2 beats; the grid from 10.56 s
       const CL = 174, CT = 397, CW = 660, CH = 742;
       // where card i sits on the carousel when card c is in front (c may be between two cards, during a slide)
       function onCarousel(i, c) {

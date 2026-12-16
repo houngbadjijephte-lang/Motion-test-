@@ -1,6 +1,6 @@
 """2. ARTISTES, in the look of the reference videos (tools/gen/look.py): the six official visuals as cards on a
 carousel in the studio, the current one large and sharp, its neighbours smaller and out of focus at the edges; a slide
-every 3 beats, an iOS page control under it. Then the six cards fly into a grid of six tiles under « Et ce n'est pas
+every 2 beats, an iOS page control under it. Then the six cards fly into a grid of six tiles under « Et ce n'est pas
 fini. » (brief, scene 2). Each visual is cropped above its sponsor band (and the TikTok watermark in it)."""
 from kit import CX, NUIT, ROUGE
 from look import CARD_SHADOW, accent, ground_css, title, title_css
@@ -34,7 +34,7 @@ def build(s):
     dots = "".join(f'<div class="{sid}-dot" id="{sid}-d{i}" style="left: {22 + i * (DOT + GAP)}px"></div>' for i in range(n))
     body.append(f'    <div id="{sid}-pill">{dots}</div>')
     body.append(title(sid, "fini", f"Et ce n'est<br />pas {accent('fini.')}", 330))
-    js = f"""      const N = {n}, A = (i) => tb(4 + 3 * i), END = tb(21);  // beat 4 = 4.191 s, then every 3 beats; Niska 2 beats
+    js = f"""      const N = {n}, A = (i) => tb(4 + 2 * i), END = tb(16);  // beat 4 = 4.191 s, then every 2 beats; the grid from 10.56 s
       const CL = {CARD_L}, CT = {CARD_T}, CW = {CARD_W}, CH = {CARD_H};
       // where card i sits on the carousel when card c is in front (c may be between two cards, during a slide)
       function onCarousel(i, c) {{

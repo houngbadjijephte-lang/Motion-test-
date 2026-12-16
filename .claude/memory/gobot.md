@@ -13,7 +13,7 @@
   widgets, vrai iPhone), démo sur la capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée, `tools/whatsapp.py`).
   16 déc. : studio clair a (`GOBOT_LOOK=a`), scène 5 a, aperçu validé, décor continu (`tools/gen/decor.py`).
 - Voix off (16 déc.) : Hugo refusée (« fait trop IA ») ; HeyGen sans crédits API ; refaite sur ElevenLabs avec Kev (« voix 2 »
-  des essais, choisie par l'utilisateur). « L2B » tel quel ; « VIP » à l'anglaise, écrit « Vi-Aïe-Pi » (l'utilisateur). Film rendu : à écouter.
+  des essais, choisie par l'utilisateur). « L2B » tel quel ; « VIP » à l'anglaise, écrit « Vi-Aïe-Pi » (l'utilisateur). Film à écouter.
 
 ## Décisions
 
@@ -23,11 +23,11 @@
 - Bande son (16 déc., l'utilisateur) : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée à tout prix
   (Demucs), tel quel de 0 s, coupé à 60 s pile sans bruit à la fin. Coupes franches sur le beat ; aucun bruitage.
 - Mélange (16 déc., l'utilisateur) : musique en fond à -12 dB (`volume_film` 0,25) sous la voix off. Voix (16 déc.,
-  « Utilise la voix 2 ») : Kev – Young, Dynamic and Bright, ElevenLabs v4, 2e prise ; master à -14 LUFS.
+  « Utilise la voix 2 ») : Kev, ElevenLabs v4, prise dyn-a « plus dynamique » (16 déc.) ; master -14 LUFS.
 - Temps (113 BPM, mesure 2,124 s, mesure 0 sur 2,067) : coupes 4,191 · 14,81 · 19,057 · 27,552 · 33,923 · 42,418 ·
   48,79 ; « Ton bracelet, livré. » sur 31,803, le bip sur 36,047, le numéro sur 53,037 ; dernière frappe 59,409.
-- Artistes, un tous les 3 temps : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska (2 temps, pour tenir
-  « Et ce n'est pas fini. » 3 temps). Affiches téléchargées (16 déc.), carte recadrée au-dessus des sponsors.
+- Artistes, un tous les 2 temps (avant : 3, « trop d'espaces », 16 déc.) : L2B, Triangle des Bermudes, Offset, Rick Ross,
+  Tiakola, Niska ; puis la grille sous « Et ce n'est pas fini. » de 10,56 à 14,81 s. Affiches téléchargées (16 déc.), carte recadrée au-dessus des sponsors.
 - Bracelets : un modèle 3D, Standard vert jungle #2F4236, Premium bleu nuit #272D45, VIP crème #CFC49C ; marque
   WeLovEya et « 2026 » au centre, logo GoBot sur les côtés. Premium jamais sur bleu nuit (scènes 5 et 7 sur blanc,
   scène 6 avec le Standard). Refusés : couleurs GoBot, pictogrammes, palettes Soleil et Pop.
@@ -50,7 +50,7 @@
 ## Pièges
 
 - Droits de « Moyo Piano » pour une pub : à vérifier par l'utilisateur. ElevenLabs en offre gratuite : pas d'usage
-  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~7 900 crédits jusqu'au 15 janv. (jamais
+  commercial, refaire la prise sur un abonnement payant avant diffusion ; ~6 800 crédits jusqu'au 15 janv. (jamais
   relancer une génération pour réessayer). HeyGen : la clé API des Network secrets (vide) masque la connexion par code. Plus de Magnific ; Higgsfield presque vide (Seedream 5.5 accepté).
 - Le dépôt est public : le PDF de stratégie du client, la V13, le teaser source, l'affiche GoBot des bracelets (elle
   porte le numéro), la capture WhatsApp d'origine (prix d'un autre événement : `gobot/sources/`) et toute musique
