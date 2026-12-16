@@ -8,9 +8,9 @@
   </div>
   <script>
     (() => {
-      // 4. COMMANDE (18.488 - 26.983 s). Voice and text: « Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »
-      const ID = "commande", T0 = 18.488, D = 8.495;
-      // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the two sounds' grids
+      // 4. COMMANDE (19.057 - 27.552 s). Voice and text: « Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »
+      const ID = "commande", T0 = 19.057, D = 8.495;
+      // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
       const cl = (v) => Math.max(0, Math.min(1, v));
@@ -27,10 +27,9 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
-      // the WeLovEya sound (scenes 1 and 2), music/score.json: film time of beat k after its strong beat
-      const beatO = (k) => 3.897 + k * 0.51716;
-      // the trending sound (scenes 3 to 8), music/score.json: beat 0 on its strong beat at 14.24 s, one beat every 0.53094 s
-      const beatT = (k) => 14.24 + k * 0.53094;
+      // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
+      const beat = (k) => 2.067 + k * 0.53094;
+      const bar = (m) => beat(4 * m);
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
       function scene(t) {}

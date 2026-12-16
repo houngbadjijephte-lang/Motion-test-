@@ -1,4 +1,4 @@
-"""Writes the GoBot x WeLovEya film from music/score.json: index.html (the eight scene hosts and the sounds) and
+"""Writes the GoBot x WeLovEya film from music/score.json: index.html (the eight scene hosts and the soundtrack) and
 compositions/<id>.html. A scene with its own generator, tools/gen/<id>.py with build(s) -> (css, body, js), gets its
 content from it; the others are empty shells on their ground. Run from anywhere: python3 tools/gen/film.py"""
 import importlib
@@ -43,7 +43,7 @@ INDEX = """<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="@@DUR@@" data-width="1080" data-height="1920">
-      <!-- Eight scenes, one per file, cut on the two sounds: music/score.json holds the grids and the scene times.
+      <!-- Eight scenes, one per file, cut on the bars of the soundtrack: music/score.json holds its grid and the scene times.
            @@ETAT@@ -->
 @@HOSTS@@
 @@AUDIO@@
@@ -58,19 +58,12 @@ INDEX = """<!doctype html>
 
 
 def audio():
-    o, t = kit.SCORE["ouverture"], kit.SCORE["son_tendance"]
+    b = kit.SCORE["bande_son"]
     end = kit.SCORE["scenes"][-1][2]
-    out = [f'      <!-- Scenes 1 and 2: the WeLovEya sound as it is, no loop; its last hit is the cut of scene 3. -->',
-           f'      <audio id="son-ouverture" src="{o["fichier"]}" data-start="0" data-duration="{kit.num(o["duree_s"])}" '
-           f'data-track-index="2" data-volume="1"></audio>']
-    if t.get("fichier"):
-        offset = t.get("decalage_s", 0)
-        out += [f'      <!-- Scenes 3 to 8: the trending sound, from {kit.num(offset)} s in the file, on the cut of scene 3. -->',
-                f'      <audio id="son-tendance" src="{t["fichier"]}" data-start="{kit.num(t["debut_s"])}" '
-                f'data-duration="{kit.num(end - t["debut_s"])}" data-media-start="{kit.num(offset)}" data-track-index="3" data-volume="1"></audio>']
-    else:
-        out.append("      <!-- Scenes 3 to 8: the trending sound, still to come from the client (music/score.json). -->")
-    return "\n".join(out)
+    return "\n".join([
+        "      <!-- The soundtrack: the whole beat of « Moyo Piano » (voice removed), from 0 s, as it is, no loop. -->",
+        f'      <audio id="bande-son" src="{b["fichier"]}" data-start="0" data-duration="{kit.num(end)}" '
+        f'data-media-start="{kit.num(b.get("debut_source_s", 0))}" data-track-index="2" data-volume="1"></audio>'])
 
 
 def main():

@@ -1,4 +1,4 @@
-      // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the two sounds' grids
+      // ---- engine (same in every scene, written by tools/gen/kit.py): eases, keyed paths, the soundtrack's grid
       const EZ = { lin: (v) => v, i2: (v) => v * v, i3: (v) => v ** 3, o2: (v) => 1 - (1 - v) ** 2, o3: (v) => 1 - (1 - v) ** 3,
         o4: (v) => 1 - (1 - v) ** 4, io2: (v) => (v < 0.5 ? 2 * v * v : 1 - (-2 * v + 2) ** 2 / 2) };
       const cl = (v) => Math.max(0, Math.min(1, v));
@@ -15,8 +15,7 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
-      // the WeLovEya sound (scenes 1 and 2), music/score.json: film time of beat k after its strong beat
-      const beatO = (k) => @@O_T0@@ + k * @@O_BEAT@@;
-      // the trending sound (scenes 3 to 8), music/score.json: @@T_NOTE@@
-      const beatT = @@T_FN@@;
+      // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
+      const beat = (k) => @@T0@@ + k * @@BEAT@@;
+      const bar = (m) => beat(4 * m);
       const $ = (s) => document.getElementById(ID + "-" + s);

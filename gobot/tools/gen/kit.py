@@ -45,15 +45,10 @@ def scenes():
 
 
 def engine():
-    """tools/engine.js with the two grids of music/score.json filled in."""
-    o, t = SCORE["ouverture"], SCORE["son_tendance"]
-    if t.get("temps_s"):
-        note = f"beat 0 on its strong beat at {num(t['debut_s'])} s, one beat every {t['temps_s']} s"
-        fn = f"(k) => {num(t['debut_s'])} + k * {t['temps_s']}"
-    else:
-        note, fn = "not received yet, no grid", "null"
+    """tools/engine.js with the soundtrack's grid from music/score.json filled in."""
+    b = SCORE["bande_son"]
     js = (ROOT / "tools" / "engine.js").read_text(encoding="utf-8").rstrip("\n")
-    for k, v in {"@@O_T0@@": num(o["temps_fort_s"]), "@@O_BEAT@@": str(o["temps_s"]), "@@T_NOTE@@": note, "@@T_FN@@": fn}.items():
+    for k, v in {"@@T0@@": num(b["premier_temps_s"]), "@@BEAT@@": str(b["temps_s"])}.items():
         js = js.replace(k, v)
     return js + "\n      // ---- end engine"
 
