@@ -29,7 +29,7 @@ La V13 (55 s) est trop chargée, trop verte et trop bruyante. Chaque défaut ci-
 | Trois bracelets différents (beige, noir, bleu) | Un seul bracelet : la vraie photo du bracelet 2026, identique partout |
 | Ton familier : « No way », « Avoue… », « Il y a un mais » | Ton chaleureux mais corporate, phrases courtes et simples |
 | Line-up incomplet, carte « ? » vide | Les 6 artistes choisis par le client : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska |
-| Numéro à 8 chiffres « 97 97 03 70 » | Format à 10 chiffres en vigueur au Bénin depuis le 30 novembre 2024 : 01 97 97 03 70 |
+| Numéro à 8 chiffres « 97 97 03 70 » | Format à 10 chiffres en vigueur au Bénin depuis le 30 novembre 2024 : 01 97 97 03 70. Écarté le 16 déc. : sur WhatsApp, le numéro GoBot s'écrit sans « 01 », le film garde « 97 97 03 70 » |
 | Son mixé à −11 LUFS, voix + musique + bruitages | −14 LUFS, voix devant, aucun bruitage |
 | Mascotte presque absente (petite, à la fin) | Mascotte à 2 moments clés, toujours le rendu officiel |
 | Voix non retenue par le client | Voix ElevenLabs plus naturelle, accent français standard |
@@ -168,7 +168,7 @@ Même méthode que pour Zeroh Mova et JLOG FLY dans le dépôt Motion-test- : un
 ## À faire valider avant l'export final
 
 - [ ] Visuels officiels WeLovEya des 6 artistes : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska
-- [ ] Numéro WhatsApp GoBot au format 10 chiffres : 01 97 97 03 70 (+229)
+- [x] Numéro WhatsApp GoBot : « 97 97 03 70 », sans « 01 », comme sur WhatsApp (16 déc.)
 - [ ] Moyen de paiement à citer : « Mobile Money » ou « Moov Money » (Moov Africa est partenaire du festival)
 - [ ] Zones de livraison et date limite de commande ; si la livraison est limitée, ajouter une mention discrète en scène 5
 - [ ] Prix des pass : 10 000, 50 000 et 150 000 F CFA

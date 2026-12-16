@@ -5,7 +5,7 @@ a white contact card « Écris à GoBot sur WhatsApp » with the number very lar
 from kit import BOX_L, BOX_W, CX, ROUGE, words
 from look import CARD_SHADOW, SUB, accent, floor, ground_css, title_css
 
-NUMERO = "01 97 97 03 70"  # the GoBot WhatsApp number, as the brief gives it (to be confirmed by the client)
+NUMERO = "97 97 03 70"  # the GoBot WhatsApp number, without « 01 »: on WhatsApp the GoBot number has none (user, 16 Dec.)
 MAS_W, MAS_H, MAS_HT, MAS_BOTTOM = 670, 1026, 560, 1330
 CARD_L, CARD_T, CARD_W, CARD_H = CX - 420, 330, 840, 400
 

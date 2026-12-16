@@ -33,12 +33,12 @@
   WeLovEya et « 2026 » au centre, logo GoBot sur les côtés. Premium jamais sur bleu nuit (scènes 5 et 7 sur blanc,
   scène 6 avec le Standard). Refusés : couleurs GoBot, pictogrammes, palettes Soleil et Pop.
 - Scène 5 (`GOBOT_F5`), la mascotte n'ayant pas de pose au bracelet : a main baissée (choisie le 16 déc.), b devant, c seul.
+- Numéro à l'écran : « 97 97 03 70 », sans « 01 » (16 déc., l'utilisateur : le numéro GoBot s'écrit ainsi sur WhatsApp).
 
 ## À recevoir du client
 
 - Logos HD (celui d'`assets/` vient de la V13), mascotte au bracelet si elle existe, logos partenaires si voulus.
-- Confirmations : numéro (10 chiffres, format du Bénin depuis nov. 2024), « Mobile Money » ou « Moov Money »,
-  zones et date limite de livraison.
+- Confirmations : « Mobile Money » ou « Moov Money », zones et date limite de livraison.
 
 ## Construire
 

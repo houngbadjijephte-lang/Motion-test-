@@ -178,6 +178,8 @@ cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les carte
   la voix les dit en même temps (« Et ce n'est pas fini. » 1,07 s, les bulles de la démo). Choix du client : le rythme.
 - Vitesses (`court.py`) : la plupart des attentes à 1,5 à 2,5 fois ; 5 fois pour la frappe de « Coucou », l'arrivée
   du ticket et la fin de l'onde du bip ; le titre de la scène 1 tient au ralenti avant « les 26 et 27 ».
+- Numéro de l'écran de fin : « 97 97 03 70 », sans « 01 » (`tools/gen/fin.py`, 16 déc., l'utilisateur : le numéro
+  GoBot s'écrit ainsi sur WhatsApp). Seul le texte change : rien d'autre ne bouge dans le film.
 
 ## Choix
 
