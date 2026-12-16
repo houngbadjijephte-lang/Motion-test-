@@ -2,7 +2,7 @@
   "bande_son": {
     "fichier": "assets/song/GoBot_bande_son.wav",
     "source": "« Moyo Piano » de Moyo SWRLD, le beat entier de la vidéo TikTok envoyée par l'utilisateur (64 s, AAC 128 kbit/s), voix retirée par Demucs htdemucs_ft ; assets/song/moyo-piano-beat.wav, hors git (musique sous label)",
-    "decision": "16 déc. : tout le beat, tel quel, de 0 s à sa fin, sans montage ; le son WeLovEya n'est plus dans le film",
+    "decision": "16 déc. : tout le beat, tel quel, de 0 s, sans montage, coupé à 60 s pile sur sa dernière grosse frappe ; le son WeLovEya n'est plus dans le film",
     "debut_source_s": 0,
     "bpm": 113.01,
     "temps_s": 0.53094,
@@ -17,10 +17,11 @@
       {"t": 36.047, "mesure": 16, "sur": "le bip (scène 6) : la mesure sans basses 15, puis la 16"},
       {"t": 53.037, "mesure": 24, "sur": "le numéro WhatsApp (scène 8) : la mesure sans basses 23, puis la 24"}
     ],
-    "derniere_mesure_s": 59.409,
-    "derniere_frappe_s": 59.939,
-    "fin_note": "mesure 27 : grosse frappe 59.409, basse seule 59.939 (charlés coupés), dernier accord vers 60.35, silence dès 61.3 ; la vidéo source finit à 64.02 s, mais ses 2.7 dernières secondes sont muettes",
-    "fin_s": 61.4,
+    "fin": "frappe",
+    "derniere_frappe_s": 59.409,
+    "silence_des_s": 59.93,
+    "fin_note": "film coupé à 60 s pile (décision de l'utilisateur, 16 déc. : pas de bruit à la fin). Le beat s'arrête sur la grosse frappe de la mesure 27 (59.409), qui s'éteint vite ; silence dès 59.93, avant la basse seule de 59.939 et le dernier accord de 60.35 de la source, qui ne sont pas dans le film",
+    "fin_s": 60.0,
     "niveau": "-14 LUFS, crête sous -1 dBTP (le fichier)",
     "volume_film": 0.25,
     "role": "en fond, sous la voix off (décision de l'utilisateur, 16 déc.) : volume 0.25 = -12 dB, le beat vers -26 LUFS, 12 dB sous la voix ; même niveau du début à la fin",
@@ -31,7 +32,7 @@
     "niveau": "-14 LUFS",
     "note": "la voix off de la pub, faite par l'utilisateur (ElevenLabs, accent français standard) : elle passe devant, la musique reste en fond"
   },
-  "scenes_etat": "les 8 scènes calées sur les mesures du beat de « Moyo Piano » (113 BPM), de 0 s à 61.4 s",
+  "scenes_etat": "les 8 scènes calées sur les mesures du beat de « Moyo Piano » (113 BPM), de 0 s à 60 s",
   "scenes": [
     ["1 Ouverture", 0.0, 4.191],
     ["2 Artistes", 4.191, 14.81],
@@ -40,6 +41,6 @@
     ["5 Bracelet", 27.552, 33.923],
     ["6 Bip", 33.923, 42.418],
     ["7 Pass", 42.418, 48.79],
-    ["8 Fin", 48.79, 61.4]
+    ["8 Fin", 48.79, 60.0]
   ]
 }

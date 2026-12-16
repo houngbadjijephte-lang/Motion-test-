@@ -1,7 +1,7 @@
 # GoBot × WeLovEya · revue
 
 État au 16 déc. 2026 : dossier prêt, rien d'animé. Le son du film est tout le beat de « Moyo Piano » (voix
-retirée), tel quel, de 0 à 61,4 s ; plus de son WeLovEya. Les 8 scènes sont calées sur ses mesures. Il attend l'écoute
+retirée), tel quel de 0 s, coupé à 60 s pile ; plus de son WeLovEya. Les 8 scènes sont calées sur ses mesures. Il attend l'écoute
 de l'utilisateur. La bible attend la validation du client ; le storyboard vient ensuite
 (une vraie image par scène, rendue depuis les compositions).
 
@@ -18,11 +18,13 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 | 5 | `bracelet` | blanc | 27,552 – 33,923 | mesure creuse, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures |
 | 6 | `bip` | bleu nuit | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 ; 4 mesures |
 | 7 | `pass` | blanc | 42,418 – 48,79 | 3 mesures |
-| 8 | `fin` | bleu nuit | 48,79 – 61,4 | mesure sans basses, puis le numéro sur la relance de 53,037 ; dernière frappe 59,409, le beat s'éteint vers 61,3 |
+| 8 | `fin` | bleu nuit | 48,79 – 60,0 | mesure sans basses, puis le numéro sur la relance de 53,037 ; le beat s’arrête sur sa dernière grosse frappe (59,409), silence dès 59,93 |
 
 Son du film : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée, de 0 s à sa fin, sans montage : 113 BPM, un
 temps toutes les 0,53094 s, une mesure toutes les 2,12376 s, la mesure 0 sur 2,067 s (la musique démarre dès 0 dans
-la mesure -1). La vidéo source dure 64,02 s ; ses 2,7 dernières secondes sont muettes, le film s'arrête à 61,4 s.
+la mesure -1). Film coupé à 60 s pile (décision de l’utilisateur : pas de bruit à la fin) : la dernière grosse frappe
+(59,409) s’éteint vite, silence dès 59,93 ; la basse seule (59,94) et le dernier accord (60,35) de la source sont
+laissés dehors (`fin` « frappe » dans `music/score.json`).
 Coupes sur les mesures. Le son WeLovEya (`assets/son/`) n'est plus utilisé.
 La musique est en fond, sous la voix off : `data-volume` 0,25 (-12 dB), soit le beat vers -26 LUFS sous une voix à
 -14 LUFS, au même niveau tout du long. La voix off (bloc `voix` de `music/score.json`) passe devant, sur la piste 3 ;

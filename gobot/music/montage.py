@@ -1,8 +1,10 @@
 """Builds the film's soundtrack from its source: the whole beat, as it is, from debut_source_s to fin_s.
 
 Everything comes from music/score.json, block "bande_son". No bar is moved, cut or repeated: the only changes are
-the level (-14 LUFS integrated, true peak under -1 dBTP, with a light limiter only if the peaks need it) and a few
-milliseconds of fade at each end, so the first and last samples do not click.
+the level (-14 LUFS integrated, true peak under -1 dBTP, with a light limiter only if the peaks need it), a few
+milliseconds of fade at each end, so the first and last samples do not click, and with fin "frappe" the ending:
+derniere_frappe_s rings for a moment, then dies away fast, down to silence at silence_des_s, so nothing the source
+plays after it is heard.
 Run from gobot/:  python3 music/montage.py assets/song/moyo-piano-beat.wav     (ignored by git: music under label)
 Writes bande_son.fichier and prints its length, level and where the score's marks fall in the source.
 """
@@ -17,7 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SCORE = ROOT / "music" / "score.json"
 SR = 44100
 FADE_IN_S = 0.005   # the TikTok clip starts mid-song: a 5 ms fade-in takes the click off the first sample
-FADE_OUT_S = 0.05   # the tail is already under -55 dBFS by fin_s; this only takes the last samples to zero
+FADE_OUT_S = 0.05   # this only takes the last samples to zero
+HIT_HOLD_S = 0.08   # fin "frappe": the last hit plays this long at full level, then dies away
+HIT_FLOOR_DB = -45  # ... exponentially down to this level, then linearly to zero over the last HIT_ZERO_S
+HIT_ZERO_S = 0.03
 
 
 def decode(path):
@@ -52,13 +57,20 @@ def main(src_path):
     src = decode(src_path)
     x = src[int(round(s0 * SR)):][:n]
     x = np.concatenate([x, np.zeros((max(n - len(x), 0), 2))])
-    tail_db = 20 * np.log10(np.abs(x[-int(0.1 * SR):]).max() + 1e-12)
 
     env = np.ones(n)
     k_in, k_out = int(FADE_IN_S * SR), int(FADE_OUT_S * SR)
     env[:k_in] = np.linspace(0, 1, k_in)
     env[-k_out:] = np.linspace(1, 0, k_out)
+    if b.get("fin") == "frappe":
+        t = np.arange(n) / SR
+        t_hold, t_zero = b["derniere_frappe_s"] + HIT_HOLD_S, b["silence_des_s"]
+        tau = (t_zero - HIT_ZERO_S - t_hold) / np.log(10 ** (-HIT_FLOOR_DB / 20))
+        tail = np.exp(-np.clip(t - t_hold, 0, None) / tau)
+        tail *= np.clip((t_zero - t) / HIT_ZERO_S, 0, 1)
+        env *= tail
     y = x * env[:, None]
+    tail_db = 20 * np.log10(np.abs(y[-int(0.1 * SR):]).max() + 1e-12)
 
     out = ROOT / b["fichier"]
     tmp = out.with_suffix(".tmp.wav")
@@ -87,10 +99,13 @@ def main(src_path):
     print(f"{b['fichier']} : {n / SR:.2f} s, la source de {s0:.2f} s à {s0 + end:.2f} s, telle quelle · "
           f"gain {20 * np.log10(gain):+.1f} dB{f' + limiteur à {ceiling:.1f} dBFS' if limit else ''} · {lufs2:.1f} LUFS, crête {tp2:.1f} dBTP")
     print(f"  source : {len(src) / SR:.2f} s ; ce qui reste après {s0 + end:.2f} s n'est pas dans le film")
-    print(f"  dernière 0,1 s avant la coupe : crête {tail_db:.0f} dBFS avant réglage du niveau")
+    print(f"  dernière 0,1 s du film : crête {tail_db:.0f} dBFS avant réglage du niveau")
     for r in b["relances"]:
         print(f"  relance {r['t']:.3f} s (mesure {r['mesure']}) : {r['sur']}")
-    print(f"  dernière mesure {b['derniere_mesure_s']:.3f} s, dernière frappe {b['derniere_frappe_s']:.3f} s, fin {end:.2f} s")
+    if b.get("fin") == "frappe":
+        print(f"  fin : dernière frappe {b['derniere_frappe_s']:.3f} s, silence dès {b['silence_des_s']:.3f} s, film à {end:.2f} s")
+    else:
+        print(f"  fin : celle de la source, film à {end:.2f} s")
 
 
 if __name__ == "__main__":

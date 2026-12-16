@@ -5,16 +5,16 @@
 - Brief : `gobot/BRIEF.md` (copie) ; référence vivante : https://claude.ai/artifact/SdydqTwxbkGTJkKKxJbcfM
 - Bible : https://claude.ai/artifact/5LKpFT7nuAFw4j6QtptKR2 (slug `231747fc-fd7b-48cf-a2da-d5527833f101`),
   fichiers dans `gobot/bible/`.
-- Format : 61,4 s (la longueur du beat), 9:16, 8 scènes. Grille de la musique : `gobot/music/score.json`.
+- Format : 60 s pile, 9:16, 8 scènes. Grille de la musique : `gobot/music/score.json`.
 
 ## État · 16 déc. 2026
 
 - Fait : analyse (dans le brief), bible de style publiée, dossier `gobot/` préparé comme `zeroh/` (rien d'animé,
   voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
   les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
-  bande son : tout le beat de « Moyo Piano », voix retirée, tel quel de 0 à 61,4 s, les 8 scènes calées sur ses
+  bande son : tout le beat de « Moyo Piano », voix retirée, tel quel de 0 s, coupé à 60 s pile, les 8 scènes calées sur ses
   mesures (`music/score.json`, 16 déc.).
-- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 61,4 s envoyée le 16 déc.) ; la voix off de
+- En attente : l'écoute du son par l'utilisateur (vidéo d’écoute de 60 s envoyée le 16 déc.) ; la voix off de
   l'utilisateur, pour régler le mélange à l'oreille ; validation de la bible par le client.
 - Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
   image par scène (8 images).
@@ -37,7 +37,8 @@
   sur les mesures chantées, au niveau du bruit de fond de l'outil. Seule voix du film : la voix off de la pub.
 - Temps (113 BPM, mesure de 2,124 s, mesure 0 sur 2,067) : coupes 4,191 · 14,81 · 19,057 · 27,552 · 33,923 ·
   42,418 · 48,79 ; « Ton bracelet, livré. » sur la relance 31,803, le bip sur 36,047, le numéro sur 53,037 ;
-  dernière frappe 59,409, le beat s'éteint vers 61,3, film à 61,4 (les 2,7 s muettes de la vidéo sont laissées).
+  film coupé à 60 s pile (l’utilisateur : pas de bruit à la fin) : le beat s’arrête sur sa grosse frappe 59,409,
+  silence dès 59,93 ; la basse seule (59,94) et le dernier accord (60,35) de la source sont laissés dehors.
 - Artistes, dans cet ordre : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.
 - Voix : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
 - Jamais les images du teaser WeLovEya (annonce d'un autre partenaire, filigrane TikTok).
