@@ -21,8 +21,15 @@
     "derniere_frappe_s": 59.939,
     "fin_note": "mesure 27 : grosse frappe 59.409, basse seule 59.939 (charlés coupés), dernier accord vers 60.35, silence dès 61.3 ; la vidéo source finit à 64.02 s, mais ses 2.7 dernières secondes sont muettes",
     "fin_s": 61.4,
-    "niveau": "-14 LUFS, crête sous -1 dBTP",
+    "niveau": "-14 LUFS, crête sous -1 dBTP (le fichier)",
+    "volume_film": 0.25,
+    "role": "en fond, sous la voix off (décision de l'utilisateur, 16 déc.) : volume 0.25 = -12 dB, le beat vers -26 LUFS, 12 dB sous la voix ; même niveau du début à la fin",
     "etat": "à valider à l'écoute par l'utilisateur"
+  },
+  "voix": {
+    "fichier": null,
+    "niveau": "-14 LUFS",
+    "note": "la voix off de la pub, faite par l'utilisateur (ElevenLabs, accent français standard) : elle passe devant, la musique reste en fond"
   },
   "scenes_etat": "les 8 scènes calées sur les mesures du beat de « Moyo Piano » (113 BPM), de 0 s à 61.4 s",
   "scenes": [

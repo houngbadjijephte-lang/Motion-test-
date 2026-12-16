@@ -24,6 +24,9 @@ Son du film : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée, de 0
 temps toutes les 0,53094 s, une mesure toutes les 2,12376 s, la mesure 0 sur 2,067 s (la musique démarre dès 0 dans
 la mesure -1). La vidéo source dure 64,02 s ; ses 2,7 dernières secondes sont muettes, le film s'arrête à 61,4 s.
 Coupes sur les mesures. Le son WeLovEya (`assets/son/`) n'est plus utilisé.
+La musique est en fond, sous la voix off : `data-volume` 0,25 (-12 dB), soit le beat vers -26 LUFS sous une voix à
+-14 LUFS, au même niveau tout du long. La voix off (bloc `voix` de `music/score.json`) passe devant, sur la piste 3 ;
+elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-14 LUFS, crête sous -1 dBTP).
 
 ## Construire
 

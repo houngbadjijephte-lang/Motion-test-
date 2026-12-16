@@ -58,12 +58,19 @@ INDEX = """<!doctype html>
 
 
 def audio():
-    b = kit.SCORE["bande_son"]
+    b, v = kit.SCORE["bande_son"], kit.SCORE.get("voix", {})
     end = kit.SCORE["scenes"][-1][2]
-    return "\n".join([
-        "      <!-- The soundtrack: the whole beat of « Moyo Piano » (voice removed), from 0 s, as it is, no loop. -->",
-        f'      <audio id="bande-son" src="{b["fichier"]}" data-start="0" data-duration="{kit.num(end)}" '
-        f'data-media-start="{kit.num(b.get("debut_source_s", 0))}" data-track-index="2" data-volume="1"></audio>'])
+    out = ["      <!-- The soundtrack: the whole beat of « Moyo Piano » (voice removed), from 0 s, as it is, no loop,",
+           "           in the background under the voice-over (music/score.json: bande_son.role). -->",
+           f'      <audio id="bande-son" src="{b["fichier"]}" data-start="0" data-duration="{kit.num(end)}" '
+           f'data-media-start="{kit.num(b.get("debut_source_s", 0))}" data-track-index="2" data-volume="{b.get("volume_film", 1)}"></audio>']
+    if v.get("fichier"):
+        out += ["      <!-- The voice-over, in front of the music. -->",
+                f'      <audio id="voix" src="{v["fichier"]}" data-start="0" data-duration="{kit.num(end)}" '
+                f'data-track-index="3" data-volume="1"></audio>']
+    else:
+        out.append("      <!-- The voice-over: still to come from the user (music/score.json: voix). -->")
+    return "\n".join(out)
 
 
 def main():

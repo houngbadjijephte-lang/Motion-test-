@@ -14,8 +14,8 @@
   les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
   bande son : tout le beat de « Moyo Piano », voix retirée, tel quel de 0 à 61,4 s, les 8 scènes calées sur ses
   mesures (`music/score.json`, 16 déc.).
-- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 61,4 s envoyée le 16 déc.) ; validation de la
-  bible par le client.
+- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 61,4 s envoyée le 16 déc.) ; la voix off de
+  l'utilisateur, pour régler le mélange à l'oreille ; validation de la bible par le client.
 - Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
   image par scène (8 images).
 
@@ -29,6 +29,8 @@
 - Bande son (16 déc., décision de l'utilisateur) : « Moyo Piano » de Moyo SWRLD, en instrumental seulement, la voix
   doit disparaître à tout prix ; tout le beat de la vidéo envoyée, tel quel, de 0 s ; plus de son WeLovEya dans le
   film (le fichier reste dans `assets/son/`). Musique sous label : hors de git.
+- Mélange (16 déc., l'utilisateur) : la musique reste en fond, on doit d'abord entendre la voix off. Beat à -12 dB
+  dans le film (`volume_film` 0,25), environ 12 dB sous la voix, même niveau du début à la fin.
   L'utilisateur voulait retirer la voix avec ElevenLabs, mais le compte n'a plus de crédits et l'espace ElevenLabs
   n'a qu'un isolateur de voix (il garde la voix), pas de séparation de pistes. Fait avec Demucs htdemucs_ft sur
   l'audio d'une vidéo TikTok envoyée par l'utilisateur. Contrôle : voix restante à -34 dB sous la voix d'origine
