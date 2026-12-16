@@ -1,10 +1,25 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
+    .artistes-card { left: 104px; top: 320px; width: 800px; height: 900px; overflow: hidden; border-radius: 24px; }
+    .artistes-card img { position: absolute; left: 0; top: 0; width: 800px; display: block; }
+    .artistes-dot { top: 1268px; width: 18px; height: 18px; border-radius: 50%; background: #1B2A5C; }
   </style>
   <div id="root" data-composition-id="artistes" data-width="1080" data-height="1920">
     <div class="ground" id="artistes-ground" style="background: #FFFFFF"></div>
-    <!-- 2. Artistes: nothing yet, the storyboard comes after the bible is approved -->
+    <div class="abs artistes-card" id="artistes-a0"><img src="assets/artistes/1-l2b.jpg" alt="L2B" /></div>
+    <div class="abs artistes-card" id="artistes-a1"><img src="assets/artistes/2-triangle-des-bermudes.jpg" alt="Triangle des Bermudes" /></div>
+    <div class="abs artistes-card" id="artistes-a2"><img src="assets/artistes/3-offset.jpg" alt="Offset" /></div>
+    <div class="abs artistes-card" id="artistes-a3"><img src="assets/artistes/4-rick-ross.jpg" alt="Rick Ross" /></div>
+    <div class="abs artistes-card" id="artistes-a4"><img src="assets/artistes/5-tiakola.jpg" alt="Tiakola" /></div>
+    <div class="abs artistes-card" id="artistes-a5"><img src="assets/artistes/6-niska.jpg" alt="Niska" /></div>
+    <div class="abs artistes-dot" id="artistes-d0" style="left: 395px"></div>
+    <div class="abs artistes-dot" id="artistes-d1" style="left: 435px"></div>
+    <div class="abs artistes-dot" id="artistes-d2" style="left: 475px"></div>
+    <div class="abs artistes-dot" id="artistes-d3" style="left: 515px"></div>
+    <div class="abs artistes-dot" id="artistes-d4" style="left: 555px"></div>
+    <div class="abs artistes-dot" id="artistes-d5" style="left: 595px"></div>
+    <div class="titre" id="artistes-fini" style="left: 120px; width: 768px; top: 560px;">Et ce n'est<br />pas <span style="color: #D9363E">fini.</span></div>
   </div>
   <script>
     (() => {
@@ -27,12 +42,33 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // an element on screen from t0 to t1 (scene seconds; it leaves on a clean cut), entering over MOVE:
+      // "fade", "slide" (40 px up), "zoom" (96 to 100 %), "droite" / "gauche" (from the side), or "cut" (at once)
+      function show(el, t, t0, t1 = Infinity, kind = "fade") {
+        const k = kind === "cut" ? 1 : EZ.o3(seg(t, t0, t0 + MOVE));
+        el.style.opacity = t >= t0 && t < t1 ? k : 0;
+        el.style.transform = kind === "slide" ? `translateY(${(1 - k) * SLIDE}px)`
+          : kind === "zoom" ? `scale(${lerp(ZOOM0, 1, k)})`
+          : kind === "droite" ? `translateX(${(1 - k) * 3 * SLIDE}px)`
+          : kind === "gauche" ? `translateX(${(k - 1) * 3 * SLIDE}px)` : "none";
+      }
       // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
       const beat = (k) => 2.067 + k * 0.53094;
       const bar = (m) => beat(4 * m);
+      // the same, in scene seconds
+      const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      function scene(t) {}
+      const N = 6, A = (i) => tb(4 + 3 * i), END = tb(21);  // beat 4 = 4.191 s, then every 3 beats; Niska 2 beats
+      function scene(t) {
+        for (let i = 0; i < N; i++) {
+          show($("a" + i), t, A(i), i < N - 1 ? A(i + 1) : END, i ? "cut" : "zoom");
+          const d = $("d" + i);                       // the six dots: the current one in red
+          d.style.opacity = t < END ? (t >= A(i) && (i === N - 1 || t < A(i + 1)) ? 1 : 0.15) : 0;
+          d.style.background = d.style.opacity === "1" ? "#D9363E" : "#1B2A5C";
+        }
+        show($("fini"), t, END, Infinity, "slide");    // « Et ce n'est pas fini. » alone
+      }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };

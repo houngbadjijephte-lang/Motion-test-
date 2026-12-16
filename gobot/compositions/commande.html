@@ -1,10 +1,28 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
+    #commande-phone { left: 184px; top: 269px; width: 640px; height: 1190px;
+      border: 10px solid #1B2A5C; border-radius: 76px; }
+    #commande-notch { left: 434px; top: 303px; width: 140px; height: 14px; border-radius: 7px; background: #1B2A5C; }
+    #commande-chat { left: 228px; top: 459px; width: 552px; display: flex; flex-direction: column;
+      align-items: flex-end; gap: 38px; }
+    .commande-bulle { background: #1B2A5C; color: #FFFFFF; font-weight: 500; font-size: 46px; line-height: 1.25; text-align: left;
+      padding: 24px 32px; border-radius: 38px 38px 9px 38px; max-width: 100%; }
+    #commande-ok { width: 120px; height: 120px; border-radius: 50%; background: #D9363E; display: grid; place-items: center;
+      align-self: center; margin-top: 22px; }
+    #commande-ok svg { width: 66px; height: 66px; }
   </style>
   <div id="root" data-composition-id="commande" data-width="1080" data-height="1920">
     <div class="ground" id="commande-ground" style="background: #FFFFFF"></div>
-    <!-- 4. Commande: nothing yet, the storyboard comes after the bible is approved -->
+    <div class="abs" id="commande-phone"></div>
+    <div class="abs" id="commande-notch"></div>
+    <div class="abs" id="commande-chat">
+      <div class="commande-bulle" id="commande-b0">J'écris à GoBot</div>
+      <div class="commande-bulle" id="commande-b1">Je choisis mon&nbsp;pass</div>
+      <div class="commande-bulle" id="commande-b2">Je paie par<br/>Mobile&nbsp;Money</div>
+      <div id="commande-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    </div>
   </div>
   <script>
     (() => {
@@ -27,12 +45,31 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // an element on screen from t0 to t1 (scene seconds; it leaves on a clean cut), entering over MOVE:
+      // "fade", "slide" (40 px up), "zoom" (96 to 100 %), "droite" / "gauche" (from the side), or "cut" (at once)
+      function show(el, t, t0, t1 = Infinity, kind = "fade") {
+        const k = kind === "cut" ? 1 : EZ.o3(seg(t, t0, t0 + MOVE));
+        el.style.opacity = t >= t0 && t < t1 ? k : 0;
+        el.style.transform = kind === "slide" ? `translateY(${(1 - k) * SLIDE}px)`
+          : kind === "zoom" ? `scale(${lerp(ZOOM0, 1, k)})`
+          : kind === "droite" ? `translateX(${(1 - k) * 3 * SLIDE}px)`
+          : kind === "gauche" ? `translateX(${(k - 1) * 3 * SLIDE}px)` : "none";
+      }
       // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
       const beat = (k) => 2.067 + k * 0.53094;
       const bar = (m) => beat(4 * m);
+      // the same, in scene seconds
+      const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      function scene(t) {}
+      function scene(t) {
+        show($("phone"), t, 0, Infinity, "slide");   // on the cut, bar 8: the hats come in
+        show($("notch"), t, 0, Infinity, "slide");
+        show($("b0"), t, tb(33), Infinity, "slide"); // « Tu écris à GoBot. »
+        show($("b1"), t, tm(9), Infinity, "slide");  // « Tu choisis ton pass. »
+        show($("b2"), t, tm(10), Infinity, "slide"); // « Tu paies par Mobile Money. »
+        show($("ok"), t, tm(11), Infinity, "zoom");  // « C'est fait. »
+      }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };

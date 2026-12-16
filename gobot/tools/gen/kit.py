@@ -11,6 +11,11 @@ W, H, FPS = 1080, 1920, 30
 SAFE = {"top": 250, "bottom": 420, "right": 120}
 # GoBot colours (bible): two grounds, one red accent per screen, cyan for the beep only
 NUIT, BLANC, ROUGE, BLEU, CYAN = "#1B2A5C", "#FFFFFF", "#D9363E", "#1B85C7", "#3FD0F0"
+# the box of the words: the area TikTok, Instagram Reels and YouTube Shorts all leave clear (hyperframes check,
+# outside_safe_zone), 288 to 1248 px down and 120 to 888 px across, the right edge at 780 px below 840 px.
+# Words stay above 840 px wherever they can; images may go lower, down to the bible's 1500 px.
+BOX_L, BOX_R = 120, 888
+BOX_W, CX = BOX_R - BOX_L, (BOX_L + BOX_R) // 2
 
 # id, ground, voice-over (= the text on screen, phrase by phrase), in the order of the film
 PLAN = [
@@ -53,13 +58,24 @@ def engine():
     return js + "\n      // ---- end engine"
 
 
+def words(sid, key, cls, html, top, style=""):
+    """A line of words across the box, centred: cls "titre" (Poppins Bold 110) or "texte" (Medium 52)."""
+    return (f'    <div class="{cls}" id="{sid}-{key}" style="left: {BOX_L}px; width: {BOX_W}px; top: {top}px;{" " + style if style else ""}">'
+            f'{html}</div>')
+
+
+def red(word):
+    """The one red word of a screen."""
+    return f'<span style="color: {ROUGE}">{word}</span>'
+
+
 def shell(s, css="", body="", js=""):
     """One scene: its opaque ground, the content a scene generator gives, and the scene clock."""
     body = body or f"    <!-- {s['n']}. {s['title']}: nothing yet, the storyboard comes after the bible is approved -->"
     js = js or "      function scene(t) {}"
     return f"""<template>
   <style>
-    #root {{ position: absolute; inset: 0; overflow: hidden; background: {s['ground']}; }}
+    #root {{ position: absolute; inset: 0; overflow: hidden; background: {s['ground']}; color: {NUIT if s['ground'] == BLANC else BLANC}; }}
 {css}  </style>
   <div id="root" data-composition-id="{s['id']}" data-width="{W}" data-height="{H}">
     <div class="ground" id="{s['id']}-ground" style="background: {s['ground']}"></div>

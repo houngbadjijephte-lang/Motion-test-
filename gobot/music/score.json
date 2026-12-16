@@ -10,7 +10,8 @@
     "premier_temps_s": 2.067,
     "formule": "temps k : t = 2.067 + k * 0.53094 s ; mesure m : t = 2.067 + m * 2.12376 s ; la musique démarre dès 0 s, dans la mesure -1",
     "artistes_s": [4.191, 5.784, 7.376, 8.969, 10.562, 12.155],
-    "pas_fini_s": 13.748,
+    "pas_fini_s": 13.217,
+    "artistes_note": "un artiste tous les 3 temps dès la mesure 1 ; Niska 2 temps seulement, pour que « Et ce n'est pas fini. » tienne 3 temps (1,6 s) avant la coupe de la mesure 6",
     "relances": [
       {"t": 19.057, "mesure": 8, "sur": "les charlés entrent : début de la commande (scène 4)"},
       {"t": 31.803, "mesure": 14, "sur": "« Ton bracelet, livré. » (scène 5) : la mesure creuse 13, puis la 14"},

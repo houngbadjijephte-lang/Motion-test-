@@ -1,10 +1,21 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
+    #bip-borne { left: 605px; top: 691px; width: 216px; height: 730px; border: 10px solid #FFFFFF; border-radius: 54px; }
+    #bip-ecran { left: 655px; top: 760px; width: 116px; height: 10px; border-radius: 5px; background: #FFFFFF; }
+    #bip-onde { left: 450px; top: 826px; width: 290px; height: 290px; border: 10px solid #3FD0F0; border-radius: 50%; }
+    #bip-br { left: -27px; top: 786px; width: 715px; height: 511px; }
+    #bip-br img { width: 100%; height: 100%; display: block; transform: rotate(-10deg); transform-origin: 357px 274px; }
   </style>
   <div id="root" data-composition-id="bip" data-width="1080" data-height="1920">
     <div class="ground" id="bip-ground" style="background: #1B2A5C"></div>
-    <!-- 6. Bip: nothing yet, the storyboard comes after the bible is approved -->
+    <div class="titre" id="bip-t1" style="left: 120px; width: 768px; top: 320px;">Le jour J,<br />tu bipes,</div>
+    <div class="titre" id="bip-t2" style="left: 120px; width: 768px; top: 360px;">et tu entres.</div>
+    <div class="titre" id="bip-t3" style="left: 120px; width: 768px; top: 360px;">Pas de queue.</div>
+    <div class="abs" id="bip-borne"></div>
+    <div class="abs" id="bip-ecran"></div>
+    <div class="abs" id="bip-onde"></div>
+    <div class="abs" id="bip-br"><img src="assets/bracelet/original-standard.png" alt="Le bracelet Standard" /></div>
   </div>
   <script>
     (() => {
@@ -27,12 +38,37 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // an element on screen from t0 to t1 (scene seconds; it leaves on a clean cut), entering over MOVE:
+      // "fade", "slide" (40 px up), "zoom" (96 to 100 %), "droite" / "gauche" (from the side), or "cut" (at once)
+      function show(el, t, t0, t1 = Infinity, kind = "fade") {
+        const k = kind === "cut" ? 1 : EZ.o3(seg(t, t0, t0 + MOVE));
+        el.style.opacity = t >= t0 && t < t1 ? k : 0;
+        el.style.transform = kind === "slide" ? `translateY(${(1 - k) * SLIDE}px)`
+          : kind === "zoom" ? `scale(${lerp(ZOOM0, 1, k)})`
+          : kind === "droite" ? `translateX(${(1 - k) * 3 * SLIDE}px)`
+          : kind === "gauche" ? `translateX(${(k - 1) * 3 * SLIDE}px)` : "none";
+      }
       // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
       const beat = (k) => 2.067 + k * 0.53094;
       const bar = (m) => beat(4 * m);
+      // the same, in scene seconds
+      const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      function scene(t) {}
+      const BIP = tm(16);  // the relaunch of bar 16, 36.05 s
+      function scene(t) {
+        show($("t1"), t, 0, tm(17), "slide");            // bar 15, the bass drops out
+        show($("t2"), t, tm(17), tm(18), "cut");
+        show($("t3"), t, tm(18), Infinity, "cut");
+        show($("borne"), t, 0);
+        show($("ecran"), t, 0);
+        const k = EZ.io2(seg(t, 0, BIP));                 // the bracelet travels to the gate, and touches it on the beat
+        $("br").style.opacity = EZ.o3(seg(t, 0, MOVE));
+        $("br").style.transform = `translateX(${lerp(-180, 0, k)}px)`;
+        const w = seg(t, BIP, BIP + 0.7);                  // one cyan wave
+        $("onde").style.opacity = t >= BIP ? 1 - w * w : 0;
+        $("onde").style.transform = `scale(${lerp(0.7, 1.2, EZ.o3(w))})`;
+      }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };

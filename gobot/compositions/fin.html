@@ -1,10 +1,21 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
+    #fin-num { font-size: 96px; letter-spacing: 0.02em; }
+    #fin-rule { left: 385px; top: 606px; width: 238px; height: 10px; background: #D9363E; }
+    #fin-mas { left: 321px; top: 750px; width: 366px; height: 560px; }
+    #fin-ban { color: #c6d0e6; font-size: 39px; }
   </style>
   <div id="root" data-composition-id="fin" data-width="1080" data-height="1920">
     <div class="ground" id="fin-ground" style="background: #1B2A5C"></div>
-    <!-- 8. Fin: nothing yet, the storyboard comes after the bible is approved -->
+    <div class="titre" id="fin-w0" style="left: 120px; width: 768px; top: 560px;">Commande.</div>
+    <div class="titre" id="fin-w1" style="left: 120px; width: 768px; top: 560px;">Reçois.</div>
+    <div class="titre" id="fin-w2" style="left: 120px; width: 768px; top: 560px;">Entre direct.</div>
+    <div class="texte" id="fin-ecris" style="left: 120px; width: 768px; top: 380px;">Écris à GoBot sur WhatsApp</div>
+    <div class="titre" id="fin-num" style="left: 120px; width: 768px; top: 470px;">01 97 97 03 70</div>
+    <div class="abs" id="fin-rule"></div>
+    <img class="abs" id="fin-mas" src="assets/mascotte.png" alt="La mascotte GoBot, pouce levé" />
+    <div class="texte" id="fin-ban" style="left: 120px; width: 768px; top: 650px;">WeLovEya × GoBot · 26 &amp; 27 déc.</div>
   </div>
   <script>
     (() => {
@@ -27,12 +38,34 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // an element on screen from t0 to t1 (scene seconds; it leaves on a clean cut), entering over MOVE:
+      // "fade", "slide" (40 px up), "zoom" (96 to 100 %), "droite" / "gauche" (from the side), or "cut" (at once)
+      function show(el, t, t0, t1 = Infinity, kind = "fade") {
+        const k = kind === "cut" ? 1 : EZ.o3(seg(t, t0, t0 + MOVE));
+        el.style.opacity = t >= t0 && t < t1 ? k : 0;
+        el.style.transform = kind === "slide" ? `translateY(${(1 - k) * SLIDE}px)`
+          : kind === "zoom" ? `scale(${lerp(ZOOM0, 1, k)})`
+          : kind === "droite" ? `translateX(${(1 - k) * 3 * SLIDE}px)`
+          : kind === "gauche" ? `translateX(${(k - 1) * 3 * SLIDE}px)` : "none";
+      }
       // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
       const beat = (k) => 2.067 + k * 0.53094;
       const bar = (m) => beat(4 * m);
+      // the same, in scene seconds
+      const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      function scene(t) {}
+      const R = tm(24);  // the relaunch of bar 24, 53.04 s
+      function scene(t) {
+        show($("w0"), t, 0, tb(90), "cut");                // bar 22
+        show($("w1"), t, tb(90), tm(23), "cut");           // two beats later
+        show($("w2"), t, tm(23), R, "cut");                // bar 23, the bass drops out
+        show($("ecris"), t, R, Infinity, "slide");          // the end screen, on the relaunch
+        show($("num"), t, R, Infinity, "zoom");
+        show($("rule"), t, R + 0.18);
+        show($("mas"), t, tb(97), Infinity, "slide");
+        show($("ban"), t, tb(98), Infinity, "fade");
+      }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };

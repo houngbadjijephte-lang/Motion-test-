@@ -1,10 +1,19 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFFFFF; color: #1B2A5C; }
+    .pass-br { top: 813px; width: 488px; height: 348px; }
+    .pass-br img { width: 100%; height: 100%; display: block; }
+    .pass-nom { top: 760px; width: 300px; font-weight: 500; font-size: 48px; text-align: center; color: #1B2A5C; }
   </style>
   <div id="root" data-composition-id="pass" data-width="1080" data-height="1920">
     <div class="ground" id="pass-ground" style="background: #FFFFFF"></div>
-    <!-- 7. Pass: nothing yet, the storyboard comes after the bible is approved -->
+    <div class="abs pass-br" id="pass-b0" style="left: 1px; z-index: 2"><img src="assets/bracelet/original-standard.png" alt="Le bracelet Standard" /></div>
+    <div class="abs pass-nom" id="pass-n0" style="left: 95px">Standard</div>
+    <div class="abs pass-br" id="pass-b1" style="left: 276px; z-index: 3"><img src="assets/bracelet/original-premium.png" alt="Le bracelet Premium" /></div>
+    <div class="abs pass-nom" id="pass-n1" style="left: 370px">Premium</div>
+    <div class="abs pass-br" id="pass-b2" style="left: 551px; z-index: 2"><img src="assets/bracelet/original-vip.png" alt="Le bracelet VIP" /></div>
+    <div class="abs pass-nom" id="pass-n2" style="left: 645px">VIP</div>
+    <div class="titre" id="pass-titre" style="left: 120px; width: 768px; top: 330px;">À toi de<br /><span style="color: #D9363E">choisir.</span></div>
   </div>
   <script>
     (() => {
@@ -27,12 +36,30 @@
       }
       // the bible's moves: an ease-out of 0.3 to 0.4 s, a 40 px slide, a zoom from 96 to 100 %
       const MOVE = 0.35, SLIDE = 40, ZOOM0 = 0.96;
+      // an element on screen from t0 to t1 (scene seconds; it leaves on a clean cut), entering over MOVE:
+      // "fade", "slide" (40 px up), "zoom" (96 to 100 %), "droite" / "gauche" (from the side), or "cut" (at once)
+      function show(el, t, t0, t1 = Infinity, kind = "fade") {
+        const k = kind === "cut" ? 1 : EZ.o3(seg(t, t0, t0 + MOVE));
+        el.style.opacity = t >= t0 && t < t1 ? k : 0;
+        el.style.transform = kind === "slide" ? `translateY(${(1 - k) * SLIDE}px)`
+          : kind === "zoom" ? `scale(${lerp(ZOOM0, 1, k)})`
+          : kind === "droite" ? `translateX(${(1 - k) * 3 * SLIDE}px)`
+          : kind === "gauche" ? `translateX(${(k - 1) * 3 * SLIDE}px)` : "none";
+      }
       // the soundtrack (the whole beat of « Moyo Piano », from 0 s), music/score.json: film time of beat k, of bar m
       const beat = (k) => 2.067 + k * 0.53094;
       const bar = (m) => beat(4 * m);
+      // the same, in scene seconds
+      const tb = (k) => beat(k) - T0, tm = (m) => bar(m) - T0;
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
-      function scene(t) {}
+      function scene(t) {
+        for (let i = 0; i < 3; i++) {                     // one bracelet per beat from bar 19, with its name
+          show($("b" + i), t, tb(76 + i), Infinity, "slide");
+          show($("n" + i), t, tb(76 + i), Infinity, "slide");
+        }
+        show($("titre"), t, tm(20), Infinity, "slide");   // bar 20: « à toi de choisir »
+      }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });
       const P = { t: 0 };
