@@ -9,19 +9,20 @@
 
 ## État · 16 déc. 2026
 
-- Fait : analyse, bible, bracelets 3D (validés le 15 déc.), son (validé le 16 déc.), 8 scènes posées (sans mouvement fin).
-- Storyboard fait le 16 déc. : 8 vraies images dans la bible (pastilles, temps par temps) et 3 options pour la
-  scène 5, a recommandée. À valider par l'utilisateur, avec le choix a, b ou c.
+- Fait : analyse, bible, bracelets 3D (validés le 15 déc.), son (validé le 16 déc.), 8 scènes posées.
+- Storyboard fait le 16 déc. (premier style), puis nouvelle direction demandée le même jour : style de 3 vidéos de
+  référence (UI produit, widgets, vrai iPhone) et démo iPhone WhatsApp en scène 4. Scènes 1 et 4 refaites, en deux
+  ambiances dans la bible (`GOBOT_LOOK` a studio clair, recommandée ; b nuit bleue). À choisir, avec la scène 5
+  (a, b ou c) ; puis refaire les autres scènes et le storyboard dans l'ambiance choisie.
 - En attente : la voix off de l'utilisateur (pour le mélange) ; validation de la bible par le client.
 
 ## Décisions
 
-- Minimalisme extrême : une idée par écran, 7 mots max, fonds bleu nuit #1B2A5C et blanc, rouge #D9363E pour un
-  seul détail, cyan #3FD0F0 pour le bip seulement. Poppins Bold 110 et Medium 52.
-- Raccords : coupe franche, morph d'aplat ou cut-the-curve. Pas de whip ni de flou. Aucun bruitage.
+- Une idée par écran, titres courts à un mot en rouge #D9363E (#FF525B sur bleu nuit), bleu nuit #1B2A5C, cyan
+  #3FD0F0 pour le bip seulement, Poppins. Démo : conversation réelle (compte « Digital Sales »), sans prix.
+- Raccords : coupe franche, morph d'aplat ou cut-the-curve ; flou de profondeur admis. Aucun bruitage.
 - Bande son (16 déc., l'utilisateur) : tout le beat de « Moyo Piano » (Moyo SWRLD), voix retirée à tout prix
-  (Demucs), tel quel de 0 s, coupé à 60 s pile sans bruit à la fin. Abandonnés : son WeLovEya, son tendance, afro
-  house généré, beat remonté par mesures.
+  (Demucs), tel quel de 0 s, coupé à 60 s pile sans bruit à la fin. Plus de son WeLovEya ni de son généré.
 - Mélange (16 déc., l'utilisateur) : la musique en fond, la voix off devant ; beat à -12 dB (`volume_film` 0,25).
   Voix off : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
 - Temps (113 BPM, mesure 2,124 s, mesure 0 sur 2,067) : coupes 4,191 · 14,81 · 19,057 · 27,552 · 33,923 · 42,418 ·
@@ -46,7 +47,7 @@
 
 - `python3 tools/gen/film.py` réécrit `index.html` et les 8 scènes depuis `music/score.json` ; un générateur par
   scène dans `tools/gen/`, jamais `compositions/*.html` à la main. Mise en page dans la zone sûre : voir `REVIEW.md`.
-- Storyboard : `python3 storyboard/build.py` (images, options, et `const SB` de la bible, depuis `storyboard.json`).
+- Storyboard : `storyboard/build.py` (images, `const SB` de la bible) ; nouvelle direction : `storyboard/direction.py`.
 - Bande son : `music/montage.py` (hors git) ; bracelets : `tools/bracelet/render.cjs` ; détails dans `REVIEW.md`.
 
 ## Pièges
@@ -56,5 +57,4 @@
   porte le numéro) et toute musique restent hors de git.
 - Jamais les images du teaser WeLovEya (annonce d'un autre partenaire, filigrane TikTok).
 - L'affiche de Rick Ross porte « 26 DEC 2026 » seul (les autres « 26 & 27 DEC ») : telle quelle.
-- Mesurer un texte Poppins dans Playwright : charger la police en data URL (un `file://` dans `setContent` retombe
-  sur une police de secours, trop étroite).
+- Mesurer du Poppins dans Playwright : police en data URL (un `file://` dans `setContent` est ignoré).

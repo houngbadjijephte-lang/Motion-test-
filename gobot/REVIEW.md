@@ -1,9 +1,11 @@
 # GoBot × WeLovEya · revue
 
-État au 16 déc. 2026 : les 8 scènes sont posées (mise en page, textes et apparitions sur le beat), sans le mouvement
-fin. Storyboard fait : une vraie image par scène, rendue depuis les compositions, dans la bible avec ses pastilles et
-ses temps, plus trois options pour la scène 5 (a recommandée). Il attend la validation, comme la bible. Le son du film
-est tout le beat de « Moyo Piano » (voix retirée), tel quel de 0 s, coupé à 60 s pile ; son validé le 16 déc.
+État au 16 déc. 2026 : nouvelle direction demandée par l'utilisateur, d'après trois vidéos de référence (style
+« UI produit » : studio avec profondeur, widgets, vrai iPhone, titres courts à un mot en couleur), avec une démo
+iPhone sur WhatsApp. Scènes 1 (widgets) et 4 (la démo) refaites dans ce style, en deux ambiances (`GOBOT_LOOK` a studio
+clair, recommandée, ou b nuit bleue), dans la bible (partie « Nouvelle direction »). À choisir ; ensuite les autres
+scènes et le storyboard seront refaits dans l'ambiance choisie. Les scènes 2, 3, 5 à 8 et le storyboard de la bible
+sont encore dans le premier style. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix retirée, 60 s pile.
 
 ## Scènes et temps
 
@@ -11,10 +13,10 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 
 | # | Scène | Fond | Temps (s) | État |
 | --- | --- | --- | --- | --- |
-| 1 | `ouverture` | bleu nuit | 0 – 4,191 | la musique part dès 0 ; coupe sur la mesure 1 |
+| 1 | `ouverture` | ambiance | 0 – 4,191 | widgets sur un plan incliné dès 0 (calendriers 26 et 27, message des potes, carte) ; titre sur la mesure 0 |
 | 2 | `artistes` | blanc | 4,191 – 14,81 | un artiste tous les 3 temps dès 4,191 ; Niska 2 temps, puis « Et ce n'est pas fini. » à 13,217, tenu 3 temps ; 5 mesures |
 | 3 | `whatsapp` | bleu nuit | 14,81 – 19,057 | 2 mesures |
-| 4 | `commande` | blanc | 19,057 – 27,552 | une bulle par mesure (9, 10), la coche sur la 11 ; 4 mesures |
+| 4 | `commande` | ambiance | 19,057 – 27,552 | démo iPhone WhatsApp : « Coucou » tapé puis envoyé (temps 33), fiche WeLovEya (mesure 9), paiement (10), confirmation (11) ; 4 mesures |
 | 5 | `bracelet` | blanc | 27,552 – 33,923 | « Pas un ticket. » barré sur 30,207, puis « Ton bracelet, livré. » sur la relance de 31,803 ; 3 mesures ; `GOBOT_F5=a|b|c` |
 | 6 | `bip` | bleu nuit | 33,923 – 42,418 | mesure sans basses, puis le bip sur la relance de 36,047 ; 4 mesures |
 | 7 | `pass` | blanc | 42,418 – 48,79 | un bracelet par temps (76 à 78), le titre sur la mesure 20 ; 3 mesures |
@@ -39,11 +41,27 @@ elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-
 - Les apparitions passent par `show(el, t, t0, t1, kind)` de `tools/engine.js` (fade, slide, zoom, droite, gauche,
   cut) ; les instants par `tb(k)` (temps k du beat) et `tm(m)` (mesure m), en temps de scène.
 
+## La démo WhatsApp (scène 4)
+
+- iPhone 15 Pro dessiné en HTML et CSS (`tools/gen/look.py`, `iphone()`) : l'écran est une page en points iPhone
+  (393 × 852) mise à l'échelle, donc net. Le bloc du registre `vfx-iphone-device` (GLTF) a été écarté : three.js depuis
+  un CDN bloqué ici, et une API Chrome expérimentale (`drawElementImage`).
+- WhatsApp en mode sombre, d'après la capture de l'utilisateur : compte « Digital Sales » certifié, avis Meta,
+  « Coucou », accueil de GoBot et bouton « Services », réponse « GoBot Event ». La suite (fiche WeLovEya, pass,
+  Mobile Money, confirmation) est inventée sur ce modèle : à confirmer par le client. Pas de prix.
+- Clavier AZERTY ouvert : il remplit le bas de l'écran et tient les messages au-dessus de 1248 px (zone sûre).
+- Le fil est ancré en bas (flex, `justify-content: flex-end`) ; un message ouvre sa ligne par `max-height`, sans
+  mesure du DOM : une première version mesurait `offsetTop` et donnait des images différentes d'un rendu à l'autre.
+- Avertissements attendus du contrôle sur l'écran du téléphone : petits textes (heure, clavier), messages qui
+  défilent avant d'être lus. Les titres portent le message.
+
 ## Construire
 
 - `python3 tools/gen/film.py` écrit `index.html` et `compositions/*.html` à partir de `music/score.json` (temps et
   grilles) et de `tools/gen/kit.py` (plan, couleurs, coquille de scène, `tools/engine.js`). Une scène animée aura son
   générateur `tools/gen/<id>.py`, avec `build(s)` qui rend le CSS, le corps et le script. Jamais d'édition à la main.
+- `python3 storyboard/direction.py` : les images de la nouvelle direction (deux ambiances, scènes 1 et 4, puis la démo
+  en 5 étapes) vers `bible/sb/look-*.webp` et `demo-*.webp`.
 - `python3 storyboard/build.py [--out dossier]` : une image par scène, prise dans les compositions à l'instant `at`
   de `storyboard/storyboard.json`, vers `bible/sb/fN.webp` ; puis les `options` d'un plan (scène 5 : `GOBOT_F5=b|c`,
   compositions régénérées puis remises en a) ; puis la ligne `const SB=` de la bible (pastilles `marks` en % de
@@ -68,9 +86,9 @@ cut-the-curve), contrôlé par le seam gate.
 
 ## Contrôle
 
-`verif.sh gobot`, 16 déc. : ok=true, aucune erreur, aucun texte hors zone sûre. Reste 1 avertissement : `dead_stretch`
-45,00 – 48,75 s (scène 7 immobile après son titre) ; à l'animation, un lent zoom avant jusqu'à la coupe (prévu au
-storyboard).
+`verif.sh gobot`, 16 déc. (ambiance a) : ok=true, aucune erreur. Avertissements : ceux de l'écran du téléphone (voir la
+démo), quelques textes des widgets de la scène 1 près des bords, et `dead_stretch` 45,00 – 48,75 s (scène 7) ; à
+l'animation, un lent zoom avant jusqu'à la coupe.
 
 ## Choix
 
@@ -79,6 +97,9 @@ storyboard).
   (pas des captures), reçus le 16 déc., ramenés à 1600 × 2000. Le bandeau blanc des sponsors commence à 91 % de la
   hauteur (92,8 % pour Triangle) : la carte n'en montre que le haut.
 - Logo WhatsApp : `assets/logo-whatsapp.svg` (simple-icons, CC0).
+- Écran du téléphone : Inter (OFL) en woff2 latin, `assets/fonts/Inter-*-latin.woff2` ; émojis Noto Color Emoji (OFL)
+  réduits à ceux du fil, `assets/fonts/NotoColorEmoji-gobot.ttf` (refaire le sous-ensemble avec `pyftsubset` si un
+  émoji s'ajoute). Avatar : la tête de la mascotte, `assets/gobot-avatar.png`.
 - Scène 5 : la mascotte n'a pas de pose qui tient un bracelet. Options a (bracelet à la main baissée, recommandée),
   b (bracelet devant, mascotte derrière), c (bracelet seul).
 - Poppins ExtraBold (800) pour le « 2026 » des bracelets seulement.

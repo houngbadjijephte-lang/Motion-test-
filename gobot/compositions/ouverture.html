@@ -1,15 +1,75 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #1B2A5C; color: #FFFFFF; }
-    #ouverture-logo { left: 274px; top: 650px; width: 460px; height: 497px; }
-    #ouverture-rule { left: 444px; top: 482px; width: 120px; height: 10px; background: #D9363E; }
+    #ouverture-ground { background: radial-gradient(ellipse 120% 80% at 50% 38%, #F8F9FB 0%, #E8EAF0 52%, #D3D8E2 100%) !important; }
+    .ouverture-t { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 700; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; color: #1B2A5C; }
+    #ouverture-plane { position: absolute; left: -46px; top: 500px; width: 1388px; height: 1388px;
+      transform-origin: 526px 32%; font-family: Inter, GoEmoji, sans-serif; }
+    .ouverture-w { position: absolute; border-radius: 64px; overflow: hidden; }
+    #ouverture-plane .cal { position: absolute; inset: 0; padding: 34px 38px; color: #1B2A5C; }
+    #ouverture-plane .cal b { display: block; color: #D9363E; font-size: 30px; font-weight: 600; letter-spacing: 1px; }
+    #ouverture-plane .cal strong { display: block; font-size: 128px; font-weight: 400; line-height: 1; margin: 4px 0 0 -6px; letter-spacing: -4px; }
+    #ouverture-plane .cal span { display: block; font-size: 28px; color: #5F6B82; margin-top: 2px; }
+    #ouverture-plane .cal em { position: absolute; left: 38px; bottom: 30px; font-style: normal; font-size: 24px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    #ouverture-plane .cal em i { width: 6px; height: 28px; border-radius: 3px; background: #D9363E; }
+    #ouverture-plane .msg { position: absolute; inset: 0; padding: 32px 36px; color: #fff; }
+    #ouverture-plane .msg .hd { display: flex; align-items: center; font-size: 26px; }
+    #ouverture-plane .msg .hd i { width: 46px; height: 46px; border-radius: 50%; margin-right: -12px; display: grid; place-items: center;
+      font-style: normal; font-weight: 600; font-size: 20px; color: #fff; box-shadow: 0 0 0 3px #1B2A5C; }
+    #ouverture-plane .msg .hd b { margin-left: 26px; font-weight: 600; }
+    #ouverture-plane .msg .hd span { margin-left: auto; color: rgba(255, 255, 255, 0.55); font-size: 22px; }
+    #ouverture-plane .msg p { display: inline-block; margin-top: 28px; padding: 16px 24px; border-radius: 30px; background: rgba(255, 255, 255, 0.16);
+      font-size: 34px; font-weight: 500; transform-origin: 0 100%; }
+    #ouverture-plane .msg .dots { display: block; width: 96px; margin-top: 14px; padding: 18px 20px; }
+    #ouverture-plane .msg .dots i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.7); }
+    #ouverture-plane .map { position: absolute; inset: 0; }
+    #ouverture-plane .map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #ouverture-plane .pin { position: absolute; left: 298px; top: 72px; width: 42px; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25)); }
+    #ouverture-plane .lb { position: absolute; left: 30px; top: 26px; padding: 14px 22px; border-radius: 22px;
+      background: #FFFFFF; color: #1B2A5C; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+    #ouverture-plane .lb b { display: block; font-size: 28px; font-weight: 600; }
+    #ouverture-plane .lb span { font-size: 22px; color: #5F6B82; }
+    #ouverture-w1 { left: 40px; top: 40px; width: 636px; height: 300px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #ouverture-w2 { left: 712px; top: 40px; width: 300px; height: 300px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #ouverture-w3 { left: 1048px; top: 40px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w4 { left: 40px; top: 376px; width: 300px; height: 300px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #ouverture-w5 { left: 376px; top: 376px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w6 { left: 712px; top: 376px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w7 { left: 1048px; top: 376px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w8 { left: 40px; top: 712px; width: 636px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w9 { left: 712px; top: 712px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w10 { left: 1048px; top: 712px; width: 300px; height: 300px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #ouverture-w11 { left: 40px; top: 1048px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w12 { left: 376px; top: 1048px; width: 300px; height: 300px; background: linear-gradient(160deg, #25387A, #1B2A5C); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.28), 0 8px 18px rgba(27, 42, 92, 0.14); }
+    #ouverture-w13 { left: 712px; top: 1048px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
+    #ouverture-w14 { left: 1048px; top: 1048px; width: 300px; height: 300px; background: linear-gradient(160deg, #FFFFFF, #EDF0F5); box-shadow: 0 34px 70px rgba(27, 42, 92, 0.16), 0 8px 18px rgba(27, 42, 92, 0.08); }
   </style>
   <div id="root" data-composition-id="ouverture" data-width="1080" data-height="1920">
     <div class="ground" id="ouverture-ground" style="background: #1B2A5C"></div>
-    <img class="abs" id="ouverture-logo" src="assets/weloveya-marque.png" alt="WeLovEya" />
-    <div class="titre" id="ouverture-date" style="left: 120px; width: 768px; top: 330px;">26 &amp; 27 déc.</div>
-    <div class="abs" id="ouverture-rule"></div>
-    <div class="texte" id="ouverture-lieu" style="left: 120px; width: 768px; top: 515px;">Place de l'Amazone</div>
+    <div id="ouverture-plane">
+      <div class="ouverture-w" id="ouverture-w1"><div class="msg"><div class="hd"><i style="background:#F2994A"></i><i style="background:#56CCF2"></i><i style="background:#BB6BD9"></i>
+  <b>Les potes</b><span>maintenant</span></div><p id="ouverture-bulle">On va à WeLovEya&nbsp;? 🔥</p><p class="dots" id="ouverture-dots"><i></i><i></i><i></i></p></div></div>
+      <div class="ouverture-w" id="ouverture-w2"><img src="assets/weloveya-marque.png" alt="WeLovEya" style="position:absolute;left:60px;top:55px;width:180px" /></div>
+      <div class="ouverture-w" id="ouverture-w3"></div>
+      <div class="ouverture-w" id="ouverture-w4"></div>
+      <div class="ouverture-w" id="ouverture-w5"><div class="cal"><b>SAMEDI</b><strong>26</strong><span>décembre</span><em><i></i>WeLovEya</em></div></div>
+      <div class="ouverture-w" id="ouverture-w6"><div class="cal"><b>DIMANCHE</b><strong>27</strong><span>décembre</span><em><i></i>WeLovEya</em></div></div>
+      <div class="ouverture-w" id="ouverture-w7"></div>
+      <div class="ouverture-w" id="ouverture-w8"><div class="map"><svg viewBox="0 0 636 300" preserveAspectRatio="none"><rect width="636" height="300" fill="#E9EDF2"/>
+  <path d="M-20 210 C 140 170, 260 250, 420 180 S 600 120, 660 150" stroke="#FFFFFF" stroke-width="22" fill="none"/>
+  <path d="M120 -20 L 210 320 M 470 -20 L 400 320 M -20 70 L 660 110" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+  <circle cx="318" cy="150" r="58" fill="#D5E8D4"/></svg>
+  <svg class="pin" viewBox="0 0 40 52" style="left: 420px; top: 120px"><path d="M20 1C9.5 1 1 9.4 1 19.8 1 33.6 20 51 20 51s19-17.4 19-31.2C39 9.4 30.5 1 20 1z" fill="#D9363E"/>
+  <circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
+  <div class="lb"><b>Place de l'Amazone</b><span>Cotonou</span></div></div></div>
+      <div class="ouverture-w" id="ouverture-w9"></div>
+      <div class="ouverture-w" id="ouverture-w10"></div>
+      <div class="ouverture-w" id="ouverture-w11"></div>
+      <div class="ouverture-w" id="ouverture-w12"></div>
+      <div class="ouverture-w" id="ouverture-w13"></div>
+      <div class="ouverture-w" id="ouverture-w14"></div>
+    </div>
+    <div class="ouverture-t" id="ouverture-titre" style="top: 320px">WeLovEya <span style="color: #D9363E">revient.</span></div>
   </div>
   <script>
     (() => {
@@ -50,10 +110,17 @@
       const $ = (s) => document.getElementById(ID + "-" + s);
       // ---- end engine
       function scene(t) {
-        $("logo").style.transform = `scale(${lerp(ZOOM0, 1, EZ.o2(seg(t, 0, tm(0))))})`;  // on from frame 0, a slow zoom
-        show($("date"), t, tm(0), Infinity, "slide");  // bar 0: the dates and the place
-        show($("rule"), t, tm(0) + 0.12);
-        show($("lieu"), t, tm(0) + 0.12, Infinity, "slide");
+        // the camera: the plane of widgets tilted away, pushing in and straightening slowly over the whole scene
+        const k = EZ.io2(seg(t, 0, D));
+        $("plane").style.transform = `perspective(2400px) rotateX(${lerp(30, 20, k)}deg) rotateZ(${lerp(-14, -9, k)}deg) scale(${lerp(0.88, 0.98, k)})`;
+        show($("titre"), t, tm(0), Infinity, "slide");          // bar 0: « WeLovEya revient »
+        const b = $("bulle"), w = EZ.o3(seg(t, tb(-2), tb(-2) + 0.3));  // the friends' message, a bar before
+        b.style.opacity = t >= tb(-2) ? 1 : 0; b.style.transform = `scale(${lerp(0.8, 1, w)})`;
+        $("dots").style.opacity = t < tb(-2) ? 1 : 0;
+        for (const id of ["w5", "w6"]) {                           // the two days light up with « les 26 et 27 »
+          const p = EZ.o3(seg(t, tb(1), tb(1) + 0.35));
+          $(id).style.outline = p > 0 ? `${6 * p}px solid rgba(217, 54, 62, ${0.9 * p})` : "none";
+        }
       }
       function render(t) { scene(t); }
       const tl = gsap.timeline({ paused: true });

@@ -24,6 +24,13 @@ INDEX = """<!doctype html>
         unicode-range: @@LATIN@@; }
       @font-face { font-family: Poppins; src: url("assets/fonts/Poppins-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block;
         unicode-range: @@LATIN@@; }
+      /* Inter (OFL): the iPhone's screen, the nearest free font to the iPhone's own */
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-500-latin.woff2") format("woff2"); font-weight: 500; font-display: block; }
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-600-latin.woff2") format("woff2"); font-weight: 600; font-display: block; }
+      @font-face { font-family: Inter; src: url("assets/fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      /* Noto Color Emoji (OFL), cut down to the emojis the WhatsApp screen uses */
+      @font-face { font-family: GoEmoji; src: url("assets/fonts/NotoColorEmoji-gobot.ttf") format("truetype"); font-display: block; }
       :root { --nuit: @@NUIT@@; --blanc: @@BLANC@@; --rouge: @@ROUGE@@; --bleu: @@BLEU@@; --cyan: @@CYAN@@; }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
