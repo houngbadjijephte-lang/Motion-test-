@@ -45,6 +45,7 @@ def flux(band):
 env = flux(slice(1, None))
 low = flux(slice(1, int(150 * NFFT / SR) + 1))  # kick, below 150 Hz
 rms = np.sqrt(np.convolve(y ** 2, np.ones(HOP) / HOP, mode="same")[::HOP][: len(tt)] + 1e-12)
+rms = np.pad(rms, (0, len(tt) - len(rms)), mode="edge")  # one frame short at some file lengths
 
 # tempo: autocorrelation of the envelope, read as a metre. A syncopated kick (3-3-2) puts a strong peak at 3/4 of the
 # beat, so each tempo is scored on its beat, its subdivisions (1/2, 1/4) and its bars (x2, x4), not on its beat alone.

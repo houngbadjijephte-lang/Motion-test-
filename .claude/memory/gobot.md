@@ -12,12 +12,12 @@
 - Fait : analyse (dans le brief), bible de style publiée, dossier `gobot/` préparé comme `zeroh/` (rien d'animé,
   voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
   les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
-  son des scènes 3 à 8 fait (16 déc.) et scènes 3 à 8 calées sur ses mesures (`music/score.json`).
-- En attente : le fichier de « Moyo Piano » (envoyé par l'utilisateur) et le choix de l'outil qui retire la voix ;
-  validation de la bible par le client.
-- Ensuite : retirer la voix et vérifier qu'il n'en reste rien, recaler les scènes 3 à 8 sur sa grille
-  (`music/grille.py`, `music/montage.py`), le mettre dans la bible (partie Son, étapes, temps des scènes), puis
-  storyboard, une vraie image par scène (8 images).
+  son des scènes 3 à 8 : le beat de « Moyo Piano », voix retirée, monté sur ses mesures, scènes 3 à 8 calées dessus
+  (`music/score.json`, 16 déc.).
+- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 60 s envoyée le 16 déc.) ; validation de la
+  bible par le client.
+- Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
+  image par scène (8 images).
 
 ## Décisions
 
@@ -34,7 +34,12 @@
 - Son officiel des scènes 3 à 8 (16 déc., décision de l'utilisateur) : « Moyo Piano » de Moyo SWRLD, en instrumental
   seulement (« just the type beat ») : la voix doit disparaître à tout prix. Musique sous label : hors de git.
   L'utilisateur voulait retirer la voix avec ElevenLabs, mais le compte n'a plus de crédits et l'espace ElevenLabs
-  n'a qu'un isolateur de voix (il garde la voix), pas de séparation de pistes. Proposé : Demucs en local.
+  n'a qu'un isolateur de voix (il garde la voix), pas de séparation de pistes. Fait avec Demucs htdemucs_ft sur
+  l'audio d'une vidéo TikTok envoyée par l'utilisateur. Contrôle : voix restante à -34 dB sous la voix d'origine
+  sur les mesures chantées, au niveau du bruit de fond de l'outil. Seule voix du film : la voix off de la pub.
+- Montage du beat (113 BPM, mesures de 2,124 s) : mesures 8-14, 17, 22-26, 19-27 de la source, pour que ses
+  relances tombent sur « Ton bracelet, livré. » (26,983), le bip (35,478) et le numéro (52,468) ; sa propre
+  dernière frappe à 58,839, film à 60,0. Coupes : 14,24 · 18,488 · 26,983 · 33,354 · 41,849 · 48,22.
 - Artistes, dans cet ordre : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.
 - Voix : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
 - On utilise le son du teaser, jamais ses images (annonce d'un autre partenaire, filigrane TikTok).
