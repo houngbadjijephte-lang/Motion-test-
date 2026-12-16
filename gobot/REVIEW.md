@@ -1,7 +1,8 @@
 # GoBot × WeLovEya · revue
 
-État au 15 déc. 2026 : dossier prêt, rien d'animé. La bible attend la validation du client ; le storyboard vient
-ensuite (une vraie image par scène, rendue depuis les compositions).
+État au 16 déc. 2026 : dossier prêt, rien d'animé. Le son des scènes 3 à 8 est fait et les scènes sont calées
+dessus ; il attend l'écoute de l'utilisateur. La bible attend la validation du client ; le storyboard vient ensuite
+(une vraie image par scène, rendue depuis les compositions).
 
 ## Scènes et temps
 
@@ -11,12 +12,15 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
 | --- | --- | --- | --- | --- |
 | 1 | `ouverture` | bleu nuit | 0 – 3,897 | calée sur le son WeLovEya (temps fort) |
 | 2 | `artistes` | blanc | 3,897 – 14,24 | calée sur le son WeLovEya (dernière frappe) |
-| 3 | `whatsapp` | bleu nuit | 14,24 – 19,0 | provisoire, à recaler sur le son tendance |
-| 4 | `commande` | blanc | 19,0 – 27,0 | provisoire |
-| 5 | `bracelet` | blanc | 27,0 – 35,0 | provisoire ; « Ton bracelet, livré. » sur une relance |
-| 6 | `bip` | bleu nuit | 35,0 – 42,0 | provisoire ; le bip sur une relance |
-| 7 | `pass` | blanc | 42,0 – 48,0 | provisoire |
-| 8 | `fin` | bleu nuit | 48,0 – 60,0 | provisoire ; fin sur un temps fort vers 60 s |
+| 3 | `whatsapp` | bleu nuit | 14,24 – 18,24 | l'afro house démarre sur la dernière frappe WeLovEya ; 2 mesures |
+| 4 | `commande` | blanc | 18,24 – 28,24 | 5 mesures ; la dernière sans basses (26,24), silence à 27,99 |
+| 5 | `bracelet` | blanc | 28,24 – 36,24 | « Ton bracelet, livré. » sur la relance de 28,24 |
+| 6 | `bip` | bleu nuit | 36,24 – 44,24 | sans basses jusqu'à 37,74, arrêt d'un temps, le bip sur la relance de 38,24 |
+| 7 | `pass` | blanc | 44,24 – 50,24 | 3 mesures |
+| 8 | `fin` | bleu nuit | 50,24 – 60,0 | dernière frappe à 58,24, puis silence |
+
+Son des scènes 3 à 8 : afro house à 120 BPM, un temps toutes les 0,5 s et une mesure toutes les 2 s depuis 14,24 s.
+Coupes sur les mesures.
 
 ## Construire
 
@@ -25,6 +29,9 @@ Les temps vivent dans `music/score.json` (seule source) ; `tools/gen/film.py` le
   générateur `tools/gen/<id>.py`, avec `build(s)` qui rend le CSS, le corps et le script. Jamais d'édition à la main.
 - `python3 storyboard/build.py [--out dossier]` : une image par scène, prise dans les compositions à l'instant `at`
   de `storyboard/storyboard.json`, vers `bible/sb/fN.webp`.
+- `python3 music/montage.py assets/song/afro-house-hf.mp3` : monte le son des scènes 3 à 8 depuis le morceau brut
+  (relances « filtre » et « arrêt », dernière frappe, -14 LUFS), selon le bloc `son_tendance` de `music/score.json`,
+  vers `assets/song/GoBot_son_tendance.wav`. Les deux fichiers restent hors de git.
 - `python3 music/grille.py son.wav` : tempo, temps (frappes et kick), mesures, relances et pauses d'un son.
   Vérifié sur le son WeLovEya (116,02 BPM, temps sur 3,895 et 14,238 s, pause sur 13,204 s) et sur une piste de
   clics (kick retrouvé sur 1,000 s).

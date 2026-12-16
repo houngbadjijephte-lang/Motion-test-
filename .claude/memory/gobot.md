@@ -7,14 +7,16 @@
   fichiers dans `gobot/bible/`.
 - Format : environ 60 s, 9:16, 8 scènes. Grille de la musique : `gobot/music/score.json`.
 
-## État · 15 déc. 2026
+## État · 16 déc. 2026
 
 - Fait : analyse (dans le brief), bible de style publiée, dossier `gobot/` préparé comme `zeroh/` (rien d'animé,
   voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
-  les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »).
-- En attente : validation de la bible par le client ; son tendance des scènes 3 à 8 (envoyé par l'utilisateur).
-- Ensuite : à réception du son, recaler les scènes 3 à 8 sur sa grille (« Ton bracelet, livré. » et le bip sur
-  ses relances, fin vers 60 s), puis storyboard, une vraie image par scène (8 images).
+  les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
+  son des scènes 3 à 8 fait (16 déc.) et scènes 3 à 8 calées sur ses mesures (`music/score.json`).
+- En attente : l'écoute du son par l'utilisateur (vidéo d'écoute de 60 s envoyée le 16 déc.) ; validation de la
+  bible par le client.
+- Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
+  image par scène (8 images).
 
 ## Décisions
 
@@ -22,7 +24,11 @@
   seul détail, cyan #3FD0F0 pour le bip seulement. Poppins Bold et Medium.
 - Raccords : coupe franche, morph d'aplat ou cut-the-curve. Pas de whip ni de flou. Aucun bruitage.
 - Scènes 1 et 2 sur le son WeLovEya, sans boucle (temps fort 3,897 s sur L2B, dernière frappe 14,24 s).
-  Scènes 3 à 8 sur un son tendance choisi par le client. La boucle de 60 s est abandonnée.
+  La boucle de 60 s est abandonnée.
+- Scènes 3 à 8 (16 déc.) : l'utilisateur laisse Claude choisir le son, « afro house, percussif et festif, sans
+  parole ». Morceau de 46 s généré avec ElevenLabs Music v2.5 via Higgsfield (120 BPM, un seul groove sans relance),
+  monté par `music/montage.py` : relance « filtre » à 28,24 (« Ton bracelet, livré. »), relance « arrêt » à 38,24
+  (le bip), dernière frappe à 58,24, film à 60,0. Coupes : 14,24 · 18,24 · 28,24 · 36,24 · 44,24 · 50,24.
 - Artistes, dans cet ordre : L2B, Triangle des Bermudes, Offset, Rick Ross, Tiakola, Niska.
 - Voix : ElevenLabs, accent français standard (pas béninois), faite par l'utilisateur.
 - On utilise le son du teaser, jamais ses images (annonce d'un autre partenaire, filigrane TikTok).
@@ -38,7 +44,7 @@
 
 ## À recevoir du client
 
-- Son tendance, logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
+- Logos HD (le logo de `gobot/assets/` vient de la V13), mascotte
   tenant un bracelet si elle existe. Visuels d'Offset et Rick Ross plus nets (captures deux fois moins détaillées).
   Les logos partenaires des bracelets, seulement si le client veut les y voir.
 - Confirmations : numéro, « Mobile Money » ou « Moov Money », zones et date limite de livraison.
@@ -53,6 +59,9 @@
 - Bracelets : `npm install` puis `node tools/bracelet/render.cjs [palette…]` (three.js dans Chromium, PNG transparents).
 
 ## Pièges
+
+- Musique générée : le 16 déc., plus de crédits ElevenLabs ni Magnific, et pas assez sur Higgsfield pour un autre
+  morceau. Le droit d'usage commercial du morceau dépend de l'offre Higgsfield de l'utilisateur : à vérifier par lui.
 
 - Le dépôt est public : le PDF de stratégie du client (confidentiel), la V13 et le teaser source restent hors de git.
 - Les visuels artistes sont des captures Instagram : icônes de l'interface en bas, sur la bande des sponsors.

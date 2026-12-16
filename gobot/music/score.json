@@ -7,25 +7,85 @@
     "temps_s": 0.51716,
     "temps_fort_s": 3.897,
     "formule": "t(k) = 3.897 + k * 0.51716 s, k compté depuis le temps fort",
-    "artistes_s": [3.897, 5.448, 7.0, 8.551, 10.103, 11.654],
+    "artistes_s": [
+      3.897,
+      5.448,
+      7.0,
+      8.551,
+      10.103,
+      11.654
+    ],
     "pas_fini_s": 13.206,
     "derniere_frappe_s": 14.24,
     "niveau": "-14 LUFS sur la partie pleine"
   },
   "son_tendance": {
-    "fichier": null,
+    "fichier": "assets/song/GoBot_son_tendance.wav",
+    "source": "afro house instrumentale générée le 16 déc. (ElevenLabs Music v2.5, via Higgsfield), 46 s : assets/song/afro-house-hf.mp3, hors git ; montée pour le film par music/montage.py",
+    "source_premier_temps_s": 0.04,
     "debut_s": 14.24,
-    "etat": "à recevoir du client ; scènes 3 à 8 à recaler sur sa grille, fin vers 60 s"
+    "decalage_s": 0,
+    "bpm": 120.0,
+    "temps_s": 0.5,
+    "formule": "t(k) = 14.24 + k * 0.5 s ; une mesure toutes les 2 s depuis 14.24",
+    "relances": [
+      {
+        "t": 28.24,
+        "type": "filtre",
+        "sur": "« Ton bracelet, livré. » (début de la scène 5)"
+      },
+      {
+        "t": 38.24,
+        "type": "arret",
+        "sur": "le bip (scène 6)"
+      }
+    ],
+    "derniere_frappe_s": 58.24,
+    "fin_s": 60.0,
+    "niveau": "-14 LUFS",
+    "etat": "choisi par Claude à la demande de l'utilisateur (afro house percussive et festive, sans parole) ; à valider à l'écoute"
   },
-  "scenes_etat": "1 et 2 calées sur le son WeLovEya ; 3 à 8 provisoires (réparties selon la voix), à recaler sur le son tendance",
+  "scenes_etat": "1 et 2 calées sur le son WeLovEya ; 3 à 8 calées sur les mesures du son tendance (120 BPM)",
   "scenes": [
-    ["1 Ouverture", 0.0, 3.897],
-    ["2 Artistes", 3.897, 14.24],
-    ["3 WhatsApp", 14.24, 19.0],
-    ["4 Commande", 19.0, 27.0],
-    ["5 Bracelet", 27.0, 35.0],
-    ["6 Bip", 35.0, 42.0],
-    ["7 Pass", 42.0, 48.0],
-    ["8 Fin", 48.0, 60.0]
+    [
+      "1 Ouverture",
+      0.0,
+      3.897
+    ],
+    [
+      "2 Artistes",
+      3.897,
+      14.24
+    ],
+    [
+      "3 WhatsApp",
+      14.24,
+      18.24
+    ],
+    [
+      "4 Commande",
+      18.24,
+      28.24
+    ],
+    [
+      "5 Bracelet",
+      28.24,
+      36.24
+    ],
+    [
+      "6 Bip",
+      36.24,
+      44.24
+    ],
+    [
+      "7 Pass",
+      44.24,
+      50.24
+    ],
+    [
+      "8 Fin",
+      50.24,
+      60.0
+    ]
   ]
 }
