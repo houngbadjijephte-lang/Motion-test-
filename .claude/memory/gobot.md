@@ -9,12 +9,12 @@
 
 ## État · 16 déc. 2026
 
-- Fait : analyse, bible, bracelets 3D (validés le 15 déc.), son (validé le 16 déc.), 8 scènes posées.
-- Nouvelle direction (16 déc.) : style de 3 vidéos de référence (UI produit, widgets, vrai iPhone), démo iPhone sur
+- Fait : analyse, bible, bracelets 3D (15 déc.), son (16 déc.). Nouvelle direction (16 déc.) : style de 3 vidéos de référence (UI produit, widgets, vrai iPhone), démo iPhone sur
   la vraie capture WhatsApp de l'utilisateur en scène 4 (fiche retouchée par IA pour WeLovEya, `tools/whatsapp.py`).
   Ambiance choisie le 16 déc. : a, studio clair (`GOBOT_LOOK=a`). Les 8 scènes et le storyboard de la bible refaits
-  dans ce style le même jour. Scène 5 : option a choisie le 16 déc. Prochaine étape : l'aperçu animé.
-- En attente : la voix off de l'utilisateur (pour le mélange) ; validation de la bible par le client.
+  dans ce style le même jour. Scène 5 : option a choisie le 16 déc. Aperçu des 60 s rendu et publié le 16 déc. : à valider.
+- En attente : la voix off de l'utilisateur (répliques et temps : `voix.repliques` de `music/score.json`) ; elle dit
+  le nom de chaque artiste sur son affiche (16 déc., l'utilisateur). Validation de la bible par le client.
 
 ## Décisions
 

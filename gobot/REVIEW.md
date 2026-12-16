@@ -5,7 +5,9 @@
 iPhone sur WhatsApp, sur sa propre capture (fiche retouchée par IA pour WeLovEya). Ambiance choisie le 16 déc. : a,
 studio clair (`GOBOT_LOOK=a`, le défaut). Les 8 scènes et le storyboard de la bible sont dans ce style. Scène 5 : option a
 (la mascotte tient le bracelet), choisie le 16 déc. Son validé le 16 déc. : tout le beat de « Moyo Piano », voix
-retirée, 60 s pile.
+retirée, 60 s pile. Aperçu des 60 s rendu et publié dans la bible le 16 déc. (`renders/apercu.mp4`, hors de git) : à
+valider. La voix off manque encore : elle dit le nom de chaque artiste sur son affiche (`voix.repliques` de
+`music/score.json`).
 
 ## Scènes et temps
 
@@ -96,14 +98,27 @@ elle attend le fichier de l'utilisateur. Au rendu final : mesurer le mélange (-
 
 ## Raccords
 
-Aucun pour l'instant. `ledger.json` arrive avec le film : un raccord par coupe (coupe franche, morph d'aplat ou
-cut-the-curve), contrôlé par le seam gate.
+Aperçu : coupes franches sur les mesures ; le studio reste le même d'une scène à l'autre, seules les tuiles changent de
+place. Pas encore de `ledger.json` : il arrive avec le film, si des raccords (cut-the-curve, morph) remplacent des
+coupes, et passe alors le seam gate.
 
 ## Contrôle
 
 `verif.sh gobot`, 16 déc. (studio clair, 8 scènes) : ok=true, aucune erreur. Avertissements : ceux de l'écran du
 téléphone (voir la démo) et quelques textes des widgets de la scène 1 près des bords. Les tuiles décoratives sortent du
 cadre exprès (`data-layout-allow-overflow`). Plus de `dead_stretch` : les cartes de la scène 7 flottent.
+
+## Aperçu (16 déc.)
+
+- Rendu : `npx --yes hyperframes@0.10.15 render . -o renders/apercu.mp4` (qualité « looks »), copié dans
+  `bible/apercu.mp4` (ignoré par git : il contient « Moyo Piano »). Mesuré : 60,00 s, 1080 × 1920, 30 i/s, 1 800 images,
+  AAC 48 kHz, -26,3 LUFS (le beat seul à `volume_film` 0,25, la voix manque). Le son a été mesuré, pas écouté.
+- Revue (`snapshot --review`) : un défaut corrigé, le studio vide 0,53 s au début de la scène 5 (le ticket arrive
+  maintenant sur la coupe). Rien d'autre de bloquant aux 7 coupes.
+- Point faible : les coupes entre scènes font sauter les tuiles du fond ; pour le film, des raccords qui gardent les
+  tuiles en place. Le fil WhatsApp reste petit sur un téléphone (texte d'écran réel, accepté).
+- Voix off : 26 répliques calées sur le beat dans `music/score.json` (`voix.repliques`), reprises dans la bible
+  (« Son et voix ») ; les 6 artistes, un nom par affiche, toutes les 1,6 s (demande de l'utilisateur, 16 déc.).
 
 ## Choix
 

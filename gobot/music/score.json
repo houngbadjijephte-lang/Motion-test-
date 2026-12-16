@@ -9,14 +9,37 @@
     "mesure_s": 2.12376,
     "premier_temps_s": 2.067,
     "formule": "temps k : t = 2.067 + k * 0.53094 s ; mesure m : t = 2.067 + m * 2.12376 s ; la musique démarre dès 0 s, dans la mesure -1",
-    "artistes_s": [4.191, 5.784, 7.376, 8.969, 10.562, 12.155],
+    "artistes_s": [
+      4.191,
+      5.784,
+      7.376,
+      8.969,
+      10.562,
+      12.155
+    ],
     "pas_fini_s": 13.217,
     "artistes_note": "un artiste tous les 3 temps dès la mesure 1 ; Niska 2 temps seulement, pour que « Et ce n'est pas fini. » tienne 3 temps (1,6 s) avant la coupe de la mesure 6",
     "relances": [
-      {"t": 19.057, "mesure": 8, "sur": "les charlés entrent : début de la commande (scène 4)"},
-      {"t": 31.803, "mesure": 14, "sur": "« Ton bracelet, livré. » (scène 5) : la mesure creuse 13, puis la 14"},
-      {"t": 36.047, "mesure": 16, "sur": "le bip (scène 6) : la mesure sans basses 15, puis la 16"},
-      {"t": 53.037, "mesure": 24, "sur": "le numéro WhatsApp (scène 8) : la mesure sans basses 23, puis la 24"}
+      {
+        "t": 19.057,
+        "mesure": 8,
+        "sur": "les charlés entrent : début de la commande (scène 4)"
+      },
+      {
+        "t": 31.803,
+        "mesure": 14,
+        "sur": "« Ton bracelet, livré. » (scène 5) : la mesure creuse 13, puis la 14"
+      },
+      {
+        "t": 36.047,
+        "mesure": 16,
+        "sur": "le bip (scène 6) : la mesure sans basses 15, puis la 16"
+      },
+      {
+        "t": 53.037,
+        "mesure": 24,
+        "sur": "le numéro WhatsApp (scène 8) : la mesure sans basses 23, puis la 24"
+      }
     ],
     "fin": "frappe",
     "derniere_frappe_s": 59.409,
@@ -31,17 +54,156 @@
   "voix": {
     "fichier": null,
     "niveau": "-14 LUFS",
-    "note": "la voix off de la pub, faite par l'utilisateur (ElevenLabs, accent français standard) : elle passe devant, la musique reste en fond"
+    "note": "la voix off de la pub, faite par l'utilisateur (ElevenLabs, accent français standard) : elle passe devant, la musique reste en fond",
+    "repliques_note": "chaque réplique commence sur son temps (secondes du film) ; les 6 artistes se disent, un nom par affiche, sur le temps où l'affiche arrive (16 déc., l'utilisateur)",
+    "repliques": [
+      [
+        2.07,
+        "WeLovEya revient,"
+      ],
+      [
+        2.6,
+        "les 26 et 27 décembre."
+      ],
+      [
+        4.19,
+        "L2B."
+      ],
+      [
+        5.78,
+        "Triangle des Bermudes."
+      ],
+      [
+        7.38,
+        "Offset."
+      ],
+      [
+        8.97,
+        "Rick Ross."
+      ],
+      [
+        10.56,
+        "Tiakola."
+      ],
+      [
+        12.15,
+        "Niska."
+      ],
+      [
+        13.22,
+        "Et ce n'est pas fini."
+      ],
+      [
+        15.34,
+        "Ton pass, tu le prends sur WhatsApp,"
+      ],
+      [
+        16.93,
+        "avec GoBot."
+      ],
+      [
+        19.59,
+        "Tu écris à GoBot."
+      ],
+      [
+        21.18,
+        "Tu choisis ton pass."
+      ],
+      [
+        23.3,
+        "Tu paies par Mobile Money."
+      ],
+      [
+        25.43,
+        "C'est fait."
+      ],
+      [
+        28.08,
+        "Et avec GoBot, on ne te livre pas un ticket :"
+      ],
+      [
+        31.8,
+        "on te livre directement ton bracelet."
+      ],
+      [
+        33.92,
+        "Le jour J, tu bipes,"
+      ],
+      [
+        38.17,
+        "et tu entres."
+      ],
+      [
+        40.29,
+        "Pas de queue pour échanger un ticket."
+      ],
+      [
+        42.42,
+        "Standard, Premium ou VIP :"
+      ],
+      [
+        44.54,
+        "à toi de choisir."
+      ],
+      [
+        48.79,
+        "Commande."
+      ],
+      [
+        49.85,
+        "Reçois."
+      ],
+      [
+        50.91,
+        "Entre direct."
+      ],
+      [
+        53.04,
+        "Écris à GoBot sur WhatsApp."
+      ]
+    ]
   },
   "scenes_etat": "les 8 scènes calées sur les mesures du beat de « Moyo Piano » (113 BPM), de 0 s à 60 s",
   "scenes": [
-    ["1 Ouverture", 0.0, 4.191],
-    ["2 Artistes", 4.191, 14.81],
-    ["3 WhatsApp", 14.81, 19.057],
-    ["4 Commande", 19.057, 27.552],
-    ["5 Bracelet", 27.552, 33.923],
-    ["6 Bip", 33.923, 42.418],
-    ["7 Pass", 42.418, 48.79],
-    ["8 Fin", 48.79, 60.0]
+    [
+      "1 Ouverture",
+      0.0,
+      4.191
+    ],
+    [
+      "2 Artistes",
+      4.191,
+      14.81
+    ],
+    [
+      "3 WhatsApp",
+      14.81,
+      19.057
+    ],
+    [
+      "4 Commande",
+      19.057,
+      27.552
+    ],
+    [
+      "5 Bracelet",
+      27.552,
+      33.923
+    ],
+    [
+      "6 Bip",
+      33.923,
+      42.418
+    ],
+    [
+      "7 Pass",
+      42.418,
+      48.79
+    ],
+    [
+      "8 Fin",
+      48.79,
+      60.0
+    ]
   ]
 }

@@ -73,7 +73,7 @@ def build(s):
     js = f"""      const R = tm(14);  // the relaunch of bar 14, 31.80 s
       function scene(t) {{
         show($("pas"), t, tb(49), R, "slide");         // « on ne te livre pas un ticket »
-        show($("ticket"), t, tb(49), R, "zoom");
+        show($("ticket"), t, 0, R, "zoom");               // on the cut: no empty studio
         $("ticket").style.transform += ` rotate(-4deg) translateY(${{Math.sin(t * 2) * 6}}px)`;
         show($("strike"), t, tb(53), R, "cut");         // struck in red on the beat
         $("strike").style.transform = `rotate(-8deg) scaleX(${{EZ.o3(seg(t, tb(53), tb(53) + 0.25))}})`;
