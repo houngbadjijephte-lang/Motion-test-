@@ -13,11 +13,10 @@
   voir `gobot/REVIEW.md`), visuels officiels des 6 artistes reçus (`gobot/assets/artistes/`, ordre du film),
   les 3 bracelets modélisés en 3D aux couleurs d'origine, validés et ajoutés à la bible (partie « Bracelets »),
   bande son : tout le beat de « Moyo Piano », voix retirée, tel quel de 0 s, coupé à 60 s pile, les 8 scènes calées sur ses
-  mesures (`music/score.json`, 16 déc.).
-- En attente : l'écoute du son par l'utilisateur (vidéo d’écoute de 60 s envoyée le 16 déc.) ; la voix off de
-  l'utilisateur, pour régler le mélange à l'oreille ; validation de la bible par le client.
-- Ensuite : son validé → le mettre dans la bible (partie Son, étapes, temps des scènes), puis storyboard, une vraie
-  image par scène (8 images).
+  mesures (`music/score.json`) ; son validé par l'utilisateur le 16 déc. et mis dans la bible (partie Son, temps des
+  scènes, étapes, lecteur `bible/music-moyo-piano.mp3`, hors git).
+- En attente : la voix off de l'utilisateur, pour régler le mélange à l'oreille ; validation de la bible par le client.
+- Ensuite : storyboard, une vraie image par scène (8 images).
 
 ## Décisions
 

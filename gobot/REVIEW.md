@@ -1,8 +1,8 @@
 # GoBot × WeLovEya · revue
 
 État au 16 déc. 2026 : dossier prêt, rien d'animé. Le son du film est tout le beat de « Moyo Piano » (voix
-retirée), tel quel de 0 s, coupé à 60 s pile ; plus de son WeLovEya. Les 8 scènes sont calées sur ses mesures. Il attend l'écoute
-de l'utilisateur. La bible attend la validation du client ; le storyboard vient ensuite
+retirée), tel quel de 0 s, coupé à 60 s pile ; plus de son WeLovEya. Les 8 scènes sont calées sur ses mesures. Son validé
+par l'utilisateur le 16 déc. et mis dans la bible. La bible attend la validation du client ; le storyboard vient ensuite
 (une vraie image par scène, rendue depuis les compositions).
 
 ## Scènes et temps

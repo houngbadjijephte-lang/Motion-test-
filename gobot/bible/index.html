@@ -62,9 +62,9 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
       <p class="lede">La vidéo de 60 secondes qui remplace la V13. Elle tient en trois temps : les artistes, l'achat sur WhatsApp, puis le bracelet livré et le bip à l'entrée. Tout est en bleu nuit, blanc et rouge, avec une seule idée par écran.</p>
     </div>
     <div class="facts">
-      <div><b>≈ 60 s</b><span>9:16, 1080 × 1920</span></div>
+      <div><b>60 s</b><span>9:16, 1080 × 1920</span></div>
       <div><b>8 scènes</b><span>une idée par écran</span></div>
-      <div><b>2 musiques</b><span>WeLovEya, puis un son tendance</span></div>
+      <div><b>1 musique</b><span>« Moyo Piano », en fond</span></div>
       <div class="now"><b>Étape 2 / 8</b><span>la bible, à valider</span></div>
     </div>
   </div>
@@ -88,7 +88,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
       <div class="ban">WeLovEya × GoBot · 26 &amp; 27 déc.</div>
     </div><figcaption>Scène 8 · l'écran final</figcaption></figure>
   </div>
-  <div class="lis"><span>Le son WeLovEya des artistes, 14,8 s :</span><audio controls preload="none" src="son-ouverture.mp3"></audio></div>
+  <div class="lis"><span>Le son du film, 60 s (sans la voix off) :</span><audio controls preload="none" src="music-moyo-piano.mp3"></audio></div>
   <nav class="scroll"><a href="#etapes">Étapes</a><a href="#v13">V13</a><a href="#couleurs">Couleurs</a><a href="#lettres">Lettres</a><a href="#cadre">Cadre</a><a href="#mascotte">Mascotte</a><a href="#bracelet">Bracelets</a><a href="#mouvement">Mouvement</a><a href="#film">Le film</a><a href="#son">Son et voix</a><a href="#valider">À valider</a></nav>
 </div></header>
 
@@ -281,8 +281,8 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 </style>
 <section class="band" id="film"><div class="wrap">
   <h2>Le film en 8 scènes, calé sur la musique</h2>
-  <p>Scènes 1 et 2 sur le son WeLovEya : sa montée sous le titre, son temps fort sur le premier artiste à 3,90 s, sa dernière frappe sur la coupe de la scène 3 à 14,24 s. Les scènes 3 à 8 passent sur le son tendance et se recaleront sur ses temps dès qu'il sera choisi : leurs durées sont provisoires.</p>
-  <div class="tl" id="tl" aria-label="Frise des 8 scènes sur 60,6 secondes"></div>
+  <p>Chaque coupe tombe sur une mesure du beat de « Moyo Piano ». Les artistes arrivent un par un, tous les 3 temps. « Ton bracelet, livré. », le bip et le numéro WhatsApp tombent chacun sur une relance du beat. Le beat s'arrête sur sa dernière grosse frappe, à 59,41 s, et le film finit à 60 s pile.</p>
+  <div class="tl" id="tl" aria-label="Frise des 8 scènes sur 60 secondes"></div>
   <div class="mk" id="mk"></div>
   <div class="scroll"><table class="sc stack"><thead><tr><th>#</th><th>Temps</th><th>Voix off</th></tr></thead><tbody id="sc"></tbody></table></div>
 </div></section>
@@ -293,14 +293,15 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 @media(max-width:700px){.vo{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt" id="son"><div class="wrap">
-  <h2>Le son : WeLovEya pour les artistes, un son tendance ensuite</h2>
+  <h2>Le son : le beat de « Moyo Piano », en fond sous la voix</h2>
   <div class="vo">
     <div><h3>La musique</h3><ul>
-      <li>Scènes 1 et 2 : le son du teaser WeLovEya, tel quel, sans boucle et sans le jingle TikTok de fin, 14,84 s.</li>
-      <li>Sa montée passe sous le titre, son temps fort tombe sur le premier artiste à 3,90 s, sa dernière frappe sur la scène 3 à 14,24 s.</li>
-      <li>Scènes 3 à 8 : un son tendance choisi par le client. Il démarre sur la coupe de la scène 3, et les coupes suivantes se calent sur ses temps.</li>
+      <li>Un seul son pour tout le film : le beat de « Moyo Piano » (Moyo SWRLD), sans la voix du chanteur. La seule voix qu'on entend est la voix off de la pub.</li>
+      <li>Le beat tel quel, dès la première seconde, sans montage : 113 BPM, une mesure toutes les 2,12 s. Les coupes tombent sur ses mesures.</li>
+      <li>Ses relances portent les moments forts : « Ton bracelet, livré. » à 31,80 s, le bip à 36,05 s, le numéro WhatsApp à 53,04 s.</li>
+      <li>Fin à 60 s pile : le beat s'arrête sur sa dernière grosse frappe, à 59,41 s, puis plus rien.</li>
       <li>Aucun bruitage : le bip se voit (onde cyan) et se dit, il ne s'entend pas.</li>
-      <li>Les deux musiques au même niveau, 18 à 20 dB sous la voix ; film fini à −14 LUFS.</li>
+      <li>La musique reste en fond, environ 12 dB sous la voix, au même niveau du début à la fin ; film fini à −14 LUFS.</li>
     </ul></div>
     <div><h3>La voix</h3><ul>
       <li>ElevenLabs, accent français standard, chaleureuse et souriante, comme un ami qui recommande un bon plan.</li>
@@ -325,7 +326,6 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
   <div class="q" id="q"></div>
   <h3 style="margin-top:28px">Ce qu'il me faut pour le storyboard</h3>
   <ul class="need">
-    <li>Le son tendance choisi par le client.</li>
     <li>Des visuels plus nets pour Offset et Rick Ross (les 6 visuels des artistes sont reçus, ces deux-là sont un peu flous).</li>
     <li>Les logos GoBot et WeLovEya en haute définition (le logo GoBot de cette page est repris de la V13).</li>
     <li>La confirmation du numéro 01 97 97 03 70, du mot à dire (« Mobile Money » ou « Moov Money ») et des zones de livraison.</li>
@@ -335,17 +335,17 @@ nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:22px}nav 
 
 <script>
 {
-const S=[["Analyse","faite, dans le brief","done"],["Bible de style","à valider","cur"],["Storyboard","8 vraies images",""],["Musique et voix","son WeLovEya prêt, son tendance à recevoir",""],["Aperçu","scènes 1 à 3",""],["Film","8 scènes, environ 60 s",""],["Versions","60 s, 15 s, 6 s",""],["Livraison","fichiers finaux",""]];
+const S=[["Analyse","faite, dans le brief","done"],["Bible de style","à valider","cur"],["Storyboard","8 vraies images",""],["Musique et voix","son validé (« Moyo Piano »), voix off à recevoir",""],["Aperçu","scènes 1 à 3",""],["Film","8 scènes, 60 s",""],["Versions","60 s, 15 s, 6 s",""],["Livraison","fichiers finaux",""]];
 document.getElementById('steps').innerHTML=S.map((s,i)=>`<div class="st ${s[2]}"><b>${i+1}. ${s[0]}</b><span>${s[1]}</span></div>`).join('');
 const C=[["#1B2A5C","Bleu nuit","fond principal",50],["#FFFFFF","Blanc","second fond, texte",42],["#D9363E","Rouge","un accent par écran",4],["#1B85C7","Bleu","usage rare",2],["#3FD0F0","Cyan","le bip seulement",2]];
 document.getElementById('prop').innerHTML=C.map(c=>`<div style="width:${c[3]}%;background:${c[0]}"></div>`).join('');
 document.getElementById('sw').innerHTML=C.map(c=>`<div><i style="background:${c[0]}"></i><b>${c[1]}</b><span>${c[0]} · ${c[2]}</span></div>`).join('');
-const F=[[0,3.90,"n","« WeLovEya revient, les 26 et 27 décembre. »"],[3.90,14.24,"w","« L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini. »"],[14.24,18.54,"n p","« Ton pass, tu le prends sur WhatsApp, avec GoBot. »"],[18.54,27.13,"w p","« Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »"],[27.13,35.73,"w p","« Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet. »"],[35.73,44.32,"n p","« Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket. »"],[44.32,50.77,"w p","« Standard, Premium ou VIP : à toi de choisir. »"],[50.77,60,"n p","« Commande. Reçois. Entre direct. Écris à GoBot sur WhatsApp. »"]];
+const F=[[0,4.191,"n","« WeLovEya revient, les 26 et 27 décembre. »"],[4.191,14.81,"w","« L2B. Triangle des Bermudes. Offset. Rick Ross. Tiakola. Niska. Et ce n'est pas fini. »"],[14.81,19.057,"n","« Ton pass, tu le prends sur WhatsApp, avec GoBot. »"],[19.057,27.552,"w","« Tu écris à GoBot. Tu choisis ton pass. Tu paies par Mobile Money. C'est fait. »"],[27.552,33.923,"w","« Et avec GoBot, on ne te livre pas un ticket : on te livre directement ton bracelet. »"],[33.923,42.418,"n","« Le jour J, tu bipes, et tu entres. Pas de queue pour échanger un ticket. »"],[42.418,48.79,"w","« Standard, Premium ou VIP : à toi de choisir. »"],[48.79,60,"n","« Commande. Reçois. Entre direct. Écris à GoBot sur WhatsApp. »"]];
 const T=60,fx=v=>v.toFixed(2).replace('.',',');
 document.getElementById('tl').innerHTML=F.map((f,i)=>`<div class="${f[2]}" style="width:${(f[1]-f[0])/T*100}%">${i+1}</div>`).join('');
-document.getElementById('mk').innerHTML=[[14.24,"son tendance"]].map(m=>`<span style="left:${m[0]/T*100}%">${m[1]} · ${fx(m[0])} s</span>`).join('');
-document.getElementById('sc').innerHTML=F.map((f,i)=>`<tr><td>${i+1}</td><td>${i<2?fx(f[0])+" – "+fx(f[1])+" s":i==2?"dès 14,24 s":"à recaler"}</td><td>${f[3]}</td></tr>`).join('');
-const Q=[["Les couleurs","Bleu nuit et blanc en fonds, le rouge pour un seul détail par écran.","Je recommande de garder le rouge rare : c'est lui qui guide l'œil."],["Les lettres","Poppins Bold et Medium, 7 mots au plus à l'écran.","Je recommande ces deux tailles seulement, pour un rendu net et corporate."],["Le mouvement","Trois mouvements et trois raccords, pas de whip ni de flou.","Je recommande le morph d'aplat pour passer du bleu nuit au blanc."],["La musique","Le son WeLovEya pour les artistes, puis un son tendance, sans bruitage.","Je recommande un son tendance entre 100 et 120 BPM, pour garder l'élan des artistes."],["La voix","Une voix ElevenLabs à choisir parmi deux essais.","Je recommande d'écouter une voix d'homme et une voix de femme, sur les scènes 1 et 5."],["La mascotte","Deux apparitions, scènes 5 et 8.","Je recommande une version qui tient le bracelet, si GoBot l'a."],["Les bracelets","Un modèle 3D aux couleurs d'origine des trois pass, avec le logo GoBot.","Je recommande de les montrer sur fond blanc : le Premium se perd sur le bleu nuit."]];
+document.getElementById('mk').innerHTML=[[31.803,"titre","padding-right:2.9em"],[36.047,"bip","padding-left:2.1em"],[53.037,"numéro",""]].map(m=>`<span style="left:${m[0]/T*100}%;${m[2]}">${m[1]}</span>`).join('');
+document.getElementById('sc').innerHTML=F.map((f,i)=>`<tr><td>${i+1}</td><td>${fx(f[0])} – ${fx(f[1])} s</td><td>${f[3]}</td></tr>`).join('');
+const Q=[["Les couleurs","Bleu nuit et blanc en fonds, le rouge pour un seul détail par écran.","Je recommande de garder le rouge rare : c'est lui qui guide l'œil."],["Les lettres","Poppins Bold et Medium, 7 mots au plus à l'écran.","Je recommande ces deux tailles seulement, pour un rendu net et corporate."],["Le mouvement","Trois mouvements et trois raccords, pas de whip ni de flou.","Je recommande le morph d'aplat pour passer du bleu nuit au blanc."],["La musique","Le beat de « Moyo Piano » sans la voix du chanteur, en fond sous la voix off, sans bruitage.","Je recommande de garder la musique en fond : la voix off porte le message, le beat porte l'élan."],["La voix","Une voix ElevenLabs à choisir parmi deux essais.","Je recommande d'écouter une voix d'homme et une voix de femme, sur les scènes 1 et 5."],["La mascotte","Deux apparitions, scènes 5 et 8.","Je recommande une version qui tient le bracelet, si GoBot l'a."],["Les bracelets","Un modèle 3D aux couleurs d'origine des trois pass, avec le logo GoBot.","Je recommande de les montrer sur fond blanc : le Premium se perd sur le bleu nuit."]];
 document.getElementById('q').innerHTML=Q.map(q=>`<div><h3>${q[0]}</h3><p>${q[1]}</p><p class="rec">${q[2]}</p></div>`).join('');
 }
 </script>

@@ -25,7 +25,7 @@
     "niveau": "-14 LUFS, crête sous -1 dBTP (le fichier)",
     "volume_film": 0.25,
     "role": "en fond, sous la voix off (décision de l'utilisateur, 16 déc.) : volume 0.25 = -12 dB, le beat vers -26 LUFS, 12 dB sous la voix ; même niveau du début à la fin",
-    "etat": "à valider à l'écoute par l'utilisateur"
+    "etat": "validé à l'écoute par l'utilisateur (16 déc.), dans la bible"
   },
   "voix": {
     "fichier": null,
